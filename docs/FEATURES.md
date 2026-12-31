@@ -1088,6 +1088,12 @@ restored into an empty composer); if the chat is off-screen, a local
 notification with a **Retry** action respects your lock-screen privacy
 setting.
 
+### Proactive boards
+
+**Settings > Chat > Proactive boards** lets Hermes draw a board or a diagram
+without being asked, as on iOS. It is off by default and saved in the profile
+(`display.conduit_proactive_boards`), so every device of the profile shares it.
+
 ### A reply's steps
 
 Two or more thinking and tool steps fold into one line of their icons and

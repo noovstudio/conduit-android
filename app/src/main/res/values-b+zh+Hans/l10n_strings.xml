@@ -1065,6 +1065,7 @@
     <string name="l_4a94f67011c5" formatted="false">"无法加载插件目录。"</string>
     <string name="l_4a9be042afe6" formatted="false">"电池"</string>
     <string name="l_4ac7d9f9346f" formatted="false">"审批请求在超时前等待的秒数。"</string>
+    <string name="l_4af02235b630" formatted="false">"主动看板"</string>
     <string name="l_4af767dffcac" formatted="false">"来自群聊"</string>
     <string name="l_4b090138d1e1" formatted="false">"此请求已失效 — Hermes 已停止等待并继续。"</string>
     <string name="l_4b1e9501b987" formatted="false">"连接器"</string>
@@ -3453,6 +3454,7 @@
     <string name="l_f43ec301ad4a" formatted="false">"家居与家务"</string>
     <string name="l_f45519743c5b" formatted="false">"全部跳过"</string>
     <string name="l_f465b9d52f33" formatted="false">"时间不对"</string>
+    <string name="l_f4840eae28e1" formatted="false">"当图示能让回答更容易理解时，例如系统如何组成或流程有哪些步骤，Hermes 会主动绘制看板或图表，说明仍保留在回复中。关闭时，只有在你要求或没有看板就难以读懂回答时才会绘制。需要更新 Conduit 插件。"</string>
     <string name="l_f4847a7718a7" formatted="false">"已到达它的聊天"</string>
     <string name="l_f48b22222c23" formatted="false">"这台设备无法扫描代码，请改为输入或粘贴地址。"</string>
     <string name="l_f4c61aa67290" formatted="false">"听写需要麦克风和语音识别权限。你可以在“设置”中允许。"</string>

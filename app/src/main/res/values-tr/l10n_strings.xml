@@ -855,6 +855,7 @@
     <string name="l_4a87ea4cfa8b" formatted="false">"Günlük tur: %s"</string>
     <string name="l_4a8dc9fead8f" formatted="false">"Her şey burada"</string>
     <string name="l_4ac7d9f9346f" formatted="false">"Bir onay isteğinin zaman aşımına uğramadan önce beklediği saniye."</string>
+    <string name="l_4af02235b630" formatted="false">"Proaktif panolar"</string>
     <string name="l_4af767dffcac" formatted="false">"Bir grup sohbetinden"</string>
     <string name="l_4b090138d1e1" formatted="false">"Bu istek artık etkin değil; Hermes beklemeyi bıraktı ve devam etti."</string>
     <string name="l_4b1e9501b987" formatted="false">"Bağlayıcılar"</string>
@@ -2772,6 +2773,7 @@
     <string name="l_f43ec301ad4a" formatted="false">"Ev ve ev işleri"</string>
     <string name="l_f45519743c5b" formatted="false">"Tümünü atla"</string>
     <string name="l_f465b9d52f33" formatted="false">"Yanlış zaman"</string>
+    <string name="l_f4840eae28e1" formatted="false">"Hermes, bir sistemin parçalarının nasıl birleştiği veya bir sürecin adımları gibi, görselin yanıtı anlamayı kolaylaştırdığı durumlarda siz istemeden pano ya da diyagram çizer. Açıklama yanıtta kalır. Kapalıyken yalnızca siz istediğinizde veya yanıt onsuz zor okunacaksa çizer. Conduit eklentisinin güncellenmesi gerekir."</string>
     <string name="l_f4847a7718a7" formatted="false">"Sohbetine ulaştı"</string>
     <string name="l_f48b22222c23" formatted="false">"Bu cihaz kod tarayamıyor. Bunun yerine adresi yazın veya yapıştırın."</string>
     <string name="l_f4c61aa67290" formatted="false">"Dikte için mikrofon ve konuşma tanıma erişimi gerekir. Bunlara Ayarlar'dan izin verebilirsiniz."</string>

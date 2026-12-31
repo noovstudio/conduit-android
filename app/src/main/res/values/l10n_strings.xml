@@ -1118,6 +1118,7 @@
     <string name="l_4a94f67011c5" formatted="false">"Couldn't load the plugin catalog."</string>
     <string name="l_4a9be042afe6" formatted="false">"Battery"</string>
     <string name="l_4ac7d9f9346f" formatted="false">"Seconds an approval request waits before it times out."</string>
+    <string name="l_4af02235b630" formatted="false">"Proactive boards"</string>
     <string name="l_4af767dffcac" formatted="false">"From a group chat"</string>
     <string name="l_4b090138d1e1" formatted="false">"This request is no longer active — Hermes stopped waiting and continued."</string>
     <string name="l_4b1e9501b987" formatted="false">"Connectors"</string>
@@ -3584,6 +3585,7 @@
     <string name="l_f43ec301ad4a" formatted="false">"Home and household"</string>
     <string name="l_f45519743c5b" formatted="false">"Skip all"</string>
     <string name="l_f465b9d52f33" formatted="false">"Wrong time"</string>
+    <string name="l_f4840eae28e1" formatted="false">"Hermes draws a board or a diagram without being asked when a picture makes an answer easier to understand, like how a system fits together or the steps of a process. The explanation stays in its reply. Off, it draws only when you ask or an answer would be hard to read without one. Needs a Conduit plugin update."</string>
     <string name="l_f4847a7718a7" formatted="false">"In its chat"</string>
     <string name="l_f48b22222c23" formatted="false">"This device can't scan codes. Type or paste the address instead."</string>
     <string name="l_f4c61aa67290" formatted="false">"Dictation needs microphone and speech recognition access. You can allow them in Settings."</string>

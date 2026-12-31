@@ -838,6 +838,7 @@
     <string name="l_4a87ea4cfa8b" formatted="false">"1日のターン数：%s"</string>
     <string name="l_4a8dc9fead8f" formatted="false">"すべてここで"</string>
     <string name="l_4ac7d9f9346f" formatted="false">"承認リクエストがタイムアウトするまで待つ秒数です。"</string>
+    <string name="l_4af02235b630" formatted="false">"プロアクティブボード"</string>
     <string name="l_4af767dffcac" formatted="false">"グループチャットから"</string>
     <string name="l_4b090138d1e1" formatted="false">"このリクエストは無効になりました。Hermesは待機をやめて続行しました。"</string>
     <string name="l_4b1e9501b987" formatted="false">"コネクタ"</string>
@@ -2729,6 +2730,7 @@
     <string name="l_f43ec301ad4a" formatted="false">"家と家事"</string>
     <string name="l_f45519743c5b" formatted="false">"すべてスキップ"</string>
     <string name="l_f465b9d52f33" formatted="false">"タイミングが悪い"</string>
+    <string name="l_f4840eae28e1" formatted="false">"システムの構成や手順の流れなど、図があると回答がわかりやすくなるとき、Hermes は頼まれなくてもボードや図を描きます。説明は返信に残ります。オフにすると、あなたが求めたとき、またはボードがないと回答が読みにくいときだけ描きます。Conduit プラグインの更新が必要です。"</string>
     <string name="l_f4847a7718a7" formatted="false">"チャットに届きました"</string>
     <string name="l_f48b22222c23" formatted="false">"このデバイスではコードをスキャンできません。代わりにアドレスを入力するかペーストしてください。"</string>
     <string name="l_f4c61aa67290" formatted="false">"音声入力にはマイクと音声認識へのアクセスが必要です。「設定」で許可できます。"</string>

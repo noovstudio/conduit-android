@@ -872,6 +872,7 @@
     <string name="l_4a87ea4cfa8b" formatted="false">"Tours par jour : %s"</string>
     <string name="l_4a8dc9fead8f" formatted="false">"Tout ici"</string>
     <string name="l_4ac7d9f9346f" formatted="false">"Secondes d'attente d'une demande d'approbation avant expiration."</string>
+    <string name="l_4af02235b630" formatted="false">"Tableaux proactifs"</string>
     <string name="l_4af767dffcac" formatted="false">"D’un chat de groupe"</string>
     <string name="l_4b090138d1e1" formatted="false">"Cette demande n'est plus active : Hermes a cessé d'attendre et a continué."</string>
     <string name="l_4b1e9501b987" formatted="false">"Connecteurs"</string>
@@ -2815,6 +2816,7 @@
     <string name="l_f43ec301ad4a" formatted="false">"Maison et foyer"</string>
     <string name="l_f45519743c5b" formatted="false">"Tout ignorer"</string>
     <string name="l_f465b9d52f33" formatted="false">"Mauvais moment"</string>
+    <string name="l_f4840eae28e1" formatted="false">"Hermes dessine un tableau ou un schéma sans qu’on le lui demande quand une image rend une réponse plus facile à comprendre, comme l’organisation d’un système ou les étapes d’un processus. L’explication reste dans sa réponse. Désactivé, il ne dessine que si vous le demandez ou si une réponse serait difficile à lire sans. Nécessite une mise à jour du plugin Conduit."</string>
     <string name="l_f4847a7718a7" formatted="false">"Dans sa discussion"</string>
     <string name="l_f48b22222c23" formatted="false">"Cet appareil ne peut pas scanner de codes. Saisissez ou collez plutôt l'adresse."</string>
     <string name="l_f4c61aa67290" formatted="false">"La dictée nécessite l'accès au micro et à la reconnaissance vocale. Vous pouvez les autoriser dans Réglages."</string>
