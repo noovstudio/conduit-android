@@ -21,6 +21,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import okhttp3.Call
+import okhttp3.ConnectionPool
 import okhttp3.Cookie
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
@@ -287,7 +288,9 @@ class DashboardHttp(
             client.newBuilder().readTimeout(it, TimeUnit.MILLISECONDS).writeTimeout(it, TimeUnit.MILLISECONDS)
                 .apply { if (http1) protocols(listOf(Protocol.HTTP_1_1)) }.build()
         } ?: client
-        val call = requestClient.newCall(builder.build())
+        // On a connection of its own: a kept one the host has closed meanwhile would fail it, and it isn't sent again.
+        val sender = if (sendOnce) requestClient.newBuilder().connectionPool(ConnectionPool(0, 1, TimeUnit.SECONDS)).build() else requestClient
+        val call = sender.newCall(builder.build())
         val (response, text) = withCancellableCall(call) {
             val r = try {
                 call.execute()

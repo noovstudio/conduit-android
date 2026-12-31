@@ -162,6 +162,19 @@ class DashboardHttpTest {
     }
 
     @Test
+    fun `a change sent once doesn't go out on a connection the host has closed`() = runBlocking {
+        // Hermes closes an idle connection after 5 seconds; OkHttp looks whether one is still open after 10.
+        server.enqueue(MockResponse().setBody("{}").setSocketPolicy(SocketPolicy.DISCONNECT_AT_END))
+        server.enqueue(MockResponse().setBody("""{"ok":true}"""))
+        val http = DashboardHttp(baseUrl(), AuthMode.Token("tok"), client)
+        http.json("GET", "/api/list")
+        delay(300)
+
+        assertTrue(http.json("POST", "/api/change", sendOnce = true)["ok"]!!.jsonPrimitive.boolean)
+        assertEquals(2, server.requestCount)
+    }
+
+    @Test
     fun `an upload may take any time as long as it moves`() = runBlocking {
         val limits = mutableListOf<Long>()
         val watched = client.newBuilder().addInterceptor { chain ->
