@@ -311,7 +311,8 @@ class NotificationParityTest {
     fun `ChatOnScreenSync overlay temporarily replaces base hold and restores it on clear`() = runBlocking {
         data class Sent(val profile: String, val ids: List<String>, val hold: Int)
         val sent = mutableListOf<Sent>()
-        val dashboard = DashboardRequest { _, _, profile, _, body ->
+        val dashboard = DashboardRequest { _, path, profile, _, body ->
+            if (path != ChatOnScreenSync.ON_SCREEN_PATH) return@DashboardRequest JsonObject(emptyMap())
             val hold = (body?.get("hold_s") as? JsonPrimitive)?.intOrNull ?: -1
             val ids = (body?.get("session_ids") as? JsonArray)
                 .orEmpty()
