@@ -1439,6 +1439,7 @@
     <string name="l_7d44bc449c2a" formatted="false">"Blu"</string>
     <string name="l_7d75fdeb771d" formatted="false">"Il sito chiede un codice monouso da un SMS, un’email o un’app di autenticazione. Hermes lo digita nella pagina; il modello non lo vede mai."</string>
     <string name="l_7d8a032c234f" formatted="false">"Installa per Hermes"</string>
+    <string name="l_7e4f34318ae0" formatted="false">"Apri Conduit per aggiornare"</string>
     <string name="l_7e6160179e9f" formatted="false">"Il responsabile sceglie chi prende un messaggio che non nomina nessuno. Le @menzioni e @everyone vanno comunque direttamente a quei membri."</string>
     <string name="l_7e6bb550a7ca" formatted="false">"Hermes ha restituito una risposta GPT-Live non valida."</string>
     <string name="l_7e6d839fa4bf" formatted="false">"Impossibile aprire la connessione Local Live."</string>
@@ -2172,6 +2173,7 @@
     <string name="l_ba37f21be357_many" formatted="false">"%s non letti"</string>
     <string name="l_ba37f21be357_one" formatted="false">"%s non letto"</string>
     <string name="l_ba37f21be357_other" formatted="false">"%s non letti"</string>
+    <string name="l_ba78285bc3f5" formatted="false">"Flussi di lavoro"</string>
     <string name="l_ba9081f084ad" formatted="false">"Spostato in Fatto e archiviato. Pulse non ne ha imparato nulla."</string>
     <string name="l_bad3509736ea" formatted="false">"Hermes ha restituito un token Qwen Live non valido."</string>
     <string name="l_bae15ef895e9" formatted="false">"Nebbia"</string>

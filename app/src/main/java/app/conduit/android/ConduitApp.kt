@@ -1097,7 +1097,13 @@ class ConduitApp : Application() {
             },
             onSweepStatus = { profiles, dispatched, ok, error -> DiagLog.noteDirectSweep(profiles, dispatched, ok, error) },
             onReadElsewhere = pushNotifier::clearReadElsewhere,
+            onWaiting = { profile, response ->
+                app.conduit.android.data.NeedsYouItem.parseList(response, profile, InstallationId.of(this))
+                    ?.let { needsYouStore.apply(it, profile, activeWorkDashboardScope()) }
+            },
+            onEveryWaitRead = { app.conduit.android.launch.NeedsYouWidget.publish(this, needsYouStore.items.value) },
         )
+        appScope.launch { needsYouStore.items.collect { app.conduit.android.launch.NeedsYouWidget.recount(this@ConduitApp, it) } }
         directWebSocketBridge = DirectWebSocketBridge(
             events = connection.events,
             activeProfile = activeProfile,
@@ -1107,7 +1113,13 @@ class ConduitApp : Application() {
             memory = directPollMemory,
             memoryScope = currentDashboardScope,
             resolveDurableSessionId = { connection.durableIdFor(it) },
-            onAlert = { alert -> pushNotifier.postDirectNotification(alert) },
+            onAlert = { alert ->
+                pushNotifier.postDirectNotification(alert)
+                // The socket says one wait began; the widget counts them all, and the next sweep may be minutes away.
+                if (alert.waitId != null && app.conduit.android.launch.NeedsYouWidget.isPlaced(this)) {
+                    directPushWatcher.checkWaitingNow(appScope, alert.profile.orEmpty())
+                }
+            },
             isHeld = pushNotifier::holdsForForeground,
             onTriggerSweep = { profile -> directPushWatcher.checkWaitingNow(appScope, profile) },
         )
@@ -1179,6 +1191,7 @@ class ConduitApp : Application() {
             lastPluginCapabilities = null
             botWorkStore.switchDashboard()
             botWorkCache.wipeAll()
+            app.conduit.android.launch.NeedsYouWidget.clear(this)
             needsYouStore.reset()
             hermesInboxStore.resetForSignOut()
             feedsStore.reset()
@@ -1230,6 +1243,7 @@ class ConduitApp : Application() {
             lastKnownBotProfiles = emptyList()
             lastPluginCapabilities = null
             botWorkStore.switchDashboard()
+            app.conduit.android.launch.NeedsYouWidget.clear(this)
             needsYouStore.reset(dashboardId = activeWorkDashboardScope())
             hermesInboxStore.resetForDashboardSwitch(activeWorkDashboardScope())
             feedsStore.reset()

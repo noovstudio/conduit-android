@@ -46,6 +46,16 @@ object WidgetLaunchBus {
     fun consume() { _pending.value = null }
 }
 
+/** A tap on the Needs you widget, until the home screen opens its list. */
+object NeedsYouOpenBus {
+    private val _pending = MutableStateFlow(false)
+    val pending: StateFlow<Boolean> = _pending.asStateFlow()
+
+    fun set() { _pending.value = true }
+
+    fun consume() { _pending.value = false }
+}
+
 /** A `conduit://session` link, from an intent or a tap in a chat, until AppNav opens its chat (#167). */
 object SessionLinkBus {
     private val _pending = MutableStateFlow<ConduitSessionLink?>(null)

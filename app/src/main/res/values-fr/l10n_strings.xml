@@ -1439,6 +1439,7 @@
     <string name="l_7d44bc449c2a" formatted="false">"Bleu"</string>
     <string name="l_7d75fdeb771d" formatted="false">"Le site demande un code à usage unique reçu par SMS, e-mail ou app d’authentification. Hermes le tape dans la page ; le modèle ne le voit jamais."</string>
     <string name="l_7d8a032c234f" formatted="false">"Installer pour Hermes"</string>
+    <string name="l_7e4f34318ae0" formatted="false">"Ouvrir Conduit pour actualiser"</string>
     <string name="l_7e6160179e9f" formatted="false">"Le responsable choisit qui prend un message qui ne nomme personne. Les @mentions et @everyone vont toujours directement à ces membres."</string>
     <string name="l_7e6bb550a7ca" formatted="false">"Hermes a renvoyé une réponse GPT-Live non valide."</string>
     <string name="l_7e6d839fa4bf" formatted="false">"Impossible d’ouvrir la connexion Local Live."</string>
@@ -2172,6 +2173,7 @@
     <string name="l_ba37f21be357_many" formatted="false">"%s non lus"</string>
     <string name="l_ba37f21be357_one" formatted="false">"%s non lu"</string>
     <string name="l_ba37f21be357_other" formatted="false">"%s non lus"</string>
+    <string name="l_ba78285bc3f5" formatted="false">"Flux de travail"</string>
     <string name="l_ba9081f084ad" formatted="false">"Déplacé dans Terminé et rangé. Pulse n'en a rien appris."</string>
     <string name="l_bad3509736ea" formatted="false">"Hermes a renvoyé un jeton Qwen Live non valide."</string>
     <string name="l_bae15ef895e9" formatted="false">"Brouillard"</string>

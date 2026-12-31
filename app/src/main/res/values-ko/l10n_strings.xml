@@ -1393,6 +1393,7 @@
     <string name="l_7d44bc449c2a" formatted="false">"파란색"</string>
     <string name="l_7d75fdeb771d" formatted="false">"사이트에서 문자, 이메일 또는 인증 앱의 일회용 코드를 요청합니다. Hermes가 페이지에 입력하며, 모델은 코드를 보지 못합니다."</string>
     <string name="l_7d8a032c234f" formatted="false">"Hermes용으로 설치"</string>
+    <string name="l_7e4f34318ae0" formatted="false">"새로 고치려면 Conduit 열기"</string>
     <string name="l_7e6160179e9f" formatted="false">"아무도 지정하지 않은 메시지는 리더가 맡을 멤버를 골라요. @멘션과 @everyone은 여전히 해당 멤버에게 바로 가요."</string>
     <string name="l_7e6bb550a7ca" formatted="false">"Hermes가 잘못된 GPT-Live 응답을 반환했어요."</string>
     <string name="l_7e6d839fa4bf" formatted="false">"Local Live 연결을 열 수 없습니다."</string>
@@ -2100,6 +2101,7 @@
     <string name="l_ba20f294bc39" formatted="false">"이 응답에 반응 남기기"</string>
     <string name="l_ba36b00ab3d0" formatted="false">"GET 콜백만 허용돼요."</string>
     <string name="l_ba37f21be357_other" formatted="false">"읽지 않음 %s개"</string>
+    <string name="l_ba78285bc3f5" formatted="false">"작업 스트림"</string>
     <string name="l_ba9081f084ad" formatted="false">"완료 및 정리됨으로 이동했습니다. Pulse는 이것에서 아무것도 학습하지 않았습니다."</string>
     <string name="l_bad3509736ea" formatted="false">"Hermes가 유효하지 않은 Qwen Live 토큰을 반환했어요."</string>
     <string name="l_bae15ef895e9" formatted="false">"안개"</string>

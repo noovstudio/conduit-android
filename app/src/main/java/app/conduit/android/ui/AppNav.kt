@@ -80,6 +80,7 @@ import app.conduit.android.launch.ShareDraftBus
 import app.conduit.android.launch.SharedPictureKind
 import app.conduit.android.launch.ShortcutSendRuntime
 import app.conduit.android.launch.ThingLookupBus
+import app.conduit.android.launch.NeedsYouOpenBus
 import app.conduit.android.launch.WidgetLaunchBus
 import app.conduit.android.launch.WidgetLaunchLink
 import app.conduit.android.location.LocationHooks
@@ -406,6 +407,14 @@ fun AppNav(
         if (route == null || route == ROUTE_SIGNIN) return@LaunchedEffect
         AgentWidgetOpenBus.consume()
         nav.navigate("widget-agent/$id") { launchSingleTop = true }
+    }
+
+    // The Needs you widget: SessionsScreen opens the list, from whichever screen was up.
+    val needsYouTap by NeedsYouOpenBus.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(needsYouTap, currentRoute?.destination?.route) {
+        val route = currentRoute?.destination?.route
+        if (!needsYouTap || route == null || route == ROUTE_SIGNIN || route == ROUTE_SESSIONS) return@LaunchedEffect
+        nav.navigate(ROUTE_SESSIONS) { launchSingleTop = true }
     }
 
     val launchLink by WidgetLaunchBus.pending.collectAsStateWithLifecycle()

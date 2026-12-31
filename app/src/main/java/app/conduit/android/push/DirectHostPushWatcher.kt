@@ -256,6 +256,10 @@ class DirectHostPushWatcher(
     private val onSweepStatus: ((profiles: List<String>, dispatched: Int, anySuccess: Boolean, lastError: String?) -> Unit)? = null,
     /** Told what other devices read, so the shade drops it; null (unwired) never asks the host. */
     private val onReadElsewhere: ((ReadElsewhere) -> Unit)? = null,
+    /** One profile's `/waiting` answer, as the Needs you list reads it. */
+    private val onWaiting: (String, JsonObject) -> Unit = { _, _ -> },
+    /** A full sweep read every profile's waits. */
+    private val onEveryWaitRead: () -> Unit = {},
 ) {
     private val pollMutex = Mutex()
 
@@ -613,10 +617,17 @@ class DirectHostPushWatcher(
             }
 
             // 1. Authoritative `/waiting?after=` feed (approvals, questions, workstreams, replies).
+            var waitsRead = 0
             runPerProfile(
                 path = WAITING_PATH,
-                onOk = { profile, ok -> if (ok.repliesFeedActive) waitingRepliesCovered += profile },
+                onOk = { profile, ok ->
+                    waitsRead++
+                    if (ok.repliesFeedActive) waitingRepliesCovered += profile
+                },
             ) { profile -> pollWaiting(profile, nowMs) }
+            if (profileOverride == null && waitsRead == profiles.size && replyCursorGeneration == startGeneration) {
+                runGuarded(Unit) { onEveryWaitRead() }
+            }
 
             // 2. Incoming call rings across every host profile.
             runPerProfile(
@@ -762,6 +773,7 @@ class DirectHostPushWatcher(
             RequestResult.TransientError -> return PollOutcome.TransientError
         }
         if (replyCursorGeneration != startGeneration) return PollOutcome.Ok(0)
+        runGuarded(Unit) { onWaiting(profile, response) }
 
         val profileName = readProfileName(profile)
         val rawReplies = response["replies"] as? JsonArray
