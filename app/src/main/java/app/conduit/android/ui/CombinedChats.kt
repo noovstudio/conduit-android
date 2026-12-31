@@ -109,8 +109,8 @@ data class CombinedChatsState(
 }
 
 /**
- * Chats > All in a combined group (iOS stage 4b): every profile's newest chats on every combined
- * dashboard in one list. Each profile shows as it answers, so one that is slow or down keeps what it
+ * Chats > All (iOS stage 4b): every profile's newest chats on the dashboard on screen, or on every
+ * combined one, in one list. Each profile shows as it answers, so one that is slow or down keeps what it
  * showed and holds nothing up, and a change goes to the chat's own dashboard and profile.
  */
 @OptIn(FlowPreview::class)
@@ -286,7 +286,8 @@ class CombinedChatsViewModel(
                 if (isCancellation(e)) throw e
                 edits -= edit
                 publish()
-                _state.update { it.copy(error = "${member.mark.name}: ${dashboardErrorMessage(e)}") }
+                val name = member.mark.name
+                _state.update { it.copy(error = (if (name.isEmpty()) "" else "$name: ") + dashboardErrorMessage(e)) }
                 read(member)
             }
         }

@@ -420,6 +420,7 @@ fun SessionsScreen(
     }
     val combined = remember(appInstance) { appInstance?.let { app -> runCatching { app.combinedDashboards }.getOrNull() } }
     val group by (combined?.group ?: EMPTY_GROUP_FLOW).collectAsStateWithLifecycle()
+    val chatsGroup by (combined?.chatsGroup ?: EMPTY_GROUP_FLOW).collectAsStateWithLifecycle()
     val farWaits by (combined?.waits ?: EMPTY_WAITS_FLOW).collectAsStateWithLifecycle()
 
     /**
@@ -685,15 +686,15 @@ fun SessionsScreen(
         BotsWorkstreamsLogic.totalNeedsYouCount(needsYouItems, botsState.statuses, unreadSessions.size) + otherWaits.size
     }
 
-    // Chats > All: the combined group's every profile. Picking a profile goes back to its own list.
+    // Chats > All: every profile here, and on the combined dashboards. Picking a profile goes back to its own list.
     var allChatsPicked by rememberSaveable { mutableStateOf(false) }
-    val allChatsVm: CombinedChatsViewModel? = if (allChatsPicked && combined != null && group.isNotEmpty()) {
+    val allChatsVm: CombinedChatsViewModel? = if (allChatsPicked && combined != null && chatsGroup.isNotEmpty()) {
         viewModel(
             key = "combined-chats",
             factory = viewModelFactory {
                 initializer {
                     CombinedChatsViewModel(
-                        group = combined.group,
+                        group = combined.chatsGroup,
                         workOf = { member -> if (member.kept == null) effectiveWorkStore else member.kept.botWork },
                         onCleared = { member, chat, gone ->
                             if (member.kept == null) viewModel.onChatCleared(chat.profile, chat.session.id, gone)
@@ -1301,7 +1302,7 @@ fun SessionsScreen(
                                             allChats = allChatsVm?.let { vm ->
                                                 AllChats(
                                                     viewModel = vm,
-                                                    marks = group.map { it.mark },
+                                                    marks = chatsGroup.map { it.mark },
                                                     faceOf = { chat ->
                                                         val onScreen = group.firstOrNull { it.id == chat.mark.dashboardId }?.kept == null
                                                         val bots = if (onScreen) botsState.roster else botsState.combined?.bots.orEmpty()
@@ -1321,7 +1322,7 @@ fun SessionsScreen(
                                                 )
                                             },
                                             onOpenAll = {
-                                                if (group.isEmpty()) {
+                                                if (chatsGroup.isEmpty()) {
                                                     profileSheetOpen = true
                                                 } else {
                                                     if (state.filter == SessionsFilter.Scheduled) viewModel.setFilter(SessionsFilter.All)
@@ -1986,8 +1987,12 @@ private fun AllChatsContent(
     val state by all.viewModel.state.collectAsStateWithLifecycle()
     var pickedId by rememberSaveable { mutableStateOf<String?>(null) }
     val dashboardId = pickedId?.takeIf { id -> all.marks.any { it.dashboardId == id } }
+    // One dashboard alone needs no telling apart.
+    val showsDashboards = all.marks.size > 1
     Column(Modifier.fillMaxSize()) {
-        DashboardChips(marks = all.marks, selectedId = dashboardId, onPick = { pickedId = it }, showsAll = true)
+        if (showsDashboards) {
+            DashboardChips(marks = all.marks, selectedId = dashboardId, onPick = { pickedId = it }, showsAll = true)
+        }
         state.error?.let { message ->
             SettingsNoticeBanner(
                 message = message,
@@ -2034,7 +2039,7 @@ private fun AllChatsContent(
                         val face = all.faceOf(chat)
                         if (face != null) BotFace(face.first, size = 36.dp, picture = face.second)
                         else ProfileInitial(chat.profile)
-                        DashboardBadge(chat.mark, Modifier.align(Alignment.BottomEnd))
+                        if (showsDashboards) DashboardBadge(chat.mark, Modifier.align(Alignment.BottomEnd))
                     }
                 },
             )
@@ -2071,7 +2076,7 @@ internal fun V2ChatsTab(
     inboxAvailable: Boolean,
     inboxUnreadCount: Int,
     collapsedSections: Set<String>,
-    /** The combined group's chats while All is picked, else null. */
+    /** Every profile's chats while All is picked, else null. */
     allChats: AllChats? = null,
     combinesDashboards: Boolean = false,
     onOpenAll: () -> Unit = {},
