@@ -56,6 +56,14 @@ jobs:
           echo "REV=$(( ${LAST:-$FIRST} - FIRST + 1 ))" | tee -a "$GITHUB_ENV"
       - name: Repository checks
         run: python3 tools/ci/check_repo.py
+      # The jars ci.yml keeps: Maven Central answers 429 when many tests fetch them at once.
+      - name: Restore Robolectric SDK jars
+        id: robolectric
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-newest
+          restore-keys: robolectric-${{ runner.os }}-
       - name: Unit tests
         # A few upstream tests race a background read. The classes that failed get one more
         # go; a real break fails again. No results at all means it didn't compile.
@@ -67,6 +75,15 @@ jobs:
           test "$(echo "$FAILED" | wc -l)" -le 3
           echo "::warning::Ran again: $FAILED"
           ./gradlew :app:testDebugUnitTest $(printf -- '--tests %s ' $FAILED) $GRADLE_FLAGS
+      - name: List Robolectric SDK jars
+        id: jars
+        run: echo "key=robolectric-${{ runner.os }}-$(ls ~/.m2/repository/org/robolectric/android-all-instrumented | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - name: Save Robolectric SDK jars
+        if: steps.jars.outputs.key != steps.robolectric.outputs.cache-matched-key
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: ${{ steps.jars.outputs.key }}
       - name: Restore signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
