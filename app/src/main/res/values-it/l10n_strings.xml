@@ -593,6 +593,7 @@
     <string name="l_31353a31c17f_other" formatted="false">"Hermes ha modificato %s impostazioni"</string>
     <string name="l_314d8194f149" formatted="false">"Non ancora eseguito. Dopo la prima esecuzione, appare qui."</string>
     <string name="l_31572fe3784c" formatted="false">"Gestisci già un dominio HTTPS o un reverse proxy per Hermes? Scegli “Ho già un dominio o un reverse proxy”."</string>
+    <string name="l_3159fe421b32" formatted="false">"Vuote"</string>
     <string name="l_316e63d8e808" formatted="false">"La compressione è già in corso."</string>
     <string name="l_31aed9e37eb9" formatted="false">"uscita"</string>
     <string name="l_320440f86e7e" formatted="false">"Nuova attività"</string>

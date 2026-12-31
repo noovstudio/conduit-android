@@ -1413,6 +1413,10 @@ be compacted yet, nothing happens and the draft stays.
 
 The **Tasks** tab is split into **Kanban** and **Scheduled Jobs**.
 
+A row of chips over the board names every lane with its count, as on iOS. Lanes
+with no cards stay off the board and follow under **Empty**; tapping a chip
+brings its lane into view.
+
 - **Kanban boards.** Boards show as lanes (including review and done) with
   quick-move between lanes, subtask progress, and meta pills. The task detail
   sheet shows subtask progress, comment timestamps and comment/link meta

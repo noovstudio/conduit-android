@@ -571,6 +571,7 @@
     <string name="l_31353a31c17f_other" formatted="false">"Hermes mengubah %s pengaturan"</string>
     <string name="l_314d8194f149" formatted="false">"Belum pernah dijalankan. Setelah dijalankan, waktunya tampil di sini."</string>
     <string name="l_31572fe3784c" formatted="false">"Sudah mengelola domain HTTPS atau reverse proxy untuk Hermes? Pilih “Saya sudah punya domain atau reverse proxy”."</string>
+    <string name="l_3159fe421b32" formatted="false">"Kosong"</string>
     <string name="l_316e63d8e808" formatted="false">"Pemadatan sedang berlangsung."</string>
     <string name="l_31aed9e37eb9" formatted="false">"pergi"</string>
     <string name="l_320440f86e7e" formatted="false">"Tugas baru"</string>

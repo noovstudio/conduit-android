@@ -719,6 +719,7 @@
     <string name="l_31353a31c17f_other" formatted="false">"Hermes 變更了 %s 項設定"</string>
     <string name="l_314d8194f149" formatted="false">"尚未執行。執行後會顯示在這裡。"</string>
     <string name="l_31572fe3784c" formatted="false">"已經為 Hermes 架設 HTTPS 網域或反向代理伺服器？請選擇「我已有網域或反向代理伺服器」。"</string>
+    <string name="l_3159fe421b32" formatted="false">"空"</string>
     <string name="l_316e63d8e808" formatted="false">"壓縮已在進行中。"</string>
     <string name="l_31aed9e37eb9" formatted="false">"離開"</string>
     <string name="l_320440f86e7e" formatted="false">"新增排程"</string>
