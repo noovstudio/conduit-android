@@ -2139,6 +2139,9 @@ still behind **Show more**. A quote also has its own Copy button, which copies
 the whole quote as plain text, also when a collapsed long reply shows only its
 start.
 
+A table's columns are as wide in every row. One that fits stays narrow, a long cell wraps, and a
+table too wide for the chat scrolls sideways on its own. A formula in a table shows as written.
+
 Something very long shows a page at a time, and **Show more** adds the next one:
 code by 800 lines or 32,000 characters, a table by 100 rows (fewer from 11 columns
 on, at least 40). A thought and what a tool was given or answered start with 200
