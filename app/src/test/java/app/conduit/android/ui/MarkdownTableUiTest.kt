@@ -19,7 +19,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -155,7 +154,9 @@ class MarkdownTableUiTest {
         picture("5-kolom-gelap")
         assertFive()
         val above = box("Kalimat di atas tabel.")
-        compose.onNodeWithText("singkat").assertIsNotDisplayed().performScrollTo().assertIsDisplayed()
+        assertTrue("starts past the 360 dp edge", box("singkat").let { it.first + it.second } > 720)
+        compose.onNodeWithText("singkat").performScrollTo().assertIsDisplayed()
+        assertTrue("scrolled into view", box("singkat").let { it.first + it.second } <= 720)
         picture("5-kolom-gelap-digeser")
         assertFive()
         assertEquals(above, box("Kalimat di atas tabel."))
