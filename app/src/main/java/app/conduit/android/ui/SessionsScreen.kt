@@ -146,6 +146,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -184,6 +185,7 @@ import app.conduit.android.data.InstallationId
 import app.conduit.android.data.NeedsYouItem
 import app.conduit.android.data.NeedsYouKind
 import app.conduit.android.data.NeedsYouStore
+import app.conduit.android.data.MessageHit
 import app.conduit.android.data.ProfileConfigSchema
 import app.conduit.android.data.ProfileSettingsPage
 import app.conduit.android.data.SessionManagement
@@ -253,8 +255,10 @@ import app.conduit.android.update.hasPendingUpdate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
@@ -1359,6 +1363,7 @@ fun SessionsScreen(
                                                 if (!searchExpanded) searchQuery = ""
                                             },
                                             onSearchChange = { searchQuery = it },
+                                            searchMessages = viewModel::searchMessages,
                                             onOpenNeedsYou = {
                                                 needsYouSheetBot = null
                                                 needsYouSheetOpen = true
@@ -2003,12 +2008,37 @@ private fun AllChatsContent(
                 },
             )
         }
+        val chats = remember(state, choice.filter, choice.sources, choice.hiddenSources, localFilter, query, dashboardId) {
+            state.shown(choice.filter, localFilter, query, dashboardId, choice.sources, all.hiddenOf)
+        }
+        val searched = rememberMessagesFound(query, all.marks, all.viewModel::searchMessages)
+        val filtered = choice.filter != SessionsFilter.All || localFilter != LocalChatFilter.None || choice.sources.isNotEmpty()
+        val found = remember(searched, chats, state, choice.filter, choice.sources, localFilter, dashboardId) {
+            // As the list does, one Hermes saved at two addresses is told by profile and id.
+            fun own(chat: CombinedChat) = chat.session.pinIds.map { chat.profile to it }
+            fun ids(rows: List<CombinedChat>) = rows.flatMapTo(HashSet(), ::own)
+            val listed = ids(chats)
+            // Under a filter, only chats that filter lists (iOS).
+            val allowed = if (filtered) ids(state.shown(choice.filter, localFilter, "", dashboardId, choice.sources)) else null
+            searched.copy(hits = searched.hits.filter { (chat, _) ->
+                (dashboardId == null || chat.mark.dashboardId == dashboardId) &&
+                    own(chat).none(listed::contains) && (allowed == null || own(chat).any(allowed::contains))
+            }.distinctBy { it.chat.profile to it.chat.session.id })
+        }
+        val face: @Composable (CombinedChat) -> Unit = { chat ->
+            Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                val bot = all.faceOf(chat)
+                if (bot != null) BotFace(bot.first, size = 36.dp, picture = bot.second)
+                else ProfileInitial(chat.profile)
+                if (showsDashboards) DashboardBadge(chat.mark, Modifier.align(Alignment.BottomEnd))
+            }
+        }
         CombinedChatList(
-            chats = remember(state, choice.filter, choice.sources, choice.hiddenSources, localFilter, query, dashboardId) {
-                state.shown(choice.filter, localFilter, query, dashboardId, choice.sources, all.hiddenOf)
-            },
+            chats = chats,
             state = state,
             bottomPadding = bottomPadding,
+            found = found,
+            foundRow = { (chat, hit) -> MessageHitRow(hit, onOpen = { all.onOpen(chat) }, leading = { face(chat) }) },
             onRefresh = all.viewModel::refresh,
         ) { chat ->
             SessionRowWithMenu(
@@ -2034,14 +2064,7 @@ private fun AllChatsContent(
                     }
                 },
                 managesList = false,
-                leading = {
-                    Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                        val face = all.faceOf(chat)
-                        if (face != null) BotFace(face.first, size = 36.dp, picture = face.second)
-                        else ProfileInitial(chat.profile)
-                        if (showsDashboards) DashboardBadge(chat.mark, Modifier.align(Alignment.BottomEnd))
-                    }
-                },
+                leading = { face(chat) },
             )
         }
     }
@@ -2107,6 +2130,7 @@ internal fun V2ChatsTab(
     onClearError: () -> Unit,
     offersDesktop: Boolean,
     onRetireDesktopOffer: () -> Unit,
+    searchMessages: (String) -> Flow<List<MessageHit>> = { emptyFlow() },
 ) {
     val bottomChrome = LocalShellBottomChrome.current
     val bottomPadding = maxOf(bottomChrome + 16.dp, 96.dp)
@@ -2250,6 +2274,13 @@ internal fun V2ChatsTab(
             onRefresh = onRefresh,
             modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
+            val localOk: (SessionSummary) -> Boolean = { s ->
+                when (localFilter) {
+                    LocalChatFilter.None -> true
+                    LocalChatFilter.Pinned -> s.id in state.pinnedIds || s.pinned
+                    LocalChatFilter.Unread -> s.unread == true
+                }
+            }
             val matches: (SessionSummary) -> Boolean = { s ->
                 val textOk = if (searchQuery.isBlank()) {
                     true
@@ -2258,12 +2289,7 @@ internal fun V2ChatsTab(
                         (s.preview?.contains(searchQuery, ignoreCase = true) == true) ||
                         (s.profile?.contains(searchQuery, ignoreCase = true) == true)
                 }
-                val localOk = when (localFilter) {
-                    LocalChatFilter.None -> true
-                    LocalChatFilter.Pinned -> s.id in state.pinnedIds || s.pinned
-                    LocalChatFilter.Unread -> s.unread == true
-                }
-                textOk && localOk
+                textOk && localOk(s)
             }
             val pinnedRows = if (localFilter == LocalChatFilter.Pinned) {
                 state.pinnedAll.filter { matches(it) && (state.sources.isEmpty() || it.chatSource in state.sources) }
@@ -2275,6 +2301,17 @@ internal fun V2ChatsTab(
             } else {
                 // A search finds a hidden source's chats too.
                 (if (searchQuery.isBlank()) state.recent else state.searched).filter(matches)
+            }
+            val searched = rememberMessagesFound(searchQuery, state.currentProfile, searchMessages)
+            val found = remember(searched, state, localFilter, searchQuery) {
+                fun ids(rows: List<SessionSummary>) = rows.flatMapTo(HashSet()) { it.pinIds }
+                val listed = ids(pinnedRows + recentRows)
+                // Under a filter, only chats that filter lists (iOS).
+                val allowed = if (isFilterActive) ids((state.searched + state.pinned).filter(localOk)) else null
+                searched.copy(hits = searched.hits.filter { hit ->
+                    val own = hit.session.pinIds
+                    own.none(listed::contains) && (allowed == null || own.any(allowed::contains))
+                })
             }
             val showProjectsShelf = projects.isNotEmpty() &&
                 state.filter == SessionsFilter.All &&
@@ -2369,7 +2406,7 @@ internal fun V2ChatsTab(
                     }
                 }
 
-                if (pinnedRows.isEmpty() && recentRows.isEmpty()) {
+                if (pinnedRows.isEmpty() && recentRows.isEmpty() && found.hits.isEmpty() && !found.searching) {
                     item(key = "empty-chats") {
                         if (state.loading) {
                             Box(
@@ -2563,6 +2600,10 @@ internal fun V2ChatsTab(
                         }
                         days(lists.below)
                     }
+                }
+
+                messagesFound(found.hits, found.searching, key = { it.session.id }) { hit ->
+                    MessageHitRow(hit, onOpen = { onOpenChat(hit.session.id, hit.session.profile) })
                 }
 
                 if (offersDesktop && !isFilterActive && searchQuery.isBlank()) {
@@ -3458,11 +3499,13 @@ internal fun SessionRow(
     category: String? = null,
     showDivider: Boolean = true,
     indent: Dp = 0.dp,
+    /** The line a search found in the chat, in place of the preview. */
+    snippet: AnnotatedString? = null,
 ) {
     val context = LocalContext.current
     // Callers without the setting (Projects) still honour it: the pick is
     // Compose state, read here so the row redraws when it flips (issue #150).
-    val showPreviewLine = showSubtitle && AppearanceSettings.showChatPreview
+    val showPreviewLine = snippet != null || showSubtitle && AppearanceSettings.showChatPreview
     val preview = subtitle?.takeIf { it.isNotBlank() }
         ?: session.lastMessagePreview?.takeIf { it.isNotBlank() }
         ?: session.preview?.takeIf { it.isNotBlank() }
@@ -3620,10 +3663,10 @@ internal fun SessionRow(
                         }
                         if (showPreviewLine) {
                             Text(
-                                text = preview ?: tr("No messages yet"),
+                                text = snippet ?: AnnotatedString(preview ?: tr("No messages yet")),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = ConduitColors.TextPrimary.copy(alpha = if (done) 0.35f else 0.54f),
-                                maxLines = 1,
+                                maxLines = if (snippet != null) 2 else 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f),
                             )

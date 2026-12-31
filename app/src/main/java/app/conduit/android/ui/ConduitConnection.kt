@@ -10,6 +10,7 @@ import app.conduit.android.data.CredentialVault
 import app.conduit.android.data.Credentials
 import app.conduit.android.data.HermesInboxListResponse
 import app.conduit.android.data.KeptVaults
+import app.conduit.android.data.MessageHit
 import app.conduit.android.data.ModelSwitchOutcome
 import app.conduit.android.data.NeedsYouApi
 import app.conduit.android.data.NotifierPluginCapabilities
@@ -128,6 +129,9 @@ interface ConduitConnection {
 
     /** The newest [limit] chats of any profile here (Chats > All). */
     suspend fun profileChats(profile: String, limit: Int): List<SessionSummary> = emptyList()
+
+    /** Chats of any profile here whose messages hold [words]. */
+    suspend fun searchMessages(words: String, profile: String): List<MessageHit> = emptyList()
 
     /** Renames a chat of [profile], which need not be the profile this connection runs as. */
     suspend fun renameProfileChat(sessionId: String, title: String, profile: String): String = renameSession(sessionId, title)
@@ -598,6 +602,7 @@ class ConnectionAdapter(val inner: Connection) : ConduitConnection {
     override fun forgetWholeChatList() = inner.forgetWholeChatList()
     override suspend fun profiles(): List<String> = inner.profiles()
     override suspend fun profileChats(profile: String, limit: Int): List<SessionSummary> = inner.profileChats(profile, limit)
+    override suspend fun searchMessages(words: String, profile: String): List<MessageHit> = inner.searchMessages(words, profile)
     override suspend fun renameProfileChat(sessionId: String, title: String, profile: String): String =
         inner.renameSession(sessionId, title, profile)
     override suspend fun botRoster(): BotRosterSnapshot? = inner.botRoster()

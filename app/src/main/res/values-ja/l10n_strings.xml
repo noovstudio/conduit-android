@@ -626,6 +626,7 @@
     <string name="l_367d5cc5d9ae" formatted="false">"このHermesはまだ保存済みの項目を編集できません。Hermesをアップデートするか、この項目を削除して追加し直してください。"</string>
     <string name="l_368940f8731a" formatted="false">"このルームの目的を一行で"</string>
     <string name="l_36902b6e0f20" formatted="false">"高評価のあと"</string>
+    <string name="l_36a3d784ec66" formatted="false">"メッセージを検索中"</string>
     <string name="l_36b7ef64b255" formatted="false">"代わりに着信がありました"</string>
     <string name="l_36bae31694f8" formatted="false">"アカウント"</string>
     <string name="l_36c7e588c385" formatted="false">"放置されたチャットを自動アーカイブ"</string>
@@ -991,6 +992,7 @@
     <string name="l_569e7263a58a" formatted="false">"ボットのサンドボックスにはデスクトップイメージが必要です"</string>
     <string name="l_56a2285c5b11" formatted="false">"保存中…"</string>
     <string name="l_56b71e89fb10" formatted="false">"動画"</string>
+    <string name="l_56c6d2a91e9f" formatted="false">"メッセージ内"</string>
     <string name="l_56d09ffccda0" formatted="false">"あなたの対応待ち · %s"</string>
     <string name="l_56de5a7cb29e" formatted="false">"回答を確定中…"</string>
     <string name="l_56e2f5d3634e" formatted="false">"あとで"</string>

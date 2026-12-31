@@ -18,6 +18,7 @@ import app.conduit.android.data.InMemoryCredentialStore
 import app.conduit.android.data.InMemoryRegistryStorage
 import app.conduit.android.data.KeptCredentialStore
 import app.conduit.android.data.KeptDashboard
+import app.conduit.android.data.MessageHit
 import app.conduit.android.data.PulseApi
 import app.conduit.android.data.SessionSource
 import app.conduit.android.data.SessionsFilter
@@ -43,6 +44,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -116,6 +118,25 @@ class CombinedScreensTest {
         assertEquals("atlas", vm.state.value.chats.last().profile)
         val work = vm.state.value.shown(SessionsFilter.All, LocalChatFilter.None, "", dashboardId = "work")
         assertEquals(listOf("w1"), work.map { it.session.id })
+    }
+
+    @Test fun `a search finds what was said in any profile's chats, whichever fails`() = runTest(dispatcher) {
+        val vm = chats()
+        advanceUntilIdle()
+        fun hit(id: String) = MessageHit(chat(id, 5.0), "the >>>word<<<")
+        homeLink.messageHits = mapOf("default" to listOf(hit("old")), "atlas" to listOf(hit("h2")))
+        workLink.messageHits = mapOf("default" to listOf(hit("far")))
+        val found = vm.searchMessages("word").toList()
+        assertEquals(listOf(1, 2, 3), found.map { it.size })
+        assertEquals(
+            listOf("Home/default/old", "Home/atlas/h2", "Work/default/far"),
+            found.last().map { "${it.chat.mark.name}/${it.chat.profile}/${it.chat.session.id}" },
+        )
+
+        workAnswers(object : ConduitConnection by workLink {
+            override suspend fun searchMessages(words: String, profile: String): List<MessageHit> = throw DashboardHttpException(503, "")
+        })
+        assertEquals(listOf("old", "h2"), vm.searchMessages("word").toList().last().map { it.chat.session.id })
     }
 
     @Test fun `each chat follows the hidden sources of its own dashboard, unless its source is chosen`() = runTest(dispatcher) {
