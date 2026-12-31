@@ -1060,6 +1060,7 @@ private fun AssistantMessage(
                 if (stepItems.isNotEmpty()) {
                     ChatStepGroupCard(
                         steps = stepItems,
+                        isLive = isStreaming,
                         initiallyExpandedTools = device.stepSummary == ChatStepSummary.Detailed,
                         botWorkStore = botWorkStore,
                         botWorkProfile = botWorkProfile,
@@ -1224,7 +1225,7 @@ private fun AssistantMessage(
     }
 }
 
-private sealed interface ChatStepEntry {
+internal sealed interface ChatStepEntry {
     val label: String
 
     data class Reasoning(
@@ -1243,10 +1244,14 @@ private sealed interface ChatStepEntry {
  * Grouped reasoning + tool step card:
  * `ConduitChatCard(cornerRadius = 22.dp)`, `0.5.dp` dividers inset `51.dp`, `26.dp` tinted
  * category icon discs, tabular status, and streaming-safe `remember(label, initiallyExpanded)`.
+ *
+ * Two or more steps fold into one line of their icons and count once the reply is done, as on
+ * iOS (`ChatStepGroupHeader`); they stay open while it works, or with [initiallyExpandedTools].
  */
 @Composable
-private fun ChatStepGroupCard(
+internal fun ChatStepGroupCard(
     steps: List<ChatStepEntry>,
+    isLive: Boolean,
     initiallyExpandedTools: Boolean,
     modifier: Modifier = Modifier,
     botWorkStore: BotWorkStore? = null,
@@ -1254,13 +1259,17 @@ private fun ChatStepGroupCard(
     onOpenWorkCallSession: ((sessionId: String, profile: String?) -> Unit)? = null,
 ) {
     if (steps.isEmpty()) return
+    val folds = steps.size > 1
+    var picked by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    val open = !folds || (picked ?: (isLive || initiallyExpandedTools))
     ConduitChatCard(
         modifier = modifier.fillMaxWidth(),
         cornerRadius = ConduitRadius.ChatCard,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            steps.forEachIndexed { idx, step ->
-                if (idx > 0) {
+            if (folds) ChatStepGroupHeader(steps, open) { picked = !open }
+            if (open) steps.forEachIndexed { idx, step ->
+                if (idx > 0 || folds) {
                     HorizontalDivider(
                         modifier = Modifier.padding(start = 51.dp),
                         thickness = 0.5.dp,
@@ -1282,6 +1291,57 @@ private fun ChatStepGroupCard(
         }
     }
 }
+
+/** The run's line: one icon per kind of step (folded), how many steps, and the chevron that opens or closes it. */
+@Composable
+private fun ChatStepGroupHeader(steps: List<ChatStepEntry>, open: Boolean, onToggle: () -> Unit) {
+    val view = LocalView.current
+    val icons = remember(steps) {
+        steps.map {
+            when (it) {
+                is ChatStepEntry.Reasoning -> Icons.Rounded.Psychology to ConduitColors.Scheduled
+                is ChatStepEntry.Tool -> toolCategoryVisual(it.tool.name)
+            }
+        }.distinctBy { it.first }.take(MAX_STEP_ICONS)
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(role = SemanticsRole.Button) {
+                Haptics.tap(view)
+                onToggle()
+            }
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        if (!open) {
+            icons.forEach { (icon, tint) ->
+                Box(
+                    modifier = Modifier.size(22.dp).clip(CircleShape).background(tint.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(12.dp))
+                }
+            }
+        }
+        Text(
+            text = trf("%s steps", steps.size),
+            style = MaterialTheme.typography.bodySmall.tabularNumbers(),
+            fontWeight = if (open) FontWeight.SemiBold else FontWeight.Medium,
+            color = ConduitColors.TextSecondary,
+            modifier = Modifier.weight(1f).padding(start = if (open) 0.dp else 7.dp),
+        )
+        Icon(
+            imageVector = Icons.Rounded.KeyboardArrowDown,
+            contentDescription = if (open) tr("Collapse") else tr("Expand"),
+            tint = ConduitColors.TextTertiary,
+            modifier = Modifier.size(17.dp).rotate(if (open) 0f else -90f),
+        )
+    }
+}
+
+private const val MAX_STEP_ICONS = 5
 
 @Composable
 private fun ChatStepRow(
@@ -1575,7 +1635,7 @@ private fun copyMessageText(context: android.content.Context, text: String, mark
     clipboard?.setPrimaryClip(ClipData.newPlainText("Message", plain))
 }
 
-private fun prettyToolName(raw: String): String = raw
+internal fun prettyToolName(raw: String): String = raw
     .replace('_', ' ')
     .replace('-', ' ')
     .trim()

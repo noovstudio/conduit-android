@@ -956,6 +956,9 @@
     <string name="l_50fbacc038cd" formatted="false">"Valor secreto"</string>
     <string name="l_510268f9459f" formatted="false">"Qualquer gravidade"</string>
     <string name="l_511a6780b180" formatted="false">"Evento do Qwen Live inválido."</string>
+    <string name="l_5121b3da690e_many" formatted="false">"%s de etapas"</string>
+    <string name="l_5121b3da690e_one" formatted="false">"%s etapa"</string>
+    <string name="l_5121b3da690e_other" formatted="false">"%s etapas"</string>
     <string name="l_513421bea6e7" formatted="false">"%s: Sem notificações de manhã"</string>
     <string name="l_513e5c5423b6" formatted="false">"Fixar esta resposta"</string>
     <string name="l_515aa4cd0a90" formatted="false">"Kawaii"</string>

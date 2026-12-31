@@ -939,6 +939,8 @@
     <string name="l_50fbacc038cd" formatted="false">"Geheimer Wert"</string>
     <string name="l_510268f9459f" formatted="false">"Jede Dringlichkeit"</string>
     <string name="l_511a6780b180" formatted="false">"Ungültiges Qwen Live-Ereignis."</string>
+    <string name="l_5121b3da690e_one" formatted="false">"%s Schritt"</string>
+    <string name="l_5121b3da690e_other" formatted="false">"%s Schritte"</string>
     <string name="l_513421bea6e7" formatted="false">"%s: Keine Mitteilungen am Morgen"</string>
     <string name="l_513e5c5423b6" formatted="false">"Diese Antwort anheften"</string>
     <string name="l_515aa4cd0a90" formatted="false">"Kawaii"</string>

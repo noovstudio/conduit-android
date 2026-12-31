@@ -1088,6 +1088,13 @@ restored into an empty composer); if the chat is off-screen, a local
 notification with a **Retry** action respects your lock-screen privacy
 setting.
 
+### A reply's steps
+
+Two or more thinking and tool steps fold into one line of their icons and
+count ("4 steps") once the reply is done, as on iOS. While the bot works the
+steps are open. A tap opens or closes them, and **Show tool steps as >
+Detailed** leaves them open.
+
 ### Thinking orbs (activity-mapped working states)
 
 Active bot work uses procedural dotted working-blue orbs (`ConduitOrb`, ported from `thinking-orbs`) whose geometry reflects what Hermes is doing: orbits for general working, a scanning globe for searching/reading/browsing/loading capabilities, a twisting cube lattice for terminal/coding/editing, a node web for delegating/messaging/MCP, and a flowing ribbon for thinking. Orbs appear alongside readable status text on the chat working/streaming line, running session rows, Bots Home portrait pills and list rows (keeping standard non-orb indicators when waiting on your approval or input), BotWork cards/marks, and capability/Skill Hub loading states. Under Reduce Motion, Battery Saver, moderate+ thermal throttling, or when off screen, orbs freeze to a deterministic still frame with zero animation loop work.
