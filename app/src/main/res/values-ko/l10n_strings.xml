@@ -571,6 +571,7 @@
     <string name="l_31353a31c17f_other" formatted="false">"Hermes가 설정 %s개를 변경했습니다"</string>
     <string name="l_314d8194f149" formatted="false">"아직 실행되지 않았어요. 실행하면 여기에 표시돼요."</string>
     <string name="l_31572fe3784c" formatted="false">"Hermes용 HTTPS 도메인이나 리버스 프록시를 이미 운영하고 있나요? ‘이미 도메인이나 리버스 프록시가 있어요’를 선택하세요."</string>
+    <string name="l_3159fe421b32" formatted="false">"비어 있음"</string>
     <string name="l_316e63d8e808" formatted="false">"이미 압축 중이에요."</string>
     <string name="l_31aed9e37eb9" formatted="false">"출발"</string>
     <string name="l_320440f86e7e" formatted="false">"새 작업"</string>

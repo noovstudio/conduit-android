@@ -582,6 +582,7 @@
     <string name="l_31353a31c17f_other" formatted="false">"Hermes hat %s Einstellungen geändert"</string>
     <string name="l_314d8194f149" formatted="false">"Noch nicht ausgeführt. Sobald er ausgeführt wurde, erscheint das hier."</string>
     <string name="l_31572fe3784c" formatted="false">"Betreibst du bereits eine HTTPS-Domain oder einen Reverse-Proxy für Hermes? Wähle „Ich habe bereits eine Domain oder einen Reverse-Proxy“."</string>
+    <string name="l_3159fe421b32" formatted="false">"Leer"</string>
     <string name="l_316e63d8e808" formatted="false">"Die Komprimierung läuft bereits."</string>
     <string name="l_31aed9e37eb9" formatted="false">"verlassen"</string>
     <string name="l_320440f86e7e" formatted="false">"Neuer Job"</string>

@@ -571,6 +571,7 @@
     <string name="l_31353a31c17f_other" formatted="false">"Hermesが%s件の設定を変更しました"</string>
     <string name="l_314d8194f149" formatted="false">"まだ実行されていません。実行するとここに表示されます。"</string>
     <string name="l_31572fe3784c" formatted="false">"Hermes用のHTTPSドメインやリバースプロキシをすでに運用していますか？「ドメインまたはリバースプロキシを設定済み」を選択してください。"</string>
+    <string name="l_3159fe421b32" formatted="false">"空"</string>
     <string name="l_316e63d8e808" formatted="false">"すでに圧縮を実行中です。"</string>
     <string name="l_31aed9e37eb9" formatted="false">"出発"</string>
     <string name="l_320440f86e7e" formatted="false">"新規ジョブ"</string>

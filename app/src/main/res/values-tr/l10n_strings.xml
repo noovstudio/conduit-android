@@ -582,6 +582,7 @@
     <string name="l_31353a31c17f_other" formatted="false">"Hermes %s ayarı değiştirdi"</string>
     <string name="l_314d8194f149" formatted="false">"Henüz çalıştırılmadı. Çalıştığında burada görünür."</string>
     <string name="l_31572fe3784c" formatted="false">"Hermes için zaten bir HTTPS alan adı veya ters proxy mi işletiyorsunuz? “Zaten bir alan adım veya ters proxy'm var” seçeneğini seçin."</string>
+    <string name="l_3159fe421b32" formatted="false">"Boş"</string>
     <string name="l_316e63d8e808" formatted="false">"Sıkıştırma zaten devam ediyor."</string>
     <string name="l_31aed9e37eb9" formatted="false">"ayrılış"</string>
     <string name="l_320440f86e7e" formatted="false">"Yeni görev"</string>
