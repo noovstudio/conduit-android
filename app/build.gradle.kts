@@ -58,7 +58,22 @@ android {
             // need keep rules). Turn it on later, per docs/PLAY-RELEASE.md.
             isMinifyEnabled = false
             isShrinkResources = false
+            // NOOV: installs beside the community app instead of over it.
+            applicationIdSuffix = ".noov"
             signingConfigs.findByName("release")?.let { signingConfig = it }
+        }
+    }
+
+    // Apart from the version lines above, which every upstream release changes.
+    defaultConfig {
+        // NOOV: -PnoovRev=1 on 0.3.2 gives 0.3.201 / 29001. Still a plain X.Y.Z, because the
+        // updater's stable channel skips pre-releases.
+        // ponytail: 99 revisions per upstream release; widen the factor if that ever runs out.
+        (project.findProperty("noovRev") as String?)?.toInt()?.let { rev ->
+            require(rev in 1..99) { "noovRev must be 1..99" }
+            val (major, minor, patch) = versionName!!.split(".").map(String::toInt)
+            versionName = "$major.$minor.${patch * 100 + rev}"
+            versionCode = versionCode!! * 1000 + rev
         }
     }
 
