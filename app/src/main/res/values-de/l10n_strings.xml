@@ -855,6 +855,7 @@
     <string name="l_4a87ea4cfa8b" formatted="false">"Durchgänge pro Tag: %s"</string>
     <string name="l_4a8dc9fead8f" formatted="false">"Alles hier"</string>
     <string name="l_4ac7d9f9346f" formatted="false">"Sekunden, die eine Freigabeanfrage wartet, bevor sie abläuft."</string>
+    <string name="l_4af02235b630" formatted="false">"Proaktive Boards"</string>
     <string name="l_4af767dffcac" formatted="false">"Aus einem Gruppenchat"</string>
     <string name="l_4b090138d1e1" formatted="false">"Diese Anfrage ist nicht mehr aktiv – Hermes hat aufgehört zu warten und weitergemacht."</string>
     <string name="l_4b1e9501b987" formatted="false">"Konnektoren"</string>
@@ -2772,6 +2773,7 @@
     <string name="l_f43ec301ad4a" formatted="false">"Zuhause und Haushalt"</string>
     <string name="l_f45519743c5b" formatted="false">"Alle überspringen"</string>
     <string name="l_f465b9d52f33" formatted="false">"Falscher Zeitpunkt"</string>
+    <string name="l_f4840eae28e1" formatted="false">"Hermes zeichnet unaufgefordert ein Board oder ein Diagramm, wenn ein Bild eine Antwort leichter verständlich macht, etwa wie ein System zusammenhängt oder welche Schritte ein Ablauf hat. Die Erklärung bleibt in der Antwort. Aus: Es zeichnet nur, wenn du danach fragst oder eine Antwort sonst schwer zu lesen wäre. Erfordert ein Update des Conduit-Plugins."</string>
     <string name="l_f4847a7718a7" formatted="false">"In seinem Chat"</string>
     <string name="l_f48b22222c23" formatted="false">"Dieses Gerät kann keine Codes scannen. Gib die Adresse stattdessen ein oder füge sie ein."</string>
     <string name="l_f4c61aa67290" formatted="false">"Diktieren benötigt Zugriff auf Mikrofon und Spracherkennung. Du kannst ihn in den Einstellungen erlauben."</string>

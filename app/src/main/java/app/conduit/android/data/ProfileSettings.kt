@@ -271,6 +271,12 @@ object ProfileSettings {
             ),
         ),
         ProfileSettingField(
+            key = "display.conduit_proactive_boards",
+            label = "Proactive boards",
+            help = "Hermes draws a board or a diagram without being asked when a picture makes an answer easier to understand, like how a system fits together or the steps of a process. The explanation stays in its reply. Off, it draws only when you ask or an answer would be hard to read without one. Needs a Conduit plugin update.",
+            control = ProfileSettingControl.Toggle(false),
+        ),
+        ProfileSettingField(
             key = "display.memory_notifications",
             label = "Self-improvement updates",
             help = "Choose whether Conduit follows Hermes, always shows, or never shows maintenance updates.",

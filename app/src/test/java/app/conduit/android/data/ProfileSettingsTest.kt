@@ -316,6 +316,7 @@ class ProfileSettingsTest {
                 "conduit.reasoning_display",
                 "display.tool_progress",
                 "conduit.tool_cards_open",
+                "display.conduit_proactive_boards",
                 "display.memory_notifications",
                 "agent.image_input_mode",
                 "sessions.auto_archive",

@@ -889,6 +889,7 @@
     <string name="l_4a87ea4cfa8b" formatted="false">"Tury dziennie: %s"</string>
     <string name="l_4a8dc9fead8f" formatted="false">"Wszystko tutaj"</string>
     <string name="l_4ac7d9f9346f" formatted="false">"Liczba sekund oczekiwania prośby o zatwierdzenie przed wygaśnięciem."</string>
+    <string name="l_4af02235b630" formatted="false">"Tablice proaktywne"</string>
     <string name="l_4af767dffcac" formatted="false">"Z czatu grupowego"</string>
     <string name="l_4b090138d1e1" formatted="false">"Ta prośba nie jest już aktywna — Hermes przestał czekać i kontynuował."</string>
     <string name="l_4b1e9501b987" formatted="false">"Łączniki"</string>
@@ -2858,6 +2859,7 @@
     <string name="l_f43ec301ad4a" formatted="false">"Dom i gospodarstwo domowe"</string>
     <string name="l_f45519743c5b" formatted="false">"Pomiń wszystkie"</string>
     <string name="l_f465b9d52f33" formatted="false">"Zła pora"</string>
+    <string name="l_f4840eae28e1" formatted="false">"Hermes rysuje tablicę lub diagram bez pytania, gdy obraz ułatwia zrozumienie odpowiedzi, na przykład jak zbudowany jest system albo jakie są kroki procesu. Wyjaśnienie zostaje w odpowiedzi. Po wyłączeniu rysuje tylko wtedy, gdy o to poprosisz lub gdy bez tablicy odpowiedź byłaby trudna do odczytania. Wymaga aktualizacji wtyczki Conduit."</string>
     <string name="l_f4847a7718a7" formatted="false">"W jego czacie"</string>
     <string name="l_f48b22222c23" formatted="false">"To urządzenie nie może skanować kodów. Wpisz lub wklej adres."</string>
     <string name="l_f4c61aa67290" formatted="false">"Dyktowanie wymaga dostępu do mikrofonu i rozpoznawania mowy. Możesz na to zezwolić w Ustawieniach."</string>

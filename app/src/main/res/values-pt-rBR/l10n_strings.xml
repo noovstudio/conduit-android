@@ -872,6 +872,7 @@
     <string name="l_4a87ea4cfa8b" formatted="false">"Turnos por dia: %s"</string>
     <string name="l_4a8dc9fead8f" formatted="false">"Tudo aqui"</string>
     <string name="l_4ac7d9f9346f" formatted="false">"Segundos que um pedido de aprovação espera antes de expirar."</string>
+    <string name="l_4af02235b630" formatted="false">"Quadros proativos"</string>
     <string name="l_4af767dffcac" formatted="false">"De um chat em grupo"</string>
     <string name="l_4b090138d1e1" formatted="false">"Este pedido não está mais ativo — o Hermes parou de esperar e continuou."</string>
     <string name="l_4b1e9501b987" formatted="false">"Conectores"</string>
@@ -2815,6 +2816,7 @@
     <string name="l_f43ec301ad4a" formatted="false">"Casa e lar"</string>
     <string name="l_f45519743c5b" formatted="false">"Pular todas"</string>
     <string name="l_f465b9d52f33" formatted="false">"Hora errada"</string>
+    <string name="l_f4840eae28e1" formatted="false">"O Hermes desenha um quadro ou um diagrama sem você pedir quando uma imagem torna a resposta mais fácil de entender, como a forma em que um sistema se encaixa ou as etapas de um processo. A explicação continua na resposta. Desativado, ele só desenha quando você pede ou quando a resposta seria difícil de ler sem um. Requer uma atualização do plugin do Conduit."</string>
     <string name="l_f4847a7718a7" formatted="false">"No chat dele"</string>
     <string name="l_f48b22222c23" formatted="false">"Este aparelho não consegue escanear códigos. Digite ou cole o endereço."</string>
     <string name="l_f4c61aa67290" formatted="false">"O ditado precisa de acesso ao microfone e ao reconhecimento de fala. Você pode permitir isso em Ajustes."</string>

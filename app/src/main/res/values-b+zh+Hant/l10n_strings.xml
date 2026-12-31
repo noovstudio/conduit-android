@@ -1065,6 +1065,7 @@
     <string name="l_4a94f67011c5" formatted="false">"無法載入外掛目錄。"</string>
     <string name="l_4a9be042afe6" formatted="false">"電池"</string>
     <string name="l_4ac7d9f9346f" formatted="false">"核准請求在逾時前等待的秒數。"</string>
+    <string name="l_4af02235b630" formatted="false">"主動看板"</string>
     <string name="l_4af767dffcac" formatted="false">"來自群組聊天"</string>
     <string name="l_4b090138d1e1" formatted="false">"此請求已失效：Hermes 已停止等待並繼續進行。"</string>
     <string name="l_4b1e9501b987" formatted="false">"連接器"</string>
@@ -3453,6 +3454,7 @@
     <string name="l_f43ec301ad4a" formatted="false">"家居與家務"</string>
     <string name="l_f45519743c5b" formatted="false">"全部略過"</string>
     <string name="l_f465b9d52f33" formatted="false">"時間不對"</string>
+    <string name="l_f4840eae28e1" formatted="false">"當圖示能讓回答更容易理解時，例如系統如何組成或流程有哪些步驟，Hermes 會主動繪製看板或圖表，說明仍保留在回覆中。關閉時，只有在你要求或沒有看板就難以讀懂回答時才會繪製。需要更新 Conduit 外掛程式。"</string>
     <string name="l_f4847a7718a7" formatted="false">"已送達它的聊天"</string>
     <string name="l_f48b22222c23" formatted="false">"這台裝置無法掃描代碼，請改為輸入或貼上位址。"</string>
     <string name="l_f4c61aa67290" formatted="false">"聽寫需要麥克風和語音辨識的取用權限。你可以在「設定」中允許。"</string>
