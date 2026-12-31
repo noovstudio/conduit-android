@@ -1449,6 +1449,7 @@
     <string name="l_825127c1dbff" formatted="false">"%s 파일이 첨부 한도인 %sMB보다 커요. ‘설정’ › ‘채팅’에서 한도를 높일 수 있어요."</string>
     <string name="l_82720fda647a" formatted="false">"컴퓨터에서 온 대시보드"</string>
     <string name="l_82748a011754" formatted="false">"%s 파일이 너무 커서 업로드할 수 없습니다. 25MB까지의 파일만 업로드할 수 있습니다."</string>
+    <string name="l_82868ba05d3c" formatted="false">"추천 답장"</string>
     <string name="l_8288f4e784c8" formatted="false">"루프 일시정지"</string>
     <string name="l_82a36a696990" formatted="false">"“%1$s” 채팅을 고정됨에서 %2$s(으)로 옮겼습니다."</string>
     <string name="l_82b024c94ec6" formatted="false">"오늘 이따가까지 미뤘습니다. 그때 새 카드로 돌아옵니다."</string>
@@ -1492,6 +1493,7 @@
     <string name="l_85e1094606d6" formatted="false">"새 보드…"</string>
     <string name="l_85f7196e2af1" formatted="false">"동시에 실행"</string>
     <string name="l_8604ff8e6ae5" formatted="false">"업데이트 확인"</string>
+    <string name="l_861edba00547" formatted="false">"추천"</string>
     <string name="l_86399037a923" formatted="false">"캣걸"</string>
     <string name="l_863f1bca1f07" formatted="false">"응답 준비됨"</string>
     <string name="l_864d819e5fcf" formatted="false">"대체 모델"</string>
@@ -2410,6 +2412,7 @@
     <string name="l_d81b6bbc0421" formatted="false">"너무 자주"</string>
     <string name="l_d87414b4425f" formatted="false">"빈 폴더"</string>
     <string name="l_d87868849f03" formatted="false">"이 Hermes에서는 작업 스트림을 실행할 수 없어요."</string>
+    <string name="l_d89740a37122" formatted="false">"답장 후 다음에 보낼 가능성이 높은 메시지를 순서대로 보여 줍니다. 탭하면 보내고, 길게 누르면 먼저 편집할 수 있습니다."</string>
     <string name="l_d8a8f61d9f0f" formatted="false">"텍스트 변환 중"</string>
     <string name="l_d8eddd700a83" formatted="false">"새 폴더"</string>
     <string name="l_d90c00922c58" formatted="false">"번갈아 사용"</string>
@@ -2466,6 +2469,7 @@
     <string name="l_dc3decbb9384" formatted="false">"세부 정보"</string>
     <string name="l_dc3fd0815aa3" formatted="false">"건강과 웰빙"</string>
     <string name="l_dc7ded472d3f" formatted="false">"답장 대상"</string>
+    <string name="l_dcce5e23bfe0" formatted="false">"답장 추천"</string>
     <string name="l_dd018d41e024" formatted="false">"%s마다"</string>
     <string name="l_dd12f30b1d90" formatted="false">"파일 체크포인트 보기 또는 복원"</string>
     <string name="l_dd1966fadfe0" formatted="false">"새 그룹 채팅"</string>

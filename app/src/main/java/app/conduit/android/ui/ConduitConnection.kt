@@ -392,6 +392,9 @@ interface ConduitConnection {
     /** Each reply's tokens per second (Settings > Chat > Reply speed); null when unavailable. */
     suspend fun replySpeeds(sessionId: String, profile: String): ReplySpeeds? = null
 
+    /** What the user will likely send next (Settings > Chat > Suggested replies); empty when unavailable. */
+    suspend fun suggestedReplies(liveSessionId: String, profile: String): List<String> = emptyList()
+
     // --- projects (plan 2, task 2.7 slice B) ---
 
     /** `projects.tree {preview_limit, profile?}`. */
@@ -764,6 +767,9 @@ class ConnectionAdapter(val inner: Connection) : ConduitConnection {
 
     override suspend fun replySpeeds(sessionId: String, profile: String): ReplySpeeds? =
         inner.replySpeeds(sessionId, profile)
+
+    override suspend fun suggestedReplies(liveSessionId: String, profile: String): List<String> =
+        inner.suggestedReplies(liveSessionId, profile)
 
     override suspend fun projects(profile: String?): List<ProjectSummary> = inner.projects(profile)
 

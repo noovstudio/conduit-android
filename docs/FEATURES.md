@@ -1346,6 +1346,12 @@ chat or, with `scope: "account"`, from every chat. Notices are kept on the
 device per dashboard and profile (Hermes never stores them), so they survive
 chat reloads and offline restores.
 
+### Composer: suggested replies
+
+**Settings > Chat > Suggested replies** (off by default) asks the plugin (`POST /predict`, capability
+`predict`) for up to three messages you may send next, once per reply on screen. A tap sends one; touch
+and hold puts it in the composer. Each ask is an extra request to the agent's model.
+
 ### Composer: attachment size
 
 **Settings > Chat > Attachments** sets the largest file the composer takes: 8,

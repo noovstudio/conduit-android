@@ -1449,6 +1449,7 @@
     <string name="l_825127c1dbff" formatted="false">"%s melebihi batas lampiran %s MB. Anda dapat menaikkan batas di Pengaturan › Obrolan."</string>
     <string name="l_82720fda647a" formatted="false">"Dasbor dari komputer Anda"</string>
     <string name="l_82748a011754" formatted="false">"%s terlalu besar untuk diunggah. File hingga 25 MB dapat diunggah."</string>
+    <string name="l_82868ba05d3c" formatted="false">"Balasan yang disarankan"</string>
     <string name="l_8288f4e784c8" formatted="false">"Jeda Loop"</string>
     <string name="l_82a36a696990" formatted="false">"“%1$s” dipindahkan dari Disematkan ke %2$s."</string>
     <string name="l_82b024c94ec6" formatted="false">"Ditunda sampai nanti hari ini. Kartu ini kembali sebagai baru saat itu."</string>
@@ -1492,6 +1493,7 @@
     <string name="l_85e1094606d6" formatted="false">"Papan Baru…"</string>
     <string name="l_85f7196e2af1" formatted="false">"Berjalan Bersamaan"</string>
     <string name="l_8604ff8e6ae5" formatted="false">"Periksa Pembaruan"</string>
+    <string name="l_861edba00547" formatted="false">"Saran"</string>
     <string name="l_86399037a923" formatted="false">"Gadis Kucing"</string>
     <string name="l_863f1bca1f07" formatted="false">"Respons siap"</string>
     <string name="l_864d819e5fcf" formatted="false">"Model cadangan"</string>
@@ -2410,6 +2412,7 @@
     <string name="l_d81b6bbc0421" formatted="false">"Terlalu sering"</string>
     <string name="l_d87414b4425f" formatted="false">"Folder Kosong"</string>
     <string name="l_d87868849f03" formatted="false">"Alur kerja tidak bisa berjalan di Hermes ini."</string>
+    <string name="l_d89740a37122" formatted="false">"Setelah balasan, pesan yang paling mungkin Anda kirim berikutnya, yang terbaik lebih dulu. Ketuk untuk mengirim; sentuh dan tahan untuk mengeditnya dulu."</string>
     <string name="l_d8a8f61d9f0f" formatted="false">"Transkripsi"</string>
     <string name="l_d8eddd700a83" formatted="false">"Folder Baru"</string>
     <string name="l_d90c00922c58" formatted="false">"Bergantian"</string>
@@ -2466,6 +2469,7 @@
     <string name="l_dc3decbb9384" formatted="false">"Detail"</string>
     <string name="l_dc3fd0815aa3" formatted="false">"Kesehatan dan kebugaran"</string>
     <string name="l_dc7ded472d3f" formatted="false">"Membalas"</string>
+    <string name="l_dcce5e23bfe0" formatted="false">"Sarankan balasan"</string>
     <string name="l_dd018d41e024" formatted="false">"setiap %s"</string>
     <string name="l_dd12f30b1d90" formatted="false">"Lihat atau pulihkan checkpoint file"</string>
     <string name="l_dd1966fadfe0" formatted="false">"Obrolan Grup Baru"</string>

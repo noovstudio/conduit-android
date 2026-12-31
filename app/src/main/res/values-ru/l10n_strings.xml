@@ -1518,6 +1518,7 @@
     <string name="l_825127c1dbff" formatted="false">"%s превышает лимит вложений (%s МБ). Увеличить лимит можно в разделе «Настройки › Чат»."</string>
     <string name="l_82720fda647a" formatted="false">"Панели с компьютера"</string>
     <string name="l_82748a011754" formatted="false">"Файл %s слишком большой для загрузки. Можно загружать файлы до 25 МБ."</string>
+    <string name="l_82868ba05d3c" formatted="false">"Предлагаемые ответы"</string>
     <string name="l_8288f4e784c8" formatted="false">"Приостановить цикл"</string>
     <string name="l_82a36a696990" formatted="false">"«%1$s» перемещён из закреплённых в %2$s."</string>
     <string name="l_82b024c94ec6" formatted="false">"Отложено на позже сегодня. Тогда карточка вернётся как новая."</string>
@@ -1564,6 +1565,7 @@
     <string name="l_85e1094606d6" formatted="false">"Новая доска…"</string>
     <string name="l_85f7196e2af1" formatted="false">"Одновременно"</string>
     <string name="l_8604ff8e6ae5" formatted="false">"Проверить обновления"</string>
+    <string name="l_861edba00547" formatted="false">"Подсказки"</string>
     <string name="l_86399037a923" formatted="false">"Кошкодевочка"</string>
     <string name="l_863f1bca1f07" formatted="false">"Ответ готов"</string>
     <string name="l_864d819e5fcf" formatted="false">"Резервные модели"</string>
@@ -2530,6 +2532,7 @@
     <string name="l_d81b6bbc0421" formatted="false">"Слишком часто"</string>
     <string name="l_d87414b4425f" formatted="false">"Пустая папка"</string>
     <string name="l_d87868849f03" formatted="false">"Рабочие потоки не могут работать на этом Hermes."</string>
+    <string name="l_d89740a37122" formatted="false">"После ответа — сообщения, которые вы, скорее всего, отправите дальше, лучшее первым. Нажмите, чтобы отправить; удерживайте, чтобы сначала изменить."</string>
     <string name="l_d8a8f61d9f0f" formatted="false">"Расшифровка"</string>
     <string name="l_d8eddd700a83" formatted="false">"Новая папка"</string>
     <string name="l_d90c00922c58" formatted="false">"По очереди"</string>
@@ -2586,6 +2589,7 @@
     <string name="l_dc3decbb9384" formatted="false">"Подробности"</string>
     <string name="l_dc3fd0815aa3" formatted="false">"Здоровье и самочувствие"</string>
     <string name="l_dc7ded472d3f" formatted="false">"Ответ на"</string>
+    <string name="l_dcce5e23bfe0" formatted="false">"Предлагать ответы"</string>
     <string name="l_dd018d41e024" formatted="false">"каждые %s"</string>
     <string name="l_dd12f30b1d90" formatted="false">"Показать или восстановить контрольные точки файлов"</string>
     <string name="l_dd1966fadfe0" formatted="false">"Новый групповой чат"</string>

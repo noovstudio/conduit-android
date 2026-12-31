@@ -1518,6 +1518,7 @@
     <string name="l_825127c1dbff" formatted="false">"Plik %s przekracza limit załączników %s MB. Możesz zwiększyć limit w sekcji Ustawienia › Czat."</string>
     <string name="l_82720fda647a" formatted="false">"Panele z komputera"</string>
     <string name="l_82748a011754" formatted="false">"Plik %s jest za duży, by go przesłać. Można przesyłać pliki do 25 MB."</string>
+    <string name="l_82868ba05d3c" formatted="false">"Podpowiadane odpowiedzi"</string>
     <string name="l_8288f4e784c8" formatted="false">"Wstrzymaj pętlę"</string>
     <string name="l_82a36a696990" formatted="false">"„%1$s” przeniesiono z Przypiętych do %2$s."</string>
     <string name="l_82b024c94ec6" formatted="false">"Odłożona na później dzisiaj. Wtedy wraca jako nowa."</string>
@@ -1564,6 +1565,7 @@
     <string name="l_85e1094606d6" formatted="false">"Nowa tablica…"</string>
     <string name="l_85f7196e2af1" formatted="false">"Jednocześnie"</string>
     <string name="l_8604ff8e6ae5" formatted="false">"Sprawdź aktualizacje"</string>
+    <string name="l_861edba00547" formatted="false">"Podpowiedzi"</string>
     <string name="l_86399037a923" formatted="false">"Kocia dziewczyna"</string>
     <string name="l_863f1bca1f07" formatted="false">"Odpowiedź gotowa"</string>
     <string name="l_864d819e5fcf" formatted="false">"Modele zapasowe"</string>
@@ -2530,6 +2532,7 @@
     <string name="l_d81b6bbc0421" formatted="false">"Za często"</string>
     <string name="l_d87414b4425f" formatted="false">"Pusty folder"</string>
     <string name="l_d87868849f03" formatted="false">"Wątki pracy nie mogą działać na tym Hermesie."</string>
+    <string name="l_d89740a37122" formatted="false">"Po odpowiedzi wiadomości, które najpewniej wyślesz jako następne, najlepsze najpierw. Stuknij, aby wysłać; przytrzymaj, aby najpierw edytować."</string>
     <string name="l_d8a8f61d9f0f" formatted="false">"Transkrypcja"</string>
     <string name="l_d8eddd700a83" formatted="false">"Nowy folder"</string>
     <string name="l_d90c00922c58" formatted="false">"Na zmianę"</string>
@@ -2586,6 +2589,7 @@
     <string name="l_dc3decbb9384" formatted="false">"Szczegóły"</string>
     <string name="l_dc3fd0815aa3" formatted="false">"Zdrowie i samopoczucie"</string>
     <string name="l_dc7ded472d3f" formatted="false">"Odpowiedź na"</string>
+    <string name="l_dcce5e23bfe0" formatted="false">"Podpowiadaj odpowiedzi"</string>
     <string name="l_dd018d41e024" formatted="false">"co %s"</string>
     <string name="l_dd12f30b1d90" formatted="false">"Pokaż lub przywróć punkty kontrolne plików"</string>
     <string name="l_dd1966fadfe0" formatted="false">"Nowy czat grupowy"</string>

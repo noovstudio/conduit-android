@@ -1472,6 +1472,7 @@
     <string name="l_825127c1dbff" formatted="false">"%s überschreitet das Anhanglimit von %s MB. Du kannst das Limit unter „Einstellungen › Chat“ erhöhen."</string>
     <string name="l_82720fda647a" formatted="false">"Dashboards von deinem Computer"</string>
     <string name="l_82748a011754" formatted="false">"%s ist zu groß zum Hochladen. Dateien bis 25 MB können hochgeladen werden."</string>
+    <string name="l_82868ba05d3c" formatted="false">"Vorgeschlagene Antworten"</string>
     <string name="l_8288f4e784c8" formatted="false">"Schleife pausieren"</string>
     <string name="l_82a36a696990" formatted="false">"„%1$s“ wurde von „Angeheftet“ nach %2$s verschoben."</string>
     <string name="l_82b024c94ec6" formatted="false">"Bis später heute zurückgestellt. Dann kommt sie als neu zurück."</string>
@@ -1516,6 +1517,7 @@
     <string name="l_85e1094606d6" formatted="false">"Neues Board …"</string>
     <string name="l_85f7196e2af1" formatted="false">"Gleichzeitig aktiv"</string>
     <string name="l_8604ff8e6ae5" formatted="false">"Nach Updates suchen"</string>
+    <string name="l_861edba00547" formatted="false">"Vorschläge"</string>
     <string name="l_86399037a923" formatted="false">"Katzenmädchen"</string>
     <string name="l_863f1bca1f07" formatted="false">"Antwort bereit"</string>
     <string name="l_864d819e5fcf" formatted="false">"Ersatzmodelle"</string>
@@ -2450,6 +2452,7 @@
     <string name="l_d81b6bbc0421" formatted="false">"Zu oft"</string>
     <string name="l_d87414b4425f" formatted="false">"Leerer Ordner"</string>
     <string name="l_d87868849f03" formatted="false">"Workstreams können auf diesem Hermes nicht laufen."</string>
+    <string name="l_d89740a37122" formatted="false">"Nach einer Antwort die Nachrichten, die du am wahrscheinlichsten als Nächstes sendest, die besten zuerst. Tippe auf eine, um sie zu senden; halte sie gedrückt, um sie vorher zu bearbeiten."</string>
     <string name="l_d8a8f61d9f0f" formatted="false">"Wird transkribiert"</string>
     <string name="l_d8eddd700a83" formatted="false">"Neuer Ordner"</string>
     <string name="l_d90c00922c58" formatted="false">"Abwechselnd"</string>
@@ -2506,6 +2509,7 @@
     <string name="l_dc3decbb9384" formatted="false">"Details"</string>
     <string name="l_dc3fd0815aa3" formatted="false">"Gesundheit und Wohlbefinden"</string>
     <string name="l_dc7ded472d3f" formatted="false">"Antwort auf"</string>
+    <string name="l_dcce5e23bfe0" formatted="false">"Antworten vorschlagen"</string>
     <string name="l_dd018d41e024" formatted="false">"alle %s"</string>
     <string name="l_dd12f30b1d90" formatted="false">"Datei-Checkpoints anzeigen oder wiederherstellen"</string>
     <string name="l_dd1966fadfe0" formatted="false">"Neuer Gruppenchat"</string>
