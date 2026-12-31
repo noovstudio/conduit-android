@@ -277,6 +277,20 @@ class CombinedDashboardsTest {
         assertNull("the one on screen keeps its own connection", group[2].kept)
     }
 
+    @Test fun `Chats All lists the dashboard on screen alone while nothing is combined`() = runBlocking {
+        val r = registry().apply { listOf("a", "b").forEach { upsert(credentials("https://$it.example")) } }
+        val onScreen = FakeConnection()
+        val dashboards = combined(r, onScreen = onScreen)
+        dashboards.onForegroundChanged(true)
+        val alone = dashboards.chatsGroup.await { it.isNotEmpty() }.single()
+        assertEquals("id2", alone.id)
+        assertTrue(alone.link === onScreen && alone.kept == null)
+        assertEquals("the other screens combine nothing", emptyList<CombinedDashboard>(), dashboards.group.value)
+
+        r.dashboards().forEach { r.setCombined(it.id, true) }
+        assertEquals(dashboards.awaitIds("id1", "id2"), dashboards.chatsGroup.await { it.size == 2 })
+    }
+
     @Test fun `a dashboard that comes on screen lets its kept connection go first`() = runBlocking {
         val r = combinedRegistry(server(), server())
         val dashboards = combined(r)

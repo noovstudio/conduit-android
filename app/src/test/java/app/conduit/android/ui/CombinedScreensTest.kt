@@ -25,6 +25,7 @@ import app.conduit.android.net.AuthMode
 import app.conduit.android.net.DashboardHttp
 import app.conduit.android.net.DashboardHttpException
 import app.conduit.android.net.SocketState
+import app.conduit.android.net.dashboardErrorMessage
 import app.conduit.android.proto.BotCanonicalSession
 import app.conduit.android.proto.BotChatLookupRow
 import app.conduit.android.proto.BotProfile
@@ -186,6 +187,17 @@ class CombinedScreensTest {
         advanceUntilIdle()
         assertTrue("w1" in vm.ids())
         assertTrue(vm.state.value.error!!.startsWith("Work: "))
+    }
+
+    @Test fun `one dashboard alone lists every profile's chats and goes unnamed`() = runTest(dispatcher) {
+        val vm = chats()
+        group.value = listOf(home.copy(mark = DashboardMark("home", "", "", 0)))
+        advanceUntilIdle()
+        assertEquals(listOf("h1" to "default", "h2" to "atlas"), vm.state.value.chats.map { it.session.id to it.profile })
+        homeLink.deleteError = DashboardHttpException(500, "")
+        vm.delete(vm.row("h2"))
+        advanceUntilIdle()
+        assertEquals(dashboardErrorMessage(DashboardHttpException(500, "")), vm.state.value.error)
     }
 
     @Test fun `one Hermes saved at two addresses lists a chat once`() = runTest(dispatcher) {

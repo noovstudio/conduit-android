@@ -1851,6 +1851,13 @@ Hermes accepts the change. An unpin on another device takes effect when Hermes
 next lists the chat as unpinned. Older listings that omit pin flags keep known
 pins.
 
+### Every profile's chats: All
+
+With two or more profiles, **All** at the start of the profile strip lists the
+50 newest chats of each in one list, newest first. Picking a profile, or the
+Scheduled filter, goes back to one profile's list. With Combine Dashboards on,
+All covers every combined dashboard (see there).
+
 ### Pinned chat order
 
 **Reorder pinned chats** (with two or more pins) moves them up and down. The
