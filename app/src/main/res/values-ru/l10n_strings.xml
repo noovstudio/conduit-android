@@ -604,6 +604,7 @@
     <string name="l_31353a31c17f_other" formatted="false">"Hermes изменил %s настройки"</string>
     <string name="l_314d8194f149" formatted="false">"Ещё не запускалась. После запуска время появится здесь."</string>
     <string name="l_31572fe3784c" formatted="false">"Уже есть HTTPS-домен или обратный прокси для Hermes? Выберите «У меня уже есть домен или обратный прокси»."</string>
+    <string name="l_3159fe421b32" formatted="false">"Пустые"</string>
     <string name="l_316e63d8e808" formatted="false">"Сжатие уже выполняется."</string>
     <string name="l_31aed9e37eb9" formatted="false">"уход"</string>
     <string name="l_320440f86e7e" formatted="false">"Новая задача"</string>

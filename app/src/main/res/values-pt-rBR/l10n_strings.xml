@@ -593,6 +593,7 @@
     <string name="l_31353a31c17f_other" formatted="false">"O Hermes alterou %s ajustes"</string>
     <string name="l_314d8194f149" formatted="false">"Ainda não executado. Quando for executado, aparecerá aqui."</string>
     <string name="l_31572fe3784c" formatted="false">"Já tem um domínio HTTPS ou um proxy reverso para o Hermes? Escolha “Já tenho um domínio ou proxy reverso”."</string>
+    <string name="l_3159fe421b32" formatted="false">"Vazias"</string>
     <string name="l_316e63d8e808" formatted="false">"A compressão já está em andamento."</string>
     <string name="l_31aed9e37eb9" formatted="false">"sair"</string>
     <string name="l_320440f86e7e" formatted="false">"Nova tarefa"</string>

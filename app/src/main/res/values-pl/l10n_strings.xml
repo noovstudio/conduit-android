@@ -604,6 +604,7 @@
     <string name="l_31353a31c17f_other" formatted="false">"Hermes zmienił %s ustawienia"</string>
     <string name="l_314d8194f149" formatted="false">"Jeszcze nie uruchomiono. Po pierwszym uruchomieniu informacja pojawi się tutaj."</string>
     <string name="l_31572fe3784c" formatted="false">"Masz już domenę HTTPS lub odwrotny serwer proxy dla Hermesa? Wybierz „Mam już domenę lub odwrotny serwer proxy”."</string>
+    <string name="l_3159fe421b32" formatted="false">"Puste"</string>
     <string name="l_316e63d8e808" formatted="false">"Kompresja już trwa."</string>
     <string name="l_31aed9e37eb9" formatted="false">"wyjazd"</string>
     <string name="l_320440f86e7e" formatted="false">"Nowe zadanie"</string>

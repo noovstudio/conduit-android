@@ -719,6 +719,7 @@
     <string name="l_31353a31c17f_other" formatted="false">"Hermes 更改了 %s 项设置"</string>
     <string name="l_314d8194f149" formatted="false">"尚未运行。运行后会显示在这里。"</string>
     <string name="l_31572fe3784c" formatted="false">"已经在为 Hermes 使用 HTTPS 域名或反向代理？选择“我已有域名或反向代理”。"</string>
+    <string name="l_3159fe421b32" formatted="false">"空"</string>
     <string name="l_316e63d8e808" formatted="false">"已有压缩正在进行。"</string>
     <string name="l_31aed9e37eb9" formatted="false">"离开"</string>
     <string name="l_320440f86e7e" formatted="false">"新建排程"</string>

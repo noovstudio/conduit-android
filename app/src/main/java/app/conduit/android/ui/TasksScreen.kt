@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -960,7 +961,29 @@ private fun KanbanWorkspaceBody(
                 )
             }
             else -> {
+                val lanes = rememberLazyListState()
+                // Empty lanes opened from their chip; they fold again with the screen or another board.
+                var opened by remember(controller.boardSlug) { mutableStateOf(emptySet<String>()) }
+                var target by remember(controller.boardSlug) { mutableStateOf<String?>(null) }
+                val shown = filteredColumns.filter { it.tasks.isNotEmpty() || it.name in opened }
+                LaunchedEffect(target, shown.size) {
+                    val index = shown.indexOfFirst { it.name == target }
+                    if (index >= 0) {
+                        lanes.animateScrollToItem(index)
+                        target = null
+                    }
+                }
+                KanbanLaneChips(
+                    columns = filteredColumns,
+                    shown = shown.map { it.name },
+                    current = shown.getOrNull(lanes.firstVisibleItemIndex)?.name,
+                    onSelect = { name ->
+                        if (shown.none { it.name == name }) opened = opened + name
+                        target = name
+                    },
+                )
                 LazyRow(
+                    state = lanes,
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
                         start = ConduitSpacing.ScreenHorizontal,
@@ -970,7 +993,7 @@ private fun KanbanWorkspaceBody(
                     ),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    items(filteredColumns, key = { it.name }) { column ->
+                    items(shown, key = { it.name }) { column ->
                         KanbanLaneCard(
                             column = column,
                             canMoveTasks = !controller.busy,
@@ -981,6 +1004,74 @@ private fun KanbanWorkspaceBody(
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * Every lane as a chip with its count (iOS `columnJumpBar`): the lanes with cards first, the empty
+ * ones, left off the board, under Empty. A tap brings the lane into view, opening an empty one.
+ */
+@Composable
+internal fun KanbanLaneChips(
+    columns: List<KanbanColumn>,
+    shown: List<String>,
+    current: String?,
+    onSelect: (String) -> Unit,
+) {
+    val view = LocalView.current
+    val (open, folded) = columns.partition { it.name in shown }
+    LazyRow(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = ConduitSpacing.ScreenHorizontal, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val chip: @Composable (KanbanColumn) -> Unit = { column ->
+            val style = kanbanLaneStyle(column.name)
+            val isCurrent = column.name == current
+            val color = if (isCurrent) ConduitColors.TextPrimary else ConduitColors.TextSecondary
+            ConduitGlassControl(
+                modifier = Modifier.semantics { selected = isCurrent },
+                cornerRadius = 15.dp,
+                tint = if (isCurrent) style.tint.copy(alpha = 0.16f) else Color.Transparent,
+                onClick = {
+                    Haptics.tap(view)
+                    onSelect(column.name)
+                },
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Icon(style.icon, contentDescription = null, tint = color, modifier = Modifier.size(14.dp))
+                    Text(
+                        text = KanbanStatusPresentation.forStatus(column.name).displayName,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.SemiBold,
+                        color = color,
+                        maxLines = 1,
+                    )
+                    Text(
+                        text = column.tasks.size.toString(),
+                        style = MaterialTheme.typography.labelSmall.tabularNumbers(),
+                        color = ConduitColors.TextSecondary,
+                    )
+                }
+            }
+        }
+        items(open, key = { it.name }) { chip(it) }
+        if (folded.isNotEmpty()) {
+            item(key = "empty_label") {
+                Text(
+                    text = tr("Empty"),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = ConduitColors.TextTertiary,
+                    modifier = Modifier.padding(start = 4.dp).semantics { heading() },
+                )
+            }
+            items(folded, key = { it.name }) { chip(it) }
         }
     }
 }
