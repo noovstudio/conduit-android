@@ -2903,6 +2903,7 @@
     <string name="l_fcc251ad8c36" formatted="false">"Conectado, mas as ferramentas não carregaram"</string>
     <string name="l_fce06e20e5f7" formatted="false">"Comentários"</string>
     <string name="l_fceb627b87f7" formatted="false">"Com falha: %s"</string>
+    <string name="l_fd10c307b959" formatted="false">"%s concluído"</string>
     <string name="l_fd1fae3d3619" formatted="false">"Igual a Começar de"</string>
     <string name="l_fd346d89a760" formatted="false">"Tamanho da resposta"</string>
     <string name="l_fd3613c82c78" formatted="false">"Faça pinça para ampliar. Arraste com dois dedos para se mover."</string>

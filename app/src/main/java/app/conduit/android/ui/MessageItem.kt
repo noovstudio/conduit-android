@@ -119,6 +119,8 @@ import app.conduit.android.data.ChatStepSummary
 import app.conduit.android.data.MarkdownPlainText
 import app.conduit.android.data.ScheduledReport
 import app.conduit.android.data.scheduledReport
+import app.conduit.android.data.WorkResultNote
+import app.conduit.android.data.workResultNote
 import app.conduit.android.data.WorkstreamBrief
 import app.conduit.android.data.tr
 import app.conduit.android.data.trf
@@ -322,7 +324,12 @@ fun MessageItem(
             val report = remember(message.displayKind, message.text) {
                 scheduledReport(message.displayKind, message.text)
             }
-            if (report != null) {
+            val workResult = remember(message.displayKind, message.text) {
+                workResultNote(message.displayKind, message.text)
+            }
+            if (workResult != null) {
+                WorkResultCard(message, workResult, imageLoader, resolvePicture, pictureBaseUrl, onOpenPicture, modifier)
+            } else if (report != null) {
                 ScheduledReportCard(
                     message = message,
                     report = report,
@@ -1710,6 +1717,71 @@ private fun SystemMessage(text: String, modifier: Modifier = Modifier) {
         color = ConduitColors.TextSecondary,
         modifier = modifier.fillMaxWidth().padding(vertical = 4.dp),
     )
+}
+
+/** A finished workstream's result: which one, and what it found (iOS `WorkResultCard`). Its links open. */
+@Composable
+internal fun WorkResultCard(
+    message: ChatMessage,
+    result: WorkResultNote,
+    imageLoader: coil3.ImageLoader?,
+    resolvePicture: (String) -> String?,
+    pictureBaseUrl: String?,
+    onOpenPicture: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var expanded by rememberSaveable(message.id) { mutableStateOf(!result.folds) }
+    ConduitChatCard(modifier = modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.TaskAlt,
+                    contentDescription = null,
+                    tint = ConduitColors.TextSecondary,
+                    modifier = Modifier.size(16.dp),
+                )
+                Text(
+                    text = trf("%s finished", result.ref),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = ConduitColors.TextSecondary,
+                    modifier = Modifier.weight(1f),
+                )
+                message.timestamp?.let {
+                    Text(
+                        text = formatMessageTime(it),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = ConduitColors.TextTertiary,
+                    )
+                }
+            }
+            if (expanded) {
+                MarkdownContent(
+                    content = result.body,
+                    imageLoader = imageLoader,
+                    resolvePicture = resolvePicture,
+                    pictureBaseUrl = pictureBaseUrl,
+                    onOpenPicture = onOpenPicture,
+                    allowFileCards = true,
+                )
+            } else {
+                Text(
+                    text = remember(result) { MarkdownPlainText.forSpeech(result.body) },
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 6,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (result.folds) {
+                TextButton(onClick = { expanded = !expanded }) { Text(tr(if (expanded) "Show less" else "Show all")) }
+            }
+        }
+    }
 }
 
 /**
