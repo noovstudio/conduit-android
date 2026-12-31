@@ -1443,6 +1443,12 @@ The **Tasks** tab is split into **Kanban** and **Scheduled Jobs**.
   (`deliver: inbox`), which is hidden and stripped automatically if a job is
   switched to **Script only**.
 
+### Workstream results in a Bot Chat
+
+A finished workstream's result is a card: which workstream (**W7 finished**),
+the time and what it found, with the link to its chat. A result over 1,500
+characters starts folded to six lines; **Show all** opens it.
+
 ### Scheduled job reports in a Bot Chat
 
 A finished report that a scheduled job shows in its Bot Chat is a card: the

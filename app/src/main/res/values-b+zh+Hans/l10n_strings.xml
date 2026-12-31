@@ -3564,6 +3564,7 @@
     <string name="l_fcc251ad8c36" formatted="false">"已连接，但其工具未能加载"</string>
     <string name="l_fce06e20e5f7" formatted="false">"评论"</string>
     <string name="l_fceb627b87f7" formatted="false">"失败：%s"</string>
+    <string name="l_fd10c307b959" formatted="false">"%s 已完成"</string>
     <string name="l_fd1fae3d3619" formatted="false">"与“起始于”相同"</string>
     <string name="l_fd346d89a760" formatted="false">"回答长度"</string>
     <string name="l_fd3613c82c78" formatted="false">"双指张开以放大。用两根手指拖动以四处查看。"</string>

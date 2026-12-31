@@ -2815,6 +2815,7 @@
     <string name="l_fcc251ad8c36" formatted="false">"연결됐지만 도구를 불러오지 못했습니다"</string>
     <string name="l_fce06e20e5f7" formatted="false">"댓글"</string>
     <string name="l_fceb627b87f7" formatted="false">"실패: %s"</string>
+    <string name="l_fd10c307b959" formatted="false">"%s 완료"</string>
     <string name="l_fd1fae3d3619" formatted="false">"시작 기준과 같음"</string>
     <string name="l_fd346d89a760" formatted="false">"답변 길이"</string>
     <string name="l_fd3613c82c78" formatted="false">"두 손가락을 벌려 확대하세요. 두 손가락으로 드래그해 둘러보세요."</string>
