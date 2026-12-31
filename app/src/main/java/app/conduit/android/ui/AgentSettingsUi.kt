@@ -115,7 +115,7 @@ fun AgentSettingsOverlay(sync: AgentSettingsSync) {
 }
 
 @Composable
-private fun AgentSettingsBanner(icon: ImageVector, text: String, action: String, onAction: () -> Unit, onClose: () -> Unit) {
+internal fun AgentSettingsBanner(icon: ImageVector, text: String, action: String, onAction: () -> Unit, onClose: () -> Unit) {
     Row(
         modifier = Modifier
             .padding(horizontal = 12.dp, vertical = 4.dp)

@@ -74,6 +74,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -88,6 +89,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.conduit.android.data.ArtifactFile
 import app.conduit.android.data.ArtifactFilter
 import app.conduit.android.data.ArtifactItem
@@ -126,6 +128,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonObject
 import java.util.Date
 
 /**
@@ -191,6 +194,34 @@ fun ArtifactsScreen(
     var missing by remember { mutableStateOf<ArtifactItem?>(null) }
     var failure by remember { mutableStateOf<String?>(null) }
     val save = rememberArtifactSave()
+    val removable = feeds.filter {
+        it.link.pluginCapabilities.collectAsStateWithLifecycle().value.reports(ArtifactsApi.REMOVE_CAPABILITY)
+    }
+    var taken by remember(controller) { mutableStateOf<ArtifactTaken?>(null) }
+    var changing by remember { mutableStateOf(false) }
+
+    /** Takes [item] out of the lists or puts it back; [undone] is the removal this undoes. */
+    fun setRemoved(item: ArtifactItem, removed: Boolean, undone: ArtifactTaken? = null) {
+        if (changing) return
+        changing = true
+        val feed = undone?.feed ?: feedOf(item)
+        scope.launch {
+            try {
+                val was = controller.setRemoved(feed, item, removed, undone?.was)
+                taken = if (removed) ArtifactTaken(feed, item, was) else null
+            } catch (t: CancellationException) {
+                throw t
+            } catch (_: Throwable) {
+                // The notice stays, so an Undo that failed can be tried again.
+                failure = if (removed) tr("Couldn’t remove from Artifacts") else tr("Couldn’t put back in Artifacts")
+            } finally {
+                changing = false
+            }
+        }
+    }
+
+    fun onRemove(item: ArtifactItem): (() -> Unit)? =
+        if (item.hostId == null || feedOf(item) !in removable) null else ({ setRemoved(item, !item.removed) })
 
     fun readBytes(item: ArtifactItem, onRead: (ArtifactFile) -> Unit) {
         val path = item.openPath ?: return
@@ -317,7 +348,7 @@ fun ArtifactsScreen(
         }
     }
 
-    LaunchedEffect(controller, controller.filter, controller.query, controller.showMissing) {
+    LaunchedEffect(controller, controller.filter, controller.query, controller.showMissing, controller.showRemoved) {
         if (controller.loaded && controller.query != controller.loadedQuery) delay(350)
         controller.reload()
     }
@@ -501,6 +532,17 @@ fun ArtifactsScreen(
                         controller.showMissing = !controller.showMissing
                     },
                 )
+                if (removable.isNotEmpty()) {
+                    ArtifactPillChip(
+                        title = tr("Show Removed"),
+                        icon = if (controller.showRemoved) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff,
+                        isOn = controller.showRemoved,
+                        onClick = {
+                            Haptics.tap(view)
+                            controller.showRemoved = !controller.showRemoved
+                        },
+                    )
+                }
             }
 
             PullToRefreshBox(
@@ -581,6 +623,7 @@ fun ArtifactsScreen(
                                                                 onSave = { saveToFiles(item) },
                                                                 onShare = { share(item) },
                                                                 onCopy = { copy(item) },
+                                                                onRemove = onRemove(item),
                                                             )
                                                             feedOf(item).mark?.let { DashboardBadge(it, Modifier.padding(6.dp)) }
                                                         }
@@ -604,6 +647,7 @@ fun ArtifactsScreen(
                                                 onSave = { saveToFiles(item) },
                                                 onShare = { share(item) },
                                                 onCopy = { copy(item) },
+                                                onRemove = onRemove(item),
                                             )
                                             feedOf(item).mark?.let { DashboardBadge(it, Modifier.padding(4.dp)) }
                                         }
@@ -622,6 +666,7 @@ fun ArtifactsScreen(
                                                 onSave = { saveToFiles(item) },
                                                 onShare = { share(item) },
                                                 onCopy = { copy(item) },
+                                                onRemove = onRemove(item),
                                             )
                                             feedOf(item).mark?.let { DashboardBadge(it, Modifier.padding(4.dp)) }
                                         }
@@ -641,6 +686,17 @@ fun ArtifactsScreen(
                             }
                         }
                     }
+                }
+            }
+            taken?.let { notice ->
+                Box(Modifier.padding(bottom = bottomChrome)) {
+                    AgentSettingsBanner(
+                        icon = Icons.Rounded.VisibilityOff,
+                        text = tr("Removed from Artifacts. Nothing on your Hermes host was deleted."),
+                        action = tr("Undo"),
+                        onAction = { setRemoved(notice.item, false, notice) },
+                        onClose = { taken = null },
+                    )
                 }
             }
         }
@@ -727,6 +783,9 @@ private fun AlertTextButton(title: String, onClick: () -> Unit) {
 
 private data class ArtifactGalleryRequest(val feed: ArtifactFeed, val pictures: List<Picture>, val index: Int)
 
+/** What Undo puts back, and where; [was] is the host's word on an earlier removal. */
+private data class ArtifactTaken(val feed: ArtifactFeed, val item: ArtifactItem, val was: JsonObject?)
+
 private data class ArtifactPageView(val name: String, val html: String)
 
 @Composable
@@ -804,11 +863,18 @@ internal class ArtifactsController(
     /** The dashboards asked and not heard from yet. */
     private var asked by mutableStateOf<Set<ArtifactFeed>>(emptySet())
 
+    /** What was taken out or put back here since [pages] were read, by [ArtifactItem.id]. */
+    private var changed by mutableStateOf<Map<Pair<ArtifactFeed, String>, Boolean>>(emptyMap())
+
     val items: List<ArtifactItem> by derivedStateOf {
         ArtifactParse.combine(
             feeds.mapNotNull { feed ->
                 // One that can't be read has no older page to wait for.
                 pages[feed]?.let { if (feed in failures && pages.size > 1) it.copy(nextBefore = null) else it }
+                    ?.let { page ->
+                        val rows = page.items.map { row -> changed[feed to row.id]?.let { row.copy(removed = it) } ?: row }
+                        page.copy(items = if (showRemoved) rows else rows.filterNot { it.removed })
+                    }
             },
         )
     }
@@ -848,10 +914,11 @@ internal class ArtifactsController(
     var filter by mutableStateOf(ArtifactFilter.All)
     var query by mutableStateOf("")
     var showMissing by mutableStateOf(false)
+    var showRemoved by mutableStateOf(false)
 
     val loadedQuery: String get() = loadedKey?.query.orEmpty()
 
-    private data class ListKey(val filter: ArtifactFilter, val query: String, val showMissing: Boolean)
+    private data class ListKey(val filter: ArtifactFilter, val query: String, val showMissing: Boolean, val showRemoved: Boolean)
 
     private var loadedKey by mutableStateOf<ListKey?>(null)
     private var generation = 0
@@ -866,17 +933,20 @@ internal class ArtifactsController(
         }
         generation += 1
         val ticket = generation
-        val key = ListKey(filter, query.trim(), showMissing)
+        val key = ListKey(filter, query.trim(), showMissing, showRemoved)
         // A list read for other filters goes with the first answer, or when none comes.
         var stale = loadedKey != key
         loading = true
         failures = emptyMap()
         asked = feeds.toSet()
+        val known = changed
         try {
             coroutineScope {
                 for (feed in feeds) launch {
                     read(feed, key, before = null, ticket)?.let { page ->
                         pages = (if (stale) emptyMap() else pages) + (feed to page)
+                        // This answer already has what was changed before it was asked for.
+                        changed = changed.filterNot { (row, removed) -> row.first == feed && known[row] == removed }
                         stale = false
                         loadedKey = key
                         loaded = true
@@ -910,6 +980,16 @@ internal class ArtifactsController(
         }
     }
 
+    /** Takes [item] out of [feed]'s lists or puts it back, and answers what an Undo needs ([ArtifactsApi.setRemoved]). */
+    suspend fun setRemoved(feed: ArtifactFeed, item: ArtifactItem, removed: Boolean, was: JsonObject? = null): JsonObject? {
+        val api = checkNotNull(feed.api)
+        val before = api.setRemoved(feed.profile, checkNotNull(item.hostId), removed, was)
+        changed = changed + ((feed to item.id) to removed)
+        // Read again since it was taken out, the list no longer has it to show.
+        if (!removed && items.none { it.id == item.id }) reload()
+        return before
+    }
+
     suspend fun retry() {
         failures = emptyMap()
         loadMore()
@@ -923,6 +1003,7 @@ internal class ArtifactsController(
         val page = api.page(
             feed.profile, sessionIds, key.filter, key.query, key.showMissing, before,
             callTimeoutMs = ANSWER_LIMIT_MS.takeIf { feeds.size > 1 },
+            showRemoved = key.showRemoved,
         )
         page.copy(items = page.items.map { it.copy(dashboardId = feed.mark?.dashboardId) }).takeIf { ticket == generation }
     } catch (t: CancellationException) {
@@ -969,6 +1050,7 @@ private fun artifactKindTint(kind: ArtifactKind): Color = when (kind) {
 
 private fun artifactDetailLine(context: Context, item: ArtifactItem, chatIsOpen: Boolean): String {
     val parts = ArrayList<String>()
+    if (item.removed) parts += tr("Removed from Artifacts")
     parts += item.kind.title
     if (item.source == ArtifactSource.Attached) parts += tr("You sent")
     if (!item.exists) {
@@ -996,6 +1078,7 @@ private fun ArtifactCardRow(
     onSave: () -> Unit,
     onShare: () -> Unit,
     onCopy: () -> Unit,
+    onRemove: (() -> Unit)?,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val tint = artifactKindTint(item.kind)
@@ -1004,7 +1087,7 @@ private fun ArtifactCardRow(
 
     Box {
         ConduitSettingsCard(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().alpha(if (item.removed) REMOVED_ALPHA else 1f),
             cornerRadius = ConduitRadius.GlassSurface,
         ) {
             Row(
@@ -1093,6 +1176,7 @@ private fun ArtifactCardRow(
             onSave = onSave,
             onShare = onShare,
             onCopy = onCopy,
+            onRemove = onRemove,
         )
     }
 }

@@ -451,6 +451,7 @@
     <string name="l_268964d84e34" formatted="false">"Bir üstbilgi adı girin."</string>
     <string name="l_26af1ef2bbec" formatted="false">"Sonuç Yok"</string>
     <string name="l_2700cc152567" formatted="false">"Nazik"</string>
+    <string name="l_271635761a00" formatted="false">"Yapıtlar’dan Kaldır"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes %s ayarını değiştirdi"</string>
     <string name="l_2745debaa64a" formatted="false">"Bölge"</string>
     <string name="l_27550c4e6dac" formatted="false">"Hedefi Duraklat"</string>
@@ -752,6 +753,7 @@
     <string name="l_40cd315bd470" formatted="false">"Başka bir şey…"</string>
     <string name="l_40d34723cae5" formatted="false">"Hedefi Temizle"</string>
     <string name="l_40fbc759decd" formatted="false">"Bu heartbeat temizlensin mi?"</string>
+    <string name="l_413756e46e5e" formatted="false">"Kaldırılanları Göster"</string>
     <string name="l_4146ceec94f1" formatted="false">"Sohbetlerde devretme"</string>
     <string name="l_416dd611ca66" formatted="false">"Hermes'ten yükleniyor…"</string>
     <string name="l_417814b1a163" formatted="false">"Çaldırılıyor…"</string>
@@ -1130,6 +1132,7 @@
     <string name="l_62214f9147b0" formatted="false">"Panel sertifikasının süresi dolmuş veya henüz geçerli değil. Sertifika tarihlerini ve bu cihazın tarih ve saatini denetleyin."</string>
     <string name="l_62256a20aecf" formatted="false">"Aynı anda çalışabilecek en fazla alt ajan sayısı."</string>
     <string name="l_624eff69f51a" formatted="false">"Sunucuya Kur"</string>
+    <string name="l_625a32cf99ff" formatted="false">"Yapıtlar’a geri konamadı"</string>
     <string name="l_628eea4682a0" formatted="false">"Lütfen Hermes panelinin yerel ağımdaki diğer cihazlardan erişilebilir olduğundan emin ol, ardından Hermes Conduit ile kullanmam gereken makinenin yerel IP adresini ve panel bağlantı noktasını söyle. Panel kimlik doğrulamasını etkin tut."</string>
     <string name="l_6290c66216c7" formatted="false">"Rahat"</string>
     <string name="l_629f6aa6f17c" formatted="false">"Satır %s: %s"</string>
@@ -1567,6 +1570,7 @@
     <string name="l_8ac4f97aadee" formatted="false">"GPT-Live konuşmayı reddetti: %s"</string>
     <string name="l_8ad26ecef693" formatted="false">"Sayfa artık sunucuda değil"</string>
     <string name="l_8ad2b7db7a08" formatted="false">"Şu an kimse kullanmıyor. Son kullanan: %s, %s."</string>
+    <string name="l_8af7bcc5d3a8" formatted="false">"Yapıtlar’dan kaldırıldı. Hermes ana makinende hiçbir şey silinmedi."</string>
     <string name="l_8b02f3de3906" formatted="false">"Bağlı değil"</string>
     <string name="l_8b2fcbe2fd94" formatted="false">"%s hızlı işleri bot sohbetinde kendisi yapar ve yanıtlar. Daha uzun sürenler arka planda çalışır ve bittiğinde orada haber verilir."</string>
     <string name="l_8b748ee8da3a" formatted="false">"Hermes ana makinesindeki tek bir alıcı tüm akışların raporlarını alır. Yalnızca ana makinenin sahibi değiştirebilir."</string>
@@ -1602,6 +1606,7 @@
     <string name="l_8dcfd206afe1" formatted="false">"%s okunamadı."</string>
     <string name="l_8e1381665797" formatted="false">"Kişilerinizde"</string>
     <string name="l_8e3df45a49db" formatted="false">"Kopyalandı"</string>
+    <string name="l_8e78d92e4790" formatted="false">"Geri Koy"</string>
     <string name="l_8e7caff69917" formatted="false">"Bildirimlere izin verilmedi"</string>
     <string name="l_8e86ab1dddc1" formatted="false">"Bu cihazda kayıtlı sohbetler silinsin mi?"</string>
     <string name="l_8e8d11635777" formatted="false">"Oturum belirteci"</string>
@@ -2590,6 +2595,7 @@
     <string name="l_e39745f14f3c" formatted="false">"Yanıtın içinde, devredilen ajanları yanıtın içinde bekler; Arka planda, önce yanıtın bitmesine izin verir. Otomatik, ilerleme mesajları kapalıyken Yanıtın içinde gibi çalışır."</string>
     <string name="l_e3ac714ded3e" formatted="false">"Girişleri gönder"</string>
     <string name="l_e3c4beffca69" formatted="false">"Röle artık bu aygıtı tanımıyor. Yeniden eşleyin."</string>
+    <string name="l_e3c812caeeef" formatted="false">"Yapıtlar’dan kaldırılamadı"</string>
     <string name="l_e3d7ee1bebf1" formatted="false">"Bu değişiklik kaydedilemedi. Yeniden deneyin."</string>
     <string name="l_e3da29fe93d0" formatted="false">"%s iş akışlarını kendi başına uyum içinde tutar. Biri diğerini etkilediğinde iş başlatabilir, durdurabilir veya yönlendirebilir ve bunu yaptığında size bir satırla bildirir."</string>
     <string name="l_e3de5ab0ca4c" formatted="false">"Kapalı"</string>
@@ -2895,6 +2901,7 @@
     <string name="l_feb5bead8e90_other" formatted="false">"%s kaldı"</string>
     <string name="l_feb6253f94e6" formatted="false">"Panel bağlantı noktasını biliyorsunuz."</string>
     <string name="l_febf99538481" formatted="false">"%s şunu buldu"</string>
+    <string name="l_fee6724ff772" formatted="false">"Yapıtlar’dan kaldırıldı"</string>
     <string name="l_fef65d00fb30" formatted="false">"Sistem tarayıcısı üzerinden giriş, Authorization üstbilgisini kendisi kullanır; bu yüzden bu üstbilgi o isteklerde yer almaz. Bu üstbilgiye ihtiyaç duyan bir proxy’nin arkasında parolayla giriş yapın ya da Hermes ana makinesinde HERMES_DASHBOARD_SESSION_TOKEN ayarlayın; Conduit bunun yerine o belirteci sorar."</string>
     <string name="l_feff708248d9" formatted="false">"Bir Botu Ara"</string>
     <string name="l_ff1937b7c565" formatted="false">"%s profili"</string>

@@ -2,7 +2,11 @@ package app.conduit.android.data
 
 import app.conduit.android.net.DashboardHttp
 import java.io.IOException
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 
 /**
@@ -28,11 +32,32 @@ class ArtifactsApi(private val http: DashboardHttp) {
         showMissing: Boolean = true,
         before: Int? = null,
         callTimeoutMs: Long? = null,
+        showRemoved: Boolean = false,
     ): ArtifactPage {
-        val parameters = requestQuery(profile, sessionIds, filter, query, showMissing, before)
+        val parameters = requestQuery(profile, sessionIds, filter, query, showMissing, before, showRemoved)
         val answer = http.json("GET", PATH, parameters, callTimeoutMs = callTimeoutMs)
         return ArtifactParse.page(answer, showMissing)
             ?: throw ArtifactFailure(tr(MALFORMED))
+    }
+
+    /**
+     * Takes the artifact [hostId] out of [profile]'s lists, or puts it back; its file, saved copy and
+     * chat stay (iOS `ArtifactRemovalClient`). A removal answers when it had been taken out before,
+     * which its Undo sends back as [was]. Never sent twice: the second would answer the first's time.
+     */
+    suspend fun setRemoved(
+        profile: String,
+        hostId: String,
+        removed: Boolean,
+        was: JsonObject? = null,
+    ): JsonObject? {
+        val body = buildJsonObject {
+            put(if (removed) "remove" else "restore", JsonArray(listOf(JsonPrimitive(hostId))))
+            if (!removed && was != null) put("was", was)
+        }
+        val answer = http.json("POST", "$PATH/removed", profileQuery(profile), body, sendOnce = true)
+        if ((answer["ok"] as? JsonPrimitive)?.booleanOrNull != true) throw ArtifactFailure(tr(MALFORMED))
+        return answer["was"] as? JsonObject
     }
 
     internal suspend fun bytes(path: String, profile: String): ByteArray? =
@@ -52,6 +77,9 @@ class ArtifactsApi(private val http: DashboardHttp) {
     companion object {
         /** The notifier plugin's artifacts route (iOS `ArtifactsClient.path`). */
         const val PATH = "/api/plugins/conduit_push/artifacts"
+
+        /** Remove from Artifacts, as the plugin reports it (iOS `ArtifactRemovalClient.removeCapability`). */
+        const val REMOVE_CAPABILITY = "artifact-remove"
 
         /** Hermes' file route, as a data URL (iOS `AppState+ChatSupport.swift:137`). */
         const val DATA_URL_PATH = "/api/fs/read-data-url"
@@ -74,6 +102,7 @@ class ArtifactsApi(private val http: DashboardHttp) {
             query: String,
             showMissing: Boolean,
             before: Int?,
+            showRemoved: Boolean = false,
         ): List<Pair<String, String>> {
             val parameters = ArrayList<Pair<String, String>>()
             parameters += "limit" to PAGE_SIZE.toString()
@@ -82,6 +111,7 @@ class ArtifactsApi(private val http: DashboardHttp) {
             val words = query.trim()
             if (words.isNotEmpty()) parameters += "q" to words
             if (!showMissing) parameters += "missing" to "hide"
+            if (showRemoved) parameters += "removed" to "show"
             before?.let { parameters += "before" to it.toString() }
             parameters += profileQuery(profile)
             return parameters

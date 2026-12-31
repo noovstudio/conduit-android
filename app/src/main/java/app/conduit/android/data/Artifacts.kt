@@ -44,7 +44,12 @@ data class ArtifactItem(
     val date: Double,
     /** The combined dashboard it is on, where the page lists several. */
     val dashboardId: String? = null,
+    /** Taken out by Remove from Artifacts; listed only while removed ones are asked for. */
+    val removed: Boolean = false,
 ) {
+    /** What the host knows it by when it is taken out of the lists (iOS `hostID`). */
+    val hostId: String? get() = path ?: url
+
     /** The file to open: the original while the host has it (iOS' kept copy isn't ported). */
     val openPath: String? get() = if (exists) path else null
 
@@ -222,6 +227,7 @@ object ArtifactParse {
             sessionTitle = text(obj["session_title"]).orEmpty(),
             messageId = messageId,
             date = timestamp,
+            removed = (obj["removed"] as? JsonPrimitive)?.booleanOrNull == true,
         )
     }
 

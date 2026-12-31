@@ -556,6 +556,7 @@
     <string name="l_26fe8bc31423" formatted="false">"正在轮换密钥…"</string>
     <string name="l_2700cc152567" formatted="false">"温和"</string>
     <string name="l_270e514ee9a8" formatted="false">"Hermes 会自动将任务移到这里"</string>
+    <string name="l_271635761a00" formatted="false">"从“产物”中移除"</string>
     <string name="l_271d60f487b5" formatted="false">"已跳过"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes 更改了%s"</string>
     <string name="l_2745debaa64a" formatted="false">"区域"</string>
@@ -932,6 +933,7 @@
     <string name="l_40d34723cae5" formatted="false">"清除目标"</string>
     <string name="l_40fbc759decd" formatted="false">"清除此心跳？"</string>
     <string name="l_411c1790761f" formatted="false">"切换控制台"</string>
+    <string name="l_413756e46e5e" formatted="false">"显示已移除项"</string>
     <string name="l_4146ceec94f1" formatted="false">"聊天中的委派"</string>
     <string name="l_4155fd387d50" formatted="false">"默认配置文件的说话声音"</string>
     <string name="l_416dd611ca66" formatted="false">"正在从 Hermes 载入…"</string>
@@ -1403,6 +1405,7 @@
     <string name="l_62214f9147b0" formatted="false">"仪表盘证书已过期或尚未生效。请检查证书日期以及本设备的日期和时间。"</string>
     <string name="l_62256a20aecf" formatted="false">"可同时工作的子智能体数量上限。"</string>
     <string name="l_624eff69f51a" formatted="false">"安装到主机"</string>
+    <string name="l_625a32cf99ff" formatted="false">"无法放回“产物”"</string>
     <string name="l_628eea4682a0" formatted="false">"请确保 Hermes 仪表盘可从本地网络中的其他设备访问，然后告诉我这台机器的局域网 IP 地址以及应与 Hermes Conduit 搭配使用的仪表盘端口。保持仪表盘身份验证启用。"</string>
     <string name="l_6290c66216c7" formatted="false">"随和"</string>
     <string name="l_629f6aa6f17c" formatted="false">"第 %s 行：%s"</string>
@@ -1954,6 +1957,7 @@
     <string name="l_8ac4f97aadee" formatted="false">"GPT-Live 拒绝了对话：%s"</string>
     <string name="l_8ad26ecef693" formatted="false">"页面已不在主机上"</string>
     <string name="l_8ad2b7db7a08" formatted="false">"现在没人在用。上次使用：%s，%s。"</string>
+    <string name="l_8af7bcc5d3a8" formatted="false">"已从“产物”中移除。Hermes 主机上没有删除任何内容。"</string>
     <string name="l_8b02f3de3906" formatted="false">"未连接"</string>
     <string name="l_8b2fcbe2fd94" formatted="false">"%s 会在机器人聊天里直接回答并做完简单的事。耗时更久的事在后台进行，完成后会在那里告诉你。"</string>
     <string name="l_8b3c2462e7bd" formatted="false">"关闭，保留数据"</string>
@@ -1997,6 +2001,7 @@
     <string name="l_8dcfd206afe1" formatted="false">"无法读取 %s。"</string>
     <string name="l_8e1381665797" formatted="false">"在你的通讯录中"</string>
     <string name="l_8e3df45a49db" formatted="false">"已复制"</string>
+    <string name="l_8e78d92e4790" formatted="false">"放回"</string>
     <string name="l_8e7caff69917" formatted="false">"通知被拒"</string>
     <string name="l_8e86ab1dddc1" formatted="false">"要删除此设备上保存的聊天吗？"</string>
     <string name="l_8e8d11635777" formatted="false">"会话令牌"</string>
@@ -3229,6 +3234,7 @@
     <string name="l_e39745f14f3c" formatted="false">"回复内会在回复中等待委派代理；后台会先完成回复。自动在关闭进度消息时使用回复内。"</string>
     <string name="l_e3ac714ded3e" formatted="false">"发送登录信息"</string>
     <string name="l_e3c4beffca69" formatted="false">"中继已不再识别这台设备。请重新配对。"</string>
+    <string name="l_e3c812caeeef" formatted="false">"无法从“产物”中移除"</string>
     <string name="l_e3d7ee1bebf1" formatted="false">"无法保存这项更改。请重试。"</string>
     <string name="l_e3da29fe93d0" formatted="false">"%s 会自行让各个工作流保持一致。当一个工作流影响到另一个时，它可以启动、停止或调整工作方向，并在这样做后用一句话告诉你。"</string>
     <string name="l_e3de5ab0ca4c" formatted="false">"关闭"</string>
@@ -3604,6 +3610,7 @@
     <string name="l_feb5bead8e90_other" formatted="false">"还剩 %s 项"</string>
     <string name="l_feb6253f94e6" formatted="false">"你知道仪表盘端口。"</string>
     <string name="l_febf99538481" formatted="false">"%s 发现"</string>
+    <string name="l_fee6724ff772" formatted="false">"已从“产物”中移除"</string>
     <string name="l_fef65d00fb30" formatted="false">"通过系统浏览器登录时会自行使用 Authorization 请求头，因此这些请求不会带上此请求头。如果代理需要此请求头，请使用密码登录，或在 Hermes 主机上设置 HERMES_DASHBOARD_SESSION_TOKEN，Conduit 会改为询问该令牌。"</string>
     <string name="l_feff708248d9" formatted="false">"呼叫机器人"</string>
     <string name="l_ff1937b7c565" formatted="false">"%s 配置文件"</string>

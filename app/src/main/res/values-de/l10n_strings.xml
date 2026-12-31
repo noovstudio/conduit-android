@@ -451,6 +451,7 @@
     <string name="l_268964d84e34" formatted="false">"Gib einen Header-Namen ein."</string>
     <string name="l_26af1ef2bbec" formatted="false">"Keine Ergebnisse"</string>
     <string name="l_2700cc152567" formatted="false">"Sanft"</string>
+    <string name="l_271635761a00" formatted="false">"Aus Artefakte entfernen"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes hat %s geändert"</string>
     <string name="l_2745debaa64a" formatted="false">"Gegend"</string>
     <string name="l_27550c4e6dac" formatted="false">"Ziel pausieren"</string>
@@ -752,6 +753,7 @@
     <string name="l_40cd315bd470" formatted="false">"Etwas anderes …"</string>
     <string name="l_40d34723cae5" formatted="false">"Ziel löschen"</string>
     <string name="l_40fbc759decd" formatted="false">"Diesen Heartbeat löschen?"</string>
+    <string name="l_413756e46e5e" formatted="false">"Entfernte zeigen"</string>
     <string name="l_4146ceec94f1" formatted="false">"Delegation in Chats"</string>
     <string name="l_416dd611ca66" formatted="false">"Wird von Hermes geladen…"</string>
     <string name="l_417814b1a163" formatted="false">"Klingelt …"</string>
@@ -1130,6 +1132,7 @@
     <string name="l_62214f9147b0" formatted="false">"Das Dashboard-Zertifikat ist abgelaufen oder noch nicht gültig. Prüfe die Zertifikatsdaten sowie Datum und Uhrzeit dieses Geräts."</string>
     <string name="l_62256a20aecf" formatted="false">"Maximale Anzahl von Unteragenten, die gleichzeitig arbeiten können."</string>
     <string name="l_624eff69f51a" formatted="false">"Auf dem Host installieren"</string>
+    <string name="l_625a32cf99ff" formatted="false">"Zurücklegen in Artefakte fehlgeschlagen"</string>
     <string name="l_628eea4682a0" formatted="false">"Bitte stelle sicher, dass das Hermes-Dashboard von anderen Geräten in meinem lokalen Netzwerk erreichbar ist, und sag mir dann die lokale IP-Adresse des Rechners und den Dashboard-Port, die ich mit Hermes Conduit verwenden soll. Lass die Dashboard-Authentifizierung aktiviert."</string>
     <string name="l_6290c66216c7" formatted="false">"Entspannt"</string>
     <string name="l_629f6aa6f17c" formatted="false">"Zeile %s: %s"</string>
@@ -1567,6 +1570,7 @@
     <string name="l_8ac4f97aadee" formatted="false">"GPT-Live hat die Unterhaltung abgelehnt: %s"</string>
     <string name="l_8ad26ecef693" formatted="false">"Seite nicht mehr auf dem Host"</string>
     <string name="l_8ad2b7db7a08" formatted="false">"Gerade nutzt ihn niemand. Zuletzt genutzt von %s, %s."</string>
+    <string name="l_8af7bcc5d3a8" formatted="false">"Aus Artefakte entfernt. Auf deinem Hermes-Host wurde nichts gelöscht."</string>
     <string name="l_8b02f3de3906" formatted="false">"Nicht verbunden"</string>
     <string name="l_8b2fcbe2fd94" formatted="false">"%s beantwortet und erledigt Schnelles im Bot-Chat. Alles, was länger dauert, läuft im Hintergrund, und du erfährst dort, wenn es fertig ist."</string>
     <string name="l_8b748ee8da3a" formatted="false">"Ein Empfänger auf dem Hermes-Host nimmt die Berichte aller Feeds an. Nur der Besitzer des Hosts kann ihn ändern."</string>
@@ -1602,6 +1606,7 @@
     <string name="l_8dcfd206afe1" formatted="false">"%s konnte nicht gelesen werden."</string>
     <string name="l_8e1381665797" formatted="false">"In deinen Kontakten"</string>
     <string name="l_8e3df45a49db" formatted="false">"Kopiert"</string>
+    <string name="l_8e78d92e4790" formatted="false">"Zurücklegen"</string>
     <string name="l_8e7caff69917" formatted="false">"Mitteilungen abgelehnt"</string>
     <string name="l_8e86ab1dddc1" formatted="false">"Auf diesem Gerät gespeicherte Chats löschen?"</string>
     <string name="l_8e8d11635777" formatted="false">"Sitzungstoken"</string>
@@ -2590,6 +2595,7 @@
     <string name="l_e39745f14f3c" formatted="false">"Im Verlauf wartet die Antwort auf die Delegierten; Im Hintergrund lässt die Antwort zuerst fertig werden. Automatisch ist im Verlauf, wenn Fortschrittsmeldungen aus sind."</string>
     <string name="l_e3ac714ded3e" formatted="false">"Anmeldungen senden"</string>
     <string name="l_e3c4beffca69" formatted="false">"Das Relay kennt dieses Gerät nicht mehr. Kopple es erneut."</string>
+    <string name="l_e3c812caeeef" formatted="false">"Entfernen aus Artefakte fehlgeschlagen"</string>
     <string name="l_e3d7ee1bebf1" formatted="false">"Die Änderung konnte nicht gespeichert werden. Versuche es noch einmal."</string>
     <string name="l_e3da29fe93d0" formatted="false">"%s stimmt seine Workstreams selbst aufeinander ab. Wirkt sich einer auf einen anderen aus, kann der Bot Arbeit starten, stoppen oder umlenken und sagt dir in einer Zeile, wenn er es getan hat."</string>
     <string name="l_e3de5ab0ca4c" formatted="false">"Aus"</string>
@@ -2895,6 +2901,7 @@
     <string name="l_feb5bead8e90_other" formatted="false">"Noch %s"</string>
     <string name="l_feb6253f94e6" formatted="false">"Du kennst den Dashboard-Port."</string>
     <string name="l_febf99538481" formatted="false">"%s hat herausgefunden"</string>
+    <string name="l_fee6724ff772" formatted="false">"Aus Artefakte entfernt"</string>
     <string name="l_fef65d00fb30" formatted="false">"Eine Anmeldung über den Systembrowser verwendet den Authorization-Header selbst, daher fehlt dieser bei ihren Anfragen. Hinter einem Proxy, der diesen Header braucht, melde dich mit einem Passwort an oder setze HERMES_DASHBOARD_SESSION_TOKEN auf dem Hermes-Host, dann fragt Conduit stattdessen nach diesem Token."</string>
     <string name="l_feff708248d9" formatted="false">"Bot anrufen"</string>
     <string name="l_ff1937b7c565" formatted="false">"Profil %s"</string>
