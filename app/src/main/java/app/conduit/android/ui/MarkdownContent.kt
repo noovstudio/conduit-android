@@ -60,11 +60,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.IntrinsicMeasurable
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
@@ -85,7 +90,9 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -132,6 +139,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.util.Locale
+import kotlin.math.ceil
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -1120,86 +1128,93 @@ private fun ConduitTableBlock(
     var taps by remember { mutableIntStateOf(0) }
     val visibleRows = pageRows * (taps + 1)
     val shownRows = remember(block, visibleRows) { block.rows.take(visibleRows) }
-    val shape = RoundedCornerShape(14.dp)
-    val headerFill = if (usesAccentSurface) Color.Black.copy(alpha = 0.18f) else ConduitColors.CardFill
-    val stripeFill = if (usesAccentSurface) {
-        Color.White.copy(alpha = 0.06f)
-    } else {
-        ConduitColors.CardFill.copy(alpha = ConduitColors.CardFill.alpha * 0.6f)
-    }
-    val borderColor = if (usesAccentSurface) Color.White.copy(alpha = 0.20f) else ConduitColors.CardStroke
-    val dividerColor = if (usesAccentSurface) Color.White.copy(alpha = 0.14f) else ConduitColors.Divider
+    val ink = if (usesAccentSurface) Color.White else ConduitColors.TextSecondary
+    val fill = if (usesAccentSurface) Color.Black.copy(alpha = 0.13f) else ConduitColors.TextPrimary.copy(alpha = 0.035f)
+    val borderColor = ink.copy(alpha = if (usesAccentSurface) 0.26f else 0.20f)
+    val dividerColor = ink.copy(alpha = if (usesAccentSurface) 0.22f else 0.18f)
     val moreColor = if (usesAccentSurface) Color.White else ConduitColors.Accent
 
-    val headerStyle = TextStyle(
-        color = textColor,
-        fontFamily = bodyFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp * scale,
-        lineHeight = 19.sp * scale,
-    )
     val cellStyle = TextStyle(
         color = textColor,
         fontFamily = bodyFamily,
         fontWeight = FontWeight.Normal,
-        fontSize = 14.sp * scale,
-        lineHeight = 19.sp * scale,
+        fontSize = 13.sp * scale,
+        lineHeight = 18.sp * scale,
     )
+    val headerStyle = cellStyle.copy(fontWeight = FontWeight.Bold, fontSize = 12.sp * scale, lineHeight = 16.sp * scale)
+
+    // Where the columns and rows end, for the lines between them.
+    var columnEnds by remember { mutableStateOf(emptyList<Int>()) }
+    var rowEnds by remember { mutableStateOf(emptyList<Int>()) }
 
     Column(
         modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(shape)
-                .border(0.5.dp, borderColor, shape)
-                .horizontalScroll(rememberScrollState()),
-        ) {
-            Column {
-                Row(modifier = Modifier.background(headerFill)) {
-                    block.headers.forEachIndexed { colIdx, header ->
-                        val safe = LongText.cell(header)
+        // One grid, not a Row per row: a column has the same width in every row (iOS MarkdownTableLayout).
+        Layout(
+            content = {
+                (listOf(block.headers) + shownRows).forEachIndexed { rowIdx, row ->
+                    row.forEachIndexed { colIdx, cell ->
+                        val safe = LongText.cell(cell)
                         val annotated = remember(safe, palette, mentionMembers, mentionColor) {
                             val codeSpans = mutableListOf<IntRange>()
                             InlineMarkdownParser.parse(safe, palette, codeSpans)
                                 .withMentionSpans(mentionMembers, mentionColor, codeSpans)
                         }
-                        val align = block.alignments.getOrNull(colIdx).toTextAlign()
                         LinkTapText(
                             annotated = annotated,
-                            style = headerStyle.copy(textAlign = align),
-                            modifier = Modifier
-                                .widthIn(min = 104.dp, max = 220.dp)
-                                .padding(horizontal = 10.dp, vertical = 9.dp),
+                            style = (if (rowIdx == 0) headerStyle else cellStyle)
+                                .copy(textAlign = block.alignments.getOrNull(colIdx).toTextAlign()),
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp),
                         )
                     }
                 }
-                HorizontalDivider(thickness = 0.5.dp, color = borderColor)
-                shownRows.forEachIndexed { rIdx, row ->
-                    val bg = if (rIdx % 2 == 1) stripeFill else Color.Transparent
-                    Row(modifier = Modifier.background(bg)) {
-                        row.forEachIndexed { colIdx, cell ->
-                            val safe = LongText.cell(cell)
-                            val annotated = remember(safe, palette, mentionMembers, mentionColor) {
-                                val codeSpans = mutableListOf<IntRange>()
-                                InlineMarkdownParser.parse(safe, palette, codeSpans)
-                                    .withMentionSpans(mentionMembers, mentionColor, codeSpans)
-                            }
-                            val align = block.alignments.getOrNull(colIdx).toTextAlign()
-                            LinkTapText(
-                                annotated = annotated,
-                                style = cellStyle.copy(textAlign = align),
-                                modifier = Modifier
-                                    .widthIn(min = 104.dp, max = 220.dp)
-                                    .padding(horizontal = 10.dp, vertical = 8.dp),
-                            )
-                        }
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .drawBehind {
+                    val table = Size((columnEnds.lastOrNull() ?: return@drawBehind).toFloat(), rowEnds.last().toFloat())
+                    val rtl = layoutDirection == LayoutDirection.Rtl
+                    val left = if (rtl) size.width - table.width else 0f
+                    val hairline = 0.5.dp.toPx()
+                    val corner = CornerRadius(12.dp.toPx())
+                    drawRoundRect(fill, Offset(left, 0f), table, corner)
+                    rowEnds.dropLast(1).forEach {
+                        drawLine(dividerColor, Offset(left, it.toFloat()), Offset(left + table.width, it.toFloat()), hairline)
                     }
-                    if (rIdx < shownRows.lastIndex) {
-                        HorizontalDivider(thickness = 0.5.dp, color = dividerColor)
+                    columnEnds.dropLast(1).forEach {
+                        val x = if (rtl) size.width - it else it.toFloat()
+                        drawLine(dividerColor, Offset(x, 0f), Offset(x, table.height), hairline)
                     }
+                    drawRoundRect(
+                        borderColor,
+                        Offset(left + hairline / 2, hairline / 2),
+                        Size(table.width - hairline, table.height - hairline),
+                        corner,
+                        Stroke(hairline),
+                    )
+                },
+        ) { cells, constraints ->
+            val rows = cells.chunked(block.headers.size)
+            fun widest(width: (IntrinsicMeasurable) -> Int) = block.headers.indices.map { col -> rows.maxOf { width(it[col]) } }
+            val widths = tableColumnWidths(
+                ideals = widest { it.maxIntrinsicWidth(Constraints.Infinity) },
+                // horizontalScroll lifts the widest a table may be, and keeps the chat's width as the narrowest.
+                available = constraints.minWidth,
+                cap = 240.dp.roundToPx(),
+                floor = 84.dp.roundToPx(),
+                words = { widest { it.minIntrinsicWidth(Constraints.Infinity) } },
+            )
+            val placed = rows.map { row -> row.mapIndexed { col, cell -> cell.measure(Constraints.fixedWidth(widths[col])) } }
+            val xs = widths.runningFold(0) { x, width -> x + width }
+            val ys = placed.runningFold(0) { y, row -> y + row.maxOf { it.height } }
+            layout(maxOf(xs.last(), constraints.minWidth), ys.last()) {
+                columnEnds = xs.drop(1)
+                rowEnds = ys.drop(1)
+                placed.forEachIndexed { r, row ->
+                    row.forEachIndexed { col, cell -> cell.placeRelative(xs[col], (ys[r] + ys[r + 1] - cell.height) / 2) }
                 }
             }
         }
@@ -1207,10 +1222,26 @@ private fun ConduitTableBlock(
             ShowMoreRow(
                 label = trf("Show more (%s rows remaining)", block.rows.size - visibleRows),
                 color = moreColor,
-                modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(headerFill),
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(fill),
             ) { taps++ }
         }
     }
+}
+
+/**
+ * A width for each column, its padding included (iOS `MarkdownTableLayout.resolveColumnContentWidths`):
+ * its longest cell, up to [cap]. Columns that don't fit in [available] give up width in proportion to
+ * what they have above [floor]; if that isn't enough the table scrolls. Unlike iOS a column also keeps
+ * its longest word ([words]) whole. 0 [available] is a width not known yet.
+ */
+internal fun tableColumnWidths(ideals: List<Int>, available: Int, cap: Int, floor: Int, words: () -> List<Int>): List<Int> {
+    val capped = ideals.map { minOf(it, cap) }
+    val over = capped.sum() - available
+    if (available <= 0 || over <= 0) return capped
+    val floors = capped.zip(words()) { width, word -> minOf(width, maxOf(floor, word)) }
+    val spare = capped.sum() - floors.sum()
+    if (over >= spare) return floors
+    return capped.zip(floors) { width, least -> width - ceil((width - least) * over.toDouble() / spare).toInt() }
 }
 
 /** Shows the next page of something long ([LongText]). */

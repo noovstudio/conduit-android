@@ -26,6 +26,12 @@ class MarkdownSplitterTest {
     }
 
     @Test
+    fun aFormulaInATableKeepsTheTableWhole() {
+        val table = "| a | b |\n|---|---|\n| 1 | \$x^2\$ |\n| 2 | \\(y\\) |"
+        assertEquals(listOf<MarkdownSegment>(TextSegment("Before\n$table")), splitMarkdown("Before\n$table"))
+    }
+
+    @Test
     fun currencyDoesNotTriggerMathWebView() {
         val cases = listOf(
             "Costs between \$50 and \$100 depending on tier.",
