@@ -1158,6 +1158,10 @@ when you view or act on the specific thread they belong to:
   delivered reply, failure, and missed-call notifications for that chat while
   leaving pending approvals and questions active until answered. Archiving or
   deleting a chat clears all notifications for that chat.
+- **Read on another device:** with Direct Connection, a chat read (or a wait
+  answered) on another device clears its notifications here, and a reply already
+  read there isn't announced; anything newer stays. Opening a chat here clears it
+  on the others.
 - **Assistant overlay:** the chat open in the assistant overlay counts as on
   screen, including a new chat whose session resolves after the first send. Its
   exact session, profile, and dashboard clear delivered reply notifications and
