@@ -652,6 +652,7 @@
     <string name="l_367d5cc5d9ae" formatted="false">"Este Hermes aún no puede editar elementos guardados. Actualiza Hermes, o elimina este y vuelve a añadirlo."</string>
     <string name="l_368940f8731a" formatted="false">"Para qué es esta sala, en una línea"</string>
     <string name="l_36902b6e0f20" formatted="false">"Tras pulgares arriba"</string>
+    <string name="l_36a3d784ec66" formatted="false">"Buscando en los mensajes"</string>
     <string name="l_36b7ef64b255" formatted="false">"Sonó una llamada en su lugar"</string>
     <string name="l_36bae31694f8" formatted="false">"Cuentas"</string>
     <string name="l_36c7e588c385" formatted="false">"Archivar automáticamente chats inactivos"</string>
@@ -1029,6 +1030,7 @@
     <string name="l_569e7263a58a" formatted="false">"El sandbox del bot necesita la imagen de escritorio"</string>
     <string name="l_56a2285c5b11" formatted="false">"Guardando…"</string>
     <string name="l_56b71e89fb10" formatted="false">"Vídeos"</string>
+    <string name="l_56c6d2a91e9f" formatted="false">"En mensajes"</string>
     <string name="l_56d09ffccda0" formatted="false">"Te necesita · %s"</string>
     <string name="l_56de5a7cb29e" formatted="false">"Confirmando tu respuesta…"</string>
     <string name="l_56e2f5d3634e" formatted="false">"Más tarde"</string>

@@ -1015,6 +1015,17 @@ class Connection(
             .sortedByDescending { it.updatedAt ?: 0.0 }.take(limit)
     }
 
+    /** Chats of [profile] whose messages hold [words]. A host older than the route finds none. */
+    suspend fun searchMessages(words: String, profile: String): List<MessageHit> = try {
+        MessageSearch.hits(
+            dashboardPluginRequest("GET", MessageSearch.PATH, profile, MessageSearch.query(words) + listingProfileQuery(profile)),
+            profile,
+        )
+    } catch (e: DashboardHttpException) {
+        if (e.status !in setOf(404, 405, 410)) throw e
+        emptyList()
+    }
+
     // Like iOS ChatReadState, check whether anything visible arrived after the read.
     // Keep the answer local to this listing. A shared read could clear a newer reply.
     private suspend fun withVisibleUnread(

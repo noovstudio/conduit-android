@@ -15,6 +15,7 @@ import app.conduit.android.data.Credentials
 import app.conduit.android.data.FeedOrder
 import app.conduit.android.data.HiddenChatSources
 import app.conduit.android.data.NotifierPluginCapabilities
+import app.conduit.android.data.MessageHit
 import app.conduit.android.data.PinnedChatOrders
 import app.conduit.android.data.SessionManagement
 import app.conduit.android.data.SessionSource
@@ -30,12 +31,14 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.IOException
@@ -815,6 +818,21 @@ class SessionsViewModel(
     /** Search current listed sessions while excluding unlisted workstreams. */
     fun searchSessions(query: String): List<SessionSummary> =
         SessionManagement.search(_state.value.sessions, query, botWorkStore?.allWorkstreamSessionIds().orEmpty())
+
+    /** This profile's chats whose messages hold [words], less the ones Chats never lists. */
+    fun searchMessages(words: String): Flow<List<MessageHit>> = flow {
+        val hits = try {
+            connection.searchMessages(words, _state.value.currentProfile)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            emptyList() // The chats found by name still show.
+        }
+        val listable = SessionManagement
+            .visible(hits.map { it.session }, archivedIds, deletedIds, botWorkStore?.allWorkstreamSessionIds().orEmpty())
+            .filterNot { SessionManagement.isPulseHome(it, pulseHomeChatId, pulseHomeProfile) }
+        emit(hits.filter { it.session in listable })
+    }
 
     /**
      * Picks the newest eligible chat for auto-resume, never returning archived rows, cron runs,

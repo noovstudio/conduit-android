@@ -788,6 +788,7 @@
     <string name="l_367d5cc5d9ae" formatted="false">"此 Hermes 还不能编辑已保存的项目。请更新 Hermes，或移除此项后重新添加。"</string>
     <string name="l_368940f8731a" formatted="false">"用一句话说明这个房间的用途"</string>
     <string name="l_36902b6e0f20" formatted="false">"因为好评"</string>
+    <string name="l_36a3d784ec66" formatted="false">"正在搜索消息"</string>
     <string name="l_36b7ef64b255" formatted="false">"改为来电提醒"</string>
     <string name="l_36bae31694f8" formatted="false">"账户"</string>
     <string name="l_36c22cd09cda" formatted="false">"已保存的地点（%s/%s）"</string>
@@ -1249,6 +1250,7 @@
     <string name="l_56a2285c5b11" formatted="false">"保存中…"</string>
     <string name="l_56a67618e15f" formatted="false">"已下载的 APK 为空"</string>
     <string name="l_56b71e89fb10" formatted="false">"视频"</string>
+    <string name="l_56c6d2a91e9f" formatted="false">"消息中"</string>
     <string name="l_56d09ffccda0" formatted="false">"需要你 · %s"</string>
     <string name="l_56de5a7cb29e" formatted="false">"正在锁定回答…"</string>
     <string name="l_56e2f5d3634e" formatted="false">"稍后"</string>

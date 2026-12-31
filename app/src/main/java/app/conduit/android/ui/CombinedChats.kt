@@ -17,6 +17,7 @@ import androidx.lifecycle.viewModelScope
 import app.conduit.android.data.BotWorkStore
 import app.conduit.android.data.CombinedDashboard
 import app.conduit.android.data.DashboardMark
+import app.conduit.android.data.MessageHit
 import app.conduit.android.data.PulseFeedPage
 import app.conduit.android.data.SessionManagement
 import app.conduit.android.data.SessionSource
@@ -34,10 +35,13 @@ import app.conduit.android.ui.theme.conduitSoftEdgeFade
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -45,6 +49,8 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -57,6 +63,9 @@ data class CombinedChat(
 ) {
     val key: String get() = "${mark.dashboardId}|$profile|${session.id}"
 }
+
+/** A chat in All found by what was said in it. */
+data class CombinedHit(val chat: CombinedChat, val hit: MessageHit)
 
 data class CombinedChatsState(
     val chats: List<CombinedChat> = emptyList(),
@@ -231,11 +240,36 @@ class CombinedChatsViewModel(
 
     private fun chatsOf(member: CombinedDashboard): List<CombinedChat> {
         val known = answers[member.id] ?: return emptyList()
-        val workstreams = workOf(member)?.allWorkstreamSessionIds().orEmpty()
-        return known.chats.flatMap { (profile, rows) ->
-            SessionManagement.visible(rows, workstreamSessionIds = workstreams)
-                .filterNot { SessionManagement.isPulseHome(it, known.pulse?.homeChatId, known.pulse?.profile) }
-                .map { CombinedChat(member.mark, profile, it, done = it.id in known.done[profile].orEmpty()) }
+        return known.chats.flatMap { (profile, rows) -> listable(member, profile, rows) }
+    }
+
+    private fun listable(member: CombinedDashboard, profile: String, rows: List<SessionSummary>): List<CombinedChat> {
+        val known = answers[member.id]
+        return SessionManagement.visible(rows, workstreamSessionIds = workOf(member)?.allWorkstreamSessionIds().orEmpty())
+            .filterNot { SessionManagement.isPulseHome(it, known?.pulse?.homeChatId, known?.pulse?.profile) }
+            .map { CombinedChat(member.mark, profile, it, done = it.id in known?.done?.get(profile).orEmpty()) }
+    }
+
+    /** Every profile's chats whose messages hold [words], in profile order so rows never reshuffle (iOS `collect`). */
+    fun searchMessages(words: String): Flow<List<CombinedHit>> = channelFlow {
+        val flow = this
+        val searches = group.value.map { member ->
+            async {
+                val gate = Semaphore(SEARCHES_AT_ONCE)
+                attempt { member.link.profiles() }.orEmpty().map { profile ->
+                    // Not this member's own child: its list of searches is needed before they answer.
+                    flow.async {
+                        val hits = gate.withPermit { attempt { member.link.searchMessages(words, profile) } }.orEmpty()
+                        val chats = listable(member, profile, hits.map { it.session }).associateBy { it.session.id }
+                        hits.mapNotNull { hit -> chats[hit.session.id]?.let { CombinedHit(it, hit) } }
+                    }
+                }
+            }
+        }
+        var found = emptyList<CombinedHit>()
+        for (search in searches.flatMap { it.await() }) {
+            found = found + search.await()
+            send(found)
         }
     }
 
@@ -318,6 +352,8 @@ class CombinedChatsViewModel(
         /** iOS reads the 50 newest of every profile (#2637). */
         const val CHATS_PER_PROFILE = 50
         const val CHANGE_DEBOUNCE_MS = 2_000L
+        /** A full-text search costs the host more than a listing. */
+        const val SEARCHES_AT_ONCE = 4
         /** The shared client waits without end for an answer; this list doesn't. */
         const val ANSWER_LIMIT_MS = 30_000L
     }
@@ -331,6 +367,8 @@ internal fun CombinedChatList(
     state: CombinedChatsState,
     bottomPadding: Dp,
     onRefresh: () -> Unit,
+    found: MessagesFound<CombinedHit> = MessagesFound(),
+    foundRow: @Composable (CombinedHit) -> Unit = {},
     row: @Composable (CombinedChat) -> Unit,
 ) {
     PullToRefreshBox(isRefreshing = state.refreshing, onRefresh = onRefresh, modifier = Modifier.fillMaxSize()) {
@@ -338,7 +376,7 @@ internal fun CombinedChatList(
             modifier = Modifier.fillMaxSize().conduitSoftEdgeFade(top = 10.dp, bottom = 20.dp),
             contentPadding = PaddingValues(top = 4.dp, bottom = bottomPadding),
         ) {
-            if (chats.isEmpty()) {
+            if (chats.isEmpty() && found.hits.isEmpty() && !found.searching) {
                 item(key = "empty") {
                     ConduitEmptyState(
                         icon = Icons.Rounded.Forum,
@@ -357,6 +395,7 @@ internal fun CombinedChatList(
                     item(key = "day-$day") { ConduitSectionHeader(title = daySectionTitle(day), count = dayChats.size) }
                     items(dayChats, key = { it.key }) { row(it) }
                 }
+            messagesFound(found.hits, found.searching, key = { it.chat.key }, row = foundRow)
         }
     }
 }

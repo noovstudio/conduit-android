@@ -639,6 +639,7 @@
     <string name="l_367d5cc5d9ae" formatted="false">"Dieses Hermes kann gespeicherte Einträge noch nicht bearbeiten. Aktualisiere Hermes oder entferne diesen Eintrag und füge ihn neu hinzu."</string>
     <string name="l_368940f8731a" formatted="false">"Wofür dieser Raum da ist, in einer Zeile"</string>
     <string name="l_36902b6e0f20" formatted="false">"Nach Daumen hoch"</string>
+    <string name="l_36a3d784ec66" formatted="false">"Nachrichten werden durchsucht"</string>
     <string name="l_36b7ef64b255" formatted="false">"Stattdessen kam ein Anruf"</string>
     <string name="l_36bae31694f8" formatted="false">"Konten"</string>
     <string name="l_36c7e588c385" formatted="false">"Inaktive Chats automatisch archivieren"</string>
@@ -1010,6 +1011,7 @@
     <string name="l_569e7263a58a" formatted="false">"Die Sandbox des Bots braucht das Desktop-Image"</string>
     <string name="l_56a2285c5b11" formatted="false">"Wird gespeichert …"</string>
     <string name="l_56b71e89fb10" formatted="false">"Videos"</string>
+    <string name="l_56c6d2a91e9f" formatted="false">"In Nachrichten"</string>
     <string name="l_56d09ffccda0" formatted="false">"Braucht dich · %s"</string>
     <string name="l_56de5a7cb29e" formatted="false">"Deine Antwort wird festgeschrieben …"</string>
     <string name="l_56e2f5d3634e" formatted="false">"Später"</string>
