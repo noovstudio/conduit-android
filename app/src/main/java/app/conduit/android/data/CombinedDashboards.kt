@@ -256,6 +256,11 @@ class CombinedDashboards(
     /** The connected group in Saved Dashboards order; empty while there is nothing to combine. */
     val group: StateFlow<List<CombinedDashboard>> = _group.asStateFlow()
 
+    private val _chatsGroup = MutableStateFlow<List<CombinedDashboard>>(emptyList())
+
+    /** What Chats > All lists: [group], or the dashboard on screen alone, unmarked, while there is nothing to combine. */
+    val chatsGroup: StateFlow<List<CombinedDashboard>> = _chatsGroup.asStateFlow()
+
     /** The other dashboards' waits, newest first. */
     @OptIn(ExperimentalCoroutinesApi::class)
     val waits: StateFlow<List<CombinedWait>> = group.flatMapLatest { members ->
@@ -349,7 +354,11 @@ class CombinedDashboards(
             if (mark.dashboardId == activeId) CombinedDashboard(mark, onScreen)
             else kept[mark.dashboardId]?.let { CombinedDashboard(mark, it.link, it) }
         }
-        _group.value = if (members.any { it.kept != null }) members else emptyList()
+        val group = if (members.any { it.kept != null }) members else emptyList()
+        _group.value = group
+        _chatsGroup.value = group.ifEmpty {
+            listOfNotNull(activeId).map { CombinedDashboard(DashboardMark(it, name = "", letter = "", colorIndex = 0), onScreen) }
+        }
     }
 
     private companion object {
