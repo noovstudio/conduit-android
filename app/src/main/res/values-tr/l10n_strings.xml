@@ -639,6 +639,7 @@
     <string name="l_367d5cc5d9ae" formatted="false">"Bu Hermes kayıtlı öğeleri henüz düzenleyemiyor. Hermes'i güncelleyin veya bu öğeyi kaldırıp yeniden ekleyin."</string>
     <string name="l_368940f8731a" formatted="false">"Bu odanın amacı, tek satırda"</string>
     <string name="l_36902b6e0f20" formatted="false">"Beğeni sonrası"</string>
+    <string name="l_36a3d784ec66" formatted="false">"Mesajlarda aranıyor"</string>
     <string name="l_36b7ef64b255" formatted="false">"Bunun yerine arama çaldı"</string>
     <string name="l_36bae31694f8" formatted="false">"Hesaplar"</string>
     <string name="l_36c7e588c385" formatted="false">"Eski sohbetleri otomatik arşivle"</string>
@@ -1010,6 +1011,7 @@
     <string name="l_569e7263a58a" formatted="false">"Botun korumalı alanı masaüstü imajını gerektiriyor"</string>
     <string name="l_56a2285c5b11" formatted="false">"Kaydediliyor…"</string>
     <string name="l_56b71e89fb10" formatted="false">"Videolar"</string>
+    <string name="l_56c6d2a91e9f" formatted="false">"Mesajlarda"</string>
     <string name="l_56d09ffccda0" formatted="false">"Sana ihtiyacı var · %s"</string>
     <string name="l_56de5a7cb29e" formatted="false">"Yanıtınız kilitleniyor…"</string>
     <string name="l_56e2f5d3634e" formatted="false">"Daha sonra"</string>

@@ -665,6 +665,7 @@
     <string name="l_367d5cc5d9ae" formatted="false">"Этот Hermes пока не умеет изменять сохранённые элементы. Обновите Hermes или удалите этот элемент и добавьте его заново."</string>
     <string name="l_368940f8731a" formatted="false">"Для чего эта комната, одной строкой"</string>
     <string name="l_36902b6e0f20" formatted="false">"После оценок «нравится»"</string>
+    <string name="l_36a3d784ec66" formatted="false">"Поиск по сообщениям"</string>
     <string name="l_36b7ef64b255" formatted="false">"Вместо этого прозвучал звонок"</string>
     <string name="l_36bae31694f8" formatted="false">"Аккаунты"</string>
     <string name="l_36c7e588c385" formatted="false">"Автоархивация неактивных чатов"</string>
@@ -1048,6 +1049,7 @@
     <string name="l_569e7263a58a" formatted="false">"Песочнице бота нужен образ с рабочим столом"</string>
     <string name="l_56a2285c5b11" formatted="false">"Сохранение…"</string>
     <string name="l_56b71e89fb10" formatted="false">"Видео"</string>
+    <string name="l_56c6d2a91e9f" formatted="false">"В сообщениях"</string>
     <string name="l_56d09ffccda0" formatted="false">"Нужны вы · %s"</string>
     <string name="l_56de5a7cb29e" formatted="false">"Фиксация ответа…"</string>
     <string name="l_56e2f5d3634e" formatted="false">"Позже"</string>

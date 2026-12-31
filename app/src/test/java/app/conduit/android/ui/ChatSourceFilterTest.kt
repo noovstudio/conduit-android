@@ -5,6 +5,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
@@ -12,6 +13,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -20,6 +22,7 @@ import app.conduit.android.data.AppStrings
 import app.conduit.android.data.Credentials
 import app.conduit.android.data.HiddenChatSources
 import app.conduit.android.data.InMemoryCredentialStore
+import app.conduit.android.data.MessageHit
 import app.conduit.android.data.SessionSource
 import app.conduit.android.data.SessionSource.Discord
 import app.conduit.android.data.SessionSource.Telegram
@@ -119,6 +122,7 @@ class ChatSourceFilterTest {
                     onClearError = {},
                     offersDesktop = false,
                     onRetireDesktopOffer = {},
+                    searchMessages = viewModel::searchMessages,
                 )
             }
         }
@@ -171,6 +175,21 @@ class ChatSourceFilterTest {
         compose.onNodeWithText("Chat tele").assertDoesNotExist()
         search = "tele"
         compose.onNodeWithText("Chat tele").assertExists()
+    }
+
+    @Test
+    fun `chats found by their messages are listed under the ones found by name`() {
+        fun hit(id: String) = MessageHit(chat(id, "gui"), "we said >>>own<<< words")
+        connection.messageHits = mapOf("default" to listOf(hit("own"), hit("older")))
+        show(own, tele)
+        search = "own"
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Chat older").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("In messages").assertExists()
+        compose.onNodeWithText("we said own words").assertExists()
+        compose.onAllNodesWithText("Chat own").assertCountEquals(1)
+        search = ""
+        compose.onNodeWithText("In messages").assertDoesNotExist()
+        compose.onNodeWithText("Chat older").assertDoesNotExist()
     }
 
     @Test

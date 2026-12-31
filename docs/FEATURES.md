@@ -1906,6 +1906,14 @@ order is kept on this phone for each dashboard and profile, not synced, and
 follows a compacted chat. A chat pinned since goes on top, as does one unpinned
 and pinned again.
 
+### Search in messages
+
+The Chats search lists the chats whose name matches, then **In messages**: chats
+where the words were said, each with the line that matched. In **All** it looks
+through every bot. It asks Hermes' own search, two characters or more, up to 20
+chats a bot; archived chats, workstreams and Kanban workers stay out. A result
+opens its chat, not the message. A filter keeps only the chats it lists.
+
 ### Chat categories
 
 Touch and hold a chat (or open its ⋯ menu) and pick **Category** to file it

@@ -652,6 +652,7 @@
     <string name="l_367d5cc5d9ae" formatted="false">"Ce Hermes ne peut pas encore modifier les éléments enregistrés. Mettez Hermes à jour, ou supprimez celui-ci et ajoutez-le à nouveau."</string>
     <string name="l_368940f8731a" formatted="false">"À quoi sert ce salon, en une ligne"</string>
     <string name="l_36902b6e0f20" formatted="false">"Après des pouces vers le haut"</string>
+    <string name="l_36a3d784ec66" formatted="false">"Recherche dans les messages"</string>
     <string name="l_36b7ef64b255" formatted="false">"Un appel a sonné à la place"</string>
     <string name="l_36bae31694f8" formatted="false">"Comptes"</string>
     <string name="l_36c7e588c385" formatted="false">"Archiver automatiquement les discussions inactives"</string>
@@ -1029,6 +1030,7 @@
     <string name="l_569e7263a58a" formatted="false">"Le bac à sable du bot nécessite l’image de bureau"</string>
     <string name="l_56a2285c5b11" formatted="false">"Enregistrement…"</string>
     <string name="l_56b71e89fb10" formatted="false">"Vidéos"</string>
+    <string name="l_56c6d2a91e9f" formatted="false">"Dans les messages"</string>
     <string name="l_56d09ffccda0" formatted="false">"Vous attend · %s"</string>
     <string name="l_56de5a7cb29e" formatted="false">"Verrouillage de votre réponse…"</string>
     <string name="l_56e2f5d3634e" formatted="false">"Plus tard"</string>

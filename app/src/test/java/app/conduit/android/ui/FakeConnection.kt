@@ -262,6 +262,10 @@ class FakeConnection(val signInError: Throwable? = null) : ConduitConnection {
         sessionsError?.let { throw it }
         return profileChatsResult[profile].orEmpty().take(limit)
     }
+
+    /** What [searchMessages] finds, by profile. */
+    var messageHits: Map<String, List<app.conduit.android.data.MessageHit>> = emptyMap()
+    override suspend fun searchMessages(words: String, profile: String) = messageHits[profile].orEmpty()
     override suspend fun botRoster(): app.conduit.android.proto.BotRosterSnapshot? {
         botRosterGate?.await()
         botRosterError?.let { throw it }

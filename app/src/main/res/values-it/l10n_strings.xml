@@ -652,6 +652,7 @@
     <string name="l_367d5cc5d9ae" formatted="false">"Questo Hermes non può ancora modificare gli elementi salvati. Aggiorna Hermes, oppure rimuovi questo e aggiungilo di nuovo."</string>
     <string name="l_368940f8731a" formatted="false">"A cosa serve questa stanza, in una riga"</string>
     <string name="l_36902b6e0f20" formatted="false">"Dopo pollici in su"</string>
+    <string name="l_36a3d784ec66" formatted="false">"Ricerca nei messaggi"</string>
     <string name="l_36b7ef64b255" formatted="false">"Al suo posto è arrivata una chiamata"</string>
     <string name="l_36bae31694f8" formatted="false">"Account"</string>
     <string name="l_36c7e588c385" formatted="false">"Archivia automaticamente le chat inattive"</string>
@@ -1029,6 +1030,7 @@
     <string name="l_569e7263a58a" formatted="false">"La sandbox del bot richiede l’immagine desktop"</string>
     <string name="l_56a2285c5b11" formatted="false">"Salvataggio…"</string>
     <string name="l_56b71e89fb10" formatted="false">"Video"</string>
+    <string name="l_56c6d2a91e9f" formatted="false">"Nei messaggi"</string>
     <string name="l_56d09ffccda0" formatted="false">"Serve te · %s"</string>
     <string name="l_56de5a7cb29e" formatted="false">"Conferma della risposta…"</string>
     <string name="l_56e2f5d3634e" formatted="false">"Più tardi"</string>
