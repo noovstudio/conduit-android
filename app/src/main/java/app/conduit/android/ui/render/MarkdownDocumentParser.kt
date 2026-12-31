@@ -351,6 +351,9 @@ object MarkdownDocumentParser {
 
     // --- Tables ---
 
+    /** The line after the table that starts at [start], or null when none does. */
+    internal fun tableEnd(lines: List<String>, start: Int): Int? = parseTable(lines, start)?.next
+
     private fun parseTable(lines: List<String>, start: Int): ParsedBlock? {
         if (start + 1 >= lines.size) return null
         val headerLine = lines[start]

@@ -240,6 +240,17 @@ private fun splitMarkdownImpl(input: String, files: Boolean = true, complete: Bo
             continue
         }
 
+        // ponytail: a table stays one piece, so a formula in a cell shows as written; draw it once a cell can hold math.
+        val tableEnd = MarkdownDocumentParser.tableEnd(lines, i)
+        if (tableEnd != null) {
+            for (k in i until tableEnd) {
+                if (textBuf.isNotEmpty()) textBuf.append('\n')
+                textBuf.append(lines[k])
+            }
+            i = tableEnd
+            continue
+        }
+
         // Inline math splitting on this line (currency-safe)
         val inlineParts = splitInlineMath(line)
         if (inlineParts.size == 1 && inlineParts[0] is TextSegment && inlineParts[0].raw == line) {
