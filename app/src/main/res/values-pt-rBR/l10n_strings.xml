@@ -1495,6 +1495,7 @@
     <string name="l_825127c1dbff" formatted="false">"%s excede o limite de %s MB para anexos. Você pode aumentar o limite em Ajustes › Chat."</string>
     <string name="l_82720fda647a" formatted="false">"Painéis do seu computador"</string>
     <string name="l_82748a011754" formatted="false">"%s é grande demais para enviar. Arquivos de até 25 MB podem ser enviados."</string>
+    <string name="l_82868ba05d3c" formatted="false">"Respostas sugeridas"</string>
     <string name="l_8288f4e784c8" formatted="false">"Pausar loop"</string>
     <string name="l_82a36a696990" formatted="false">"“%1$s” saiu de Fixados e foi para %2$s."</string>
     <string name="l_82b024c94ec6" formatted="false">"Adiado até mais tarde hoje. Ele volta como novo nessa hora."</string>
@@ -1540,6 +1541,7 @@
     <string name="l_85e1094606d6" formatted="false">"Novo Quadro…"</string>
     <string name="l_85f7196e2af1" formatted="false">"Ao mesmo tempo"</string>
     <string name="l_8604ff8e6ae5" formatted="false">"Verificar atualizações"</string>
+    <string name="l_861edba00547" formatted="false">"Sugestões"</string>
     <string name="l_86399037a923" formatted="false">"Garota-gato"</string>
     <string name="l_863f1bca1f07" formatted="false">"Resposta pronta"</string>
     <string name="l_864d819e5fcf" formatted="false">"Modelos reserva"</string>
@@ -2490,6 +2492,7 @@
     <string name="l_d81b6bbc0421" formatted="false">"Com muita frequência"</string>
     <string name="l_d87414b4425f" formatted="false">"Pasta vazia"</string>
     <string name="l_d87868849f03" formatted="false">"Os fluxos de trabalho não podem ser executados neste Hermes."</string>
+    <string name="l_d89740a37122" formatted="false">"Depois de uma resposta, as mensagens que você provavelmente enviará em seguida, a melhor primeiro. Toque para enviar; toque e segure para editar antes."</string>
     <string name="l_d8a8f61d9f0f" formatted="false">"Transcrevendo"</string>
     <string name="l_d8eddd700a83" formatted="false">"Nova pasta"</string>
     <string name="l_d90c00922c58" formatted="false">"Revezar"</string>
@@ -2546,6 +2549,7 @@
     <string name="l_dc3decbb9384" formatted="false">"Detalhes"</string>
     <string name="l_dc3fd0815aa3" formatted="false">"Saúde e bem-estar"</string>
     <string name="l_dc7ded472d3f" formatted="false">"Respondendo a"</string>
+    <string name="l_dcce5e23bfe0" formatted="false">"Sugerir respostas"</string>
     <string name="l_dd018d41e024" formatted="false">"a cada %s"</string>
     <string name="l_dd12f30b1d90" formatted="false">"Listar ou restaurar checkpoints de arquivos"</string>
     <string name="l_dd1966fadfe0" formatted="false">"Novo Chat em Grupo"</string>

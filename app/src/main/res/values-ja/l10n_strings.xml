@@ -1449,6 +1449,7 @@
     <string name="l_825127c1dbff" formatted="false">"%sは添付ファイルの上限（%sMB）を超えています。上限は「設定」&gt;「チャット」で引き上げられます。"</string>
     <string name="l_82720fda647a" formatted="false">"コンピュータからのダッシュボード"</string>
     <string name="l_82748a011754" formatted="false">"%s は大きすぎてアップロードできません。アップロードできるのは25 MBまでのファイルです。"</string>
+    <string name="l_82868ba05d3c" formatted="false">"返信の候補"</string>
     <string name="l_8288f4e784c8" formatted="false">"ループを一時停止"</string>
     <string name="l_82a36a696990" formatted="false">"「%1$s」を「ピン固定済み」から %2$s に移しました。"</string>
     <string name="l_82b024c94ec6" formatted="false">"今日の後ほどまで先送りしました。その時に新着として戻ります。"</string>
@@ -1492,6 +1493,7 @@
     <string name="l_85e1094606d6" formatted="false">"新規ボード…"</string>
     <string name="l_85f7196e2af1" formatted="false">"同時に実行"</string>
     <string name="l_8604ff8e6ae5" formatted="false">"アップデートを確認"</string>
+    <string name="l_861edba00547" formatted="false">"候補"</string>
     <string name="l_86399037a923" formatted="false">"ネコ娘"</string>
     <string name="l_863f1bca1f07" formatted="false">"応答完了"</string>
     <string name="l_864d819e5fcf" formatted="false">"代替モデル"</string>
@@ -2410,6 +2412,7 @@
     <string name="l_d81b6bbc0421" formatted="false">"多すぎる"</string>
     <string name="l_d87414b4425f" formatted="false">"空のフォルダ"</string>
     <string name="l_d87868849f03" formatted="false">"このHermesではワークストリームを実行できません。"</string>
+    <string name="l_d89740a37122" formatted="false">"返信のあと、次に送りそうなメッセージを可能性の高い順に表示します。タップで送信、長押しで編集してから送信できます。"</string>
     <string name="l_d8a8f61d9f0f" formatted="false">"文字起こし中"</string>
     <string name="l_d8eddd700a83" formatted="false">"新規フォルダ"</string>
     <string name="l_d90c00922c58" formatted="false">"順番に使う"</string>
@@ -2466,6 +2469,7 @@
     <string name="l_dc3decbb9384" formatted="false">"詳細"</string>
     <string name="l_dc3fd0815aa3" formatted="false">"健康とウェルビーイング"</string>
     <string name="l_dc7ded472d3f" formatted="false">"返信先"</string>
+    <string name="l_dcce5e23bfe0" formatted="false">"返信を提案"</string>
     <string name="l_dd018d41e024" formatted="false">"%sごと"</string>
     <string name="l_dd12f30b1d90" formatted="false">"ファイルのチェックポイントを一覧・復元"</string>
     <string name="l_dd1966fadfe0" formatted="false">"新規グループチャット"</string>

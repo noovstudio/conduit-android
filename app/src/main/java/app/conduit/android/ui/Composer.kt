@@ -364,6 +364,8 @@ fun Composer(
     focusRequestNonce: Int = 0,
     /** Shared state for the `+` attach popup menu and its host-level outside-tap dismissal. */
     attachMenu: AttachMenuState = remember { AttachMenuState() },
+    /** Suggested replies, at the top inside the composer. */
+    suggestions: @Composable () -> Unit = {},
 ) {
     var focused by remember { mutableStateOf(false) }
     var fullEditorOpen by remember { mutableStateOf(false) }
@@ -524,6 +526,7 @@ fun Composer(
                 ) {
                     // Stable chip container slot above the field so focus is preserved when chips change.
                     Column {
+                        suggestions()
                         if (replyReference != null) {
                             ReplyReferenceChip(
                                 reference = replyReference,

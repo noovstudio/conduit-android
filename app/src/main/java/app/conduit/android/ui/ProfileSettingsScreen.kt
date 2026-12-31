@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ErrorOutline
@@ -244,6 +245,9 @@ fun ProfileSettingsScreen(
             item(key = "reply-speed") {
                 ReplySpeedCard()
             }
+            item(key = "suggested-replies") {
+                SuggestedRepliesCard()
+            }
             item(key = "chat-device-settings") {
                 ChatDeviceSettingsCards()
             }
@@ -273,6 +277,27 @@ private fun ReplySpeedCard() {
                     iconTint = ConduitColors.Accent,
                     checked = enabled,
                     onCheckedChange = { ReplySpeedSetting.set(context, it) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SuggestedRepliesCard() {
+    val context = LocalContext.current
+    val enabled by SuggestedReplies.enabled.collectAsStateWithLifecycle()
+    Column(modifier = Modifier.fillMaxWidth()) {
+        ConduitSectionHeader(title = tr("Suggested replies"), horizontalPadding = 0.dp)
+        ConduitSettingsCard(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                SettingsToggleRow(
+                    title = tr("Suggest replies"),
+                    subtitle = tr("After a reply, the messages you'll most likely send next, best first. Tap one to send it; touch and hold to edit it first."),
+                    icon = Icons.Rounded.AutoAwesome,
+                    iconTint = ConduitColors.Accent,
+                    checked = enabled,
+                    onCheckedChange = { SuggestedReplies.set(context, it) },
                 )
             }
         }

@@ -1495,6 +1495,7 @@
     <string name="l_825127c1dbff" formatted="false">"%s dépasse la limite de %s Mo par pièce jointe. Vous pouvez augmenter la limite dans Réglages › Discussion."</string>
     <string name="l_82720fda647a" formatted="false">"Tableaux de bord de ton ordinateur"</string>
     <string name="l_82748a011754" formatted="false">"%s est trop volumineux pour être envoyé. Les fichiers jusqu’à 25 Mo peuvent être envoyés."</string>
+    <string name="l_82868ba05d3c" formatted="false">"Réponses suggérées"</string>
     <string name="l_8288f4e784c8" formatted="false">"Mettre la boucle en pause"</string>
     <string name="l_82a36a696990" formatted="false">"« %1$s » est passé d’Épinglés à %2$s."</string>
     <string name="l_82b024c94ec6" formatted="false">"Reportée à plus tard aujourd'hui. Elle revient alors comme nouvelle."</string>
@@ -1540,6 +1541,7 @@
     <string name="l_85e1094606d6" formatted="false">"Nouveau tableau…"</string>
     <string name="l_85f7196e2af1" formatted="false">"En même temps"</string>
     <string name="l_8604ff8e6ae5" formatted="false">"Rechercher des mises à jour"</string>
+    <string name="l_861edba00547" formatted="false">"Suggestions"</string>
     <string name="l_86399037a923" formatted="false">"Fille-chat"</string>
     <string name="l_863f1bca1f07" formatted="false">"Réponse prête"</string>
     <string name="l_864d819e5fcf" formatted="false">"Modèles de secours"</string>
@@ -2490,6 +2492,7 @@
     <string name="l_d81b6bbc0421" formatted="false">"Trop souvent"</string>
     <string name="l_d87414b4425f" formatted="false">"Dossier vide"</string>
     <string name="l_d87868849f03" formatted="false">"Les flux de travail ne peuvent pas s’exécuter sur ce Hermes."</string>
+    <string name="l_d89740a37122" formatted="false">"Après une réponse, les messages que vous enverrez le plus probablement ensuite, le meilleur en premier. Touchez-en un pour l'envoyer; maintenez-le pour le modifier d'abord."</string>
     <string name="l_d8a8f61d9f0f" formatted="false">"Transcription"</string>
     <string name="l_d8eddd700a83" formatted="false">"Nouveau dossier"</string>
     <string name="l_d90c00922c58" formatted="false">"À tour de rôle"</string>
@@ -2546,6 +2549,7 @@
     <string name="l_dc3decbb9384" formatted="false">"Détails"</string>
     <string name="l_dc3fd0815aa3" formatted="false">"Santé et bien-être"</string>
     <string name="l_dc7ded472d3f" formatted="false">"En réponse à"</string>
+    <string name="l_dcce5e23bfe0" formatted="false">"Suggérer des réponses"</string>
     <string name="l_dd018d41e024" formatted="false">"toutes les %s"</string>
     <string name="l_dd12f30b1d90" formatted="false">"Lister ou restaurer les points de contrôle de fichiers"</string>
     <string name="l_dd1966fadfe0" formatted="false">"Nouvelle discussion de groupe"</string>

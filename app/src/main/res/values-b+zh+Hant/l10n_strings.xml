@@ -1839,6 +1839,7 @@
     <string name="l_825127c1dbff" formatted="false">"%s 超過 %s MB 的附件大小上限。你可以在「設定」&gt;「聊天」中提高上限。"</string>
     <string name="l_82720fda647a" formatted="false">"來自電腦的儀表板"</string>
     <string name="l_82748a011754" formatted="false">"%s 太大，無法上傳。最多可上傳 25 MB 的檔案。"</string>
+    <string name="l_82868ba05d3c" formatted="false">"建議的回覆"</string>
     <string name="l_8288f4e784c8" formatted="false">"暫停循環"</string>
     <string name="l_82a36a696990" formatted="false">"「%1$s」已從「已釘選」移到 %2$s。"</string>
     <string name="l_82b024c94ec6" formatted="false">"已延到今天稍後。到時它會以新卡片回來。"</string>
@@ -1891,6 +1892,7 @@
     <string name="l_85efce01b3b3" formatted="false">"沒有幫助"</string>
     <string name="l_85f7196e2af1" formatted="false">"同時執行"</string>
     <string name="l_8604ff8e6ae5" formatted="false">"檢查更新"</string>
+    <string name="l_861edba00547" formatted="false">"建議"</string>
     <string name="l_86399037a923" formatted="false">"貓娘"</string>
     <string name="l_863f1bca1f07" formatted="false">"回覆就緒"</string>
     <string name="l_864d819e5fcf" formatted="false">"備用模型"</string>
@@ -3059,6 +3061,7 @@
     <string name="l_d81b6bbc0421" formatted="false">"太頻繁"</string>
     <string name="l_d87414b4425f" formatted="false">"空白檔案夾"</string>
     <string name="l_d87868849f03" formatted="false">"工作流程無法在這個 Hermes 上執行。"</string>
+    <string name="l_d89740a37122" formatted="false">"回覆之後，依可能性列出你接下來最可能傳送的訊息。輕點即可傳送；按住可先編輯。"</string>
     <string name="l_d8a8f61d9f0f" formatted="false">"正在轉寫"</string>
     <string name="l_d8eddd700a83" formatted="false">"新增檔案夾"</string>
     <string name="l_d90c00922c58" formatted="false">"輪流使用"</string>
@@ -3124,6 +3127,7 @@
     <string name="l_dc3fd0815aa3" formatted="false">"健康與身心"</string>
     <string name="l_dc65e75a50c5" formatted="false">"掃描登入 QR code"</string>
     <string name="l_dc7ded472d3f" formatted="false">"正在回覆"</string>
+    <string name="l_dcce5e23bfe0" formatted="false">"建議回覆"</string>
     <string name="l_dccf34aa1f3e" formatted="false">"30 天"</string>
     <string name="l_dd018d41e024" formatted="false">"每 %s"</string>
     <string name="l_dd12f30b1d90" formatted="false">"列出或還原檔案檢查點"</string>

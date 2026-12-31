@@ -27,6 +27,7 @@ import app.conduit.android.proto.BotMode
 import app.conduit.android.proto.BotRosterParse
 import app.conduit.android.proto.BotRosterSnapshot
 import app.conduit.android.proto.ReplySpeeds
+import app.conduit.android.ui.SuggestedReplies
 import app.conduit.android.proto.ChatMessage
 import app.conduit.android.proto.ClarifyActivity
 import app.conduit.android.proto.ClarifyOutcome
@@ -1607,6 +1608,20 @@ class Connection(
         } catch (_: Throwable) {
             null
         }
+    }
+
+    /** What the user will likely send next in the live chat (`POST /predict`); empty when the host can't say. */
+    suspend fun suggestedReplies(liveSessionId: String, profile: String): List<String> = try {
+        SuggestedReplies.parse(
+            restClient().json(
+                "POST", SuggestedReplies.PATH, profileQuery(profile), SuggestedReplies.body(liveSessionId),
+                callTimeoutMs = (SuggestedReplies.WAIT_S + 2) * 1000L,
+            ),
+        )
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Throwable) {
+        emptyList()
     }
 
     // ------------------------------------------------------------------
