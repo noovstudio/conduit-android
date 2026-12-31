@@ -1472,6 +1472,7 @@
     <string name="l_825127c1dbff" formatted="false">"%s, %s MB ek sınırından büyük. Sınırı Ayarlar › Sohbet bölümünden yükseltebilirsiniz."</string>
     <string name="l_82720fda647a" formatted="false">"Bilgisayarınızdan gelen panolar"</string>
     <string name="l_82748a011754" formatted="false">"%s yüklenemeyecek kadar büyük. En fazla 25 MB'lık dosyalar yüklenebilir."</string>
+    <string name="l_82868ba05d3c" formatted="false">"Önerilen yanıtlar"</string>
     <string name="l_8288f4e784c8" formatted="false">"Döngüyü Duraklat"</string>
     <string name="l_82a36a696990" formatted="false">"“%1$s” Sabitlenmiş’ten %2$s kategorisine taşındı."</string>
     <string name="l_82b024c94ec6" formatted="false">"Bugün daha sonraya ertelendi. O zaman yeni olarak geri gelir."</string>
@@ -1516,6 +1517,7 @@
     <string name="l_85e1094606d6" formatted="false">"Yeni Pano…"</string>
     <string name="l_85f7196e2af1" formatted="false">"Aynı Anda"</string>
     <string name="l_8604ff8e6ae5" formatted="false">"Güncellemeleri Denetle"</string>
+    <string name="l_861edba00547" formatted="false">"Öneriler"</string>
     <string name="l_86399037a923" formatted="false">"Kedi Kız"</string>
     <string name="l_863f1bca1f07" formatted="false">"Yanıt hazır"</string>
     <string name="l_864d819e5fcf" formatted="false">"Yedek modeller"</string>
@@ -2450,6 +2452,7 @@
     <string name="l_d81b6bbc0421" formatted="false">"Çok sık"</string>
     <string name="l_d87414b4425f" formatted="false">"Boş Klasör"</string>
     <string name="l_d87868849f03" formatted="false">"İş akışları bu Hermes’te çalışamaz."</string>
+    <string name="l_d89740a37122" formatted="false">"Bir yanıttan sonra, büyük olasılıkla göndereceğiniz mesajlar, en iyisi önce. Göndermek için dokunun; önce düzenlemek için basılı tutun."</string>
     <string name="l_d8a8f61d9f0f" formatted="false">"Metne dönüştürülüyor"</string>
     <string name="l_d8eddd700a83" formatted="false">"Yeni Klasör"</string>
     <string name="l_d90c00922c58" formatted="false">"Sırayla"</string>
@@ -2506,6 +2509,7 @@
     <string name="l_dc3decbb9384" formatted="false">"Ayrıntılar"</string>
     <string name="l_dc3fd0815aa3" formatted="false">"Sağlık ve iyi oluş"</string>
     <string name="l_dc7ded472d3f" formatted="false">"Yanıtlanan"</string>
+    <string name="l_dcce5e23bfe0" formatted="false">"Yanıt öner"</string>
     <string name="l_dd018d41e024" formatted="false">"her %s"</string>
     <string name="l_dd12f30b1d90" formatted="false">"Dosya kontrol noktalarını listele veya geri yükle"</string>
     <string name="l_dd1966fadfe0" formatted="false">"Yeni Grup Sohbeti"</string>

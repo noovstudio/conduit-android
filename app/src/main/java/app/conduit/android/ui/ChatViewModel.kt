@@ -701,6 +701,10 @@ class ChatViewModel(
         }
     }
 
+    /** Settings > Chat > Suggested replies: asked by the screen, once per reply it shows. */
+    suspend fun suggestedReplies(): List<String> =
+        ids.live?.takeIf { it.isNotBlank() }?.let { connection.suggestedReplies(it, activeProfile) }.orEmpty()
+
     private suspend fun load(src: ChatSource) {
         var opened = false
         val wasOpening = opening

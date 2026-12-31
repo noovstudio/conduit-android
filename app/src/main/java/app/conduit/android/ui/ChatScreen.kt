@@ -1132,6 +1132,19 @@ fun ChatScreen(
                 }
             }
 
+            val suggestsReplies by SuggestedReplies.enabled.collectAsStateWithLifecycle()
+            // The reply the guesses were asked for, with them: each reply is asked about once.
+            var suggested by remember(viewModel) { mutableStateOf<Pair<String, List<String>>?>(null) }
+            val suggestFor = reply?.takeIf {
+                suggestsReplies && plugin.reports(SuggestedReplies.CAPABILITY) && it.clarify == null &&
+                    isLifecycleResumed && !isScreenCovered && answeredCall == null && cardActions.canSend
+            }?.id
+            LaunchedEffect(viewModel, suggestFor) {
+                if (suggestFor != null && suggested?.first != suggestFor) {
+                    suggested = suggestFor to viewModel.suggestedReplies()
+                }
+            }
+
             LaunchedEffect(isWide) {
                 if (!isWide) workBesideItem = null
             }
@@ -1918,6 +1931,9 @@ fun ChatScreen(
                             },
                             focusRequestNonce = focusComposerNonce,
                             attachMenu = attachMenu,
+                            suggestions = {
+                                SuggestedRepliesStrip(suggested?.takeIf { it.first == suggestFor }?.second.orEmpty(), cardActions)
+                            },
                         )
                     }
                 }

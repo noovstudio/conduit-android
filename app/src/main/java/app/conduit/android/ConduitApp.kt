@@ -655,6 +655,7 @@ class ConduitApp : Application() {
         dashboardRegistry = DashboardRegistry(EncryptedRegistryStorage(this))
         credentialStore = RegistryCredentialStore(EncryptedCredentialStore(this), dashboardRegistry)
         ReplySpeedSetting.init(this)
+        app.conduit.android.ui.SuggestedReplies.init(this)
         ChatDeviceSettings.init(this)
         PinnedReplies.init(this)
         CronPins.init(this)
