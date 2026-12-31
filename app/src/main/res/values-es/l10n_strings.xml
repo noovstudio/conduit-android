@@ -2904,6 +2904,7 @@
     <string name="l_fcc251ad8c36" formatted="false">"Conectado, pero sus herramientas no se cargaron"</string>
     <string name="l_fce06e20e5f7" formatted="false">"Comentarios"</string>
     <string name="l_fceb627b87f7" formatted="false">"Fallidas: %s"</string>
+    <string name="l_fd10c307b959" formatted="false">"%s terminó"</string>
     <string name="l_fd1fae3d3619" formatted="false">"Igual que Empezar desde"</string>
     <string name="l_fd346d89a760" formatted="false">"Longitud de respuesta"</string>
     <string name="l_fd3613c82c78" formatted="false">"Pellizca para ampliar. Arrastra con dos dedos para moverte."</string>
