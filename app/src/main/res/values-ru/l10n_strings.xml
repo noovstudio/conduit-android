@@ -467,6 +467,7 @@
     <string name="l_268964d84e34" formatted="false">"Введите имя заголовка."</string>
     <string name="l_26af1ef2bbec" formatted="false">"Нет результатов"</string>
     <string name="l_2700cc152567" formatted="false">"Нежный"</string>
+    <string name="l_271635761a00" formatted="false">"Убрать из «Артефактов»"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes изменил: %s"</string>
     <string name="l_2745debaa64a" formatted="false">"Район"</string>
     <string name="l_27550c4e6dac" formatted="false">"Приостановить цель"</string>
@@ -780,6 +781,7 @@
     <string name="l_40cd315bd470" formatted="false">"Другое…"</string>
     <string name="l_40d34723cae5" formatted="false">"Удалить цель"</string>
     <string name="l_40fbc759decd" formatted="false">"Удалить этот heartbeat?"</string>
+    <string name="l_413756e46e5e" formatted="false">"Показывать убранные"</string>
     <string name="l_4146ceec94f1" formatted="false">"Делегирование в чатах"</string>
     <string name="l_416dd611ca66" formatted="false">"Загрузка из Hermes…"</string>
     <string name="l_417814b1a163" formatted="false">"Вызов…"</string>
@@ -1170,6 +1172,7 @@
     <string name="l_62214f9147b0" formatted="false">"Сертификат дашборда просрочен или ещё не действителен. Проверьте даты сертификата, а также дату и время на этом устройстве."</string>
     <string name="l_62256a20aecf" formatted="false">"Максимальное число дочерних агентов, работающих одновременно."</string>
     <string name="l_624eff69f51a" formatted="false">"Установить на хост"</string>
+    <string name="l_625a32cf99ff" formatted="false">"Не удалось вернуть в «Артефакты»"</string>
     <string name="l_628eea4682a0" formatted="false">"Убедись, пожалуйста, что дашборд Hermes доступен с других устройств в моей локальной сети, затем скажи локальный IP-адрес компьютера и порт дашборда, которые мне использовать в Hermes Conduit. Оставь аутентификацию дашборда включённой."</string>
     <string name="l_6290c66216c7" formatted="false">"Непринуждённый"</string>
     <string name="l_629f6aa6f17c" formatted="false">"Строка %s: %s"</string>
@@ -1617,6 +1620,7 @@
     <string name="l_8ac4f97aadee" formatted="false">"GPT-Live отклонил разговор: %s"</string>
     <string name="l_8ad26ecef693" formatted="false">"Страницы больше нет на хосте"</string>
     <string name="l_8ad2b7db7a08" formatted="false">"Сейчас им никто не пользуется. Последним был %s, %s."</string>
+    <string name="l_8af7bcc5d3a8" formatted="false">"Убрано из «Артефактов». На хосте Hermes ничего не удалено."</string>
     <string name="l_8b02f3de3906" formatted="false">"Не подключено"</string>
     <string name="l_8b2fcbe2fd94" formatted="false">"%s отвечает и делает быстрые дела прямо в чате бота. Всё, что дольше, выполняется в фоне, а когда будет готово, вам скажут там же."</string>
     <string name="l_8b748ee8da3a" formatted="false">"Один приёмник на хосте Hermes принимает отчёты всех лент. Изменить его может только владелец хоста."</string>
@@ -1654,6 +1658,7 @@
     <string name="l_8dcfd206afe1" formatted="false">"Не удалось прочитать файл %s."</string>
     <string name="l_8e1381665797" formatted="false">"В ваших контактах"</string>
     <string name="l_8e3df45a49db" formatted="false">"Скопировано"</string>
+    <string name="l_8e78d92e4790" formatted="false">"Вернуть"</string>
     <string name="l_8e7caff69917" formatted="false">"Уведомления запрещены"</string>
     <string name="l_8e86ab1dddc1" formatted="false">"Удалить чаты, сохранённые на этом устройстве?"</string>
     <string name="l_8e8d11635777" formatted="false">"Токен сеанса"</string>
@@ -2672,6 +2677,7 @@
     <string name="l_e39745f14f3c" formatted="false">"«В ответе» ждёт делегатов внутри ответа; «В фоне» сначала завершает ответ. «Авто» работает как «В ответе», когда сообщения о ходе работы выключены."</string>
     <string name="l_e3ac714ded3e" formatted="false">"Отправить данные для входа"</string>
     <string name="l_e3c4beffca69" formatted="false">"Ретранслятор больше не знает это устройство. Сопрягите его снова."</string>
+    <string name="l_e3c812caeeef" formatted="false">"Не удалось убрать из «Артефактов»"</string>
     <string name="l_e3d7ee1bebf1" formatted="false">"Не удалось сохранить изменение. Попробуйте ещё раз."</string>
     <string name="l_e3da29fe93d0" formatted="false">"%s сам согласует свои рабочие потоки. Когда один влияет на другой, бот может запускать, останавливать или перенаправлять работу и сообщает об этом одной строкой."</string>
     <string name="l_e3de5ab0ca4c" formatted="false">"Выкл."</string>
@@ -2985,6 +2991,7 @@
     <string name="l_feb5bead8e90_other" formatted="false">"Осталось: %s"</string>
     <string name="l_feb6253f94e6" formatted="false">"Вы знаете порт дашборда."</string>
     <string name="l_febf99538481" formatted="false">"%s выяснил"</string>
+    <string name="l_fee6724ff772" formatted="false">"Убрано из «Артефактов»"</string>
     <string name="l_fef65d00fb30" formatted="false">"Вход через системный браузер сам использует заголовок Authorization, поэтому в его запросах этого заголовка нет. За прокси, которому нужен этот заголовок, войдите по паролю или задайте HERMES_DASHBOARD_SESSION_TOKEN на хосте Hermes, и Conduit запросит этот токен."</string>
     <string name="l_feff708248d9" formatted="false">"Позвонить боту"</string>
     <string name="l_ff1937b7c565" formatted="false">"Профиль %s"</string>

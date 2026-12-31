@@ -459,6 +459,7 @@
     <string name="l_268964d84e34" formatted="false">"Escribe un nombre de encabezado."</string>
     <string name="l_26af1ef2bbec" formatted="false">"Sin resultados"</string>
     <string name="l_2700cc152567" formatted="false">"Dulce"</string>
+    <string name="l_271635761a00" formatted="false">"Quitar de Artefactos"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes cambió %s"</string>
     <string name="l_2745debaa64a" formatted="false">"Zona"</string>
     <string name="l_27550c4e6dac" formatted="false">"Pausar objetivo"</string>
@@ -766,6 +767,7 @@
     <string name="l_40cd315bd470" formatted="false">"Otra cosa…"</string>
     <string name="l_40d34723cae5" formatted="false">"Borrar objetivo"</string>
     <string name="l_40fbc759decd" formatted="false">"¿Borrar este heartbeat?"</string>
+    <string name="l_413756e46e5e" formatted="false">"Mostrar quitados"</string>
     <string name="l_4146ceec94f1" formatted="false">"Delegación en chats"</string>
     <string name="l_416dd611ca66" formatted="false">"Cargando desde Hermes…"</string>
     <string name="l_417814b1a163" formatted="false">"Llamando…"</string>
@@ -1150,6 +1152,7 @@
     <string name="l_62214f9147b0" formatted="false">"El certificado del panel ha caducado o aún no es válido. Comprueba las fechas del certificado y la fecha y la hora de este dispositivo."</string>
     <string name="l_62256a20aecf" formatted="false">"Número máximo de agentes secundarios que pueden trabajar a la vez."</string>
     <string name="l_624eff69f51a" formatted="false">"Instalar en el host"</string>
+    <string name="l_625a32cf99ff" formatted="false">"No se pudo devolver a Artefactos"</string>
     <string name="l_628eea4682a0" formatted="false">"Asegúrate de que el panel de Hermes sea accesible desde otros dispositivos de mi red local y luego dime la dirección IP local del equipo y el puerto del panel que debo usar con Hermes Conduit. Mantén activada la autenticación del panel."</string>
     <string name="l_6290c66216c7" formatted="false">"Tranquila"</string>
     <string name="l_629f6aa6f17c" formatted="false">"Línea %s: %s"</string>
@@ -1592,6 +1595,7 @@
     <string name="l_8ac4f97aadee" formatted="false">"GPT-Live rechazó la conversación: %s"</string>
     <string name="l_8ad26ecef693" formatted="false">"La página ya no está en el host"</string>
     <string name="l_8ad2b7db7a08" formatted="false">"Ahora nadie la usa. Último uso: %s, %s."</string>
+    <string name="l_8af7bcc5d3a8" formatted="false">"Quitado de Artefactos. No se eliminó nada de tu host de Hermes."</string>
     <string name="l_8b02f3de3906" formatted="false">"No conectado"</string>
     <string name="l_8b2fcbe2fd94" formatted="false">"%s responde y hace las cosas rápidas en su chat del bot. Lo que lleva más tiempo se ejecuta en segundo plano, y allí te avisa cuando termina."</string>
     <string name="l_8b748ee8da3a" formatted="false">"Un receptor en el host de Hermes recibe los informes de todos los feeds. Solo el propietario del host puede cambiarlo."</string>
@@ -1628,6 +1632,7 @@
     <string name="l_8dcfd206afe1" formatted="false">"No se pudo leer %s."</string>
     <string name="l_8e1381665797" formatted="false">"En tus contactos"</string>
     <string name="l_8e3df45a49db" formatted="false">"Copiado"</string>
+    <string name="l_8e78d92e4790" formatted="false">"Devolver"</string>
     <string name="l_8e7caff69917" formatted="false">"Notificaciones denegadas"</string>
     <string name="l_8e86ab1dddc1" formatted="false">"¿Eliminar los chats guardados en este dispositivo?"</string>
     <string name="l_8e8d11635777" formatted="false">"Token de sesión"</string>
@@ -2632,6 +2637,7 @@
     <string name="l_e39745f14f3c" formatted="false">"En la respuesta espera a los delegados dentro de la respuesta; En segundo plano deja que la respuesta termine antes. Auto va en la respuesta si los mensajes de progreso están desactivados."</string>
     <string name="l_e3ac714ded3e" formatted="false">"Enviar inicios de sesión"</string>
     <string name="l_e3c4beffca69" formatted="false">"El relé ya no reconoce este dispositivo. Vincúlalo de nuevo."</string>
+    <string name="l_e3c812caeeef" formatted="false">"No se pudo quitar de Artefactos"</string>
     <string name="l_e3d7ee1bebf1" formatted="false">"No se pudo guardar el cambio. Inténtalo de nuevo."</string>
     <string name="l_e3da29fe93d0" formatted="false">"%s mantiene coordinados sus flujos de trabajo por su cuenta. Cuando uno afecta a otro, puede iniciar, detener o redirigir trabajo, y te lo dice en una línea cuando lo hace."</string>
     <string name="l_e3de5ab0ca4c" formatted="false">"Desactivado"</string>
@@ -2941,6 +2947,7 @@
     <string name="l_feb5bead8e90_other" formatted="false">"Quedan %s"</string>
     <string name="l_feb6253f94e6" formatted="false">"Conoces el puerto del panel."</string>
     <string name="l_febf99538481" formatted="false">"%s encontró"</string>
+    <string name="l_fee6724ff772" formatted="false">"Quitado de Artefactos"</string>
     <string name="l_fef65d00fb30" formatted="false">"Un inicio de sesión mediante el navegador del sistema usa él mismo el encabezado Authorization, así que este no se incluye en sus solicitudes. Detrás de un proxy que necesite este encabezado, inicia sesión con una contraseña o define HERMES_DASHBOARD_SESSION_TOKEN en el host de Hermes y Conduit pedirá ese token en su lugar."</string>
     <string name="l_feff708248d9" formatted="false">"Llamar a un bot"</string>
     <string name="l_ff1937b7c565" formatted="false">"Perfil %s"</string>

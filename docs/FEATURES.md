@@ -1757,6 +1757,11 @@ through Hermes' file route (`/api/fs/read-data-url`, bounded by the
 gateway's 16 MB read). **Saved artifacts** (on-device pins that keep a copy
 of each file) are **not ported**.
 
+**Remove from Artifacts** in an item's menu takes it off the list and leaves its
+file, saved copy and chat alone; the notice offers **Undo**, and **Show Removed**
+lists what was taken out, to **Put Back**. Shown when the host plugin reports
+`artifact-remove`. Deleting the file itself is not offered.
+
 ### Live Pages
 
 Ask Hermes for a page you'll come back to (a tracker, a checklist, a

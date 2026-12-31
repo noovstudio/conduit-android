@@ -443,6 +443,7 @@
     <string name="l_268964d84e34" formatted="false">"ヘッダ名を入力してください。"</string>
     <string name="l_26af1ef2bbec" formatted="false">"結果なし"</string>
     <string name="l_2700cc152567" formatted="false">"優しい"</string>
+    <string name="l_271635761a00" formatted="false">"アーティファクトから外す"</string>
     <string name="l_273506aba87f" formatted="false">"Hermesが%sを変更しました"</string>
     <string name="l_2745debaa64a" formatted="false">"エリア"</string>
     <string name="l_27550c4e6dac" formatted="false">"目標を一時停止"</string>
@@ -738,6 +739,7 @@
     <string name="l_40cd315bd470" formatted="false">"その他…"</string>
     <string name="l_40d34723cae5" formatted="false">"目標を消去"</string>
     <string name="l_40fbc759decd" formatted="false">"このハートビートを消去しますか？"</string>
+    <string name="l_413756e46e5e" formatted="false">"外したものを表示"</string>
     <string name="l_4146ceec94f1" formatted="false">"チャットでの委任"</string>
     <string name="l_416dd611ca66" formatted="false">"Hermes から読み込み中…"</string>
     <string name="l_417814b1a163" formatted="false">"呼び出し中…"</string>
@@ -1110,6 +1112,7 @@
     <string name="l_62214f9147b0" formatted="false">"ダッシュボードの証明書が期限切れか、まだ有効になっていません。証明書の有効期間と、このデバイスの日付と時刻を確認してください。"</string>
     <string name="l_62256a20aecf" formatted="false">"同時に動作できる子エージェントの最大数です。"</string>
     <string name="l_624eff69f51a" formatted="false">"ホストにインストール"</string>
+    <string name="l_625a32cf99ff" formatted="false">"アーティファクトに戻せませんでした"</string>
     <string name="l_628eea4682a0" formatted="false">"Hermesダッシュボードにローカルネットワーク上のほかのデバイスからアクセスできることを確認し、Hermes Conduitで使用するマシンのローカルIPアドレスとダッシュボードのポートを教えてください。ダッシュボードの認証は有効のままにしてください。"</string>
     <string name="l_6290c66216c7" formatted="false">"おおらかな"</string>
     <string name="l_629f6aa6f17c" formatted="false">"%s行目: %s"</string>
@@ -1542,6 +1545,7 @@
     <string name="l_8ac4f97aadee" formatted="false">"GPT-Liveが会話を拒否しました：%s"</string>
     <string name="l_8ad26ecef693" formatted="false">"ページはホストにありません"</string>
     <string name="l_8ad2b7db7a08" formatted="false">"現在は誰も使っていません。最後に使用：%s（%s）。"</string>
+    <string name="l_8af7bcc5d3a8" formatted="false">"アーティファクトから外しました。Hermesホスト上のファイルは削除されていません。"</string>
     <string name="l_8b02f3de3906" formatted="false">"未接続"</string>
     <string name="l_8b2fcbe2fd94" formatted="false">"%s は簡単な質問や作業をボットチャットでそのまま行います。時間がかかるものはバックグラウンドで進み、終わるとそこで知らせます。"</string>
     <string name="l_8b748ee8da3a" formatted="false">"Hermesホストの1つの受信口がすべてのフィードのレポートを受け取ります。変更できるのはホストの所有者だけです。"</string>
@@ -1576,6 +1580,7 @@
     <string name="l_8dcfd206afe1" formatted="false">"%sを読み込めませんでした。"</string>
     <string name="l_8e1381665797" formatted="false">"連絡先に登録済み"</string>
     <string name="l_8e3df45a49db" formatted="false">"コピーしました"</string>
+    <string name="l_8e78d92e4790" formatted="false">"戻す"</string>
     <string name="l_8e7caff69917" formatted="false">"通知が許可されていません"</string>
     <string name="l_8e86ab1dddc1" formatted="false">"このデバイスに保存されたチャットを削除しますか？"</string>
     <string name="l_8e8d11635777" formatted="false">"セッショントークン"</string>
@@ -2549,6 +2554,7 @@
     <string name="l_e39745f14f3c" formatted="false">"返信内では返信の中で委任エージェントを待ち、バックグラウンドでは先に返信を終えます。自動は、進捗メッセージがオフのとき返信内になります。"</string>
     <string name="l_e3ac714ded3e" formatted="false">"サインインを送信"</string>
     <string name="l_e3c4beffca69" formatted="false">"リレーはこのデバイスを認識しなくなりました。もう一度ペアリングしてください。"</string>
+    <string name="l_e3c812caeeef" formatted="false">"アーティファクトから外せませんでした"</string>
     <string name="l_e3d7ee1bebf1" formatted="false">"変更を保存できませんでした。もう一度お試しください。"</string>
     <string name="l_e3da29fe93d0" formatted="false">"%sは自分でワークストリーム同士の足並みをそろえます。あるワークストリームが別のものに影響するときは、作業を開始、停止、方向転換でき、そうしたときは一言で知らせます。"</string>
     <string name="l_e3de5ab0ca4c" formatted="false">"オフ"</string>
@@ -2850,6 +2856,7 @@
     <string name="l_feb5bead8e90_other" formatted="false">"残り%s件"</string>
     <string name="l_feb6253f94e6" formatted="false">"ダッシュボードのポート番号がわかっています。"</string>
     <string name="l_febf99538481" formatted="false">"%s が見つけたこと"</string>
+    <string name="l_fee6724ff772" formatted="false">"アーティファクトから外しました"</string>
     <string name="l_fef65d00fb30" formatted="false">"システムブラウザ経由のサインインは Authorization ヘッダ自体を使うため、そのリクエストにはこのヘッダは含まれません。このヘッダを必要とするプロキシの背後では、パスワードでサインインするか、Hermes ホストに HERMES_DASHBOARD_SESSION_TOKEN を設定してください。Conduit は代わりにそのトークンを尋ねます。"</string>
     <string name="l_feff708248d9" formatted="false">"ボットに電話"</string>
     <string name="l_ff1937b7c565" formatted="false">"%s プロファイル"</string>

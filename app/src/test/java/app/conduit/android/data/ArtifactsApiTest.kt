@@ -83,4 +83,31 @@ class ArtifactsApiTest {
         )
         assertEquals("data:image/png;base64,AAEC", dataUrl)
     }
+
+    @Test
+    fun `an artifact is taken out once and its Undo sends back when it had been`() = runBlocking {
+        server.enqueue(MockResponse().setBody("""{"ok":true,"changed":0,"was":{"/a.png":12.5}}"""))
+        server.enqueue(MockResponse().setBody("""{"ok":true,"changed":1}"""))
+        val was = api().setRemoved("work", "/a.png", removed = true)
+        api().setRemoved("work", "/a.png", removed = false, was = was)
+        val sent = List(2) { server.takeRequest() }
+        assertEquals(List(2) { "POST /api/plugins/conduit_push/artifacts/removed?profile=work" }, sent.map { "${it.method} ${it.path}" })
+        assertEquals(
+            listOf("""{"remove":["/a.png"]}""", """{"restore":["/a.png"],"was":{"/a.png":12.5}}"""),
+            sent.map { it.body.readUtf8() },
+        )
+    }
+
+    @Test
+    fun `removed artifacts are asked for by name and come marked`() = runBlocking {
+        server.enqueue(
+            MockResponse().setBody(
+                """{"ok":true,"items":[{"kind":"image","source":"delivered","path":"/a.png",
+                   "session_id":"s1","message_id":1,"timestamp":2,"removed":true}]}""",
+            ),
+        )
+        val page = api().page(profile = "default", showRemoved = true)
+        assertEquals("/api/plugins/conduit_push/artifacts?limit=60&removed=show&profile=default", server.takeRequest().path)
+        assertEquals(listOf(true), page.items.map { it.removed })
+    }
 }

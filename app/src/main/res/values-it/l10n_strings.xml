@@ -459,6 +459,7 @@
     <string name="l_268964d84e34" formatted="false">"Inserisci un nome di intestazione."</string>
     <string name="l_26af1ef2bbec" formatted="false">"Nessun risultato"</string>
     <string name="l_2700cc152567" formatted="false">"Dolce"</string>
+    <string name="l_271635761a00" formatted="false">"Rimuovi da Artefatti"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes ha modificato %s"</string>
     <string name="l_2745debaa64a" formatted="false">"Zona"</string>
     <string name="l_27550c4e6dac" formatted="false">"Metti in pausa l’obiettivo"</string>
@@ -766,6 +767,7 @@
     <string name="l_40cd315bd470" formatted="false">"Qualcos'altro…"</string>
     <string name="l_40d34723cae5" formatted="false">"Cancella obiettivo"</string>
     <string name="l_40fbc759decd" formatted="false">"Cancellare questo heartbeat?"</string>
+    <string name="l_413756e46e5e" formatted="false">"Mostra rimossi"</string>
     <string name="l_4146ceec94f1" formatted="false">"Delega nelle chat"</string>
     <string name="l_416dd611ca66" formatted="false">"Caricamento da Hermes…"</string>
     <string name="l_417814b1a163" formatted="false">"Chiamata in corso…"</string>
@@ -1150,6 +1152,7 @@
     <string name="l_62214f9147b0" formatted="false">"Il certificato della dashboard è scaduto o non ancora valido. Controlla le date del certificato e la data e l'ora di questo dispositivo."</string>
     <string name="l_62256a20aecf" formatted="false">"Numero massimo di sottoagenti che possono lavorare contemporaneamente."</string>
     <string name="l_624eff69f51a" formatted="false">"Installa sull’host"</string>
+    <string name="l_625a32cf99ff" formatted="false">"Impossibile rimettere in Artefatti"</string>
     <string name="l_628eea4682a0" formatted="false">"Assicurati che la dashboard Hermes sia raggiungibile dagli altri dispositivi della mia rete locale, poi dimmi l'indirizzo IP locale del computer e la porta della dashboard che devo usare con Hermes Conduit. Mantieni attiva l'autenticazione della dashboard."</string>
     <string name="l_6290c66216c7" formatted="false">"Alla mano"</string>
     <string name="l_629f6aa6f17c" formatted="false">"Riga %s: %s"</string>
@@ -1592,6 +1595,7 @@
     <string name="l_8ac4f97aadee" formatted="false">"GPT-Live ha rifiutato la conversazione: %s"</string>
     <string name="l_8ad26ecef693" formatted="false">"Pagina non più sull’host"</string>
     <string name="l_8ad2b7db7a08" formatted="false">"Ora nessuno lo usa. Ultimo uso: %s, %s."</string>
+    <string name="l_8af7bcc5d3a8" formatted="false">"Rimosso da Artefatti. Sul tuo host Hermes non è stato eliminato nulla."</string>
     <string name="l_8b02f3de3906" formatted="false">"Non connesso"</string>
     <string name="l_8b2fcbe2fd94" formatted="false">"%s risponde e fa le cose rapide nella sua chat del bot. Ciò che richiede più tempo va in background, e lì ti avvisa quando è finito."</string>
     <string name="l_8b748ee8da3a" formatted="false">"Un solo ricevitore sull’host di Hermes riceve i report di tutti i feed. Solo il proprietario dell’host può modificarlo."</string>
@@ -1628,6 +1632,7 @@
     <string name="l_8dcfd206afe1" formatted="false">"Impossibile leggere %s."</string>
     <string name="l_8e1381665797" formatted="false">"Nei tuoi contatti"</string>
     <string name="l_8e3df45a49db" formatted="false">"Copiato"</string>
+    <string name="l_8e78d92e4790" formatted="false">"Rimetti"</string>
     <string name="l_8e7caff69917" formatted="false">"Notifiche non consentite"</string>
     <string name="l_8e86ab1dddc1" formatted="false">"Eliminare le chat salvate su questo dispositivo?"</string>
     <string name="l_8e8d11635777" formatted="false">"Token di sessione"</string>
@@ -2631,6 +2636,7 @@
     <string name="l_e39745f14f3c" formatted="false">"Nella risposta attende i delegati all'interno della risposta; In background lascia finire prima la risposta. Auto usa Nella risposta quando i messaggi di avanzamento sono disattivati."</string>
     <string name="l_e3ac714ded3e" formatted="false">"Invia accessi"</string>
     <string name="l_e3c4beffca69" formatted="false">"Il relay non riconosce più questo dispositivo. Abbinalo di nuovo."</string>
+    <string name="l_e3c812caeeef" formatted="false">"Impossibile rimuovere da Artefatti"</string>
     <string name="l_e3d7ee1bebf1" formatted="false">"Impossibile salvare la modifica. Riprova."</string>
     <string name="l_e3da29fe93d0" formatted="false">"%s tiene allineati i suoi flussi di lavoro da solo. Quando uno influisce su un altro, può avviare, fermare o reindirizzare il lavoro, e te lo dice in una riga quando lo fa."</string>
     <string name="l_e3de5ab0ca4c" formatted="false">"Disattivato"</string>
@@ -2940,6 +2946,7 @@
     <string name="l_feb5bead8e90_other" formatted="false">"Ne restano %s"</string>
     <string name="l_feb6253f94e6" formatted="false">"Conosci la porta della dashboard."</string>
     <string name="l_febf99538481" formatted="false">"%s ha scoperto"</string>
+    <string name="l_fee6724ff772" formatted="false">"Rimosso da Artefatti"</string>
     <string name="l_fef65d00fb30" formatted="false">"Un accesso tramite il browser di sistema usa già l’intestazione Authorization, quindi questa non viene inviata con le sue richieste. Dietro un proxy che richiede questa intestazione, accedi con una password oppure imposta HERMES_DASHBOARD_SESSION_TOKEN sull’host Hermes e Conduit chiederà quel token."</string>
     <string name="l_feff708248d9" formatted="false">"Chiama un bot"</string>
     <string name="l_ff1937b7c565" formatted="false">"Profilo %s"</string>

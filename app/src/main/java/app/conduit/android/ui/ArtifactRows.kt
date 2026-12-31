@@ -32,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -124,12 +125,14 @@ internal fun ArtifactTile(
     onSave: () -> Unit,
     onShare: () -> Unit,
     onCopy: () -> Unit,
+    onRemove: (() -> Unit)? = null,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val model = item.openPath ?: item.url
     Box(
         modifier = Modifier
             .aspectRatio(1f)
+            .alpha(if (item.removed) REMOVED_ALPHA else 1f)
             .clip(RoundedCornerShape(14.dp))
             .background(ConduitColors.overlay(0.08f))
             .border(1.dp, ConduitColors.overlay(0.08f), RoundedCornerShape(14.dp))
@@ -190,6 +193,7 @@ internal fun ArtifactTile(
             onSave = onSave,
             onShare = onShare,
             onCopy = onCopy,
+            onRemove = onRemove,
         )
     }
 }
@@ -280,6 +284,9 @@ internal fun ArtifactRow(
     }
 }
 
+/** How a removed artifact is dimmed while they are shown (iOS). */
+internal const val REMOVED_ALPHA = 0.55f
+
 /** An artifact's menu, as iOS' context menu gives it. */
 @Composable
 internal fun ArtifactMenu(
@@ -290,6 +297,8 @@ internal fun ArtifactMenu(
     onSave: () -> Unit,
     onShare: () -> Unit,
     onCopy: () -> Unit,
+    /** Takes it out of the lists, or puts a removed one back; null where the host can't. */
+    onRemove: (() -> Unit)? = null,
 ) {
     ConduitDropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
         DropdownMenuItem(
@@ -315,6 +324,12 @@ internal fun ArtifactMenu(
             DropdownMenuItem(
                 text = { Text(tr("Copy Path")) },
                 onClick = { onDismiss(); onCopy() },
+            )
+        }
+        if (onRemove != null) {
+            DropdownMenuItem(
+                text = { Text(if (item.removed) tr("Put Back") else tr("Remove from Artifacts")) },
+                onClick = { onDismiss(); onRemove() },
             )
         }
     }

@@ -467,6 +467,7 @@
     <string name="l_268964d84e34" formatted="false">"Wpisz nazwę nagłówka."</string>
     <string name="l_26af1ef2bbec" formatted="false">"Brak wyników"</string>
     <string name="l_2700cc152567" formatted="false">"Łagodny"</string>
+    <string name="l_271635761a00" formatted="false">"Usuń z Artefaktów"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes zmienił: %s"</string>
     <string name="l_2745debaa64a" formatted="false">"Okolica"</string>
     <string name="l_27550c4e6dac" formatted="false">"Wstrzymaj cel"</string>
@@ -780,6 +781,7 @@
     <string name="l_40cd315bd470" formatted="false">"Coś innego…"</string>
     <string name="l_40d34723cae5" formatted="false">"Wyczyść cel"</string>
     <string name="l_40fbc759decd" formatted="false">"Wyczyścić ten heartbeat?"</string>
+    <string name="l_413756e46e5e" formatted="false">"Pokaż usunięte z listy"</string>
     <string name="l_4146ceec94f1" formatted="false">"Delegowanie w czatach"</string>
     <string name="l_416dd611ca66" formatted="false">"Wczytywanie z Hermesa…"</string>
     <string name="l_417814b1a163" formatted="false">"Dzwonienie…"</string>
@@ -1170,6 +1172,7 @@
     <string name="l_62214f9147b0" formatted="false">"Certyfikat panelu wygasł lub nie jest jeszcze ważny. Sprawdź daty certyfikatu oraz datę i godzinę na tym urządzeniu."</string>
     <string name="l_62256a20aecf" formatted="false">"Maksymalna liczba agentów podrzędnych pracujących jednocześnie."</string>
     <string name="l_624eff69f51a" formatted="false">"Zainstaluj na hoście"</string>
+    <string name="l_625a32cf99ff" formatted="false">"Nie udało się przywrócić do Artefaktów"</string>
     <string name="l_628eea4682a0" formatted="false">"Upewnij się, że panel Hermes jest dostępny z innych urządzeń w mojej sieci lokalnej, a następnie podaj mi lokalny adres IP komputera i port panelu, których mam używać w Hermes Conduit. Pozostaw uwierzytelnianie panelu włączone."</string>
     <string name="l_6290c66216c7" formatted="false">"Wyluzowany"</string>
     <string name="l_629f6aa6f17c" formatted="false">"Wiersz %s: %s"</string>
@@ -1617,6 +1620,7 @@
     <string name="l_8ac4f97aadee" formatted="false">"GPT-Live odrzucił rozmowę: %s"</string>
     <string name="l_8ad26ecef693" formatted="false">"Strony nie ma już na hoście"</string>
     <string name="l_8ad2b7db7a08" formatted="false">"Teraz nikt go nie używa. Ostatnio używał: %s, %s."</string>
+    <string name="l_8af7bcc5d3a8" formatted="false">"Usunięto z Artefaktów. Na hoście Hermes nic nie skasowano."</string>
     <string name="l_8b02f3de3906" formatted="false">"Nie połączono"</string>
     <string name="l_8b2fcbe2fd94" formatted="false">"%s odpowiada i załatwia szybkie sprawy w swoim czacie bota. Wszystko, co trwa dłużej, działa w tle, a gdy się skończy, dowiesz się o tym tam."</string>
     <string name="l_8b748ee8da3a" formatted="false">"Jeden odbiornik na hoście Hermesa przyjmuje raporty wszystkich kanałów. Zmienić go może tylko właściciel hosta."</string>
@@ -1654,6 +1658,7 @@
     <string name="l_8dcfd206afe1" formatted="false">"Nie udało się odczytać pliku %s."</string>
     <string name="l_8e1381665797" formatted="false">"W Twoich kontaktach"</string>
     <string name="l_8e3df45a49db" formatted="false">"Skopiowano"</string>
+    <string name="l_8e78d92e4790" formatted="false">"Przywróć"</string>
     <string name="l_8e7caff69917" formatted="false">"Odmówiono zgody na powiadomienia"</string>
     <string name="l_8e86ab1dddc1" formatted="false">"Usunąć czaty zapisane na tym urządzeniu?"</string>
     <string name="l_8e8d11635777" formatted="false">"Token sesji"</string>
@@ -2672,6 +2677,7 @@
     <string name="l_e39745f14f3c" formatted="false">"W odpowiedzi czeka na agentów delegowanych wewnątrz odpowiedzi; W tle pozwala najpierw dokończyć odpowiedź. Auto działa jak W odpowiedzi, gdy komunikaty o postępie są wyłączone."</string>
     <string name="l_e3ac714ded3e" formatted="false">"Wyślij logowania"</string>
     <string name="l_e3c4beffca69" formatted="false">"Przekaźnik nie zna już tego urządzenia. Sparuj je ponownie."</string>
+    <string name="l_e3c812caeeef" formatted="false">"Nie udało się usunąć z Artefaktów"</string>
     <string name="l_e3d7ee1bebf1" formatted="false">"Nie udało się zapisać tej zmiany. Spróbuj ponownie."</string>
     <string name="l_e3da29fe93d0" formatted="false">"%s sam uzgadnia swoje wątki pracy. Gdy jeden wpływa na inny, bot może rozpocząć, zatrzymać lub przekierować pracę i informuje o tym w jednym zdaniu."</string>
     <string name="l_e3de5ab0ca4c" formatted="false">"Wyłączone"</string>
@@ -2985,6 +2991,7 @@
     <string name="l_feb5bead8e90_other" formatted="false">"Zostało: %s"</string>
     <string name="l_feb6253f94e6" formatted="false">"Znasz port panelu."</string>
     <string name="l_febf99538481" formatted="false">"%s ustalił"</string>
+    <string name="l_fee6724ff772" formatted="false">"Usunięto z Artefaktów"</string>
     <string name="l_fef65d00fb30" formatted="false">"Logowanie przez przeglądarkę systemową samo używa nagłówka Authorization, więc ten nagłówek jest pomijany w jego żądaniach. Za proxy, które wymaga tego nagłówka, zaloguj się hasłem albo ustaw HERMES_DASHBOARD_SESSION_TOKEN na hoście Hermes, a Conduit poprosi o ten token."</string>
     <string name="l_feff708248d9" formatted="false">"Zadzwoń do bota"</string>
     <string name="l_ff1937b7c565" formatted="false">"Profil %s"</string>

@@ -582,6 +582,7 @@
     <string name="l_26fe8bc31423" formatted="false">"Rotating Keys…"</string>
     <string name="l_2700cc152567" formatted="false">"Gentle"</string>
     <string name="l_270e514ee9a8" formatted="false">"Hermes moves tasks here automatically"</string>
+    <string name="l_271635761a00" formatted="false">"Remove from Artifacts"</string>
     <string name="l_271d60f487b5" formatted="false">"Passed"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes changed %s"</string>
     <string name="l_2745debaa64a" formatted="false">"Area"</string>
@@ -976,6 +977,7 @@
     <string name="l_40d34723cae5" formatted="false">"Clear Goal"</string>
     <string name="l_40fbc759decd" formatted="false">"Clear this heartbeat?"</string>
     <string name="l_411c1790761f" formatted="false">"Switch dashboard"</string>
+    <string name="l_413756e46e5e" formatted="false">"Show Removed"</string>
     <string name="l_4146ceec94f1" formatted="false">"Delegation in chats"</string>
     <string name="l_4155fd387d50" formatted="false">"The default profile's speaking voice"</string>
     <string name="l_416dd611ca66" formatted="false">"Loading from Hermes…"</string>
@@ -1465,6 +1467,7 @@
     <string name="l_62214f9147b0" formatted="false">"The dashboard certificate is expired or not yet valid. Check the certificate dates and this device’s date and time."</string>
     <string name="l_62256a20aecf" formatted="false">"Maximum child agents that can work at once."</string>
     <string name="l_624eff69f51a" formatted="false">"Install on Host"</string>
+    <string name="l_625a32cf99ff" formatted="false">"Couldn’t put back in Artifacts"</string>
     <string name="l_628eea4682a0" formatted="false">"Please make sure the Hermes dashboard is reachable from other devices on my local network, then tell me the machine's local IP address and the dashboard port I should use with Hermes Conduit. Keep dashboard authentication enabled."</string>
     <string name="l_6290c66216c7" formatted="false">"Easy-going"</string>
     <string name="l_629f6aa6f17c" formatted="false">"Line %s: %s"</string>
@@ -2031,6 +2034,7 @@
     <string name="l_8ac4f97aadee" formatted="false">"GPT-Live refused the conversation: %s"</string>
     <string name="l_8ad26ecef693" formatted="false">"Page no longer on the host"</string>
     <string name="l_8ad2b7db7a08" formatted="false">"Nobody is using it now. Last used by %s, %s."</string>
+    <string name="l_8af7bcc5d3a8" formatted="false">"Removed from Artifacts. Nothing on your Hermes host was deleted."</string>
     <string name="l_8b02f3de3906" formatted="false">"Not connected"</string>
     <string name="l_8b2fcbe2fd94" formatted="false">"%s answers and does quick things in its Bot Chat. Anything that takes longer runs in the background, and you’re told there when it’s done."</string>
     <string name="l_8b3c2462e7bd" formatted="false">"Turn off, keep it"</string>
@@ -2077,6 +2081,7 @@
     <string name="l_8dcfd206afe1" formatted="false">"Could not read %s."</string>
     <string name="l_8e1381665797" formatted="false">"In your contacts"</string>
     <string name="l_8e3df45a49db" formatted="false">"Copied"</string>
+    <string name="l_8e78d92e4790" formatted="false">"Put Back"</string>
     <string name="l_8e7caff69917" formatted="false">"Notifications denied"</string>
     <string name="l_8e86ab1dddc1" formatted="false">"Delete the chats saved on this device?"</string>
     <string name="l_8e8d11635777" formatted="false">"Session token"</string>
@@ -3354,6 +3359,7 @@
     <string name="l_e39745f14f3c" formatted="false">"Inline waits for delegates inside the reply; Background lets the reply finish first. Auto is inline when progress messages are off."</string>
     <string name="l_e3ac714ded3e" formatted="false">"Send Sign-ins"</string>
     <string name="l_e3c4beffca69" formatted="false">"The relay no longer knows this device. Pair it again."</string>
+    <string name="l_e3c812caeeef" formatted="false">"Couldn’t remove from Artifacts"</string>
     <string name="l_e3d7ee1bebf1" formatted="false">"Couldn’t save that change. Try again."</string>
     <string name="l_e3da29fe93d0" formatted="false">"%s keeps its workstreams in step on its own. When one affects another, it can start, stop or redirect work, and tells you in a line when it did."</string>
     <string name="l_e3de5ab0ca4c" formatted="false">"Off"</string>
@@ -3742,6 +3748,7 @@
     <string name="l_feb5bead8e90_other" formatted="false">"%s left"</string>
     <string name="l_feb6253f94e6" formatted="false">"You know the dashboard port."</string>
     <string name="l_febf99538481" formatted="false">"%s found"</string>
+    <string name="l_fee6724ff772" formatted="false">"Removed from Artifacts"</string>
     <string name="l_fef65d00fb30" formatted="false">"A sign-in through the system browser uses the Authorization header itself, so this one is left off its requests. Behind a proxy that needs this header, sign in with a password, or set HERMES_DASHBOARD_SESSION_TOKEN on the Hermes host and Conduit asks for that token instead."</string>
     <string name="l_feff708248d9" formatted="false">"Call a Bot"</string>
     <string name="l_ff1937b7c565" formatted="false">"%s profile"</string>

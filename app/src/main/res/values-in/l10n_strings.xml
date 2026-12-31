@@ -443,6 +443,7 @@
     <string name="l_268964d84e34" formatted="false">"Masukkan nama header."</string>
     <string name="l_26af1ef2bbec" formatted="false">"Tidak Ada Hasil"</string>
     <string name="l_2700cc152567" formatted="false">"Lemah lembut"</string>
+    <string name="l_271635761a00" formatted="false">"Keluarkan dari Artefak"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes mengubah %s"</string>
     <string name="l_2745debaa64a" formatted="false">"Area"</string>
     <string name="l_27550c4e6dac" formatted="false">"Jeda Tujuan"</string>
@@ -738,6 +739,7 @@
     <string name="l_40cd315bd470" formatted="false">"Jawaban lain…"</string>
     <string name="l_40d34723cae5" formatted="false">"Hapus Tujuan"</string>
     <string name="l_40fbc759decd" formatted="false">"Hapus heartbeat ini?"</string>
+    <string name="l_413756e46e5e" formatted="false">"Tampilkan yang Dikeluarkan"</string>
     <string name="l_4146ceec94f1" formatted="false">"Delegasi di obrolan"</string>
     <string name="l_416dd611ca66" formatted="false">"Memuat dari Hermes…"</string>
     <string name="l_417814b1a163" formatted="false">"Memanggil…"</string>
@@ -1110,6 +1112,7 @@
     <string name="l_62214f9147b0" formatted="false">"Sertifikat dasbor sudah kedaluwarsa atau belum berlaku. Periksa tanggal sertifikat serta tanggal dan waktu perangkat ini."</string>
     <string name="l_62256a20aecf" formatted="false">"Jumlah maksimum subagen yang dapat bekerja bersamaan."</string>
     <string name="l_624eff69f51a" formatted="false">"Instal di Host"</string>
+    <string name="l_625a32cf99ff" formatted="false">"Tidak dapat mengembalikan ke Artefak"</string>
     <string name="l_628eea4682a0" formatted="false">"Tolong pastikan dasbor Hermes dapat dijangkau dari perangkat lain di jaringan lokal saya, lalu beri tahu saya alamat IP lokal mesin ini dan port dasbor yang harus saya gunakan dengan Hermes Conduit. Biarkan autentikasi dasbor tetap aktif."</string>
     <string name="l_6290c66216c7" formatted="false">"Luwes"</string>
     <string name="l_629f6aa6f17c" formatted="false">"Baris %s: %s"</string>
@@ -1542,6 +1545,7 @@
     <string name="l_8ac4f97aadee" formatted="false">"GPT-Live menolak percakapan: %s"</string>
     <string name="l_8ad26ecef693" formatted="false">"Halaman tidak ada lagi di host"</string>
     <string name="l_8ad2b7db7a08" formatted="false">"Saat ini tidak ada yang memakai. Terakhir dipakai oleh %s, %s."</string>
+    <string name="l_8af7bcc5d3a8" formatted="false">"Dikeluarkan dari Artefak. Tidak ada yang dihapus di host Hermes kamu."</string>
     <string name="l_8b02f3de3906" formatted="false">"Tidak terhubung"</string>
     <string name="l_8b2fcbe2fd94" formatted="false">"%s menjawab dan mengerjakan hal-hal cepat di Obrolan Bot-nya. Apa pun yang lebih lama berjalan di latar belakang, dan kamu diberi tahu di sana saat selesai."</string>
     <string name="l_8b748ee8da3a" formatted="false">"Satu penerima di host Hermes menerima laporan semua feed. Hanya pemilik host yang dapat mengubahnya."</string>
@@ -1576,6 +1580,7 @@
     <string name="l_8dcfd206afe1" formatted="false">"Tidak dapat membaca %s."</string>
     <string name="l_8e1381665797" formatted="false">"Ada di kontak Anda"</string>
     <string name="l_8e3df45a49db" formatted="false">"Disalin"</string>
+    <string name="l_8e78d92e4790" formatted="false">"Kembalikan"</string>
     <string name="l_8e7caff69917" formatted="false">"Pemberitahuan ditolak"</string>
     <string name="l_8e86ab1dddc1" formatted="false">"Hapus obrolan yang disimpan di perangkat ini?"</string>
     <string name="l_8e8d11635777" formatted="false">"Token sesi"</string>
@@ -2549,6 +2554,7 @@
     <string name="l_e39745f14f3c" formatted="false">"Dalam balasan menunggu delegasi di dalam balasan; Latar belakang membiarkan balasan selesai lebih dulu. Otomatis memakai Dalam balasan saat pesan progres nonaktif."</string>
     <string name="l_e3ac714ded3e" formatted="false">"Kirim info masuk"</string>
     <string name="l_e3c4beffca69" formatted="false">"Relay tidak lagi mengenali perangkat ini. Pasangkan lagi."</string>
+    <string name="l_e3c812caeeef" formatted="false">"Tidak dapat mengeluarkan dari Artefak"</string>
     <string name="l_e3d7ee1bebf1" formatted="false">"Tidak dapat menyimpan perubahan itu. Coba lagi."</string>
     <string name="l_e3da29fe93d0" formatted="false">"%s menjaga alur kerjanya tetap selaras sendiri. Saat satu alur memengaruhi yang lain, bot bisa memulai, menghentikan, atau mengalihkan pekerjaan, lalu memberi tahu Anda dalam satu baris."</string>
     <string name="l_e3de5ab0ca4c" formatted="false">"Mati"</string>
@@ -2850,6 +2856,7 @@
     <string name="l_feb5bead8e90_other" formatted="false">"Sisa %s"</string>
     <string name="l_feb6253f94e6" formatted="false">"Anda mengetahui port dasbor."</string>
     <string name="l_febf99538481" formatted="false">"%s menemukan"</string>
+    <string name="l_fee6724ff772" formatted="false">"Dikeluarkan dari Artefak"</string>
     <string name="l_fef65d00fb30" formatted="false">"Proses masuk melalui browser sistem memakai header Authorization itu sendiri, jadi header ini tidak disertakan pada permintaannya. Di belakang proxy yang membutuhkan header ini, masuklah dengan kata sandi, atau atur HERMES_DASHBOARD_SESSION_TOKEN di host Hermes dan Conduit akan meminta token itu."</string>
     <string name="l_feff708248d9" formatted="false">"Panggil Bot"</string>
     <string name="l_ff1937b7c565" formatted="false">"Profil %s"</string>

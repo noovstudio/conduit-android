@@ -459,6 +459,7 @@
     <string name="l_268964d84e34" formatted="false">"Saisissez un nom d'en-tête."</string>
     <string name="l_26af1ef2bbec" formatted="false">"Aucun résultat"</string>
     <string name="l_2700cc152567" formatted="false">"Délicate"</string>
+    <string name="l_271635761a00" formatted="false">"Retirer d’Artefacts"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes a modifié %s"</string>
     <string name="l_2745debaa64a" formatted="false">"Zone"</string>
     <string name="l_27550c4e6dac" formatted="false">"Mettre l’objectif en pause"</string>
@@ -766,6 +767,7 @@
     <string name="l_40cd315bd470" formatted="false">"Autre chose…"</string>
     <string name="l_40d34723cae5" formatted="false">"Effacer l’objectif"</string>
     <string name="l_40fbc759decd" formatted="false">"Effacer ce heartbeat ?"</string>
+    <string name="l_413756e46e5e" formatted="false">"Afficher les éléments retirés"</string>
     <string name="l_4146ceec94f1" formatted="false">"Délégation dans les discussions"</string>
     <string name="l_416dd611ca66" formatted="false">"Chargement depuis Hermes…"</string>
     <string name="l_417814b1a163" formatted="false">"Appel en cours…"</string>
@@ -1150,6 +1152,7 @@
     <string name="l_62214f9147b0" formatted="false">"Le certificat du tableau de bord a expiré ou n'est pas encore valide. Vérifiez les dates du certificat ainsi que la date et l'heure de cet appareil."</string>
     <string name="l_62256a20aecf" formatted="false">"Nombre maximal d'agents enfants pouvant travailler en même temps."</string>
     <string name="l_624eff69f51a" formatted="false">"Installer sur l’hôte"</string>
+    <string name="l_625a32cf99ff" formatted="false">"Impossible de remettre dans Artefacts"</string>
     <string name="l_628eea4682a0" formatted="false">"Veuillez vous assurer que le tableau de bord Hermes est accessible depuis les autres appareils de mon réseau local, puis indiquez-moi l'adresse IP locale de la machine et le port du tableau de bord à utiliser avec Hermes Conduit. Laissez l'authentification du tableau de bord activée."</string>
     <string name="l_6290c66216c7" formatted="false">"Décontractée"</string>
     <string name="l_629f6aa6f17c" formatted="false">"Ligne %s : %s"</string>
@@ -1592,6 +1595,7 @@
     <string name="l_8ac4f97aadee" formatted="false">"GPT-Live a refusé la conversation : %s"</string>
     <string name="l_8ad26ecef693" formatted="false">"Page plus sur l’hôte"</string>
     <string name="l_8ad2b7db7a08" formatted="false">"Personne ne l’utilise pour l’instant. Dernière utilisation : %s, %s."</string>
+    <string name="l_8af7bcc5d3a8" formatted="false">"Retiré d’Artefacts. Rien n’a été supprimé sur ton hôte Hermes."</string>
     <string name="l_8b02f3de3906" formatted="false">"Non connecté"</string>
     <string name="l_8b2fcbe2fd94" formatted="false">"%s répond et fait les choses rapides dans sa discussion du bot. Ce qui prend plus de temps s’exécute en arrière-plan, et tu y es prévenu quand c’est fini."</string>
     <string name="l_8b748ee8da3a" formatted="false">"Un seul récepteur sur l’hôte Hermes reçoit les rapports de tous les flux. Seul le propriétaire de l’hôte peut le modifier."</string>
@@ -1628,6 +1632,7 @@
     <string name="l_8dcfd206afe1" formatted="false">"Impossible de lire %s."</string>
     <string name="l_8e1381665797" formatted="false">"Dans vos contacts"</string>
     <string name="l_8e3df45a49db" formatted="false">"Copié"</string>
+    <string name="l_8e78d92e4790" formatted="false">"Remettre"</string>
     <string name="l_8e7caff69917" formatted="false">"Notifications refusées"</string>
     <string name="l_8e86ab1dddc1" formatted="false">"Supprimer les discussions enregistrées sur cet appareil ?"</string>
     <string name="l_8e8d11635777" formatted="false">"Jeton de session"</string>
@@ -2631,6 +2636,7 @@
     <string name="l_e39745f14f3c" formatted="false">"Dans la réponse attend les délégués au sein de la réponse ; En arrière-plan laisse la réponse se terminer d'abord. Auto choisit Dans la réponse quand les messages de progression sont désactivés."</string>
     <string name="l_e3ac714ded3e" formatted="false">"Envoyer les identifiants"</string>
     <string name="l_e3c4beffca69" formatted="false">"Le relais ne connaît plus cet appareil. Jumelez-le à nouveau."</string>
+    <string name="l_e3c812caeeef" formatted="false">"Impossible de retirer d’Artefacts"</string>
     <string name="l_e3d7ee1bebf1" formatted="false">"Impossible d’enregistrer cette modification. Réessayez."</string>
     <string name="l_e3da29fe93d0" formatted="false">"%s coordonne ses flux de travail de lui-même. Quand l’un en affecte un autre, le bot peut lancer, arrêter ou réorienter un travail, et vous le dit en une ligne quand il l’a fait."</string>
     <string name="l_e3de5ab0ca4c" formatted="false">"Désactivé"</string>
@@ -2940,6 +2946,7 @@
     <string name="l_feb5bead8e90_other" formatted="false">"Encore %s"</string>
     <string name="l_feb6253f94e6" formatted="false">"Vous connaissez le port du tableau de bord."</string>
     <string name="l_febf99538481" formatted="false">"%s a trouvé"</string>
+    <string name="l_fee6724ff772" formatted="false">"Retiré d’Artefacts"</string>
     <string name="l_fef65d00fb30" formatted="false">"Une connexion via le navigateur du système utilise elle-même l’en-tête Authorization, donc celui-ci n’est pas envoyé avec ses requêtes. Derrière un proxy qui a besoin de cet en-tête, connectez-vous avec un mot de passe, ou définissez HERMES_DASHBOARD_SESSION_TOKEN sur l’hôte Hermes et Conduit demandera ce jeton à la place."</string>
     <string name="l_feff708248d9" formatted="false">"Appeler un bot"</string>
     <string name="l_ff1937b7c565" formatted="false">"Profil %s"</string>
