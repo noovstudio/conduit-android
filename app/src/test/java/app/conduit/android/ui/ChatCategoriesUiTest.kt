@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -333,6 +334,23 @@ class ChatCategoriesUiTest {
         compose.onNodeWithText("Chat c1", useUnmergedTree = true).performTouchInput { longClick() }
         compose.onNodeWithText("Archive").assertExists()
         compose.onNodeWithText("Category").assertDoesNotExist()
+    }
+
+    @Test fun `All names the dashboards only when it lists more than one`() {
+        connection.profilesResult = listOf("default")
+        connection.profileChatsResult = mapOf("default" to listOf(chat("c1", 0)))
+        val home = DashboardMark("home", "Home", "H", 0)
+        val marks = mutableStateListOf(home)
+        val list = CombinedChatsViewModel(MutableStateFlow(listOf(CombinedDashboard(home, connection))))
+        show(all = AllChats(list, marks, faceOf = { null }, onOpen = {}, onRename = {}, onDelete = {}))
+        text("Chat c1").assertExists()
+        assertGone("Home")
+        compose.onAllNodesWithContentDescription("Home", useUnmergedTree = true).assertCountEquals(0)
+
+        marks += DashboardMark("work", "Work", "W", 1)
+        compose.waitForIdle()
+        text("Home").assertExists()
+        text("Work").assertExists()
     }
 
     @Test fun `All lists the chosen source's chats and leaves Show in Chats to each profile's list`() {
