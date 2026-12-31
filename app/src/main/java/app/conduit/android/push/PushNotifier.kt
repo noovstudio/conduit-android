@@ -445,6 +445,31 @@ class PushNotifier(
         tracker.takeForChatKeys(profile, cleanSessions, workRef, includeWaiting, dashboardIdProvider(), botKey)
     }
 
+    /**
+     * Another device read this chat or answered its wait: drops what it settled here (iOS `NotificationClear`).
+     * A notification posted after that moment is news since, and stays.
+     */
+    fun clearReadElsewhere(read: ReadElsewhere) = cancelTrackedKeys {
+        val dashboardId = dashboardIdProvider()
+        val settled = when {
+            read.isWaiting && read.requestId != null ->
+                tracker.takeClarifies(read.profile, emptyList(), read.requestId, dashboardId).map { NotificationTracker.NotificationKey(it) }
+            read.isWaiting ->
+                tracker.takeApprovals(read.profile, read.sessionIds, dashboardId = dashboardId).map { NotificationTracker.NotificationKey(it) }
+            else -> {
+                val isBotChat = read.sessionIds.any { it in canonicalBotChatIdsProvider(read.profile) }
+                val botKey = if (isBotChat) NotificationTracker.botConversationKey(read.profile) else null
+                tracker.takeForChatKeys(read.profile, read.sessionIds, dashboardId = dashboardId, conversationKey = botKey)
+            }
+        }
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+        val newer = runCatching { manager?.activeNotifications }.getOrNull().orEmpty()
+            .filter { it.notification.`when` > read.atSeconds * 1000 }
+            .mapTo(HashSet()) { NotificationTracker.NotificationKey(it.id, it.tag.clean()) }
+        // The next reconcile tracks the ones kept again, from the shade.
+        settled.filterNot { it in newer }
+    }
+
     /** Cancels active outbox failure notifications (for [dashboardId], or all dashboards when null). */
     fun clearOutboxFailures(dashboardId: String? = null) = cancelTrackedKeys {
         tracker.takeMatchingKeys { entry ->

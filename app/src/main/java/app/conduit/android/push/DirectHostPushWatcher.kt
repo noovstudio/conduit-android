@@ -108,6 +108,16 @@ data class DirectAlert(
         get() = (decision?.get("request_id") as? JsonPrimitive)?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() }
 }
 
+/** What another device read or answered (iOS `NotificationClearTarget`): a chat's replies, or one of its waits. */
+data class ReadElsewhere(
+    val profile: String,
+    val sessionIds: Set<String>,
+    /** Host epoch seconds; anything newer in the same chat is still unread. */
+    val atSeconds: Double,
+    val isWaiting: Boolean = false,
+    val requestId: String? = null,
+)
+
 /** One recent chat row from `GET /api/profiles/sessions`, trimmed to what reply polling checks. */
 data class SessionActivityRow(
     val id: String,
@@ -244,6 +254,8 @@ class DirectHostPushWatcher(
     private val ensureCapabilities: (suspend () -> Unit)? = null,
     /** Receives redacted summary telemetry after each full sweep for Settings > Diagnostics. */
     private val onSweepStatus: ((profiles: List<String>, dispatched: Int, anySuccess: Boolean, lastError: String?) -> Unit)? = null,
+    /** Told what other devices read, so the shade drops it; null (unwired) never asks the host. */
+    private val onReadElsewhere: ((ReadElsewhere) -> Unit)? = null,
 ) {
     private val pollMutex = Mutex()
 
@@ -308,6 +320,9 @@ class DirectHostPushWatcher(
      * ([chatOpened]), and a reply let go is checked against the chat's mute first. Holds at most [MAX_HELD_ALERTS].
      */
     private val heldAlerts = ConcurrentHashMap<String, HeldAlert>()
+
+    /** `profile|session id` -> when another device last read that chat (host epoch seconds). */
+    private val readElsewhereAt = ConcurrentHashMap<String, Double>()
 
     /** Incremented by [clearReplyCursors] so an in-flight sweep from before disarm/switch never writes stale state. */
     @Volatile
@@ -505,6 +520,7 @@ class DirectHostPushWatcher(
             unsupportedUntilMs.clear()
             heldPulseReplies.clear()
             heldAlerts.clear()
+            readElsewhereAt.clear()
         }
         lastFullSweepElapsedMs = 0L
     }
@@ -698,7 +714,42 @@ class DirectHostPushWatcher(
         }
     }
 
+    /**
+     * What other devices read since the last look. Always just before `/waiting`: a chat's next turn
+     * records a read as it starts, and read later that would drop the turn's own answer.
+     */
+    private suspend fun pollReadElsewhere(profile: String, nowMs: Long) {
+        val tell = onReadElsewhere ?: return
+        val startGeneration = replyCursorGeneration
+        val cursorKey = "$CLEAR_CURSOR_PREFIX${cursorKeyFor(profile)}"
+        val cursor = loadCursor(cursorKey)
+        runSupported(CLEARS_PATH, nowMs, profile) {
+            // Without `after` the host answers only where its list ends.
+            val query = listOfNotNull(cursor?.let { "after" to it.toLong().toString() })
+            val response = when (val res = requestEndpoint(CLEARS_PATH, profile, query)) {
+                is RequestResult.Ok -> res.body
+                RequestResult.Unsupported -> return@runSupported PollOutcome.Unsupported
+                RequestResult.TransientError -> return@runSupported PollOutcome.TransientError
+            }
+            if (replyCursorGeneration != startGeneration) return@runSupported PollOutcome.Ok(0)
+            if (readElsewhereAt.size > MAX_READ_ELSEWHERE) readElsewhereAt.clear()
+            parseReadElsewhere(response, profile).forEach { read ->
+                if (!read.isWaiting) read.sessionIds.forEach { readElsewhereAt[readKey(profile, it)] = read.atSeconds }
+                tell(read)
+            }
+            (response["seq"] as? JsonPrimitive)?.doubleOrNull?.let { saveCursor(cursorKey, it, startGeneration) }
+            PollOutcome.Ok(0)
+        }
+    }
+
+    private fun readKey(profile: String, sessionId: String): String = "${profile.lowercase()}|$sessionId"
+
+    private fun isReadElsewhere(profile: String, alert: DirectAlert, atSeconds: Double): Boolean =
+        (alert.sessionIds + listOfNotNull(alert.sessionId, alert.durableSessionId))
+            .any { id -> readElsewhereAt[readKey(profile, id)]?.let { atSeconds <= it } == true }
+
     internal suspend fun pollWaiting(profile: String, nowMs: Long = clock()): PollOutcome {
+        runGuarded(Unit) { pollReadElsewhere(profile, nowMs) }
         val startGeneration = replyCursorGeneration
         val cursorKey = cursorKeyFor(profile)
         val origin = dashboardIdProvider()
@@ -793,6 +844,11 @@ class DirectHostPushWatcher(
                     pendingTimestamp = ts
 
                     if (hasSeenScoped(entry.alert.id)) continue
+                    if (isReadElsewhere(profile, entry.alert, ts)) {
+                        claimScoped(entry.alert.id)
+                        heldAlerts.remove(entry.alert.id)
+                        continue
+                    }
                     val preview = entry.alert.sessionId?.let { previews[it] }
                     val matchingPreview = preview?.takeIf { row ->
                         row.role == "assistant" &&
@@ -1171,6 +1227,11 @@ class DirectHostPushWatcher(
                 place = decision?.place,
                 profileName = profileName,
             )
+            if (isReadElsewhere(profile, alert, preview.atSeconds ?: ts)) {
+                claimScoped(alert.id)
+                heldAlerts.remove(alert.id)
+                continue
+            }
             // A mute lookup that failed leaves a held reply held, as it may be muted.
             if (isHeld(alert) || (mutedSessionIds == null && heldAlerts.containsKey(alert.id))) {
                 hold(alert)
@@ -1561,6 +1622,9 @@ class DirectHostPushWatcher(
         const val LATEST_PREVIEW_PATH = "/api/plugins/conduit_push/sessions/latest-preview"
         const val QUIET_TURNS_PATH = "/api/plugins/conduit_push/notifications/quiet-turns"
         private const val MAX_HELD_ALERTS = 64
+        const val CLEARS_PATH = "/api/plugins/conduit_push/notifications/clears"
+        private const val CLEAR_CURSOR_PREFIX = "clear:"
+        private const val MAX_READ_ELSEWHERE = 1000
         const val MUTED_CHATS_PATH = "/api/plugins/conduit_push/notifications/muted-chats"
         const val ROOM_INVITES_PATH = "/api/plugins/conduit_push/rooms/invites"
         const val ROOM_APPROVALS_PATH = "/api/plugins/conduit_push/rooms/approvals"
@@ -1801,6 +1865,18 @@ class DirectHostPushWatcher(
 
             return alerts
         }
+
+        /** `GET /notifications/clears`: the chats named by session id. Rooms are left out. */
+        internal fun parseReadElsewhere(response: JsonObject, profile: String): List<ReadElsewhere> =
+            (response["clears"] as? JsonArray).orEmpty().mapNotNull { element ->
+                val row = element as? JsonObject ?: return@mapNotNull null
+                val at = (row["at"] as? JsonPrimitive)?.doubleOrNull?.takeIf { it.isFinite() } ?: return@mapNotNull null
+                val ids = (row["session_ids"] as? JsonArray).orEmpty().mapNotNull { (it as? JsonPrimitive)?.contentOrNull } +
+                    listOfNotNull(row.str("chat"))
+                val requestId = row.str("request_id")
+                if (ids.cleanSet().isEmpty() && requestId == null) return@mapNotNull null
+                ReadElsewhere(profile, ids.cleanSet(), at, isWaiting = row.str("kind") == "waiting", requestId = requestId)
+            }
 
         private fun parseWaitingReplyAlerts(
             replies: JsonArray,

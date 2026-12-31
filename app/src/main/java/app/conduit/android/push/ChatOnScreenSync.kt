@@ -124,6 +124,7 @@ class ChatOnScreenSync(
         val waitForReleases = releaseJob
         holdJob = scope.launch {
             waitForReleases?.join()
+            sendRead(next.profile, next.sessionIds, epoch, gen)
             while (isActive) {
                 sendHold(next.profile, next.sessionIds, HOLD_SECONDS, expectedEpoch = epoch, expectedGeneration = gen)
                 delay(RENEW_INTERVAL_MS)
@@ -148,6 +149,23 @@ class ChatOnScreenSync(
                 null
             } ?: break
             sendHold(next.profile, next.sessionIds, 0, expectedEpoch = expectedEpoch, expectedGeneration = null)
+        }
+    }
+
+    /** Tells the host this chat was read, so other devices drop its notifications (iOS `reportShownChatRead`). Best effort. */
+    private suspend fun sendRead(profile: String, sessionIds: List<String>, expectedEpoch: Long, expectedGeneration: Long) {
+        val stale = synchronized(lock) { dashboardEpoch != expectedEpoch || generation != expectedGeneration }
+        if (stale || !isSignedIn()) return
+        val body = buildJsonObject {
+            put("kind", "completion")
+            put("session_ids", buildJsonArray { sessionIds.forEach { add(JsonPrimitive(it)) } })
+        }
+        try {
+            dashboard.request("POST", READ_PATH, profile, emptyList(), body)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Throwable) {
+            // An older plugin has no such route: the others keep their notifications.
         }
     }
 
@@ -185,6 +203,7 @@ class ChatOnScreenSync(
 
     companion object {
         const val ON_SCREEN_PATH = "/api/plugins/conduit_push/notifications/on-screen"
+        const val READ_PATH = "/api/plugins/conduit_push/notifications/clear"
         private const val DEVICE_KIND = "android"
         private const val HOLD_SECONDS = 90
         private const val RENEW_INTERVAL_MS = 30_000L

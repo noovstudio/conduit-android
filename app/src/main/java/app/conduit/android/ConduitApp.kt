@@ -1096,6 +1096,7 @@ class ConduitApp : Application() {
                 }
             },
             onSweepStatus = { profiles, dispatched, ok, error -> DiagLog.noteDirectSweep(profiles, dispatched, ok, error) },
+            onReadElsewhere = pushNotifier::clearReadElsewhere,
         )
         directWebSocketBridge = DirectWebSocketBridge(
             events = connection.events,
