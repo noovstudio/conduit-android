@@ -10,7 +10,7 @@ class UpdateModelsTest {
 
     @Test
     fun defaultRepoWatchesHermesConduitAndroid() {
-        assertEquals("Hermes-Conduit-Android/conduit-android", UpdatePolicy.DEFAULT_REPO)
+        assertEquals("noovstudio/conduit-android", UpdatePolicy.DEFAULT_REPO)
     }
 
     @Test
