@@ -1393,6 +1393,7 @@
     <string name="l_7d44bc449c2a" formatted="false">"ブルー"</string>
     <string name="l_7d75fdeb771d" formatted="false">"サイトが SMS、メール、または認証アプリのワンタイムコードを求めています。Hermes がページに入力します。モデルがコードを見ることはありません。"</string>
     <string name="l_7d8a032c234f" formatted="false">"Hermes のためにインストール"</string>
+    <string name="l_7e4f34318ae0" formatted="false">"更新するために Conduit を開く"</string>
     <string name="l_7e6160179e9f" formatted="false">"誰も指名していないメッセージは、リーダーが担当者を選びます。@メンションと @everyone は引き続きそのメンバーに直接届きます。"</string>
     <string name="l_7e6bb550a7ca" formatted="false">"Hermesから無効なGPT-Live応答が返されました。"</string>
     <string name="l_7e6d839fa4bf" formatted="false">"Local Live の接続を開けませんでした。"</string>
@@ -2100,6 +2101,7 @@
     <string name="l_ba20f294bc39" formatted="false">"この応答にリアクション"</string>
     <string name="l_ba36b00ab3d0" formatted="false">"GETのコールバックのみ受け付けます。"</string>
     <string name="l_ba37f21be357_other" formatted="false">"未読 %s 件"</string>
+    <string name="l_ba78285bc3f5" formatted="false">"ワークストリーム"</string>
     <string name="l_ba9081f084ad" formatted="false">"「完了・片付け済み」に移動しました。Pulseはここから何も学習していません。"</string>
     <string name="l_bad3509736ea" formatted="false">"Hermesから無効なQwen Liveトークンが返されました。"</string>
     <string name="l_bae15ef895e9" formatted="false">"霧"</string>

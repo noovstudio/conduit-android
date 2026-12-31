@@ -1393,6 +1393,7 @@
     <string name="l_7d44bc449c2a" formatted="false">"Biru"</string>
     <string name="l_7d75fdeb771d" formatted="false">"Situs meminta kode sekali pakai dari SMS, email, atau aplikasi autentikator. Hermes mengetikkannya ke halaman; model tidak pernah melihatnya."</string>
     <string name="l_7d8a032c234f" formatted="false">"Pasang untuk Hermes"</string>
+    <string name="l_7e4f34318ae0" formatted="false">"Buka Conduit untuk memperbarui"</string>
     <string name="l_7e6160179e9f" formatted="false">"Pemimpin memilih siapa yang mengambil pesan yang tidak menyebut siapa pun. @sebutan dan @everyone tetap langsung ke anggota tersebut."</string>
     <string name="l_7e6bb550a7ca" formatted="false">"Hermes mengembalikan jawaban GPT-Live yang tidak valid."</string>
     <string name="l_7e6d839fa4bf" formatted="false">"Tidak dapat membuka koneksi Local Live."</string>
@@ -2100,6 +2101,7 @@
     <string name="l_ba20f294bc39" formatted="false">"Beri reaksi pada respons ini"</string>
     <string name="l_ba36b00ab3d0" formatted="false">"Hanya callback GET yang diterima."</string>
     <string name="l_ba37f21be357_other" formatted="false">"%s belum dibaca"</string>
+    <string name="l_ba78285bc3f5" formatted="false">"Alur kerja"</string>
     <string name="l_ba9081f084ad" formatted="false">"Dipindahkan ke Selesai dan dibereskan. Pulse tidak belajar apa pun darinya."</string>
     <string name="l_bad3509736ea" formatted="false">"Hermes mengembalikan token Qwen Live yang tidak valid."</string>
     <string name="l_bae15ef895e9" formatted="false">"Kabut"</string>

@@ -1462,6 +1462,7 @@
     <string name="l_7d44bc449c2a" formatted="false">"Niebieski"</string>
     <string name="l_7d75fdeb771d" formatted="false">"Strona prosi o jednorazowy kod z SMS-a, e-maila lub aplikacji uwierzytelniającej. Hermes wpisuje go na stronie; model nigdy go nie widzi."</string>
     <string name="l_7d8a032c234f" formatted="false">"Zainstaluj dla Hermesa"</string>
+    <string name="l_7e4f34318ae0" formatted="false">"Otwórz Conduit, aby odświeżyć"</string>
     <string name="l_7e6160179e9f" formatted="false">"Lider wybiera, kto zajmie się wiadomością, która nikogo nie wskazuje. @wzmianki i @everyone nadal trafiają prosto do tych członków."</string>
     <string name="l_7e6bb550a7ca" formatted="false">"Hermes zwrócił nieprawidłową odpowiedź GPT-Live."</string>
     <string name="l_7e6d839fa4bf" formatted="false">"Nie udało się otworzyć połączenia Local Live."</string>
@@ -2208,6 +2209,7 @@
     <string name="l_ba37f21be357_many" formatted="false">"%s nieprzeczytanych"</string>
     <string name="l_ba37f21be357_one" formatted="false">"%s nieprzeczytany"</string>
     <string name="l_ba37f21be357_other" formatted="false">"%s nieprzeczytanego"</string>
+    <string name="l_ba78285bc3f5" formatted="false">"Wątki pracy"</string>
     <string name="l_ba9081f084ad" formatted="false">"Przeniesiono do „Gotowe i uprzątnięte”. Pulse niczego się z tego nie nauczył."</string>
     <string name="l_bad3509736ea" formatted="false">"Hermes zwrócił nieprawidłowy token Qwen Live."</string>
     <string name="l_bae15ef895e9" formatted="false">"Mgła"</string>

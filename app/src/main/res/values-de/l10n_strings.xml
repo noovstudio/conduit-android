@@ -1416,6 +1416,7 @@
     <string name="l_7d44bc449c2a" formatted="false">"Blau"</string>
     <string name="l_7d75fdeb771d" formatted="false">"Die Website fragt nach einem Einmalcode aus einer SMS, E-Mail oder Authenticator-App. Hermes tippt ihn in die Seite ein; das Modell sieht ihn nie."</string>
     <string name="l_7d8a032c234f" formatted="false">"Für Hermes installieren"</string>
+    <string name="l_7e4f34318ae0" formatted="false">"Conduit zum Aktualisieren öffnen"</string>
     <string name="l_7e6160179e9f" formatted="false">"Die Leitung wählt aus, wer eine Nachricht übernimmt, die niemanden nennt. @Erwähnungen und @everyone gehen weiter direkt an diese Mitglieder."</string>
     <string name="l_7e6bb550a7ca" formatted="false">"Hermes hat eine ungültige GPT-Live-Antwort zurückgegeben."</string>
     <string name="l_7e6d839fa4bf" formatted="false">"Die Local-Live-Verbindung konnte nicht geöffnet werden."</string>
@@ -2136,6 +2137,7 @@
     <string name="l_ba36b00ab3d0" formatted="false">"Es werden nur GET-Callbacks akzeptiert."</string>
     <string name="l_ba37f21be357_one" formatted="false">"%s ungelesen"</string>
     <string name="l_ba37f21be357_other" formatted="false">"%s ungelesen"</string>
+    <string name="l_ba78285bc3f5" formatted="false">"Workstreams"</string>
     <string name="l_ba9081f084ad" formatted="false">"Zu „Fertig und weggeräumt“ verschoben. Pulse hat daraus nichts gelernt."</string>
     <string name="l_bad3509736ea" formatted="false">"Hermes hat ein ungültiges Qwen-Live-Token zurückgegeben."</string>
     <string name="l_bae15ef895e9" formatted="false">"Nebel"</string>

@@ -34,6 +34,8 @@ import app.conduit.android.launch.SessionLinkBus
 import app.conduit.android.launch.ShareDraftBus
 import app.conduit.android.launch.ShareIntentReader
 import app.conduit.android.launch.ThingLookupBus
+import app.conduit.android.launch.NeedsYouOpenBus
+import app.conduit.android.launch.NeedsYouWidget
 import app.conduit.android.launch.WidgetLaunchBus
 import app.conduit.android.launch.WidgetLaunchLink
 import app.conduit.android.push.FeedReportTap
@@ -128,6 +130,7 @@ class MainActivity : FragmentActivity() {
         app.chatShortcuts.clear()
         app.screenQuestions.discardAll()
         WidgetLaunchBus.consume()
+        NeedsYouOpenBus.consume()
         PageLinkBus.consume()
         CallBotBus.consume()
         ThingLookupBus.consume()
@@ -203,6 +206,7 @@ class MainActivity : FragmentActivity() {
         ComputerLink.parse(uri)?.let { ComputerLinkBus.set(it) }
         // The widget, a launcher shortcut or a link: open, resume, New Chat, Talk.
         WidgetLaunchLink.parse(uri)?.let { WidgetLaunchBus.set(it) }
+        if (uri == NeedsYouWidget.OPEN_LINK) NeedsYouOpenBus.set()
         // A chat by id (conduit://session/<id>?profile=<name>, #167), held until signed in.
         ConduitSessionLink.parse(uri)?.let { SessionLinkBus.set(it) }
         // A bot's canonical chat (conduit://bot/<profile>), held until signed in.

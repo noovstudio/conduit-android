@@ -196,6 +196,7 @@ import app.conduit.android.data.SettingsDestination
 import app.conduit.android.data.SettingsLandingController
 import app.conduit.android.data.chatSource
 import app.conduit.android.data.distinctWaits
+import app.conduit.android.launch.NeedsYouOpenBus
 import app.conduit.android.launch.ShortcutInboxLocalState
 import app.conduit.android.data.tr
 import app.conduit.android.data.trf
@@ -363,6 +364,13 @@ fun SessionsScreen(
     var needsYouSheetOpen by remember { mutableStateOf(false) }
     /** The one bot the sheet lists waits for; null lists every bot's, and unread chats. */
     var needsYouSheetBot by remember { mutableStateOf<BotProfile?>(null) }
+    val needsYouTap by NeedsYouOpenBus.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(needsYouTap) {
+        if (!needsYouTap) return@LaunchedEffect
+        needsYouSheetBot = null
+        needsYouSheetOpen = true
+        NeedsYouOpenBus.consume()
+    }
     val prefsContext = LocalContext.current.applicationContext
     val collapsedSections = remember { mutableStateOf(ChatListSections.load(prefsContext)) }
     val profileSheetState = rememberModalBottomSheetState()

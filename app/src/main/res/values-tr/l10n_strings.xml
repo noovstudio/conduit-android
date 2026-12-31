@@ -1416,6 +1416,7 @@
     <string name="l_7d44bc449c2a" formatted="false">"Mavi"</string>
     <string name="l_7d75fdeb771d" formatted="false">"Site; SMS, e-posta veya doğrulayıcı uygulamadan gelen tek kullanımlık bir kod istiyor. Hermes kodu sayfaya yazar; model kodu asla görmez."</string>
     <string name="l_7d8a032c234f" formatted="false">"Hermes için yükle"</string>
+    <string name="l_7e4f34318ae0" formatted="false">"Yenilemek için Conduit’i aç"</string>
     <string name="l_7e6160179e9f" formatted="false">"Kimseyi anmayan bir mesajı kimin alacağını lider seçer. @bahsetmeler ve @everyone yine doğrudan o üyelere gider."</string>
     <string name="l_7e6bb550a7ca" formatted="false">"Hermes geçersiz bir GPT-Live yanıtı döndürdü."</string>
     <string name="l_7e6d839fa4bf" formatted="false">"Local Live bağlantısı açılamadı."</string>
@@ -2136,6 +2137,7 @@
     <string name="l_ba36b00ab3d0" formatted="false">"Yalnızca GET geri çağrıları kabul edilir."</string>
     <string name="l_ba37f21be357_one" formatted="false">"%s okunmamış"</string>
     <string name="l_ba37f21be357_other" formatted="false">"%s okunmamış"</string>
+    <string name="l_ba78285bc3f5" formatted="false">"İş akışları"</string>
     <string name="l_ba9081f084ad" formatted="false">"Bitti ve temizlendi bölümüne taşındı. Pulse bundan bir şey öğrenmedi."</string>
     <string name="l_bad3509736ea" formatted="false">"Hermes geçersiz bir Qwen Live token'ı döndürdü."</string>
     <string name="l_bae15ef895e9" formatted="false">"Sis"</string>

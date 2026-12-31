@@ -1776,6 +1776,7 @@
     <string name="l_7db42b26ad40" formatted="false">"无法更新工具：%s"</string>
     <string name="l_7dc38930241b" formatted="false">"Conduit for Android 以 kaishi00 的 Hermes Conduit for iOS 为基础，© 2026 kaishi00，依 MIT 许可使用。许可声明必须随其副本一并保留，并完整打印在下方链接的声明页面中。"</string>
     <string name="l_7e02947a4b46" formatted="false">"工作区文件"</string>
+    <string name="l_7e4f34318ae0" formatted="false">"打开 Conduit 以刷新"</string>
     <string name="l_7e58a6e8d89e" formatted="false">"色相"</string>
     <string name="l_7e6160179e9f" formatted="false">"没有点名任何人的消息由负责人决定交给谁。@提及和 @everyone 仍会直接发给这些成员。"</string>
     <string name="l_7e64515077e5" formatted="false">"半径：%s 米"</string>
@@ -2653,6 +2654,7 @@
     <string name="l_ba36b00ab3d0" formatted="false">"仅接受 GET 回调。"</string>
     <string name="l_ba37f21be357_other" formatted="false">"%s 条未读"</string>
     <string name="l_ba389c8fb4f9" formatted="false">"每个聊天都会在名称下方显示最新一条消息。关闭后，列表只显示名称与时间，版面更简洁。"</string>
+    <string name="l_ba78285bc3f5" formatted="false">"工作流"</string>
     <string name="l_ba7a94241a78" formatted="false">"用两个或更多机器人开始一个。"</string>
     <string name="l_ba9081f084ad" formatted="false">"已移至“已完成并清理”。Pulse 没有从中学习任何内容。"</string>
     <string name="l_bad3509736ea" formatted="false">"Hermes 返回了无效的 Qwen Live 令牌。"</string>

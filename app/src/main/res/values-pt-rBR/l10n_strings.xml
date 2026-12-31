@@ -1439,6 +1439,7 @@
     <string name="l_7d44bc449c2a" formatted="false">"Azul"</string>
     <string name="l_7d75fdeb771d" formatted="false">"O site está pedindo um código de uso único de uma mensagem de texto, e-mail ou app autenticador. O Hermes o digita na página; o modelo nunca o vê."</string>
     <string name="l_7d8a032c234f" formatted="false">"Instalar para o Hermes"</string>
+    <string name="l_7e4f34318ae0" formatted="false">"Abrir o Conduit para atualizar"</string>
     <string name="l_7e6160179e9f" formatted="false">"O líder escolhe quem fica com uma mensagem que não cita ninguém. As @menções e @everyone continuam indo direto para esses membros."</string>
     <string name="l_7e6bb550a7ca" formatted="false">"O Hermes retornou uma resposta do GPT-Live inválida."</string>
     <string name="l_7e6d839fa4bf" formatted="false">"Não foi possível abrir a conexão do Local Live."</string>
@@ -2172,6 +2173,7 @@
     <string name="l_ba37f21be357_many" formatted="false">"%s não lidos"</string>
     <string name="l_ba37f21be357_one" formatted="false">"%s não lido"</string>
     <string name="l_ba37f21be357_other" formatted="false">"%s não lidos"</string>
+    <string name="l_ba78285bc3f5" formatted="false">"Fluxos de trabalho"</string>
     <string name="l_ba9081f084ad" formatted="false">"Movido para Concluído e arquivado. O Pulse não aprendeu nada com isso."</string>
     <string name="l_bad3509736ea" formatted="false">"O Hermes retornou um token do Qwen Live inválido."</string>
     <string name="l_bae15ef895e9" formatted="false">"Neblina"</string>

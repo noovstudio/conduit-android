@@ -370,6 +370,19 @@
                 android:resource="@xml/launcher_widget_info" />
         </receiver>
 
+        <!-- How many approvals, questions and workstreams wait on the user. -->
+        <receiver
+            android:name=".launch.NeedsYouWidget"
+            android:exported="false"
+            android:label="@string/l_0d9d0df1102b">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/needs_you_widget_info" />
+        </receiver>
+
         <!-- Agent-built widgets (#365): each placement shows one widget the agent built in chat. -->
         <receiver
             android:name=".launch.AgentWidgetProvider"
