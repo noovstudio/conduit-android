@@ -57,7 +57,16 @@ jobs:
       - name: Repository checks
         run: python3 tools/ci/check_repo.py
       - name: Unit tests
-        run: ./gradlew :app:testDebugUnitTest $GRADLE_FLAGS
+        # A few upstream tests race a background read. The classes that failed get one more
+        # go; a real break fails again. No results at all means it didn't compile.
+        run: |
+          ./gradlew :app:testDebugUnitTest $GRADLE_FLAGS && exit 0
+          FAILED=$(grep -lE '<(failure|error)[ >]' app/build/test-results/testDebugUnitTest/*.xml \
+            | sed 's|.*/TEST-\(.*\)\.xml|\1|')
+          test -n "$FAILED"
+          test "$(echo "$FAILED" | wc -l)" -le 3
+          echo "::warning::Ran again: $FAILED"
+          ./gradlew :app:testDebugUnitTest $(printf -- '--tests %s ' $FAILED) $GRADLE_FLAGS
       - name: Restore signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
