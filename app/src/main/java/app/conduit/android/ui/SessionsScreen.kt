@@ -140,6 +140,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
@@ -149,6 +150,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -2715,21 +2717,19 @@ private fun V2ChatsTopBar(
             )
 
             // Row 2: Leading labelled Filter dropdown pill + trailing ConduitControlCapsule
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = ConduitSpacing.ScreenHorizontal),
-                verticalAlignment = Alignment.CenterVertically,
+            FilterAndControlsRow(
+                controls = if (inboxAvailable) 6 else 5,
+                modifier = Modifier.padding(horizontal = ConduitSpacing.ScreenHorizontal),
             ) {
-                Box(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Box {
                     ConduitGlassControl(
                         cornerRadius = ConduitRadius.ControlCapsule,
                         onClick = { filterMenuOpen = true },
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier.heightIn(min = 44.dp).padding(horizontal = 10.dp, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.FilterList,
@@ -2741,8 +2741,6 @@ private fun V2ChatsTopBar(
                                 text = activeFilterLabel,
                                 style = MaterialTheme.typography.labelLarge,
                                 color = if (isFilterActive) ConduitColors.Accent else ConduitColors.TextPrimary,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f, fill = false),
                             )
                             hiddenSourcesLabel(state.hiddenSources)?.let { hidden ->
@@ -2813,12 +2811,14 @@ private fun V2ChatsTopBar(
                 Box {
                     ConduitControlCapsule {
                         ConduitCapsuleIconButton(
+                            modifier = Modifier.weight(1f),
                             icon = Icons.Rounded.Search,
                             contentDescription = tr("Search chats"),
                             tint = if (searchExpanded || searchQuery.isNotEmpty()) ConduitColors.Accent else ConduitColors.TextPrimary,
                             onClick = onToggleSearch,
                         )
                         ConduitCapsuleIconButton(
+                            modifier = Modifier.weight(1f),
                             icon = Icons.Rounded.NotificationsActive,
                             contentDescription = if (needsYouCount > 0) trf("%s waiting", needsYouCount) else tr("Needs you"),
                             tint = if (needsYouCount > 0) ConduitColors.Attention else ConduitColors.TextPrimary,
@@ -2827,6 +2827,7 @@ private fun V2ChatsTopBar(
                         )
                         if (inboxAvailable) {
                             ConduitCapsuleIconButton(
+                                modifier = Modifier.weight(1f),
                                 icon = Icons.Rounded.Inbox,
                                 contentDescription = inboxContentDescription(inboxUnreadCount),
                                 dotColor = if (inboxUnreadCount > 0) ConduitColors.Accent else null,
@@ -2834,16 +2835,19 @@ private fun V2ChatsTopBar(
                             )
                         }
                         ConduitCapsuleIconButton(
+                            modifier = Modifier.weight(1f),
                             icon = Icons.Rounded.Groups,
                             contentDescription = tr("Group Chats"),
                             onClick = onOpenGroups,
                         )
                         ConduitCapsuleIconButton(
+                            modifier = Modifier.weight(1f),
                             icon = Icons.Rounded.Add,
                             contentDescription = tr("New chat"),
                             onClick = onNewChat,
                         )
                         ConduitCapsuleIconButton(
+                            modifier = Modifier.weight(1f),
                             icon = Icons.Rounded.MoreHoriz,
                             contentDescription = tr("More options"),
                             onClick = { overflowMenuOpen = true },
@@ -2903,6 +2907,36 @@ private fun V2ChatsTopBar(
     }
 }
 
+/**
+ * The filter pill, then the capsule of [controls] icons at the end. The pill always names the whole pick:
+ * the icons give up width for it, from 44 down to 36 dp each, and past that it gets a row of its own.
+ */
+@Composable
+private fun FilterAndControlsRow(controls: Int, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Layout(content = content, modifier = modifier.fillMaxWidth()) { (pill, capsule), constraints ->
+        val width = constraints.maxWidth
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val left = width - 8.dp.roundToPx() - pill.maxIntrinsicWidth(Constraints.Infinity)
+        val oneRow = left >= (36.dp * controls + 4.dp).roundToPx()
+        val capsuleWidth = if (oneRow) minOf(left, capsule.maxIntrinsicWidth(Constraints.Infinity)) else width
+        val icons = capsule.measure(loose.copy(minWidth = capsuleWidth, maxWidth = capsuleWidth))
+        val label = pill.measure(loose)
+        if (oneRow) {
+            val height = maxOf(icons.height, label.height)
+            layout(width, height) {
+                label.placeRelative(0, (height - label.height) / 2)
+                icons.placeRelative(width - icons.width, (height - icons.height) / 2)
+            }
+        } else {
+            val below = icons.height + 6.dp.roundToPx()
+            layout(width, below + label.height) {
+                icons.placeRelative(0, 0)
+                label.placeRelative(0, below)
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun V2ProfileStripRow(
@@ -2937,8 +2971,10 @@ private fun V2ProfileStripRow(
         if (profiles.size > 1 || combinesDashboards) {
             val allLabel = tr("All")
             val allPicked = currentProfile == null
-            Box(
+            val allShape = RoundedCornerShape(ConduitRadius.SettingsCard)
+            Row(
                 modifier = Modifier
+                    .animateContentSize(animationSpec = ConduitMotion.overshootSpec(reduceMotion))
                     .heightIn(min = 44.dp)
                     .semantics(mergeDescendants = true) {
                         contentDescription = allLabel
@@ -2947,8 +2983,9 @@ private fun V2ProfileStripRow(
                     .then(
                         if (allPicked) {
                             Modifier
-                                .clip(RoundedCornerShape(ConduitRadius.SettingsCard))
+                                .clip(allShape)
                                 .background(ConduitColors.GlassBarFill)
+                                .border(1.dp, ConduitColors.glassBorderBrush(), allShape)
                         } else {
                             Modifier
                         },
@@ -2961,7 +2998,7 @@ private fun V2ProfileStripRow(
                     )
                     .padding(3.dp)
                     .alpha(if (allPicked) 1f else 0.76f),
-                contentAlignment = Alignment.Center,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 AllProfilesAvatarStack(
                     profiles = profiles.take(3),
@@ -2969,6 +3006,20 @@ private fun V2ProfileStripRow(
                     botPictures = botPictures,
                     profilePictures = profilePictures,
                 )
+                AnimatedVisibility(
+                    visible = allPicked,
+                    enter = expandHorizontally(ConduitMotion.overshootSpec(reduceMotion)) + fadeIn(),
+                    exit = shrinkHorizontally(ConduitMotion.easeSpec(reduceMotion)) + fadeOut(),
+                ) {
+                    Text(
+                        text = allLabel,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = ConduitColors.TextPrimary,
+                        maxLines = 1,
+                        modifier = Modifier.padding(start = 7.dp, end = 9.dp),
+                    )
+                }
             }
         }
 

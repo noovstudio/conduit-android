@@ -184,6 +184,9 @@ again.* or *Sign In required*.
   back to one profile's list. **Sources** in the filter covers every
   dashboard's chats, and each chat follows **Show in Chats** as set on this
   phone for its own dashboard and profile.
+  While it is picked, **All** is named beside its faces, like a picked bot.
+  The filter button under it always names the whole choice: the icons beside
+  it move closer together, and a longer choice gets a row of its own.
 - **Needs you** adds the other dashboards' waits, **Artifacts** lists every
   dashboard's with a chip for each, and **Pulse** and **Tasks** have a chip per
   dashboard. Pulse's chips count its new cards.
