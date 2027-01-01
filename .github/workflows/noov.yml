@@ -1,8 +1,8 @@
 name: NOOV release
 
-# Tests this branch, builds the signed APK and publishes it as the release the
-# in-app updater reads. Nothing is published when a step fails, so the previous
-# version stays the latest one.
+# Tests this branch, builds the signed APK, walks it on an emulator and publishes
+# it as the release the in-app updater reads. Nothing is published when a step
+# fails, so the previous version stays the latest one.
 
 on:
   workflow_dispatch:
@@ -23,6 +23,8 @@ jobs:
   noov:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      version: ${{ steps.check.outputs.version }}
     env:
       GRADLE_OPTS: "-Xmx3g"
       GRADLE_FLAGS: "--console=plain --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g"
@@ -100,6 +102,7 @@ jobs:
       - name: Build signed APK
         run: ./gradlew :app:assembleRelease "-PnoovRev=$REV" $GRADLE_FLAGS
       - name: Check package, version and signature
+        id: check
         run: |
           APK=$(ls app/build/outputs/apk/release/*.apk)
           BT="$ANDROID_HOME/build-tools/36.0.0"
@@ -110,6 +113,7 @@ jobs:
           VERSION=$(sed -n "s/.*versionName='\([^']*\)'.*/\1/p" badging.txt)
           test -n "$VERSION"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           cp "$APK" "conduit-noov-v$VERSION.apk"
           sha256sum "conduit-noov-v$VERSION.apk" | tee checksums-sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -119,12 +123,33 @@ jobs:
             conduit-noov-*.apk
             checksums-sha256.txt
           retention-days: 7
+
+  emulator:
+    needs: noov
+    uses: ./.github/workflows/noov-emulator.yml
+    with:
+      artifact: conduit-noov-v${{ needs.noov.outputs.version }}
+
+  publish:
+    needs: [noov, emulator]
+    # test/... is a rehearsal on unreleased community code.
+    if: inputs.publish && !startsWith(github.ref_name, 'test/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.noov.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 50
+      - uses: actions/download-artifact@v4
+        with:
+          name: conduit-noov-v${{ needs.noov.outputs.version }}
       - name: Publish release
-        # uji/... is a rehearsal on unreleased community code.
-        if: inputs.publish && !startsWith(github.ref_name, 'uji/')
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git log --format='- %s' -30 --grep='^NOOV: ' > notes.md
-          gh release create "v$VERSION" "conduit-noov-v$VERSION.apk" checksums-sha256.txt \
+          # The installer on the Mac refuses a release without this file.
+          cp checksums-sha256.txt emulator-passed.txt
+          gh release create "v$VERSION" "conduit-noov-v$VERSION.apk" checksums-sha256.txt emulator-passed.txt \
             -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest -t "Conduit NOOV $VERSION" -F notes.md
