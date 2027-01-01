@@ -2,6 +2,7 @@ package app.conduit.android.ui
 
 import android.app.Application
 import app.conduit.android.data.AppStrings
+import app.conduit.android.data.SessionsFilter
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
