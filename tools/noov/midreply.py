@@ -7,7 +7,7 @@ the model and cut off halfway: the screen must say why, and Retry must send once
 on Bots, and a muted unread chat under All. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
-import asyncio, html, json, os, re, subprocess, sys, threading, time, uuid
+import asyncio, functools, html, json, os, re, subprocess, sys, threading, time, uuid
 from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
@@ -120,10 +120,16 @@ def open_chat(way):
     tap(title(way), lambda name, kind, top: name.startswith(title(way)) and top < 2100)
 
 
+@functools.cache
+def signed_in():
+    """Signed in once: Hermes refuses an eleventh password within a minute."""
+    http = httpx.Client(base_url=url, timeout=30, trust_env=False, limits=httpx.Limits(max_keepalive_connections=0))
+    http.post("/auth/password-login", json={"provider": "basic", "username": user, "password": password}).raise_for_status()
+    return http
+
+
 def dashboard(method, path, **more):
-    with httpx.Client(base_url=url, timeout=30, trust_env=False) as http:
-        http.post("/auth/password-login", json={"provider": "basic", "username": user, "password": password}).raise_for_status()
-        answer = http.request(method, path, **more)
+    answer = signed_in().request(method, path, **more)
     if answer.is_error:
         raise RuntimeError(f"{path} answered {answer.status_code}: {answer.text[:200]}")
     return answer.json()
@@ -301,8 +307,7 @@ def dots(way, gateway):
               f"roster={listed.get('last_active')} id={listed.get('id')} resolved={listed.get('resolved_id')} chat={chat}",
               f"detail={kept.get('last_active')} activity={kept.get('last_activity_at')} read={kept.get('last_read_at')}",
               f"last-visible={shown_at.get('sessions')}", flush=True)
-        for line in sh("logcat -d -v time -s DOTS | grep -E 'event|%s' | tail -6" % BOT).splitlines():
-            print("   app", line, flush=True)
+        print("   the app's dot:", tab_dot(), flush=True)
 
     def tab_dot():
         """None while the tab bar is not on screen. A tab with a dot still holds the plain word too."""

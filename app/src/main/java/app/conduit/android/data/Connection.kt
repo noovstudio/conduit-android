@@ -1044,8 +1044,20 @@ class Connection(
             row.unread == true && row.profile == profile && read > 0 && (row.updatedAt ?: 0.0) > read
         }.map { it.id }.take(200).toSet()
         if (ids.isEmpty()) return rows
+        val visible = lastVisible(ids, profile, generation, ofActiveProfile) ?: return rows
+        return rows.map { row ->
+            if (row.id !in ids) return@map row
+            val read = row.lastReadAt ?: return@map row
+            val value = visible[row.id]
+            val at = (value as? JsonPrimitive)?.takeUnless { it.isString }?.doubleOrNull
+            if (value == JsonNull || (at != null && at > 0 && at <= read)) row.copy(unread = false) else row
+        }
+    }
+
+    /** When each chat of [ids] last got a row it shows, JSON null for none; null when the host can't tell. */
+    private suspend fun lastVisible(ids: Set<String>, profile: String, generation: Long, ofActiveProfile: Boolean): JsonObject? {
         val client = synchronized(lifecycleLock) {
-            if (generation != lifecycleGen || (ofActiveProfile && profileName() != profile)) return rows
+            if (generation != lifecycleGen || (ofActiveProfile && profileName() != profile)) return null
             restClient()
         }
         val answer = try {
@@ -1058,17 +1070,10 @@ class Connection(
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
-            return rows
+            return null
         }
-        if (answer["ok"] != JsonPrimitive(true) || synchronized(lifecycleLock) { generation != lifecycleGen }) return rows
-        val visible = answer["sessions"] as? JsonObject ?: return rows
-        return rows.map { row ->
-            if (row.id !in ids) return@map row
-            val read = row.lastReadAt ?: return@map row
-            val value = visible[row.id]
-            val at = (value as? JsonPrimitive)?.takeUnless { it.isString }?.doubleOrNull
-            if (value == JsonNull || (at != null && at > 0 && at <= read)) row.copy(unread = false) else row
-        }
+        if (answer["ok"] != JsonPrimitive(true) || synchronized(lifecycleLock) { generation != lifecycleGen }) return null
+        return answer["sessions"] as? JsonObject
     }
 
     /**
@@ -1081,14 +1086,12 @@ class Connection(
         // The first segment keeps its mark when a compacted chat goes on under a newer id.
         val row = restClient().json("GET", sessionPath(chat.id), profileQuery(bot.name))
         val read = (row["last_read_at"] as? JsonPrimitive)?.doubleOrNull ?: return false
-        val active = maxOf(chat.lastActive ?: 0.0, (row["last_active"] as? JsonPrimitive)?.doubleOrNull ?: 0.0)
-        val listed = SessionSummary(
-            id = chat.resolvedId?.trim()?.ifEmpty { null } ?: chat.id, title = "", preview = null, updatedAt = active,
-            profile = bot.name, archived = false, unread = active > read, lastReadAt = read,
-        )
-        return (withVisibleUnread(listOf(listed), bot.name, generation, ofActiveProfile = false).single().unread == true).also {
-            android.util.Log.i("DOTS", "${bot.name} roster=${chat.lastActive} detail=${row["last_active"]} read=$read asked=${active > read} unread=$it")
-        }
+        if (read <= 0) return true // Marked unread.
+        val id = chat.resolvedId?.trim()?.ifEmpty { null } ?: chat.id
+        val shown = lastVisible(setOf(id), bot.name, generation, ofActiveProfile = false)?.get(id)
+        // Hermes writes `last_active` once a minute at most, so it can miss a reply that came soon after the read.
+        val at = if (shown == JsonNull) 0.0 else (shown as? JsonPrimitive)?.doubleOrNull ?: chat.lastActive ?: 0.0
+        return at > read
     }
 
     /** One page of `/api/profiles/sessions`; [total] is how many chats the host counts in the whole list. */
