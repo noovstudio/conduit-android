@@ -261,7 +261,16 @@ def fail(way, gateway):
     time.sleep(3)
     photograph(f"{way}-retry-offline")
     sh("svc wifi enable; svc data enable")
+    back = time.time()
     time.sleep(25)
+    # While Hermes is still out of reach the banner has a Retry of its own, above the card's: it only reconnects.
+    print(f"   {way}: {sum(text == 'Retry' for text, *_ in nodes())} Retry on screen 25 s after the network came back", flush=True)
+    while any("saved copy" in text for text, *_ in nodes()):
+        if time.time() > back + 90:
+            raise RuntimeError("the chat was still offline 90 s after the network came back")
+        time.sleep(1)
+    print(f"   {way}: back online within {time.time() - back:.0f} s", flush=True)
+    time.sleep(5)
     MODEL_WORKS.touch()
     # A retry whose answer got lost leaves the words in the message field instead.
     x, y = find("Retry or Send", lambda name, kind, top: name in ("Retry", "Send"))
