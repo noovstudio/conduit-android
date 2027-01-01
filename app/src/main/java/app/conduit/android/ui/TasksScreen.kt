@@ -920,7 +920,7 @@ private fun KanbanWorkspaceBody(
             }
         }
 
-        controller.error?.let { err ->
+        controller.error?.takeIf { controller.board != null }?.let { err ->
             SettingsNoticeBanner(
                 message = err,
                 isError = true,
@@ -944,7 +944,7 @@ private fun KanbanWorkspaceBody(
                 ConduitEmptyState(
                     icon = Icons.Rounded.ViewColumn,
                     title = tr("No board to show"),
-                    description = tr("Connect to Hermes to load your Kanban board."),
+                    description = controller.error ?: tr("Connect to Hermes to load your Kanban board."),
                     actionLabel = tr("Try Again"),
                     actionIcon = Icons.Rounded.Refresh,
                     onAction = onRetry,
@@ -1275,7 +1275,7 @@ private fun KanbanTaskCard(
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = ConduitColors.TextPrimary,
-                    maxLines = 2,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )

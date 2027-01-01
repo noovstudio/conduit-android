@@ -347,8 +347,10 @@ class ChatCategoriesUiTest {
         )
         val home = DashboardMark("home", "Home", "H", 0)
         val list = CombinedChatsViewModel(MutableStateFlow(listOf(CombinedDashboard(home, connection))))
+        // The orb of a running chat never comes to rest, so the clock is moved by hand.
+        compose.mainClock.autoAdvance = false
         show(all = AllChats(list, listOf(home), faceOf = { null }, onOpen = {}, onRename = {}, onDelete = {}))
-        compose.waitForIdle()
+        repeat(20) { compose.mainClock.advanceTimeByFrame() }
         compose.onAllNodesWithText("Running", useUnmergedTree = true).assertCountEquals(1)
         compose.onAllNodesWithText("Approve", useUnmergedTree = true).assertCountEquals(1)
         val shown = list.state.value
