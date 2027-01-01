@@ -1,5 +1,6 @@
 package app.conduit.android.phone
 
+import app.conduit.android.data.tr
 import app.conduit.android.location.HostCall
 import app.conduit.android.location.HostKeyConflict
 import app.conduit.android.location.LocationIds
@@ -389,8 +390,8 @@ class PhoneSyncEngine(
             },
         )
         if (turnOffs != session) return null
-        val hostPublic = answer.string("host_public_key") ?: throw IOException("The host didn't return a key.")
-        val kid = answer.string("kid") ?: throw IOException("The host didn't return a key.")
+        val hostPublic = answer.string("host_public_key") ?: throw IOException(tr("The host didn't return a key."))
+        val kid = answer.string("kid") ?: throw IOException(tr("The host didn't return a key."))
         val agreed = PhoneCrypto.scheme.agree(fresh, deviceId, hostPublic, kid)
         synchronized(stateLock) {
             if (turnOffs != session) return null

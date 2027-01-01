@@ -565,7 +565,7 @@ class ProviderSettingsApi(private val http: DashboardHttp, private val config: P
             id.isEmpty() || id == "." || id == ".." || '/' in id || '\\' in id ||
             id.any { it.code < 0x20 || it.code == 0x7F }
         ) {
-            throw IOException("Could not build a safe Hermes request (invalid id). The operation was cancelled before any data changed.")
+            throw IOException(tr("Could not build a safe Hermes request (invalid id). The operation was cancelled before any data changed."))
         }
         return id
     }

@@ -341,7 +341,7 @@ private class SettingsPageState(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            loadError = "Could not load profile settings."
+            loadError = tr("Could not load profile settings.")
             emptyMap()
         }
         values = loaded

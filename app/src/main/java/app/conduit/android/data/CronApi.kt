@@ -135,7 +135,7 @@ class CronApi(
     /** Exact dot segments would navigate up a URL directory. */
     private fun pathId(id: String): String {
         if (id.isEmpty() || id == "." || id == ".." || '/' in id) {
-            throw IOException("Could not build a safe Hermes request (invalid id). The operation was cancelled before any data changed.")
+            throw IOException(tr("Could not build a safe Hermes request (invalid id). The operation was cancelled before any data changed."))
         }
         return id
     }

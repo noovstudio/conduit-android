@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.collectAsState
+import app.conduit.android.data.tr
 import app.conduit.android.ui.theme.ConduitColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -71,7 +72,7 @@ fun ComingSoonHost(modifier: Modifier = Modifier) {
                 shadowElevation = 8.dp,
             ) {
                 Text(
-                    text = ComingSoon.MESSAGE,
+                    text = tr(ComingSoon.MESSAGE),
                     color = ConduitColors.TextPrimary,
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp),

@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Build
 import android.view.View
+import app.conduit.android.data.tr
 import app.conduit.android.launch.ShareDraftLimits
 import kotlinx.coroutines.flow.*
 
@@ -93,7 +94,7 @@ object AssistContextExtractor {
             node.children.forEach(::visit)
         }
         visit(root ?: AssistNode())
-        return AssistantScreenContext(appLabel.replace(Regex("\\s+"), " ").trim().ifEmpty { "Unknown app" }, url, lines.joinToString("\n"), truncated)
+        return AssistantScreenContext(appLabel.replace(Regex("\\s+"), " ").trim().ifEmpty { tr("Unknown app") }, url, lines.joinToString("\n"), truncated)
     }
 }
 

@@ -261,7 +261,7 @@ fun ReorderPinnedSheet(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = session.title.ifBlank { "Untitled" },
+                        text = session.title.ifBlank { tr("Untitled") },
                         color = ConduitColors.TextPrimary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,

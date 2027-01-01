@@ -8,6 +8,7 @@ import android.widget.Toast
 import app.conduit.android.ConduitApp
 import app.conduit.android.data.HermesCallPrefs
 import app.conduit.android.data.HermesCallsApi
+import app.conduit.android.data.tr
 import app.conduit.android.proto.HermesCallOutcome
 import app.conduit.android.proto.HermesCallOutcomeReport
 import kotlinx.coroutines.CancellationException
@@ -89,7 +90,7 @@ class CallActionReceiver : BroadcastReceiver() {
         /** "Answered, the call says calls work and hangs up" (iOS test call). */
         fun testAnswered(context: Context, ring: IncomingCalls.Ring) {
             IncomingCalls(context).cancelRinging(ring)
-            Toast.makeText(context, "Calls work. Hermes can ring this phone.", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, tr("Calls work. Hermes can ring this phone."), Toast.LENGTH_LONG).show()
         }
 
         /**

@@ -282,7 +282,7 @@ fun speechToTextName(id: String): String = when (id) {
     "gemini" -> "Gemini"
     "deepinfra" -> "DeepInfra"
     "nous" -> "Nous Subscription"
-    "local_command" -> "Local command"
+    "local_command" -> tr("Local command")
     else -> id
 }
 

@@ -1,5 +1,7 @@
 package app.conduit.android.voice.live
 
+import app.conduit.android.data.tr
+import app.conduit.android.data.trf
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -349,7 +351,7 @@ class LocalLiveTurnRunner(
             val chat = backend.resolveChat()
             if (generation != currentGeneration()) return
             if (backend.isBusy(chat)) {
-                say(BUSY_LINE, turnId, generation)
+                say(tr(BUSY_LINE), turnId, generation)
                 return
             }
             if (generation != currentGeneration()) return
@@ -461,7 +463,7 @@ class LocalLiveTurnRunner(
                 if (event.sessionId != current.runtimeId) return
                 synchronized(lock) { reply = null }
                 val open = synchronized(lock) { turn }
-                if (open != null) say(ERROR_LINE, open.id, currentGeneration())
+                if (open != null) say(tr(ERROR_LINE), open.id, currentGeneration())
             }
             is LocalLiveReplyEvent.Approval -> {
                 if (event.sessionId != current.runtimeId) return
@@ -547,7 +549,7 @@ class LocalLiveTurnRunner(
             // still go on the screen.
             val visual = if (showedCard) splitter.fileMarkdown else splitter.visualMarkdown
             if (visual.isNotEmpty() && onVisual?.invoke(visual) == true) {
-                onDelta?.invoke(turnId, (if (endedLine) "" else "\n") + ON_SCREEN_LINE)
+                onDelta?.invoke(turnId, (if (endedLine) "" else "\n") + tr(ON_SCREEN_LINE))
             }
             splitter.reset()
             actions.reset()
@@ -582,22 +584,22 @@ class LocalLiveTurnRunner(
          * main bot nobody named.
          */
         fun needsInputLine(name: String = FALLBACK_CALLER_NAME): String =
-            if (name == FALLBACK_CALLER_NAME) "Hermes needs your answer in the chat before it can go on."
-            else "$name needs your answer in the chat before it can go on."
+            if (name == FALLBACK_CALLER_NAME) tr("Hermes needs your answer in the chat before it can go on.")
+            else trf("%s needs your answer in the chat before it can go on.", name)
 
         /** The command Hermes asks to run, which a yes or no answers here. */
         fun approvalLine(description: String, command: String): String {
             val asked = description.trim()
             val what = if (asked.isEmpty()) command.trim() else asked
             val clipped = if (what.length > 200) what.substring(0, 200) + "…" else what
-            return "Hermes needs your OK to go on: $clipped. Say yes to allow it once, or no."
+            return trf("Hermes needs your OK to go on: %s. Say yes to allow it once, or no.", clipped)
         }
 
         /** What the call says when a turn couldn't go to Hermes: the reason, when the send gave one. */
         fun spokenFailure(error: Throwable): String = when {
-            error is LocalLiveTurnBusyException -> BUSY_LINE
+            error is LocalLiveTurnBusyException -> tr(BUSY_LINE)
             error is LocalLiveTurnUnavailableException && error.reason.isNotEmpty() -> error.reason
-            else -> FAILURE_LINE
+            else -> tr(FAILURE_LINE)
         }
 
         /**

@@ -174,7 +174,7 @@ class CapabilitiesApi(private val http: DashboardHttp) {
     suspend fun setToolsetEnabled(profile: String, name: String, enabled: Boolean) {
         // DashboardHttp encodes the path itself: a toolset name goes in as it is.
         if (name.isEmpty() || name == "." || name == ".." || '/' in name) {
-            throw IOException("Could not build a safe Hermes request (invalid toolset name).")
+            throw IOException(tr("Could not build a safe Hermes request (invalid toolset name)."))
         }
         http.json("PUT", "/api/tools/toolsets/$name", emptyList(), buildJsonObject {
             put("enabled", enabled)

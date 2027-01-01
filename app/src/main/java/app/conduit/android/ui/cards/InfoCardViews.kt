@@ -701,7 +701,7 @@ private fun ProConLine(text: String, isPro: Boolean) {
     Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         Icon(
             imageVector = if (isPro) ConduitIcons.PlusCircle else ConduitIcons.MinusCircle,
-            contentDescription = if (isPro) "Pro" else "Con",
+            contentDescription = tr(if (isPro) "Pro" else "Con"),
             modifier = Modifier.size(width = 12.dp, height = line),
             tint = if (isPro) ConduitColors.Success else ConduitColors.Attention,
         )

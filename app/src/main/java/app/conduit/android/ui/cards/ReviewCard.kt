@@ -1498,7 +1498,7 @@ private suspend fun sendReview(
 
 /** The header's words: "Pick one", or "Review · Round 2". */
 internal fun reviewHeaderText(quickPick: Boolean, round: Int): String =
-    if (quickPick) tr("Pick one") else "Review · Round $round"
+    if (quickPick) tr("Pick one") else trf("Review · Round %s", round)
 
 /** The workstream's capsule: "For W3". */
 internal fun reviewForText(ref: String): String = trf("For %s", ref)

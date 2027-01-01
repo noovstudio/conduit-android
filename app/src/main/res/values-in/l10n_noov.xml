@@ -1,0 +1,1531 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Words the iOS catalogs have no Indonesian for; the other languages keep English. Kept apart from the generated
+     l10n_strings.xml so upstream releases merge cleanly. Checked by tools/l10n/check_id.py. -->
+<resources>
+    <string name="l_0004ba30837b" formatted="false">"Kuota Gemini Live di server Hermes Anda sudah habis."</string>
+    <string name="l_00096eb8b4e5" formatted="false">"Jeda sampai besok"</string>
+    <string name="l_00255ab4d69d" formatted="false">"Dimuat ulang setiap %d jam"</string>
+    <string name="l_00403b5080a3" formatted="false">"Kredensial Gemini Live tetap di server Hermes Anda, yang membuat token singkat untuk setiap panggilan. Kuncinya tidak pernah sampai ke ponsel ini."</string>
+    <string name="l_0099fe461eb8" formatted="false">"Pemberitahuan di build ini memerlukan Firebase, tetapi google-services.json tidak ada. Pasang build yang memilikinya."</string>
+    <string name="l_00a1d8befbf5" formatted="false">"Tidak merespons"</string>
+    <string name="l_00a27db74c8e" formatted="false">"host ini"</string>
+    <string name="l_00a8d74fc442" formatted="false">"Firebase Cloud Messaging dan relay push Anda siap."</string>
+    <string name="l_00f03b1d11e1" formatted="false">"Templat URI"</string>
+    <string name="l_0123c280af26" formatted="false">"hari ini pukul %s"</string>
+    <string name="l_01add43e9fc2" formatted="false">"Perbarui hanya lewat Wi-Fi"</string>
+    <string name="l_01b2b7827b9c" formatted="false">"Agen tidak menjawab tepat waktu"</string>
+    <string name="l_01c4b3d2d125" formatted="false">"Conduit berhenti mengirim kalender, pengingat, status, Fokus, alarm, orang, dan pintasan Anda. Hapus juga yang sudah ada di host?"</string>
+    <string name="l_01cfd22302c0" formatted="false">"%s jam"</string>
+    <string name="l_01ed10e98bfb" formatted="false">"Ajak hingga %s bot Anda"</string>
+    <string name="l_02308a8dca7a" formatted="false">"Sematkan widget Conduit dari peluncur Anda"</string>
+    <string name="l_02381a217243" formatted="false">"Ganti ke dasbor widget ini untuk mengubahnya."</string>
+    <string name="l_02419d90c67c" formatted="false">"Masuk ke dasbor widget ini"</string>
+    <string name="l_025d3550a2c6" formatted="false">"Foto itu terlalu besar"</string>
+    <string name="l_02620de0bb28" formatted="false">"Hanya kritis membiarkan laporan biasa menunggu tanpa menyalakan titik."</string>
+    <string name="l_02b2bfe5f68b" formatted="false">"Izinkan akses kesehatan"</string>
+    <string name="l_02b783d6c8e0" formatted="false">"Koneksi terputus saat memadatkan. Hermes tetap melanjutkannya di server: buka lagi obrolan dalam semenit untuk melihat hasilnya."</string>
+    <string name="l_03300955a8e7" formatted="false">"Tidak dapat menghapus antrean pesan akun sebelumnya sebelum berganti akun."</string>
+    <string name="l_03b11aa84ff0" formatted="false">"Isi setelan dari JSON yang ditempel"</string>
+    <string name="l_03b6be9d6c59" formatted="false">"%s baris"</string>
+    <string name="l_03c64a9786f7" formatted="false">"%s karakter"</string>
+    <string name="l_03f497317fc0" formatted="false">"Di ponsel ini"</string>
+    <string name="l_042ae9c88084" formatted="false">"Sebutkan pengingat yang ingin dibatalkan"</string>
+    <string name="l_047d80f66d5a" formatted="false">"Distributor UnifiedPush"</string>
+    <string name="l_0498412d1361" formatted="false">"Conduit berhenti mengirim data kesehatan. Hapus juga yang sudah ada di host?"</string>
+    <string name="l_04a76bce9eba" formatted="false">"Suara ponsel ini tidak dapat membacakannya."</string>
+    <string name="l_04c04fd5f79b" formatted="false">"Ponsel ini"</string>
+    <string name="l_04ecb9a28741" formatted="false">"Aplikasi mini"</string>
+    <string name="l_04f6b3ea183e" formatted="false">"Jam"</string>
+    <string name="l_05063a2e3270" formatted="false">"Muat ulang distributor"</string>
+    <string name="l_0522ccab5e68" formatted="false">"Jika aktif, profil Hermes lain di %s yang dipasangkan dengan ponsel ini dapat membaca lokasi Anda dan meminta yang terbaru. Aturan tempat tetap di %s."</string>
+    <string name="l_05664fb52eae" formatted="false">"Conduit adalah asisten ponsel Anda."</string>
+    <string name="l_05b87966d2db" formatted="false">"Bagaimana ponsel ini menjangkau Hermes?"</string>
+    <string name="l_05beef5ea06d" formatted="false">"Kunci dan akun yang dibagikan tetap satu set dengan profil utama, jadi pembaruan login di satu profil tidak mengeluarkan yang lain. Matikan untuk salinan terpisah."</string>
+    <string name="l_06822a2763d4" formatted="false">"Bagikan email peserta"</string>
+    <string name="l_078404a9afba" formatted="false">"YANG ANDA PERLUKAN"</string>
+    <string name="l_078593ae1de6" formatted="false">"Percakapan langsung dengan Qwen yang menyerahkan pekerjaannya ke Hermes. Memerlukan plugin pemberitahuan Hermes dan kunci DashScope di server Hermes Anda."</string>
+    <string name="l_0796cb42433c" formatted="false">"Tugas aplikasi mini"</string>
+    <string name="l_0798a86b61cc" formatted="false">"Panggilan berfungsi. Hermes bisa menelepon ponsel ini."</string>
+    <string name="l_07d294e3d77d" formatted="false">"Jawaban siap"</string>
+    <string name="l_07e1ea110132" formatted="false">"Perlu relay"</string>
+    <string name="l_07e5d38cecce" formatted="false">"Hapus Semua dari Ponsel Ini"</string>
+    <string name="l_0816ba959127" formatted="false">"Pemberitahuan uji dikirim. Periksa panel pemberitahuan Anda."</string>
+    <string name="l_084523d2c076" formatted="false">"Hermes memilih sendiri untuk bot ini sampai Anda menentukan pilihan."</string>
+    <string name="l_0867333690eb" formatted="false">"Tambahkan model cadangan"</string>
+    <string name="l_087a99e61e3f" formatted="false">"Kredensial Qwen Live tetap di server Hermes Anda (DASHSCOPE_API_KEY), yang membuat token singkat untuk setiap panggilan."</string>
+    <string name="l_08ed25eb86f4" formatted="false">"Beri tahu agen apa yang perlu diubah"</string>
+    <string name="l_0906fbc649b5" formatted="false">"Conduit memerlukan akses lokasi untuk ini. Anda dapat mengizinkannya di Setelan."</string>
+    <string name="l_0972f7491207" formatted="false">"Tanpa Kategori"</string>
+    <string name="l_097d2190190f" formatted="false">"Tidak dapat menghapus konektor: %s"</string>
+    <string name="l_09930f6074f1" formatted="false">"Jawabannya tidak cocok dengan widget ini. Muat ulang untuk mencoba lagi."</string>
+    <string name="l_099b5f4985aa" formatted="false">"Nilai Firebase ini hanya ada di ponsel ini, di penyimpanan terenkripsi yang sama dengan pengaturan pemasangan Anda. Selama tersimpan, nilai ini dipakai menggantikan konfigurasi Firebase di build ini."</string>
+    <string name="l_099c2a49b1f5" formatted="false">"%s MB"</string>
+    <string name="l_099cabc7c289" formatted="false">"%s lalu"</string>
+    <string name="l_09bc4e3d22b1" formatted="false">"Tidak didengar saat terkunci: %s. Pakai kata bahasa Inggris dengan huruf A sampai Z."</string>
+    <string name="l_09bcfa7a300d" formatted="false">"Alamat tunnel cepat berubah setiap kali dimulai ulang, dan siapa pun yang menemukannya dapat mencoba masuk. Pakai kata sandi dasbor yang kuat. Tunnel bernama di domain Anda sendiri (bisa dengan Cloudflare Access) lebih stabil. Conduit tidak pernah membuka akses ke komputer Anda; tunnel berjalan di komputer Hermes."</string>
+    <string name="l_09c9c7e5ed0f" formatted="false">"ID pengirim Firebase"</string>
+    <string name="l_0a2065094fd2" formatted="false">"Pengingat · %s · %s"</string>
+    <string name="l_0a58c7aa35e9" formatted="false">"Opsional. Widget dan berbagi kesehatan akan diperbarui saat Conduit tertutup."</string>
+    <string name="l_0a7568411fe1" formatted="false">"Hubungkan ke Hermes untuk menjelajahi filenya."</string>
+    <string name="l_0a88cb56dc07" formatted="false">"Lindungi dasbor tersimpan dengan sidik jari atau wajah"</string>
+    <string name="l_0ab0ad89321f" formatted="false">"Ditambahkan ke pengingat Conduit"</string>
+    <string name="l_0af9d1d9d310" formatted="false">"%s di %s"</string>
+    <string name="l_0b081a8ef476" formatted="false">"Gratis dipakai"</string>
+    <string name="l_0b6489e34f0e" formatted="false">"Berubah. Ketuk lagi"</string>
+    <string name="l_0ba628a33e35" formatted="false">"Coba kata pencarian lain."</string>
+    <string name="l_0be3567ff1b3" formatted="false">"Profil ini memakai penyedia ucapan %s, bukan Edge. Suara Edge tidak dapat dipilih sampai penyedia ucapan diubah di Hermes."</string>
+    <string name="l_0bfcedb7b534" formatted="false">"Wajibkan token siaran"</string>
+    <string name="l_0c03c9a810ff" formatted="false">"Menawarkan teks atau tangkapan layar layar saat ini di panel asisten. Tidak ada yang dikirim kecuali Anda menyalakannya untuk giliran itu. Kolom kata sandi, OTP, dan pembayaran serta tampilan tersembunyi dilewati dalam teks layar jika aplikasinya menandainya, tetapi tangkapan layar tidak disensor dan dapat memuat isi sensitif yang terlihat."</string>
+    <string name="l_0c23c04ca9db" formatted="false">"Hermes memunculkan item itu tanpa kartunya."</string>
+    <string name="l_0c2409f92dcb" formatted="false">"Mencakup build uji pra-rilis sebelum rilis stabil."</string>
+    <string name="l_0c40b888f728" formatted="false">"Selama 15 menit"</string>
+    <string name="l_0cbacfc89af4" formatted="false">"Env: %s"</string>
+    <string name="l_0cc438e1c4b9" formatted="false">"Gelembung memerlukan izin Android untuk tampil di atas aplikasi lain. Conduit memakainya hanya untuk gelembung. Tanpa izin itu, balasan tetap berlanjut saat Anda pergi, dengan Jeda dan Hentikan di kontrol media."</string>
+    <string name="l_0ccfc62f6bc5" formatted="false">"Tidak ada papan untuk ditampilkan"</string>
+    <string name="l_0cdab332324a" formatted="false">"Laporan ini tidak lagi ada di host-nya. Mungkin sudah dihapus, atau batas waktu feed-nya sudah lewat."</string>
+    <string name="l_0cfc5e370a20" formatted="false">"Beberapa izin masih kurang. Anda dapat mengizinkannya di Health Connect."</string>
+    <string name="l_0d1de11cd071" formatted="false">"Tampilkan lagi (%s baris tersisa)"</string>
+    <string name="l_0d47ff1bdebf" formatted="false">"Disematkan (%s/%s)"</string>
+    <string name="l_0d4d36e9f1dd" formatted="false">"Plugin host Hermes ini belum mendukung penghapusan pemasangan dari jauh."</string>
+    <string name="l_0d4dba850582" formatted="false">"Conduit di komputer Anda berdering. Tidak ada ponsel yang dipasangkan dengan profil ini."</string>
+    <string name="l_0d5db0d03aa0" formatted="false">"Mundur satu kalimat"</string>
+    <string name="l_0d9174e061ac" formatted="false">"Buka kunci Conduit untuk menyimpan"</string>
+    <string name="l_0d95b0d8e343" formatted="false">"Jika dasbor tidak memakai HTTPS, awali alamatnya dengan http://."</string>
+    <string name="l_0db3b071497f" formatted="false">"Kebugaran kardio (VO2 maks)"</string>
+    <string name="l_0db4ac1f8cfc" formatted="false">"Tidak dapat membatalkan pemuatan ulang itu. Coba lagi."</string>
+    <string name="l_0e1183af55ba" formatted="false">"Tidak dapat mendaftar ke distributor UnifiedPush."</string>
+    <string name="l_0e25be38a5f9" formatted="false">"Versi aplikasi"</string>
+    <string name="l_0e75de4c3ec5" formatted="false">"Tidak dapat menambahkan kartu secara otomatis. Tambahkan lewat editor Setelan Cepat."</string>
+    <string name="l_0e7f9251773e" formatted="false">"File ini lebih besar dari %s MB yang diterima Hermes: %s."</string>
+    <string name="l_0e8731308d72" formatted="false">"Sidik jari, wajah, atau kunci layar membuka data masuk tersimpan saat Conduit dibuka."</string>
+    <string name="l_0ea522301d84" formatted="false">"Akhiri panggilan sebelum membuka halaman ini."</string>
+    <string name="l_0f03826097e1" formatted="false">"naik %s"</string>
+    <string name="l_0f3ac6444dc2" formatted="false">"Nama pengingat itu tidak diizinkan"</string>
+    <string name="l_0f3c4c54147f" formatted="false">"Server ucapan tidak dapat membacakan ini. Memakai suara ponsel ini."</string>
+    <string name="l_0f5202775c58" formatted="false">"Pemuatan ulang tidak selesai. Periksa widget."</string>
+    <string name="l_0f618194ff51" formatted="false">"File ini berubah saat Conduit membacanya. Coba lagi."</string>
+    <string name="l_0fd2aee11b2f" formatted="false">"Tidak dapat membuka foto Anda."</string>
+    <string name="l_102d139e95e6" formatted="false">"%s detik"</string>
+    <string name="l_1034bcffc443" formatted="false">"Nyalakan gelembung mengambang?"</string>
+    <string name="l_107ab79e1352" formatted="false">"Kembalikan ke urutan otomatis"</string>
+    <string name="l_10a9028f122d" formatted="false">"Hanya program di host Hermes itu sendiri yang dapat mengirim ke alamat ini."</string>
+    <string name="l_10c81cf95ace" formatted="false">"Toolset yang tersedia dari Hermes muncul di sini."</string>
+    <string name="l_1120986f4553" formatted="false">"Tidak dapat membuat direktori cache pembaruan"</string>
+    <string name="l_112acc0e20c3" formatted="false">"Kegagalan dan tugas latar belakang"</string>
+    <string name="l_117a6845cda3" formatted="false">"Gunakan biometrik"</string>
+    <string name="l_11923bd9aa05" formatted="false">"Jadikan asisten default"</string>
+    <string name="l_11b6f37345bb" formatted="false">"Tidak dapat menyimpan perubahan pengingat."</string>
+    <string name="l_11fe81549461" formatted="false">"Ganti bahasa seketika"</string>
+    <string name="l_127115b40e25" formatted="false">"Conduit tidak dapat memverifikasi nama obrolan ini di perangkat ini."</string>
+    <string name="l_12875bf0d4f8" formatted="false">"Jeda selama satu jam"</string>
+    <string name="l_12b2b7105fb3" formatted="false">"UTAMA"</string>
+    <string name="l_12dc1940dfae" formatted="false">"Endpoint UnifiedPush siap. Masukkan URL Relay Push di bagian Lanjutan di bawah untuk mengirim lewat UnifiedPush. Sementara itu, Koneksi Langsung menangani peringatan."</string>
+    <string name="l_12f90718f247" formatted="false">"Privasi layar kunci"</string>
+    <string name="l_136e543b6ca2" formatted="false">"Conduit memerlukan akses mikrofon untuk ini. Anda dapat mengizinkannya di Setelan."</string>
+    <string name="l_1371cbe4a79d" formatted="false">"Buka di Maps"</string>
+    <string name="l_140766fd7a2a" formatted="false">"Waktu laporan: %s"</string>
+    <string name="l_140f8c58ded9" formatted="false">"Mendengar frasa saat layar mati atau ponsel terkunci. Anda membuka kunci ponsel, lalu asisten mendengarkan. Paling baik di ruangan yang tenang."</string>
+    <string name="l_145b58293fc0" formatted="false">"Prompt penyiapan Hermes"</string>
+    <string name="l_145dc0eff5f6" formatted="false">"Diperbarui."</string>
+    <string name="l_1476d0b8b358" formatted="false">"Tidak ada model yang cocok."</string>
+    <string name="l_1496e9ce9103" formatted="false">"Hapus alamat"</string>
+    <string name="l_14be139366e2" formatted="false">"host Hermes Anda"</string>
+    <string name="l_14cba2b4bf4a" formatted="false">"Tambahkan %d pengingat"</string>
+    <string name="l_14d4e5c3ff1a" formatted="false">"Versi %s sudah diunduh dan diverifikasi. Aktifkan \"Izinkan dari sumber ini\" untuk Conduit di setelan Android untuk menyelesaikan pemasangan."</string>
+    <string name="l_14e264add222" formatted="false">"Cari judul dan teks"</string>
+    <string name="l_1562a21cadb0" formatted="false">"Belum ada tugas"</string>
+    <string name="l_15a56219ef61" formatted="false">"Menunggu distributor UnifiedPush Anda memberikan endpoint. Sementara itu, Koneksi Langsung menangani peringatan."</string>
+    <string name="l_15dbfd8ee387" formatted="false">"Hapus pengaturan Firebase"</string>
+    <string name="l_16213f85d7a6" formatted="false">"Pembaruan aplikasi"</string>
+    <string name="l_1629f57886d1" formatted="false">"Detak jantung, detak jantung istirahat, variabilitas detak jantung"</string>
+    <string name="l_165f2d332d8d" formatted="false">"Dimatikan selama Kunci Aplikasi aktif."</string>
+    <string name="l_16ad8894abec" formatted="false">"Ketuk untuk memuat gambar"</string>
+    <string name="l_16b510c313a4" formatted="false">"Posisi saat Anda mengirim pesan atau memulai panggilan."</string>
+    <string name="l_16c433ae8a0c" formatted="false">"Dasbor Hermes tidak dapat dijangkau (HTTP 502). Pastikan dasbor sedang berjalan."</string>
+    <string name="l_174efe336cb7" formatted="false">"Dijeda: masuk ke dasbor ini lagi. Data kesehatan dikirim lagi setelah Anda membuka Conduit."</string>
+    <string name="l_1758792c7beb" formatted="false">"Kirim token ini di extra extra_token saat mengirim siaran Catat ke Hermes."</string>
+    <string name="l_175c84d2683f" formatted="false">"Folder %s, %s, %s"</string>
+    <string name="l_175e35b3743e" formatted="false">"Endpoint aktif"</string>
+    <string name="l_17a348474156" formatted="false">"Matikan"</string>
+    <string name="l_17b24d963d02" formatted="false">"Conduit belum masuk. Masuk ke Conduit dulu, lalu coba lagi."</string>
+    <string name="l_17d3a3db00d5" formatted="false">"Sertakan dengan pesan"</string>
+    <string name="l_17e6c83dbdc2" formatted="false">"E2EE Keystore"</string>
+    <string name="l_180034c808cb" formatted="false">"Pendengar memakai alamat yang sama dengan dasbor. Jika jaringan dapat menjangkau dasbor, port ini juga terjangkau."</string>
+    <string name="l_182b7c69e672" formatted="false">"Anda memakai versi terbaru"</string>
+    <string name="l_18678916b109" formatted="false">"Grok Live berjalan lewat server Hermes Anda, yang terhubung ke xAI dengan akunnya sendiri. Kunci xAI tidak pernah sampai ke ponsel ini."</string>
+    <string name="l_1878db53f375" formatted="false">"5 dtk"</string>
+    <string name="l_18ae8527b61d" formatted="false">"Menunggu persetujuan Anda"</string>
+    <string name="l_18c56d432191" formatted="false">"Diagnostik disalin ke papan klip."</string>
+    <string name="l_18cf079683ea" formatted="false">"Hapus pengingat"</string>
+    <string name="l_18d18940eca2" formatted="false">"Layar kunci · hanya suara"</string>
+    <string name="l_195693ba66b5" formatted="false">"Alarm itu tidak lagi ada di ponsel ini."</string>
+    <string name="l_1981891dee6b" formatted="false">"Disematkan hanya di ponsel ini."</string>
+    <string name="l_19aa3429f4c4" formatted="false">"Belum dijadikan asisten ponsel Anda."</string>
+    <string name="l_1a5aadc1f7f2" formatted="false">"Menjaga Koneksi Langsung ke Hermes di latar belakang untuk balasan, Bot Chat, persetujuan, dan panggilan instan."</string>
+    <string name="l_1a80a0a66635" formatted="false">"Kemajuan giliran"</string>
+    <string name="l_1aa96b8f44f6" formatted="false">"kemarin"</string>
+    <string name="l_1b17acaa9c69" formatted="false">"Gunakan nama pengguna dan kata sandi dasbor Hermes Anda, bukan kredensial Tailscale, Cloudflare, atau perangkat."</string>
+    <string name="l_1b1fc6ac19b1" formatted="false">"sebentar lagi"</string>
+    <string name="l_1b205c3b8617" formatted="false">"Obrolan pilihan"</string>
+    <string name="l_1b32ffb12ac9" formatted="false">"Terakhir diganti: %s"</string>
+    <string name="l_1b3b4717dd7b" formatted="false">"Hermes tidak menjawab."</string>
+    <string name="l_1b5d8d6d61a3" formatted="false">"laporan penting belum dibaca"</string>
+    <string name="l_1bad597b295a" formatted="false">"Unduhan APK gagal (HTTP %s)"</string>
+    <string name="l_1bce0ad8d023" formatted="false">"Bahasa per aplikasi (langsung berganti)"</string>
+    <string name="l_1bdee0dde8eb" formatted="false">"Minta jawaban dari %s, hingga %s kali sehari"</string>
+    <string name="l_1be9c5084e53" formatted="false">"Plugin host Hermes ini belum mendukung /e2e/rotate. Kunci Anda yang sekarang tetap aktif."</string>
+    <string name="l_1c6abea2ea54" formatted="false">"Buka memori"</string>
+    <string name="l_1d0d2d553f92" formatted="false">"Pulse tidak tersedia"</string>
+    <string name="l_1d155d01c774" formatted="false">"Hermes ini belum punya Mode Bot."</string>
+    <string name="l_1d7cfa91919e" formatted="false">"Perbarui pengingat"</string>
+    <string name="l_1dc043bb8eb5" formatted="false">"Uang"</string>
+    <string name="l_1dc92e7be4ba" formatted="false">"Izinkan lokasi sepanjang waktu"</string>
+    <string name="l_1dea28c5fa1e" formatted="false">"Tolong periksa apakah dasbor Hermes sedang berjalan. Pastikan Tailscale tersedia di mesin ini, lalu atur Tailscale Serve supaya saya bisa membuka dasbor dengan aman dari ponsel. Biarkan autentikasi dasbor tetap aktif. Setelah siap, beri tahu saya nama host/alamat dan port yang harus saya gunakan dengan Hermes Conduit."</string>
+    <string name="l_1e138bf814eb" formatted="false">"Pembaruan otomatis"</string>
+    <string name="l_1e15989ce2f7" formatted="false">"Muat ulang di latar belakang"</string>
+    <string name="l_1e4b52317e40" formatted="false">"Suara yang dipakai server Hermes untuk mengucapkan dan membacakan balasan. Jika balasan diucapkan di ponsel ini, suara Android yang dipakai dan pilihan ini tidak berpengaruh."</string>
+    <string name="l_1edf4099ec98" formatted="false">"Catatan pribadi untuk ruang ini"</string>
+    <string name="l_1eea7cf1317d" formatted="false">"Tidak dapat membatalkan pengingat itu. Coba lagi."</string>
+    <string name="l_1f056c25bd17" formatted="false">"Buka pengaturan Pemberitahuan"</string>
+    <string name="l_1f4698382842" formatted="false">"Keduanya"</string>
+    <string name="l_1f4fbb4b09ff" formatted="false">"Preferensi yang dipelajari"</string>
+    <string name="l_1f6efbc306d1" formatted="false">"Dengarkan saat terkunci"</string>
+    <string name="l_1f725a2956ce" formatted="false">"Hermes tidak dapat membacakan ini. Memakai suara ponsel ini."</string>
+    <string name="l_2018785dc084" formatted="false">"Pekerjaan cron"</string>
+    <string name="l_201c76e9e55e" formatted="false">"Tambahkan pengingat"</string>
+    <string name="l_2043e8158da8" formatted="false">"Tidak ada yang menunggu persetujuan atau balasan Anda saat ini."</string>
+    <string name="l_20a32bc870bf" formatted="false">"Saturasi"</string>
+    <string name="l_20d475fb8017" formatted="false">"Foto tidak dapat dikirim, jadi pertanyaannya juga tidak. Coba lagi."</string>
+    <string name="l_20f35b806000" formatted="false">"Gelembung mengambang"</string>
+    <string name="l_20f7c2db2689" formatted="false">"Jika dasbor Anda memakai otoritas sertifikat sendiri atau sertifikat yang ditandatangani sendiri, Conduit dapat menyimpannya sebagai file untuk Anda pasang di Setelan Android."</string>
+    <string name="l_20f86aff7842" formatted="false">"Dasbor tidak mengembalikan konfigurasi."</string>
+    <string name="l_20fe199e48d4" formatted="false">"Ponsel lain sudah dipasangkan. Memasangkan di sini akan memindahkan pemberitahuannya ke ponsel ini."</string>
+    <string name="l_212da055aa1d" formatted="false">"%s adalah alamat publik yang dibuka lewat http://, jadi koneksi ini tidak dienkripsi. Nama pengguna, kata sandi, token sesi, atau rahasia Cloudflare yang Anda masukkan akan dikirim sebagai teks biasa dan dapat dibaca atau diubah di tengah jalan."</string>
+    <string name="l_214068a6f258" formatted="false">"Foto yang Anda ambil selama panggilan juga dikirim ke %s."</string>
+    <string name="l_21530bd794a9" formatted="false">"Health Connect menolak akses ke sebagian data kesehatan yang dipilih."</string>
+    <string name="l_216fcddff2f9" formatted="false">"Monospace"</string>
+    <string name="l_218558409e89" formatted="false">"%s jam, %s mnt"</string>
+    <string name="l_218e1e6903a2" formatted="false">"Tidak dapat memperbarui pesan dalam antrean. Coba lagi."</string>
+    <string name="l_21b299981393" formatted="false">"Terhubung ke: %s"</string>
+    <string name="l_2265d8b248f1" formatted="false">"Berjalan di ponsel ini dan dapat memakai internet"</string>
+    <string name="l_22859fa3d407" formatted="false">"Kafein"</string>
+    <string name="l_22ab2b6305d0" formatted="false">"Belum ada aplikasi mini. Minta agen Anda membuat aplikasi kecil di obrolan, seperti timer atau pencatat, lalu ketuk Instal aplikasi di kartunya."</string>
+    <string name="l_22e250e3f0b3" formatted="false">"Ini yang ditampilkan widget layar utama. Penghitung dan tombol berfungsi di widget itu sendiri."</string>
+    <string name="l_22fb76e46f64" formatted="false">"Perjalanan"</string>
+    <string name="l_230294dc9208" formatted="false">"Setel pengingat"</string>
+    <string name="l_23408b19b29e" formatted="false">"Rab"</string>
+    <string name="l_23656da869ea" formatted="false">"Mulai penyiapan terpandu"</string>
+    <string name="l_2387eb89d912" formatted="false">"Jelajahi Skill Hub untuk memasang skill yang dapat dipakai ulang di Hermes."</string>
+    <string name="l_23b0ea1316aa" formatted="false">"Disiapkan: %s"</string>
+    <string name="l_23b9672cab07" formatted="false">"%s jam"</string>
+    <string name="l_240010734199" formatted="false">"%s / %s. Satu baris untuk tiap hal yang layak ditelepon; Hermes memeriksanya setiap kali hendak menelepon."</string>
+    <string name="l_240213250cb3" formatted="false">"Folder ini terlalu besar untuk dicari seluruhnya. Mungkin masih ada hasil di file yang belum terjangkau."</string>
+    <string name="l_240286cf4238" formatted="false">"Menyalakan mikrofon…"</string>
+    <string name="l_2407a569bae3" formatted="false">"Koreksi otomatis dan awali kalimat dengan huruf besar"</string>
+    <string name="l_244183e3caa7" formatted="false">"Relay push menolak permintaan ini."</string>
+    <string name="l_247604bba4ba" formatted="false">"Plugin tidak memberi tahu pemasangan mana yang dibuatnya."</string>
+    <string name="l_24b2a0993d0c" formatted="false">"Sen"</string>
+    <string name="l_2524d1685a44" formatted="false">"Opsi kategori"</string>
+    <string name="l_254395fc484c" formatted="false">"Coba Lagi tidak dapat mengirim ulang file terlampir."</string>
+    <string name="l_25969f21280c" formatted="false">"Pengingat memerlukan waktu"</string>
+    <string name="l_25bec0124d82" formatted="false">"Cari skill, alat, konektor, plugin"</string>
+    <string name="l_25cd0376d499" formatted="false">"Kalori yang dimakan"</string>
+    <string name="l_261e49e1e04e" formatted="false">"ID proyek Firebase"</string>
+    <string name="l_2622120142eb" formatted="false">"Hermes menghapus plugin dari host. Plugin tetap dimuat sampai gateway dimulai ulang."</string>
+    <string name="l_265fc525514e" formatted="false">"%s %s"</string>
+    <string name="l_267088a3f4b3" formatted="false">"Pengingat itu tidak disetel"</string>
+    <string name="l_26ed353d0b23" formatted="false">"Protein"</string>
+    <string name="l_26f20e35750d" formatted="false">"Tidak ada aplikasi Jam di ponsel ini yang dapat menangani timer."</string>
+    <string name="l_26fe8bc31423" formatted="false">"Mengganti Kunci…"</string>
+    <string name="l_27088f4deb1a" formatted="false">"Tidak dapat membuka Bot Chat"</string>
+    <string name="l_270e514ee9a8" formatted="false">"Hermes memindahkan tugas ke sini secara otomatis"</string>
+    <string name="l_271d60f487b5" formatted="false">"Lolos"</string>
+    <string name="l_276c8446f5ce" formatted="false">"Tersimpan. Pemasangan lama tidak dipakai lagi; Chrome membuka versi baru untuk dipasang lagi."</string>
+    <string name="l_277c877ab038" formatted="false">"Di Android, pengingat disimpan secara pribadi di Conduit dan disinkronkan dengan Hermes."</string>
+    <string name="l_27a74c8318b6" formatted="false">"Pembaruan hub"</string>
+    <string name="l_27b03160d8db" formatted="false">"Tersimpan. Kosongkan untuk mempertahankannya"</string>
+    <string name="l_27ec03ad3be8" formatted="false">"Di Setelan Android, cari “sertifikat”, pilih memasang sertifikat CA, lalu pilih file yang disimpan. Android memberi peringatan untuk setiap sertifikat yang ditambahkan dengan cara ini."</string>
+    <string name="l_2810cebb553b" formatted="false">"Ukuran gabungan foto-foto itu terlalu besar"</string>
+    <string name="l_282097feb492" formatted="false">"Masuk Cloudflare tidak selesai. Coba lagi."</string>
+    <string name="l_28254abbae41" formatted="false">"Lanjutan · Relay push"</string>
+    <string name="l_284af3e8882b" formatted="false">"Cuaca"</string>
+    <string name="l_284db846cabe" formatted="false">"Gemini Live menolak panggilan: %s"</string>
+    <string name="l_2850769202dc" formatted="false">"%s. Mengurutkan tabel menurut kolom ini"</string>
+    <string name="l_287ee263ff4a" formatted="false">"Suara bicara %s"</string>
+    <string name="l_288b3e2843cf" formatted="false">"1 obrolan"</string>
+    <string name="l_2941c5ce61f1" formatted="false">"Lihat semua"</string>
+    <string name="l_294813958c81" formatted="false">"Kekerasan suara menurut jenis"</string>
+    <string name="l_29538b53771f" formatted="false">"Sembunyikan kunci API"</string>
+    <string name="l_29664b3f2384" formatted="false">"Muat ulang sekarang"</string>
+    <string name="l_296d4b28a765" formatted="false">"Pekerjaan ini belum pernah berjalan. Jalankan di Pekerjaan Terjadwal."</string>
+    <string name="l_29ab1c07139d" formatted="false">"Di ponsel ini. Jika mati, pemberitahuan “Hermes ingin bicara” yang muncul: ketuk Bicara untuk menjawab."</string>
+    <string name="l_29c4ebb45106" formatted="false">"Bubarkan obrolan grup"</string>
+    <string name="l_29e2c6c81547" formatted="false">"Tidak dapat membagikan diagnostik."</string>
+    <string name="l_2a0343b166e1" formatted="false">"Pengiriman latar belakang"</string>
+    <string name="l_2a21b52075e0" formatted="false">"Tidak dapat menyalin diagnostik."</string>
+    <string name="l_2a2e43db530b" formatted="false">"Berbagi kalender dan ponsel dimatikan."</string>
+    <string name="l_2a4045814d86" formatted="false">"Tidak dapat memperbarui gateway utama."</string>
+    <string name="l_2a40f7081f73" formatted="false">"Relay push harus memakai HTTPS (atau alamat loopback ponsel ini sendiri)."</string>
+    <string name="l_2a4ccd8c774d" formatted="false">"Firebase tersedia di ponsel ini."</string>
+    <string name="l_2abb91fd8672" formatted="false">"Hermes terlalu lama menyelesaikannya."</string>
+    <string name="l_2b0b3af5aeb5" formatted="false">"Conduit tidak dapat memperoleh token pemberitahuan ponsel ini. Periksa layanan Google Play dan koneksi jaringan perangkat ini, lalu coba lagi."</string>
+    <string name="l_2b393018946e" formatted="false">"Oksigen darah, laju napas, tekanan darah, suhu tubuh"</string>
+    <string name="l_2b711456582b" formatted="false">"Widget Conduit"</string>
+    <string name="l_2b7c08c3ab75" formatted="false">"Nama"</string>
+    <string name="l_2b9352e1c914" formatted="false">"Direktori kerja: %s"</string>
+    <string name="l_2bfc1acf5cbe" formatted="false">"Mengirim pemberitahuan lewat distributor UnifiedPush yang terpasang, seperti ntfy, NextPush, atau Sunup."</string>
+    <string name="l_2c067b1cc163" formatted="false">"Otomatisasi itu tidak dapat dibuka."</string>
+    <string name="l_2c075bb5043e" formatted="false">"Tidak ada tugas di %s"</string>
+    <string name="l_2c08f8201e76" formatted="false">"Tinjauan otomatis"</string>
+    <string name="l_2c1ed103e8c6" formatted="false">"Pengalihan ke host yang tidak tepercaya diblokir saat mengunduh pembaruan"</string>
+    <string name="l_2c20899817a5" formatted="false">"TLS langsung"</string>
+    <string name="l_2c322b2e8ac6" formatted="false">"Menampilkan peringatan layar penuh"</string>
+    <string name="l_2c8b3ba8cd81" formatted="false">"Masa senyap liburan"</string>
+    <string name="l_2d1467a8f4b3" formatted="false">"Maju 15 detik"</string>
+    <string name="l_2d17abf85aca" formatted="false">"Dijeda · Ketuk untuk melanjutkan"</string>
+    <string name="l_2d251397c923" formatted="false">"Dasbor tersimpan · %s"</string>
+    <string name="l_2d412881ea63" formatted="false">"Agen tidak menjawab tepat waktu. Muat ulang untuk mencoba lagi."</string>
+    <string name="l_2d896ca5299a" formatted="false">"Pembaruan siap! Versi %s"</string>
+    <string name="l_2dac81d65dd4" formatted="false">"besok"</string>
+    <string name="l_2dd2bed72567" formatted="false">"hari ini"</string>
+    <string name="l_2e062db20779" formatted="false">"Yang perlu diperiksa"</string>
+    <string name="l_2e1a4f8ea964" formatted="false">"Karbohidrat"</string>
+    <string name="l_2ecb584e4dda" formatted="false">"Masuk lewat browser dibatalkan."</string>
+    <string name="l_2ee5e844882e" formatted="false">"Hermes ini tidak punya slot model pembantu."</string>
+    <string name="l_2f1a5fd3e1ac" formatted="false">"Kotak teks membuka halaman ini untuk bertanya kepada agen Anda"</string>
+    <string name="l_2f3cc7b8a22e" formatted="false">"Pilih antara %d menit dan %d jam."</string>
+    <string name="l_2f88ff1ff216" formatted="false">"Cara proses kerja agen ditampilkan di obrolan."</string>
+    <string name="l_2fa079af0939" formatted="false">"Perangkat ini tidak punya WebView untuk masuk di dalam aplikasi."</string>
+    <string name="l_2fab56cf1820" formatted="false">"Kunci enkripsi diganti. Pemberitahuan baru akan memakai kunci baru."</string>
+    <string name="l_2fc3412d77f2" formatted="false">"Versi %s siap dipasang"</string>
+    <string name="l_2ff2948b0fab" formatted="false">"Feed Kotak Masuk"</string>
+    <string name="l_2ff8d430c7c5" formatted="false">"Kalori aktif terbakar"</string>
+    <string name="l_3021fea85c00" formatted="false">"Sampai saya membunyikannya lagi"</string>
+    <string name="l_302958b7e54a" formatted="false">"Izinkan pembacaan di latar belakang"</string>
+    <string name="l_3041e6aea7dc" formatted="false">"Conduit tidak diizinkan menyetel alarm tepat waktu. Izinkan di Setelan Android."</string>
+    <string name="l_3071e3f4f40d" formatted="false">"Aplikasi yang dibuat agen Anda untuk ponsel ini"</string>
+    <string name="l_30c5011d1670" formatted="false">"Simpan Sertifikat"</string>
+    <string name="l_30d8757d6d50" formatted="false">"Conduit tidak dapat menyimpan ini di ponsel. Buka Conduit, lalu coba lagi."</string>
+    <string name="l_312386841084" formatted="false">"Repositori"</string>
+    <string name="l_31310090c042" formatted="false">"Belum ada obrolan grup"</string>
+    <string name="l_3183a5d100e6" formatted="false">"%s dari %s panggilan agen terpakai hari ini"</string>
+    <string name="l_3193a3212e3a" formatted="false">"Hapus dari Hermes"</string>
+    <string name="l_31ec3b96ba57" formatted="false">"Conduit akan meminta izin Android untuk membaca dan mengedit kontak, agar data orang yang dipilih selalu terbaru dan perubahan kontak yang Anda setujui diterapkan untuk profil %s di %s. Hanya orang yang Anda pilih yang dibagikan, terenkripsi ujung ke ujung."</string>
+    <string name="l_3250e2304ecb" formatted="false">"Hermes tidak menerima perubahan itu. Pengaturan kembali seperti yang disimpan host."</string>
+    <string name="l_3263035d6982" formatted="false">"Hermes memilih sendiri sampai Anda menentukan pilihan."</string>
+    <string name="l_32b349921c18" formatted="false">"File pembaruan yang diunduh tidak ada atau kosong."</string>
+    <string name="l_32b6ad191333" formatted="false">"Belum ada peristiwa."</string>
+    <string name="l_32c1432c0c3e" formatted="false">"Simpan URL Relay"</string>
+    <string name="l_330ee73091bc" formatted="false">"Tindakan intent"</string>
+    <string name="l_333a1189fbe8" formatted="false">"Setiap bot dapat berdering dengan nadanya sendiri, dari suara apa pun di ponsel ini."</string>
+    <string name="l_334a36571280" formatted="false">"%s dihapus dari gateway yang dipasangkan."</string>
+    <string name="l_3375b504337e" formatted="false">"Buka Conduit untuk memulai timer di aplikasi Jam."</string>
+    <string name="l_338b88b45505" formatted="false">"cloudflared terpasang di komputer Hermes."</string>
+    <string name="l_33d0ea58c2a6" formatted="false">"Waktu ucapan Hermes habis."</string>
+    <string name="l_33d3a5fe0c08" formatted="false">"Gunakan nada dering yang sama dengan bot lain"</string>
+    <string name="l_347aaa77ff82" formatted="false">"Tutup pesan kesalahan"</string>
+    <string name="l_34c788194cdc" formatted="false">"Menyimpan statusnya di ponsel ini"</string>
+    <string name="l_34c808d0a63f" formatted="false">"Berita"</string>
+    <string name="l_350b5499e018" formatted="false">"Izinkan pemakaian baterai Tidak dibatasi agar Android tidak menjeda pengiriman di latar belakang"</string>
+    <string name="l_3562777bc6a3" formatted="false">"Tanya"</string>
+    <string name="l_357c84df0905" formatted="false">"10 dtk"</string>
+    <string name="l_3593ccd96f6c" formatted="false">"Kam"</string>
+    <string name="l_35bbf795574d" formatted="false">"%s lagi"</string>
+    <string name="l_35cba37b7868" formatted="false">"Minta di obrolan atau panggilan suara mana pun: “Telepon saya kalau pengujian selesai.” Ponsel Anda berdering setelah pekerjaan selesai, dan menjawabnya akan membuka obrolan itu."</string>
+    <string name="l_35e878d23050" formatted="false">"Obrolan bot ini tidak dapat dicari. Coba lagi."</string>
+    <string name="l_361421780df6" formatted="false">"Perbarui acara"</string>
+    <string name="l_3616cc709a9b" formatted="false">"Izinkan Conduit mengubah Jangan Ganggu di Setelan, lalu coba lagi."</string>
+    <string name="l_361c09862c2d" formatted="false">"Peringatan layar penuh di layar kunci"</string>
+    <string name="l_364d8cd5f326" formatted="false">"Gaya font"</string>
+    <string name="l_365626f706b6" formatted="false">"Pengiriman tidak dapat dipastikan. Periksa di atas, lalu pilih Coba Lagi atau Tutup."</string>
+    <string name="l_368479d399ec" formatted="false">"Mulai semua (%d)"</string>
+    <string name="l_368e66464bb0" formatted="false">"Profil %s · %s dari %s panggilan agen hari ini"</string>
+    <string name="l_36a98da9ad23" formatted="false">"Akses kontak untuk Hermes"</string>
+    <string name="l_36c22cd09cda" formatted="false">"Tempat tersimpan (%s/%s)"</string>
+    <string name="l_36cfcf2b0009" formatted="false">"Tugas sudah dibuat%s, tetapi Hermes tidak dapat memindahkannya ke %s. Tugas tidak terduplikasi; tutup formulir ini dan muat ulang papan. %s"</string>
+    <string name="l_37117efaa0b8" formatted="false">"Hermes menjawab hal yang dipelajari Pulse tanpa daftarnya."</string>
+    <string name="l_371c560c21e3" formatted="false">"Terjadwal, Berjalan, dan Tinjauan dikendalikan Hermes"</string>
+    <string name="l_3748f386509c" formatted="false">"Perintah lokal"</string>
+    <string name="l_37db3bc6f4ec" formatted="false">"Tanya tentang layar sudah ada di Setelan Cepat."</string>
+    <string name="l_37e4711d47a4" formatted="false">"Persetujuan itu berubah. Coba lagi."</string>
+    <string name="l_389a5c7b719d" formatted="false">"Membaca %s gambar dari folder dasbor \"%s\": %s"</string>
+    <string name="l_38a522cc6481" formatted="false">"Ciutkan ringkasan pagi"</string>
+    <string name="l_38b4181f9594" formatted="false">"Siap di server Hermes ini (%s)."</string>
+    <string name="l_38c3aa7c9879" formatted="false">"%s byte"</string>
+    <string name="l_390e9fd2d469" formatted="false">"Data masuk dan cookie dasbor ini akan dihapus dari perangkat ini."</string>
+    <string name="l_3921e36eff69" formatted="false">"Dasbor ini tersimpan, tetapi belum ada kunci layar yang melindunginya."</string>
+    <string name="l_393e38c3a2be" formatted="false">"Obrolan &amp; yang menunggu"</string>
+    <string name="l_396546d4233f" formatted="false">"Luaskan ringkasan pagi"</string>
+    <string name="l_39a3917c5146" formatted="false">"Opsional. Hanya diperlukan untuk Firebase (FCM) atau UnifiedPush lewat relay. Koneksi Langsung berfungsi tanpa relay push."</string>
+    <string name="l_39a54d1de0c1" formatted="false">"Buka obrolan asal"</string>
+    <string name="l_39bcd2128ae1" formatted="false">"Tidak dapat mengurungkan. %s"</string>
+    <string name="l_39cea2b66ddc" formatted="false">"Cari obrolan lama"</string>
+    <string name="l_3a172bb6ddfb" formatted="false">"Proses berpikir"</string>
+    <string name="l_3a3192e2791c" formatted="false">"Bot"</string>
+    <string name="l_3a3517034e06" formatted="false">"Bagikan isi Health Connect"</string>
+    <string name="l_3acbb4adb0fd" formatted="false">"Menyembunyikan angka di ikon aplikasi."</string>
+    <string name="l_3af2279f9e30" formatted="false">"Diagnostik"</string>
+    <string name="l_3b9ca3458567" formatted="false">"Cara balasan panjang ditampilkan di obrolan."</string>
+    <string name="l_3bb72644852e" formatted="false">"Tidak dapat menyimpan pesan untuk dikirim nanti. Coba lagi."</string>
+    <string name="l_3bd9a14c9ad0" formatted="false">"Lupakan semua yang dipelajari Pulse dari penilaian Anda, Kerjakan, dan Selesai?"</string>
+    <string name="l_3c1af4f65753" formatted="false">"Pemberitahuan Pulse senyap hari ini."</string>
+    <string name="l_3c24b2f79a65" formatted="false">"Tidak selesai. Periksa obrolannya"</string>
+    <string name="l_3c695f8639bf" formatted="false">"Lokasi dimatikan di ponsel ini."</string>
+    <string name="l_3c7106b796f3" formatted="false">"Kalender atau daftar tujuannya tidak lagi ada di ponsel ini."</string>
+    <string name="l_3c9b3433e6f2" formatted="false">"Pembantu"</string>
+    <string name="l_3ca525c14d56" formatted="false">"Tanya tentang layar"</string>
+    <string name="l_3cbea86bdded" formatted="false">"Chrome membuka aplikasinya. Ketuk Instal aplikasi di menu Chrome (⋮)."</string>
+    <string name="l_3cc6e124a8e4" formatted="false">"Ukuran teks"</string>
+    <string name="l_3cdb14a4bd92" formatted="false">"Buka editor layar penuh"</string>
+    <string name="l_3cf7818ffbf6" formatted="false">"Mendengarkan · Ketuk untuk melanjutkan balasan"</string>
+    <string name="l_3d4c25e82ecd" formatted="false">"Unduhan pembaruan gagal."</string>
+    <string name="l_3d679078a651" formatted="false">"Masih terbuka"</string>
+    <string name="l_3d96cf2a60c2" formatted="false">"Model aktif"</string>
+    <string name="l_3da4c59c3d68" formatted="false">"Berjalan di latar belakang"</string>
+    <string name="l_3da84b2d7c35" formatted="false">"Versi terpasang"</string>
+    <string name="l_3dd250d18d68" formatted="false">"%s lebih besar dari batas sekali unggah di server Anda. Jika Hermes berada di belakang proxy, naikkan batas unggah proxy itu."</string>
+    <string name="l_3dd8e9f73655" formatted="false">"Aplikasi ini sekarang terbuka di dalam Conduit"</string>
+    <string name="l_3e06620b9e05" formatted="false">"Hermes"</string>
+    <string name="l_3e18361540b6" formatted="false">"Tambahkan komentar"</string>
+    <string name="l_3e49ae940a0d" formatted="false">"Tidak ada yang dikirim"</string>
+    <string name="l_3e81cae4816a" formatted="false">"Kunci lokasi tidak dapat disepakati."</string>
+    <string name="l_3ea355a336a7" formatted="false">"Model: %s"</string>
+    <string name="l_3f238746bf36" formatted="false">"Hanya saya"</string>
+    <string name="l_3f31496606b7" formatted="false">"Pengaturan Firebase dihapus dari ponsel ini."</string>
+    <string name="l_3fad06d52aa0" formatted="false">"%s: hanya yang dicatat %s."</string>
+    <string name="l_3fd0cb8706fb" formatted="false">"Siap di server Hermes ini."</string>
+    <string name="l_3fdfd082ddd8" formatted="false">"Sentuh dan tahan obrolan untuk menyematkannya di atas."</string>
+    <string name="l_401957a52dfd" formatted="false">"Dasbor mengembalikan kesalahan (HTTP %s)."</string>
+    <string name="l_401d8e67a365" formatted="false">"Atur urutan tab sesuai keinginan, dan matikan yang tidak Anda pakai. Conduit terbuka di tab pertama. Obrolan dan Pengaturan selalu ada di bilah, yang memuat hingga lima tab."</string>
+    <string name="l_4091db007453" formatted="false">"Pengaturan Firebase Anda sendiri"</string>
+    <string name="l_40be377eb652" formatted="false">"Conduit memerlukan akses pemberitahuan untuk ini. Anda dapat mengizinkannya di Setelan."</string>
+    <string name="l_411c1790761f" formatted="false">"Ganti dasbor"</string>
+    <string name="l_413930653306" formatted="false">"Pesan gagal dikirim."</string>
+    <string name="l_4155fd387d50" formatted="false">"Suara bicara profil default"</string>
+    <string name="l_416e904bc508" formatted="false">"Nama pemberitahuan itu tidak diizinkan"</string>
+    <string name="l_41de91122bd2" formatted="false">"Sematkan obrolan Pulse"</string>
+    <string name="l_41eb088a26fb" formatted="false">"Obrolan Grup tidak tersedia"</string>
+    <string name="l_41edc0ac1b41" formatted="false">"Koneksi Anda"</string>
+    <string name="l_4241af2bd501" formatted="false">"Log hanya menyimpan peristiwa tertentu yang sudah disensor."</string>
+    <string name="l_426c5cfac57e" formatted="false">"Tidak dapat menghapus gambar yang gagal dari server. Coba lagi sebelum mengirim."</string>
+    <string name="l_427305637c11" formatted="false">"%s tidak dapat dijangkau saat ini."</string>
+    <string name="l_429e82eba18c" formatted="false">"Tidak dapat memulai pemutaran audio."</string>
+    <string name="l_42f5cd5430a3" formatted="false">"Laporan ini ada di dasbor lain. Buka dasbor itu di Pengaturan, lalu coba lagi."</string>
+    <string name="l_4306bbe63928" formatted="false">"Selesaikan penempatannya di layar utama Anda."</string>
+    <string name="l_434632577bb2" formatted="false">"%s, %s"</string>
+    <string name="l_43681c6cd783" formatted="false">"Health Connect berhenti menjawab untuk sementara. Sinkronisasi berikutnya dilanjutkan dari sini."</string>
+    <string name="l_43760865e8b9" formatted="false">"Pulse sedang memeriksa obrolan Anda."</string>
+    <string name="l_43c5f18490bc" formatted="false">"Hanya untuk dasbor di belakang Cloudflare Access. Buat token layanan di Cloudflare Zero Trust lalu tempel ID Klien dan rahasianya; rahasia itu tetap di perangkat ini, terikat pada alamat dasbor ini."</string>
+    <string name="l_441d28296d02" formatted="false">"Tanya %s…"</string>
+    <string name="l_443c5817d637" formatted="false">"%s menit"</string>
+    <string name="l_4457909b6858" formatted="false">"Penghemat Data Android aktif, jadi pembaruan otomatis dimatikan."</string>
+    <string name="l_445fa31b9ff3" formatted="false">"Relay push tidak menerima permintaan ini."</string>
+    <string name="l_4481948392a8" formatted="false">"Tidak ada"</string>
+    <string name="l_44866bbfe29a" formatted="false">"Nada dering dan jawab otomatis"</string>
+    <string name="l_44afa6c4ec3f" formatted="false">"Pindahkan ke atas"</string>
+    <string name="l_44ca1f6ac303" formatted="false">"Halaman tidak menerima penyimpanan"</string>
+    <string name="l_44f58d2ff508" formatted="false">"Menunggu Wi-Fi tanpa batas kuota untuk mengunduh otomatis."</string>
+    <string name="l_458ff35965ac" formatted="false">"Masuk ke Conduit untuk memakai asisten."</string>
+    <string name="l_45cc28a3b41c" formatted="false">"Di layar utama Anda. Ketuk Edit untuk mengubahnya."</string>
+    <string name="l_46024a464db0" formatted="false">"URI aplikasi"</string>
+    <string name="l_462a44b2d75d" formatted="false">"Terenkripsi ujung ke ujung"</string>
+    <string name="l_464b994fa013" formatted="false">"File, gambar, dan hasil dari obrolan"</string>
+    <string name="l_4685d9bf93e1" formatted="false">"Di Android, ini mengirim posisi saat Anda membuka Conduit. Conduit belum mengikuti Anda di latar belakang atau mengenali tempat tersimpan; jika lokasi diizinkan sepanjang waktu, Lewat di dekat toko dapat mengenali toko di sekitar Anda."</string>
+    <string name="l_46f649946f17" formatted="false">"Conduit tidak dapat menyiapkan tangkapan layar itu."</string>
+    <string name="l_478b24cda4af" formatted="false">"Yang dilakukan widget ini:"</string>
+    <string name="l_47c6798162d8" formatted="false">"Ini menghapus permanen profil Hermes bot itu, beserta obrolan, memori, dan skill-nya. Tindakan ini tidak dapat diurungkan."</string>
+    <string name="l_47f4fcaccd27" formatted="false">"Izinkan pemasangan aplikasi"</string>
+    <string name="l_481df2ecdf70" formatted="false">"Ganti kamera"</string>
+    <string name="l_4823ab1e0fd3" formatted="false">"Langkah %s dari 2"</string>
+    <string name="l_4842196862cc" formatted="false">"Konfirmasi penggantian model"</string>
+    <string name="l_4876a94f1a8e" formatted="false">"Tidak dapat mengganti nama %s: %s"</string>
+    <string name="l_489463268aa5" formatted="false">"Ini akan mengganti profil aktif Anda dari %s ke %s."</string>
+    <string name="l_48b6f72ef2c5" formatted="false">"Tambahkan kartu Setelan Cepat"</string>
+    <string name="l_48bb59546a11" formatted="false">"Tolong buatkan saya kode masuk untuk Hermes Conduit. Bentuknya tautan ini, dengan tiap nilai di-percent-encode: conduit://connect?url=ADDRESS&amp;username=USERNAME&amp;password=PASSWORD. Untuk ADDRESS, gunakan alamat dasbor lengkap yang bisa dijangkau ponsel saya, dengan http:// atau https://, seperti alamat Tailscale atau jaringan lokalnya, jangan pernah localhost. Kosongkan kata sandinya kalau Anda tidak tahu. Kalau kita berbicara di terminal, tampilkan tautannya di sana sebagai kode QR supaya kata sandinya tidak masuk riwayat obrolan; kalau tidak, kirimkan tautannya kepada saya. Biarkan autentikasi dasbor tetap aktif."</string>
+    <string name="l_48c2a13dc621" formatted="false">"Sesi ini"</string>
+    <string name="l_48c98cab7866" formatted="false">"Min"</string>
+    <string name="l_48e602401f23" formatted="false">"Saat pekerjaan yang Anda tanyakan selesai, Hermes menelepon agar Anda dapat membahasnya. Ponsel Anda berdering seperti panggilan telepon; jika tidak bisa, pemberitahuan “Hermes ingin bicara” yang muncul: ketuk Bicara untuk menjawab."</string>
+    <string name="l_4919b2f6992f" formatted="false">"Suara Hermes"</string>
+    <string name="l_495557c50439" formatted="false">"Izinkan pemberitahuan panggilan masuk layar penuh dan pengiriman latar belakang tanpa batasan agar Hermes selalu dapat menelepon."</string>
+    <string name="l_49976162c77e" formatted="false">"Ubah koneksi akan mengeluarkan Anda dari dasbor ini agar Anda dapat memasukkan alamat lain."</string>
+    <string name="l_49ef8457d849" formatted="false">"Giliran yang gagal dan alur kerja delegasi yang selesai"</string>
+    <string name="l_49f761b285a0" formatted="false">"Isi unduhan kosong"</string>
+    <string name="l_4a26198df6c1" formatted="false">"Agen Anda: %s"</string>
+    <string name="l_4a3032498eff" formatted="false">"Rencanakan langkah kita berikutnya"</string>
+    <string name="l_4a94f67011c5" formatted="false">"Tidak dapat memuat katalog plugin."</string>
+    <string name="l_4a9be042afe6" formatted="false">"Baterai"</string>
+    <string name="l_4bd8039963cf" formatted="false">"Dasbor Hermes"</string>
+    <string name="l_4c03dcf98a39" formatted="false">"%s lebih besar dari %s MB yang diterima Hermes."</string>
+    <string name="l_4c0bed5508f3" formatted="false">"Tidak dapat memutar video ini."</string>
+    <string name="l_4c2b30662e98" formatted="false">"Ukuran dan jenis huruf obrolan di ponsel ini. Semua pesan dan balasan mengikutinya."</string>
+    <string name="l_4c60d7308f05" formatted="false">"Selama 1 hari"</string>
+    <string name="l_4c7f70504172" formatted="false">"Pemberitahuan lisensi"</string>
+    <string name="l_4c8b0de5a390" formatted="false">"Tidak dapat memulai timer di aplikasi Jam."</string>
+    <string name="l_4c9acf8f1da1" formatted="false">"dari %s sampai %s"</string>
+    <string name="l_4cb4a9e29a76" formatted="false">"Ini menghapus permanen “%s” dan tidak dapat diurungkan."</string>
+    <string name="l_4ce8f3f21380" formatted="false">"Tidak dapat memasang konektor: %s"</string>
+    <string name="l_4cee22753c20" formatted="false">"Izinkan Conduit menampilkan peringatan layar penuh di Setelan, lalu coba lagi."</string>
+    <string name="l_4d7598849c46" formatted="false">"Tanpa Tailscale: Cloudflare memberi dasbor alamat HTTPS publik yang Anda masukkan di Conduit."</string>
+    <string name="l_4e34e9c7171b" formatted="false">"Salin prompt penyiapan Hermes"</string>
+    <string name="l_4e55eaba7622" formatted="false">"Bot di dalamnya kembali ke Lainnya. Selain itu tidak ada yang berubah."</string>
+    <string name="l_4ec332b0f17e" formatted="false">"Cari model atau masukkan ID"</string>
+    <string name="l_4eca6976dd1b" formatted="false">"Luaskan pekerjaan cron"</string>
+    <string name="l_4ed5f7d973ac" formatted="false">"Pemutaran ucapan terputus."</string>
+    <string name="l_4ef474a5d3fc" formatted="false">"Putar video"</string>
+    <string name="l_4f207a935b7c" formatted="false">"Mulai timer"</string>
+    <string name="l_4f223b15effe" formatted="false">"Buka dasbor ini untuk mengubah pengaturan Pulse-nya."</string>
+    <string name="l_4f29f974e1b9" formatted="false">"Buka Health Connect"</string>
+    <string name="l_4f5790abede6" formatted="false">"Tidak dapat menjaga tugas tetap berjalan. Coba lagi."</string>
+    <string name="l_4f9c19de5974" formatted="false">"Tampilkan langkah alat sebagai"</string>
+    <string name="l_4fba03bced84" formatted="false">"Dasbor ini berada di belakang Cloudflare Access. Masuk lewat halaman masuknya di sini, dan Conduit akan menyimpan sesinya di perangkat ini."</string>
+    <string name="l_500f7927a419" formatted="false">"Relay ini mengirim ke aplikasi lain, bukan Conduit. Periksa ID aplikasi di relay."</string>
+    <string name="l_506414d07e3b" formatted="false">"Dikelola di aplikasi Jam Android Anda."</string>
+    <string name="l_50771b6b6b7c" formatted="false">"Panggilan masuk berdering di sini"</string>
+    <string name="l_50bc7e60e27b" formatted="false">"Conduit memerlukan akses kamera untuk ini. Anda dapat mengizinkannya di Setelan."</string>
+    <string name="l_50d8b4a941c2" formatted="false">"tidak diketahui"</string>
+    <string name="l_50de42e1f625" formatted="false">"Minta Hermes menyiapkan Cloudflare Tunnel"</string>
+    <string name="l_50ed0dfa9c9f" formatted="false">"Alamat relay push bukan URL yang dapat dipakai Conduit."</string>
+    <string name="l_5172fccb87d6" formatted="false">"Audio dan layar panggilan"</string>
+    <string name="l_518c7470cee4" formatted="false">"Tidak dapat memuat gambar"</string>
+    <string name="l_51cd4bd113d7" formatted="false">"Tidak dapat menjawab: %s"</string>
+    <string name="l_520b8903c435" formatted="false">"Buka tugas tertaut"</string>
+    <string name="l_521f4751e37e" formatted="false">"%s dipasangkan, tetapi bot lainnya tidak dapat dimuat."</string>
+    <string name="l_523b3d667ec3" formatted="false">"Pemindaian terakhir: %s dtk lalu"</string>
+    <string name="l_525fba1c1854" formatted="false">"Tidak dapat memperbarui konektor: %s"</string>
+    <string name="l_5281b9f2a6f4" formatted="false">"Peringatan panggilan"</string>
+    <string name="l_529541bb390c" formatted="false">"Sel"</string>
+    <string name="l_52a73a9c1c2e" formatted="false">"Buka pengaturan asisten"</string>
+    <string name="l_52ac30b0fb3f" formatted="false">"Proses masuk tidak selesai. Coba lagi."</string>
+    <string name="l_52ae9bf41687" formatted="false">"Tidak dapat membuka tawaran Setelan Cepat. Tambahkan kartunya lewat editor Setelan Cepat."</string>
+    <string name="l_52bffd3b3750" formatted="false">"Opsional. Izinkan widget diperbarui saat Conduit tertutup."</string>
+    <string name="l_52c0b3b3eccd" formatted="false">"dalam %s hari"</string>
+    <string name="l_52ca07552346" formatted="false">"Masuk dengan kata sandi"</string>
+    <string name="l_536968bd9af7" formatted="false">"Hermes tidak memberi tahu letak hasil pekerjaan ini. Muat ulang untuk mencoba lagi."</string>
+    <string name="l_539f196125d1" formatted="false">"Tampilan kategori"</string>
+    <string name="l_53d18e13dcc7" formatted="false">"Melacak komitmen, janji, tenggat, dan tanggal tahunan dari semua obrolan."</string>
+    <string name="l_53f7acceb0ec" formatted="false">"Mari bahas ini:"</string>
+    <string name="l_5493d8b0ef87" formatted="false">"Yang dicatat otomatisasi Pintasan Anda dengan Catat ke Hermes. Hermes dapat mencarinya, dan Pulse membacanya jika aktif. Hanya peristiwa ponsel ini yang tampil di sini, dan dihapus setelah 30 hari."</string>
+    <string name="l_54d1a1d29579" formatted="false">"Pengoptimalan baterai"</string>
+    <string name="l_54d8631f5b94" formatted="false">"Pengiriman panggilan Android"</string>
+    <string name="l_55348a925b5d" formatted="false">"Tidak diunggah: %s"</string>
+    <string name="l_555d6ad9b337" formatted="false">"Dimuat ulang setiap jam"</string>
+    <string name="l_55606e18fd44" formatted="false">"Pertanyaan klarifikasi dan alur kerja yang menunggu"</string>
+    <string name="l_556191e30218" formatted="false">"Jawaban layar tidak dapat dibaca."</string>
+    <string name="l_55bfd116e07a" formatted="false">"Sembunyikan alasan"</string>
+    <string name="l_55d5b016e1f6" formatted="false">"Hapus aplikasi"</string>
+    <string name="l_56036f7bf58d" formatted="false">"Conduit menjangkau server, tetapi Android tidak memercayai sertifikat TLS-nya. Jika Anda memakai otoritas sertifikat sendiri, pastikan sertifikat root-nya terpasang di ponsel ini."</string>
+    <string name="l_5614fd83d7c1" formatted="false">"Mengetik"</string>
+    <string name="l_563862b7d73e" formatted="false">"Periksa koneksi Anda lalu coba lagi."</string>
+    <string name="l_56a67618e15f" formatted="false">"APK yang diunduh kosong"</string>
+    <string name="l_570dc0793e23" formatted="false">"Koneksi latar belakang"</string>
+    <string name="l_5750be930703" formatted="false">"Versi %s tersedia"</string>
+    <string name="l_5770ae4dd400" formatted="false">"Hubungkan ke Hermes untuk memakai obrolan grup."</string>
+    <string name="l_57c8d022e2b2" formatted="false">"Ketukan membuka Halaman Langsung \"%s\""</string>
+    <string name="l_57f907dd77da" formatted="false">"Total kesehatan diperbarui."</string>
+    <string name="l_58043510b213" formatted="false">"Diarahkan"</string>
+    <string name="l_581019490893" formatted="false">"Tidak dapat memulai sesi Hermes."</string>
+    <string name="l_581f7d563dab" formatted="false">"Usulan perubahan"</string>
+    <string name="l_581fe220079c" formatted="false">"Ciutkan pekerjaan cron"</string>
+    <string name="l_589c67c1a79f" formatted="false">"Akses tangkapan layar Android mati untuk Conduit. Nyalakan di setelan Asisten digital."</string>
+    <string name="l_58c3c8f2bc0b" formatted="false">"Tampilkan lagi (~%s KB tersisa)"</string>
+    <string name="l_5938a48348df" formatted="false">"Mendengarkan sepanjang hari membuat baterai lebih cepat habis."</string>
+    <string name="l_5970183ae357" formatted="false">"Peluncur Anda tidak dapat menambahkan ikon. Buka aplikasinya dari sini."</string>
+    <string name="l_59c15fc3cf78" formatted="false">"Akses kesehatan widget"</string>
+    <string name="l_59c6a6426f30" formatted="false">"Sembunyikan token"</string>
+    <string name="l_59f1266a71d7" formatted="false">"Mendukung penalaran"</string>
+    <string name="l_59f631020922" formatted="false">"Perempuan · Amerika Serikat"</string>
+    <string name="l_5a05d8ab96a8" formatted="false">"Menyiapkan asisten…"</string>
+    <string name="l_5a0830412c80" formatted="false">"Hermes sedang sibuk. Coba lagi dalam %s detik."</string>
+    <string name="l_5a1f80e9fdac" formatted="false">"Lewat di dekat toko (Pulse Spots)"</string>
+    <string name="l_5a2903f67e25" formatted="false">"Peluncur Anda tidak dapat menambahkan ikon. Buka halaman ini dari Halaman Langsung."</string>
+    <string name="l_5a7fecfdde4e" formatted="false">"Tambah"</string>
+    <string name="l_5a8cff7d11cd" formatted="false">"Perbarui %s?"</string>
+    <string name="l_5b05058b4dd4" formatted="false">"Buka kunci dengan biometrik untuk membuka data masuk tersimpan"</string>
+    <string name="l_5b211c53804c" formatted="false">"Muat ulang papan"</string>
+    <string name="l_5b44df7c605e" formatted="false">"Conduit tidak dapat mengubah file atau folder yang jalurnya diawali atau diakhiri spasi."</string>
+    <string name="l_5b595c383b9a" formatted="false">"%s dihapus. Jika Anda memasangnya, copot juga dari layar utama."</string>
+    <string name="l_5b62edf1073d" formatted="false">"Perilaku keyboard saat Anda menulis pesan."</string>
+    <string name="l_5b6d13445f4d" formatted="false">"Pemberitahuan Conduit berfungsi"</string>
+    <string name="l_5ba7d6c1df62" formatted="false">"Pulse dapat mengingatkan janji Anda di salah satu tempat tersimpan saat Anda tiba atau pergi, mengangkat hal yang disimpan untuk saat itu, dan memakai lokasi Anda saat mencari informasi."</string>
+    <string name="l_5c0f70f915a6" formatted="false">"Jenis pemberitahuan"</string>
+    <string name="l_5c2f8d19f2b7" formatted="false">"Mode Bot tidak tersedia"</string>
+    <string name="l_5c4f1b74f49b" formatted="false">"Selesaikan pengingat"</string>
+    <string name="l_5c5e919919ba" formatted="false">"Pilih orang"</string>
+    <string name="l_5cf67fb6a2cc" formatted="false">"Batalkan masuk lewat browser"</string>
+    <string name="l_5d37362f037b" formatted="false">"&lt;1 mnt"</string>
+    <string name="l_5d57b50660ed" formatted="false">"Host tidak mendengarkan di port %s. Mungkin program lain memakainya: pilih port lain di bawah."</string>
+    <string name="l_5d86f4146738" formatted="false">"Pilih orang satu per satu tanpa membagikan seluruh buku alamat."</string>
+    <string name="l_5db43860cf5a" formatted="false">"Cloudflare Tunnel (gratis)"</string>
+    <string name="l_5dfc1b7eb16e" formatted="false">"Tidak dapat mendaftar ke distributor UnifiedPush itu."</string>
+    <string name="l_5e22a13a8ecb" formatted="false">"Matikan dan hapus"</string>
+    <string name="l_5e2ede0fd737" formatted="false">"Bisukan…"</string>
+    <string name="l_5e404b1d46f2" formatted="false">"Di google-services.json itu tidak ada aplikasi Android yang cocok dengan aplikasi ini. Unduh google-services.json untuk Conduit lalu tempel lagi."</string>
+    <string name="l_5f3b4d379595" formatted="false">"Menghubungkan ke %s…"</string>
+    <string name="l_5f55e9f3c697" formatted="false">"Conduit sedang mengunduh pembaruannya."</string>
+    <string name="l_5f55f9aefc70" formatted="false">"Relay push sedang sibuk. Tunggu sebentar, lalu coba lagi."</string>
+    <string name="l_5fc08cc441ad" formatted="false">"Coba filter lain atau hapus kata pencarian."</string>
+    <string name="l_5fcc9a679f32" formatted="false">"Buka Conduit dan buka kuncinya, lalu coba lagi"</string>
+    <string name="l_5fcd18bb539a" formatted="false">"Muat ulang pekerjaan terjadwal"</string>
+    <string name="l_5fcd5f2b152c" formatted="false">"Memakai Firebase bila diatur dengan relay push; jika tidak, UnifiedPush atau Koneksi Langsung ke host Hermes Anda."</string>
+    <string name="l_5fe35c3a8418" formatted="false">"Server tidak mengirim rantai sertifikat lengkap, jadi Conduit tidak dapat menyimpan root-nya. Atur server agar mengirim rantai lengkap. Jika Anda membuat otoritasnya sendiri, pasang juga sertifikat root dari tempat Anda membuatnya."</string>
+    <string name="l_5ff083834fb7" formatted="false">"%s dari %s bot dipasangkan. Gagal: %s"</string>
+    <string name="l_605d9d0bd77f" formatted="false">"Firebase Cloud Messaging tidak dikonfigurasi di build ini. Ganti ke Otomatis, Koneksi Langsung, atau UnifiedPush."</string>
+    <string name="l_60c821098bdb" formatted="false">"Menjaga Koneksi Langsung ke Hermes di latar belakang untuk pemberitahuan dan panggilan instan."</string>
+    <string name="l_611af0cb9c84" formatted="false">"Perempuan · Korea"</string>
+    <string name="l_614b99a33bd7" formatted="false">"Pulse senyap hari ini, sesuai hari senyap yang Anda jadwalkan."</string>
+    <string name="l_61833d22294f" formatted="false">"Saat Anda meninggalkan obrolan, gelembung kecil dengan gambar bot tetap berada di atas aplikasi lain. Ketuk untuk berbicara dan ketuk lagi untuk berhenti, tahan untuk membuka obrolan, atau seret ke bawah untuk menutupnya. Sebagian layar, seperti halaman izin Android dan beberapa aplikasi bank, menyembunyikannya."</string>
+    <string name="l_619c010a490e" formatted="false">"Tailscale"</string>
+    <string name="l_61e3476e8e27" formatted="false">"Batas permintaan GitHub tercapai. Coba lagi nanti."</string>
+    <string name="l_61ee61b1577d" formatted="false">"Arahkan kamera ke kode yang ditampilkan Hermes."</string>
+    <string name="l_61f48e75aa49" formatted="false">"%s hari"</string>
+    <string name="l_621521f9a878" formatted="false">"Tanpa judul"</string>
+    <string name="l_625c269c8a18" formatted="false">"Pesan tidak terkirim"</string>
+    <string name="l_626df2c8c919" formatted="false">"Persetujuan dan pertanyaan"</string>
+    <string name="l_628ec72d4546" formatted="false">"Obrolan belum terverifikasi"</string>
+    <string name="l_629a4c0289b8" formatted="false">"Tombol \"%s\" menyimpan ke Halaman Langsung \"%s\""</string>
+    <string name="l_62bc91791938" formatted="false">"Masuk lagi ke dasbor halaman ini, lalu coba lagi."</string>
+    <string name="l_62bd92cceb9f" formatted="false">"Ganti ke dasbor dan profil widget ini"</string>
+    <string name="l_62c23e7176ec" formatted="false">"Tidak ada yang baru"</string>
+    <string name="l_6306b40f7928" formatted="false">"Hapus widget"</string>
+    <string name="l_633531b988b1" formatted="false">"Total kesehatan tidak dapat diperbarui."</string>
+    <string name="l_63a33b5fe79b" formatted="false">"Instal atau perbarui Health Connect dari Google Play untuk membagikan data kesehatan."</string>
+    <string name="l_63c17bd03f94" formatted="false">"Posisi Anda menurut ponsel, dan jarak ke tempat tersimpan Anda."</string>
+    <string name="l_641156dded0d" formatted="false">"Bot ini belum menyimpan suara bicara, jadi suara default Hermes yang berlaku. Memilih satu akan menyimpannya untuk bot ini."</string>
+    <string name="l_64202ae4f120" formatted="false">"Conduit terhenti saat mengirim. Periksa obrolannya di Conduit sebelum mencoba lagi."</string>
+    <string name="l_643667af10c5" formatted="false">"Getar singkat saat pesan dikirim atau ditahan."</string>
+    <string name="l_644100d8472b" formatted="false">"Obrolan bot ini tidak pernah direset. Hapus lampiran untuk memadatkannya."</string>
+    <string name="l_646daf154995" formatted="false">"Tolong beri tahu saya sidik jari SHA-256 dari sertifikat TLS yang dipakai dasbor Hermes saya, dan dari sertifikat root yang menerbitkannya kalau ada, supaya saya bisa memeriksanya sebelum memercayainya di ponsel. Cukup baca sertifikatnya; jangan diubah. Biarkan autentikasi dasbor tetap aktif."</string>
+    <string name="l_64941e6fbff0" formatted="false">"%d lagi menunggu"</string>
+    <string name="l_64ab4f3b53b4" formatted="false">"Setelan Cepat: tarik panel ke bawah lalu ketuk Tanya tentang layar."</string>
+    <string name="l_64b56771319a" formatted="false">"Papan disinkronkan"</string>
+    <string name="l_64c512db41bc" formatted="false">"Relay push mengalami masalah. Periksa log relay, lalu coba lagi."</string>
+    <string name="l_64de343cf05b" formatted="false">"Ruang grup"</string>
+    <string name="l_650a3c3ab602" formatted="false">"Ini berlaku saat Hermes mengucapkan balasan. Pilih Hermes di atas untuk mengubah suara ini."</string>
+    <string name="l_651138e01228" formatted="false">"Masuk ke dasbor tempat aplikasi ini disimpan"</string>
+    <string name="l_654046c02cd2" formatted="false">"Nyalakan atau matikan %s"</string>
+    <string name="l_6542ed4722ce" formatted="false">"%s default"</string>
+    <string name="l_6570c8c7f65e" formatted="false">"Tidak ada gateway yang dipasangkan untuk profil ini."</string>
+    <string name="l_65a4970ce856" formatted="false">"Ikut serta"</string>
+    <string name="l_65bfc9cee585" formatted="false">"Diangkat"</string>
+    <string name="l_66128dbfe04b" formatted="false">"Gunakan \"%s\""</string>
+    <string name="l_6618167c5bd8" formatted="false">"%s dihentikan."</string>
+    <string name="l_662d1675cdd5" formatted="false">"Masuk di halaman masuk milik dasbor Anda di sini. Conduit akan menyimpan sesinya di perangkat ini."</string>
+    <string name="l_6639cc226080" formatted="false">"Pasangkan ponsel ini dengan profil ini dulu, di Pengaturan &gt; Pemberitahuan. Panggilan tetap mati sampai profil ini dipasangkan."</string>
+    <string name="l_663a29b09d1d" formatted="false">"Dasbor halaman ini sudah keluar. Masuk lagi untuk membuka halaman ini."</string>
+    <string name="l_663f97e08161" formatted="false">"Tidak dapat membuka pengaturan widget"</string>
+    <string name="l_66aabd91fc41" formatted="false">"BARU"</string>
+    <string name="l_66ace06151c0" formatted="false">"Gambar pratinjau"</string>
+    <string name="l_66af28c6d10d" formatted="false">"Hanya saat mengisi daya"</string>
+    <string name="l_66c7734789e1" formatted="false">"Grafik"</string>
+    <string name="l_66d0c5e6b170" formatted="false">"Kelebihan"</string>
+    <string name="l_66e12969c225" formatted="false">"Jumlah"</string>
+    <string name="l_67b44d1dcaca" formatted="false">"Waktu itu sudah lewat"</string>
+    <string name="l_67c62f6d725d" formatted="false">"Terkunci. Ketuk untuk membuka Conduit"</string>
+    <string name="l_67db21e7ae78" formatted="false">"Menunggu Wi-Fi untuk mengunduh otomatis."</string>
+    <string name="l_67e19d8b7942" formatted="false">"Kurangi"</string>
+    <string name="l_67fb6441b93a" formatted="false">"Tambahkan semua (%d)"</string>
+    <string name="l_690c1bef8aca" formatted="false">"Buka di Conduit"</string>
+    <string name="l_6971134dc03a" formatted="false">"Balasan panjang dilipat dulu, dengan Tampilkan lebih banyak di bawahnya."</string>
+    <string name="l_6990f01ad9d2" formatted="false">"LANGSUNG"</string>
+    <string name="l_699db6de72bf" formatted="false">"Akses teks layar dan tangkapan layar Android mati untuk Conduit. Nyalakan keduanya di setelan Asisten digital."</string>
+    <string name="l_69d4d5c24972" formatted="false">"Membuka Bot Chat"</string>
+    <string name="l_6a0e66a55b9c" formatted="false">"Host langsung membunyikan ponsel tujuan panggilan, tanpa obrolan dan tanpa model, lalu memberi tahu ke mana panggilannya."</string>
+    <string name="l_6a0f4e5ce091" formatted="false">"%s dan %s"</string>
+    <string name="l_6a20b2e95b10" formatted="false">"Mundur 15 detik"</string>
+    <string name="l_6a97f0474c13" formatted="false">"Menjalankan %s…"</string>
+    <string name="l_6acf87176288" formatted="false">"Conduit tidak dapat membaca aplikasi ini saat ini. Coba lagi."</string>
+    <string name="l_6ad66bd5bd8f" formatted="false">"Mulai %d timer"</string>
+    <string name="l_6b3ee4c873c7" formatted="false">"Kartu Setelan Cepat untuk tangkapan layar"</string>
+    <string name="l_6b551f39eb23" formatted="false">"URI callback"</string>
+    <string name="l_6b782d41b0c2" formatted="false">"Sab"</string>
+    <string name="l_6b89746b594e" formatted="false">"Membaca Halaman Langsung \"%s\""</string>
+    <string name="l_6b9e9732a4be" formatted="false">"APK yang diunduh gagal dalam pemeriksaan keutuhan SHA-256"</string>
+    <string name="l_6ba6fd6b938b" formatted="false">"Tidak dapat memuat konektor: %s"</string>
+    <string name="l_6bc6febcd70e" formatted="false">"Hasil pemeriksaan terakhir: %s"</string>
+    <string name="l_6be3059e5196" formatted="false">"Bagikan kalender dan pengingat Anda ke Hermes agar agen dapat menyusun rencana sesuai hari Anda dan menjaga pengingat Anda. Semuanya dikirim langsung dari ponsel ini ke host Hermes, terenkripsi ujung ke ujung, tidak pernah lewat relay push."</string>
+    <string name="l_6c0cd0d6fc18" formatted="false">"Tunggu sampai balasan selesai"</string>
+    <string name="l_6c10692719e6" formatted="false">"Salin kode"</string>
+    <string name="l_6c53052a9671" formatted="false">"Berapa banyak langkah yang memakai alat sebelum Hermes mencari skill untuk dibuat atau diperbaiki. 0 mematikan tinjauan skill."</string>
+    <string name="l_6c80c5b76fa5" formatted="false">"Peristiwa host terakhir: —"</string>
+    <string name="l_6cbdfb662b6c" formatted="false">"%s belum dibaca, tidak menyalakan titik Kotak Masuk"</string>
+    <string name="l_6cc3364a242c" formatted="false">"Buka sumber"</string>
+    <string name="l_6ced8482e545" formatted="false">"Permintaan yang aman ke Hermes tidak bisa dibuat (id tidak valid). Operasi dibatalkan sebelum ada data yang berubah."</string>
+    <string name="l_6d12705d4447" formatted="false">"Tersimpan. Pemasangan lama tidak dipakai lagi; pasang versi ini lagi."</string>
+    <string name="l_6d53b9755f44" formatted="false">"Otomatisasi tidak melaporkan hasil tepat waktu."</string>
+    <string name="l_6d5c2c7ef79d" formatted="false">"Pemberitahuan Conduit"</string>
+    <string name="l_6d8560a6b186" formatted="false">"Tinggikan widget untuk melihat lebih banyak"</string>
+    <string name="l_6da6d31c8e85" formatted="false">"Aplikasi ini tidak diizinkan melakukan itu. Anda dapat mengizinkannya di Pengaturan &gt; Aplikasi mini."</string>
+    <string name="l_6da94ef9dbac" formatted="false">"Terputus. Periksa obrolannya"</string>
+    <string name="l_6dcd22d63948" formatted="false">"Tidak dapat memuat katalog model Hermes."</string>
+    <string name="l_6e009019bc47" formatted="false">"Tanyakan apa saja kepada %s, lampirkan file atau foto, atau ketik / untuk melihat perintah."</string>
+    <string name="l_6e06ef36a346" formatted="false">"Berdering seperti panggilan telepon saat Hermes menelepon Anda."</string>
+    <string name="l_6e157e42e13f" formatted="false">"Riwayat lokasi ponsel ini di host dihapus dan berbagi dimatikan."</string>
+    <string name="l_6e7d4d7a6b5b" formatted="false">"Kata-kata yang dikirim bersama pesan suara, yaitu yang dibaca Hermes. Pilih mesin lain di sini agar dikte tetap di ponsel ini sementara pesan suara memakai Hermes, atau sebaliknya."</string>
+    <string name="l_6ea2e1d04b0c" formatted="false">"Aktifkan Pulse"</string>
+    <string name="l_6eb2b058039d" formatted="false">"Jika aktif, profil Hermes lain di %s yang dipasangkan dengan ponsel ini dapat membaca kalender dan pengingat Anda."</string>
+    <string name="l_6ebbda501f6a" formatted="false">"Teks layar · %s"</string>
+    <string name="l_6edf1ecce4d2" formatted="false">"Plugin host Hermes ini belum mendukung penggantian gateway utama."</string>
+    <string name="l_6eeda4cd0ede" formatted="false">"Bagikan catatan, peserta, dan tautan"</string>
+    <string name="l_6f174c0de851" formatted="false">"Tunggu hasil callback"</string>
+    <string name="l_6f1764887c1b" formatted="false">"Tunggu Wi-Fi tanpa batas kuota sebelum mengunduh pembaruan otomatis"</string>
+    <string name="l_6f37515ed70e" formatted="false">"Ganti profil"</string>
+    <string name="l_6f672f6bca18" formatted="false">"misalnya: Tampilkan rapat saya berikutnya"</string>
+    <string name="l_6f861367130b" formatted="false">"Suhu tubuh basal"</string>
+    <string name="l_6f9cf532c427" formatted="false">"Saat Hermes mengerjakan pesan yang Anda kirim: yang sedang dilakukan, lamanya berjalan, alat, dan konteksnya."</string>
+    <string name="l_6fadd3523854" formatted="false">"Ikon garis mengikuti set Lucide (Lisensi ISC). Conduit juga memakai pustaka sumber terbuka, termasuk Jetpack Compose, OkHttp, Coil, Tink, dan Firebase Cloud Messaging, di bawah Apache License 2.0."</string>
+    <string name="l_6fb91c566623" formatted="false">"Pengubah ucapan ke teks yang dipakai Hermes Anda, seperti Whisper. Audio dikirim ke Hermes Anda. Kata muncul saat Anda berhenti bicara."</string>
+    <string name="l_6fd32be0893d" formatted="false">"Pemberitahuan Pulse senyap hari ini. %s."</string>
+    <string name="l_6fdd776f7d0a" formatted="false">"Eksekusi terakhir pekerjaan ini gagal. Periksa di Pekerjaan Terjadwal."</string>
+    <string name="l_6ff1efc811af" formatted="false">"Berbagi mati."</string>
+    <string name="l_7026ca32cf9d" formatted="false">"Ringkasan pagi, hal yang terpantau, dan tindak lanjut"</string>
+    <string name="l_70862ba3c593" formatted="false">"Tidak dapat menjalankan server aplikasi Conduit."</string>
+    <string name="l_709520894afb" formatted="false">"Gateway yang dipasangkan"</string>
+    <string name="l_70cb647a88bd" formatted="false">"Perilaku"</string>
+    <string name="l_70dfbdfee1b1" formatted="false">"Foto itu tidak dapat dibaca"</string>
+    <string name="l_710b5c61e05e" formatted="false">"Pemindaian terakhir: —"</string>
+    <string name="l_7130903853c3" formatted="false">"Terakhir disinkronkan"</string>
+    <string name="l_716f63b96e0c" formatted="false">"Ikon"</string>
+    <string name="l_71799504e623" formatted="false">"90 hr"</string>
+    <string name="l_71835fd7fdc4" formatted="false">"Koneksi Langsung aktif, jadi gateway relay tidak perlu dipasangkan. Buka Lanjutan di bawah jika Anda ingin memasangkan relay push."</string>
+    <string name="l_7185b77f7a14" formatted="false">"Ketuk lagi untuk menghapus"</string>
+    <string name="l_71a6338c898d" formatted="false">"Terhubung langsung ke host Hermes Anda untuk balasan, Obrolan Bot, persetujuan, pertanyaan, panggilan, Pulse, dan ruang tanpa relay atau layanan Google."</string>
+    <string name="l_71fdf30f9d6c" formatted="false">"Kode versi APK yang diunduh lebih lama dari aplikasi yang terpasang."</string>
+    <string name="l_7208e66f41dd" formatted="false">"Pilihan"</string>
+    <string name="l_726de5b882d4" formatted="false">"Susun rencana untuk hari ini"</string>
+    <string name="l_72e2e86ff271" formatted="false">"Tawarkan konteks layar"</string>
+    <string name="l_72f8d5c30a80" formatted="false">"Buka lagi obrolan"</string>
+    <string name="l_7336a7915447" formatted="false">"Undangan Ruang"</string>
+    <string name="l_73a75e775a09" formatted="false">"Saya sudah selesai masuk"</string>
+    <string name="l_73c0f3a2c577" formatted="false">"Tugas aplikasi mini"</string>
+    <string name="l_73cbbf0426fc" formatted="false">"Terbuka. Hermes dapat memakai data masuknya tanpa bertanya kepada Anda."</string>
+    <string name="l_73e264ab7ffa" formatted="false">"Setiap ponsel menyimpan daftarnya sendiri. Pasang di semua perangkat yang Anda pakai, walaupun perangkat lain sudah berfungsi."</string>
+    <string name="l_73eeb9dde539" formatted="false">"Tidak dapat mencabangkan obrolan ini: %s"</string>
+    <string name="l_741475f4971a" formatted="false">"Pendengar di host tidak dapat menerima laporan untuk profil ini."</string>
+    <string name="l_7468dcfc9c3c" formatted="false">"Coba filter lain atau mulai obrolan baru."</string>
+    <string name="l_74940b859357" formatted="false">"Sembunyikan pengingat pribadi di layar kunci"</string>
+    <string name="l_74c59ad06d47" formatted="false">"Tempat tersimpan"</string>
+    <string name="l_750c47e45931" formatted="false">"Sertakan status baterai, Hemat Daya, mode mobil, dan Fokus yang Anda bagikan dengan pesan yang dikirim dari Conduit."</string>
+    <string name="l_751c8a49937e" formatted="false">"Pasangkan perangkat ini sebelum mengganti kunci enkripsi."</string>
+    <string name="l_754cc9390805" formatted="false">"Masa masuk Anda sudah berakhir. Masuk lagi."</string>
+    <string name="l_7572c757c3cd" formatted="false">"Terhubung ke Hermes"</string>
+    <string name="l_75a4b0b62272" formatted="false">"Alamat itu bukan dasbor Hermes."</string>
+    <string name="l_75b1aba4ca76" formatted="false">"Terpasang sebagai aplikasi sendiri lewat Chrome"</string>
+    <string name="l_75d80334f7fb" formatted="false">"Tidak dapat menjangkau GitHub"</string>
+    <string name="l_75f815a47b0b" formatted="false">"Keluar dari dasbor Hermes ini dan semua profilnya di perangkat ini."</string>
+    <string name="l_760176687c4c" formatted="false">"Gunakan token"</string>
+    <string name="l_760e44f7deac" formatted="false">"Hubungkan ke Hermes untuk memuat papan Kanban Anda."</string>
+    <string name="l_765f068395fe" formatted="false">"Hex khusus (#RRGGBB)"</string>
+    <string name="l_7689f39969f2" formatted="false">"%s dari %s diunggah"</string>
+    <string name="l_76a1c6c71a7a" formatted="false">"Pengingat tersimpan"</string>
+    <string name="l_76af43ee9f00" formatted="false">"Tidak ada obrolan yang disematkan"</string>
+    <string name="l_76d862086085" formatted="false">"Jarak pesan antar tinjauan memori"</string>
+    <string name="l_76f4e9b8b7df" formatted="false">"Ketukan membuka %s"</string>
+    <string name="l_770e7fffa4a0" formatted="false">"Sudah masuk ke Hermes. Anda bisa menutup jendela ini dan kembali ke Conduit."</string>
+    <string name="l_77180ef36902" formatted="false">"Conduit tidak dapat memastikan %s terkunci. Tarik ke bawah untuk memeriksa lagi."</string>
+    <string name="l_77758b25b34d" formatted="false">"Muat ulang Papan"</string>
+    <string name="l_77c61846ac17" formatted="false">"Saring obrolan"</string>
+    <string name="l_77ca3fc6500e" formatted="false">"Siaran"</string>
+    <string name="l_77cee3df10bb" formatted="false">"Simpan sertifikat ke ponsel ini."</string>
+    <string name="l_77de95ff6465" formatted="false">"Pengaturan waktu senyap"</string>
+    <string name="l_781c7e1b475b" formatted="false">"Tombol item dapat menyimpan ke Halaman Langsung \"%s\""</string>
+    <string name="l_7839aa6c71eb" formatted="false">"Minta agen Anda membuat widget di obrolan, lalu sematkan."</string>
+    <string name="l_78418b8878aa" formatted="false">"Checksum untuk %s tidak ada di %s"</string>
+    <string name="l_78779badeac1" formatted="false">"Berbagi"</string>
+    <string name="l_787804373a72" formatted="false">"Isi dulu alamat relay push."</string>
+    <string name="l_78892535e678" formatted="false">"Atur urutan tab, sembunyikan yang tidak Anda pakai, dan tambahkan Pulse, Artefak, atau Kotak Masuk sebagai tab. Conduit terbuka di tab pertama."</string>
+    <string name="l_78fc19e728a1" formatted="false">"Ketukan membuka pengaturan widget"</string>
+    <string name="l_7900c5e0ffde" formatted="false">"Tidak dapat memuat skill dan alat: %s"</string>
+    <string name="l_797d56a80b48" formatted="false">"Ganti Kunci Sekarang"</string>
+    <string name="l_79a98db6dbaf" formatted="false">"Bola di layar panggilan langsung bergerak mengikuti panggilan. Matikan agar bola diam dan baterai lebih hemat. Berlaku untuk perangkat ini."</string>
+    <string name="l_79c8b692488a" formatted="false">"Obrolan ini tetap berada di atas aplikasi lain. Android mungkin meminta izin Anda."</string>
+    <string name="l_79cc4c1c8041" formatted="false">"Asisten default"</string>
+    <string name="l_79cd7c971fe3" formatted="false">"Ubah koneksi akan mengeluarkan Anda dari dasbor ini agar Anda dapat memasukkan alamat baru."</string>
+    <string name="l_7a87b14bca8f" formatted="false">"Buat bot pertama Anda dengan kepribadian, memori, dan alatnya sendiri."</string>
+    <string name="l_7af936fc7703" formatted="false">"target %s"</string>
+    <string name="l_7b1b17d2c65d" formatted="false">"Terlalu banyak percobaan. Coba lagi sebentar lagi."</string>
+    <string name="l_7b597c0f485d" formatted="false">"Coba panel asisten"</string>
+    <string name="l_7b60a3b27ac4" formatted="false">"Kompresi konteks dibatalkan; transkrip tidak berubah."</string>
+    <string name="l_7b6ed3eee2ea" formatted="false">"Dering masuk saat Hermes menelepon Anda"</string>
+    <string name="l_7b71bd0c3d76" formatted="false">"Lemak"</string>
+    <string name="l_7b7e223f75cf" formatted="false">"Dasbornya memakai Kunci Aplikasi, jadi tidak dapat berjalan di luar Conduit. Buka dari Conduit, dan copot salinan ini dari layar utama Anda."</string>
+    <string name="l_7b9335197af8" formatted="false">"Pulse menyesuaikan ini saat Anda menilai kartu, atau Anda dapat memilih tingkatnya sendiri."</string>
+    <string name="l_7ba1d392de15" formatted="false">"Sedang senyap"</string>
+    <string name="l_7ba349392eb8" formatted="false">"Tidak dapat mendiamkan Pulse"</string>
+    <string name="l_7bca0e17a735" formatted="false">"Gunakan zona waktu ponsel ini (%s)"</string>
+    <string name="l_7bf096dd8b42" formatted="false">"Pembaruan aplikasi yang sudah diunduh siap dipasang."</string>
+    <string name="l_7c04482980f3" formatted="false">"Tidak dapat memuat bot Anda."</string>
+    <string name="l_7c305ef3718e" formatted="false">"Memeriksa GitHub Releases…"</string>
+    <string name="l_7c34811b76fb" formatted="false">"Hermes menjawab feed Pulse tanpa daftar kartu."</string>
+    <string name="l_7c3e544c0ba5" formatted="false">"Relay push menolak bukti pendaftaran ponsel ini. Matikan lalu nyalakan lagi pemberitahuan, kemudian coba lagi."</string>
+    <string name="l_7c5773d723c1" formatted="false">"Menggunakan mikrofon"</string>
+    <string name="l_7c727c5f6a01" formatted="false">"Conduit akan meminta izin Android untuk membaca kontak, agar nomor telepon, email, dan ulang tahun orang yang Anda pilih selalu terbaru dan dibagikan ke profil %s di %s, terenkripsi ujung ke ujung."</string>
+    <string name="l_7c78c70c4653" formatted="false">"Koneksi Langsung siaga: %s"</string>
+    <string name="l_7c7fc10b24ed" formatted="false">"Berpikir · Mikrofon dibisukan"</string>
+    <string name="l_7ca3f7912703" formatted="false">"Timer berjalan di aplikasi Jam Android Anda. Hermes hanya melihat alarm yang disetel Conduit dan selalu bertanya sebelum membatalkannya."</string>
+    <string name="l_7ce0f33b74e0" formatted="false">"Ini menghentikan pekerjaan di ruang itu dan tidak dapat dibuka lagi."</string>
+    <string name="l_7ce3b1780645" formatted="false">"Masuk di Conduit"</string>
+    <string name="l_7d3de8119b20" formatted="false">"Buka Conduit untuk menjalankan otomatisasi ini."</string>
+    <string name="l_7d688ab4a80b" formatted="false">"Dibalas"</string>
+    <string name="l_7d7f8f23dcf2" formatted="false">"Mendengarkan frasa pemicu Anda"</string>
+    <string name="l_7d9628f49df9" formatted="false">"Buka penyiapan koneksi"</string>
+    <string name="l_7db42b26ad40" formatted="false">"Tidak dapat memperbarui alat: %s"</string>
+    <string name="l_7dc38930241b" formatted="false">"Conduit untuk Android dibuat berdasarkan Hermes Conduit untuk iOS karya kaishi00, © 2026 kaishi00, dipakai di bawah Lisensi MIT. Pemberitahuan izin itu harus selalu disertakan pada salinannya, dan dicetak lengkap di halaman yang ditautkan di bawah."</string>
+    <string name="l_7dee080a42df" formatted="false">"%s jam"</string>
+    <string name="l_7e02947a4b46" formatted="false">"File ruang kerja"</string>
+    <string name="l_7e472fb7b783" formatted="false">"Panggilan tak terjawab dari Hermes"</string>
+    <string name="l_7e58a6e8d89e" formatted="false">"Rona"</string>
+    <string name="l_7e64515077e5" formatted="false">"Radius: %s m"</string>
+    <string name="l_7ee71186775f" formatted="false">"Buka kunci dengan biometrik untuk memakai asisten."</string>
+    <string name="l_7ee94f4d1c06" formatted="false">"Firebase tersedia. Masukkan URL Relay Push di bagian Lanjutan di bawah untuk mengaktifkan FCM."</string>
+    <string name="l_7f0895cb6aa1" formatted="false">"Tidak dapat mengganti nama: %s"</string>
+    <string name="l_7f60f69e4d99" formatted="false">"Pemberitahuan dan pengingat"</string>
+    <string name="l_7f8a6fad8b7c" formatted="false">"Tambahkan acara"</string>
+    <string name="l_7fa63324ceb8" formatted="false">"Buka dasbor ini untuk mengubah kalender atau pengingat Anda dari Pulse-nya."</string>
+    <string name="l_7faf1e75d05b" formatted="false">"Subagen tidak punya cadangan."</string>
+    <string name="l_7fd8d5b96c7c" formatted="false">"Usap ke atas untuk membuka di Conduit"</string>
+    <string name="l_7fe2cd72939c" formatted="false">"Jarak berjalan dan berlari"</string>
+    <string name="l_7ff5a6dafd80" formatted="false">"Bagian"</string>
+    <string name="l_80281406a2fb" formatted="false">"Galeri foto"</string>
+    <string name="l_8057e9987888" formatted="false">"Pindai kode dengan kamera"</string>
+    <string name="l_80a41a0965de" formatted="false">"Whisper lokal"</string>
+    <string name="l_80feae5ac6ac" formatted="false">"Hermes menunggu persetujuan, tetapi Conduit tidak dapat membuka obrolan itu. Kembali lalu coba lagi."</string>
+    <string name="l_81dc6f2233f4" formatted="false">"Bot Anda memakai yang berbeda-beda. Memilih satu akan mengaturnya untuk semua."</string>
+    <string name="l_8222f80f0e7e" formatted="false">"Versi %s siap dipasang"</string>
+    <string name="l_8227214af13c" formatted="false">"Bot yang Bot Chat-nya dibuka asisten."</string>
+    <string name="l_82b3f8e94417" formatted="false">"Ketuk untuk memuat ulang"</string>
+    <string name="l_83321467e261" formatted="false">"%s menit"</string>
+    <string name="l_835ad06db685" formatted="false">"Ketuk Interupsi untuk berbicara saat %s berbicara."</string>
+    <string name="l_837d9c4283d8" formatted="false">"Chrome membuka aplikasinya. Ketuk Instal aplikasi di menu Chrome (⋮) untuk menambahkannya ke layar utama dan daftar aplikasi."</string>
+    <string name="l_84069fb314d6" formatted="false">"Panggilan dari Hermes yang tidak Anda jawab."</string>
+    <string name="l_841cd03a97cd" formatted="false">"Timer"</string>
+    <string name="l_8428b5bc56b6" formatted="false">"Kabar senyap"</string>
+    <string name="l_843140bc50b3" formatted="false">"Mendengarkan balasan, persetujuan, dan panggilan."</string>
+    <string name="l_84395152bda9" formatted="false">"Menampilkan pemberitahuan yang terus tampil"</string>
+    <string name="l_8445ece2fda9" formatted="false">"%s ruang"</string>
+    <string name="l_84bf6916d0da" formatted="false">"%s Bagian widget lainnya tidak dapat dimuat ulang."</string>
+    <string name="l_84dc13a407a4" formatted="false">"Suara klasik: tahan tombol mikrofon selama Anda berbicara dan lepaskan untuk mengirim, jadi jeda tidak mengakhiri giliran Anda. Geser menjauh sebelum melepas untuk membatalkan. Menekan saat Hermes berbicara akan menghentikan balasannya. Panggilan dari Hermes tetap bebas genggam."</string>
+    <string name="l_84ff5b60e0bb" formatted="false">"Mikrofon dibisukan"</string>
+    <string name="l_852793ec9646" formatted="false">"Sematkan obrolan"</string>
+    <string name="l_85626bf195b6" formatted="false">"Hermes mengirim profil yang tidak bisa dibaca aplikasi."</string>
+    <string name="l_85773bc941e4" formatted="false">"Tambahkan ke layar utama"</string>
+    <string name="l_8577cafbeb48" formatted="false">"Tambahkan lampiran"</string>
+    <string name="l_85b465b159f3" formatted="false">"Nama pengguna atau kata sandi salah."</string>
+    <string name="l_85daf9a8bdb1" formatted="false">"Terlalu banyak sekaligus. Coba lagi nanti."</string>
+    <string name="l_85efce01b3b3" formatted="false">"Tidak membantu"</string>
+    <string name="l_85f302b8387e" formatted="false">"Tambahkan pintasan saja"</string>
+    <string name="l_863b2f275112" formatted="false">"Akhiri panggilan sebelum membuka widget ini"</string>
+    <string name="l_864b7b2f0e80" formatted="false">"Buka aplikasinya, lalu coba lagi"</string>
+    <string name="l_868ca0562eb1" formatted="false">"Panggilan yang Anda jawab langsung memakai speaker, bukan earpiece, kecuali headphone atau mobil terhubung. Berlaku untuk semua bot di ponsel ini, setelah suara langsung ditambahkan."</string>
+    <string name="l_86ad0e2257ca" formatted="false">"Tidak dapat menghentikan: %s"</string>
+    <string name="l_86ae72b4643e" formatted="false">"Dari “%s”"</string>
+    <string name="l_86c1137526f7" formatted="false">"Mengunduh versi %s…"</string>
+    <string name="l_870fc52367fa" formatted="false">"Dikte bawaan ponsel Anda, diproses di ponsel ini bila modelnya tersedia. Kata muncul saat Anda bicara."</string>
+    <string name="l_871371302724" formatted="false">"Alarm disetel"</string>
+    <string name="l_87279c5666a1" formatted="false">"Tidak ada aplikasi yang dapat membuka file ini"</string>
+    <string name="l_87319d872852" formatted="false">"3 dtk"</string>
+    <string name="l_874f1d697cf7" formatted="false">"%s obrolan"</string>
+    <string name="l_875ba794155d" formatted="false">"Jangan Ganggu"</string>
+    <string name="l_8797d05f315c" formatted="false">"Aplikasi ini sekarang hanya terbuka di dalam Conduit"</string>
+    <string name="l_87c1d69d3ca9" formatted="false">"Pembaruan otomatis mati selama Penghemat Data aktif."</string>
+    <string name="l_87f5d5ed6c4b" formatted="false">"Sebagian total kesehatan diperbarui."</string>
+    <string name="l_88201c14d59b" formatted="false">"Hanya 20 blok pertama yang ditampilkan"</string>
+    <string name="l_882afe6d4fb2" formatted="false">"Tidak terhubung."</string>
+    <string name="l_8835b377e84a" formatted="false">"Buka kunci Conduit, lalu buka lagi aplikasinya"</string>
+    <string name="l_886ac7b8124c" formatted="false">"%s (salinan)"</string>
+    <string name="l_889ddca9441e" formatted="false">"Laporan, ringkasan pagi, dan tindak lanjut atas hal yang dijanjikan Hermes untuk diperiksa muncul di sini."</string>
+    <string name="l_88bc529428be" formatted="false">"Menunggu masukan atau persetujuan Anda"</string>
+    <string name="l_88d86b7721d5" formatted="false">"Ditutup"</string>
+    <string name="l_89098eb51d7b" formatted="false">"Kirim Pemberitahuan Uji"</string>
+    <string name="l_8954a5c97aef" formatted="false">"Item tanpa judul"</string>
+    <string name="l_895de29601b5" formatted="false">"Hermes mengetahui nama tempat dan di mana Anda berada. Letak tempatnya tidak pernah keluar dari ponsel ini. Tempat pribadi hanya disebut \"tempat pribadi\"."</string>
+    <string name="l_896d2a8214bc" formatted="false">"Ini tautan, atau jalurnya mengarah ke tempat lain, jadi tidak ada yang diubah. Ubah dari komputer Anda."</string>
+    <string name="l_8971d59561bb" formatted="false">"Bacakan balasan di panel asisten saat Anda bertanya dengan keyboard."</string>
+    <string name="l_898b4d9313a4" formatted="false">"Tidak dapat mengubah Jangan Ganggu. Coba lagi."</string>
+    <string name="l_89d10ac1f94a" formatted="false">"Tidak lagi ada di Kontak"</string>
+    <string name="l_89e5cb0f91a4" formatted="false">"%s hari lalu"</string>
+    <string name="l_8a10dcbc1be7" formatted="false">"Semua feed di host ini berhenti menerima laporan, dan pengirim mendapat pesan kesalahan."</string>
+    <string name="l_8a3ac25d7257" formatted="false">"%s Bagian widget lainnya sudah dimuat ulang."</string>
+    <string name="l_8a3ae181800b" formatted="false">"Hermes mendengarkan di port %s untuk program di host-nya sendiri. Setiap laporan memerlukan token feed-nya."</string>
+    <string name="l_8a4d4e6eb9a3" formatted="false">"Edit tugas"</string>
+    <string name="l_8aac3d2866ec" formatted="false">"Sematan dilepas hanya di ponsel ini."</string>
+    <string name="l_8ac4c5762384" formatted="false">"Izin pemasangan diperlukan"</string>
+    <string name="l_8afa3b8b8a55" formatted="false">"Ini mungkin sudah dilakukan. Periksa foldernya sebelum mencoba lagi."</string>
+    <string name="l_8b3c2462e7bd" formatted="false">"Matikan, tetap simpan"</string>
+    <string name="l_8b417fa06a2d" formatted="false">"Relay push penuh. Coba lagi nanti, atau naikkan batas relay."</string>
+    <string name="l_8b817f118b1f" formatted="false">"Peristiwa aplikasi terbaru, untuk mencari penyebab masalah"</string>
+    <string name="l_8b82a80f368d" formatted="false">"Mulai dari awal?"</string>
+    <string name="l_8b908560b10b" formatted="false">"Tambah pintasan"</string>
+    <string name="l_8c4e711972d0" formatted="false">"Dokumen atau file"</string>
+    <string name="l_8c5e3cb1fbc1" formatted="false">"Tidak dapat memuat ucapan ke teks untuk %s. Periksa koneksi lalu coba lagi."</string>
+    <string name="l_8ca01ea681bb" formatted="false">"Aplikasi ini dapat mengirim data yang diterimanya ke internet."</string>
+    <string name="l_8cbd51eb607a" formatted="false">"Health Connect tidak punya data mobilitas, gejala, atau pendengaran, dan tidak mengirim pembacaan terperinci, jadi kelompok itu dari aplikasi iPhone tidak ada di sini."</string>
+    <string name="l_8ce119d925bb" formatted="false">"Tambahkan %d acara"</string>
+    <string name="l_8d107f5c1b9f" formatted="false">"Eksekusi terakhir pekerjaan ini tidak menghasilkan apa-apa. Periksa di Pekerjaan Terjadwal."</string>
+    <string name="l_8d24e5afd2e9" formatted="false">"Tampilkan kunci API"</string>
+    <string name="l_8d5a5e72e8e8" formatted="false">"Pengaturan Firebase yang wajib tidak ada di google-services.json itu. Tempel lagi file lengkapnya."</string>
+    <string name="l_8d87f6060d1b" formatted="false">"Relay push mengirim bukti pendaftaran ke ponsel ini, tetapi tidak sampai. Periksa koneksi jaringan perangkat ini, lalu coba lagi."</string>
+    <string name="l_8dd950b3f60d" formatted="false">"Paket tujuan (opsional)"</string>
+    <string name="l_8ea925281526" formatted="false">"Dasbor halaman ini tidak lagi ada di Conduit. Tambahkan lagi untuk membuka halaman ini."</string>
+    <string name="l_8ec58fc04ded" formatted="false">"Balasan yang selesai di obrolan, Bot Chat, dan pekerjaan terjadwal"</string>
+    <string name="l_8ecbbe72393c" formatted="false">"Masuk untuk membuka halaman ini"</string>
+    <string name="l_8efc24827b10" formatted="false">"Pengaturan Hermes mengikuti profil aktif. Tampilan, pemberitahuan, dan kontrol privasi tetap di perangkat ini."</string>
+    <string name="l_8f26c6520d61" formatted="false">"Memuat"</string>
+    <string name="l_8f403eec6a12" formatted="false">"Prompt penyiapan disalin"</string>
+    <string name="l_8f736734e05a" formatted="false">"Tidak dapat mengganti kunci enkripsi."</string>
+    <string name="l_8fde48f31aff" formatted="false">"Langganan"</string>
+    <string name="l_8ff13841b932" formatted="false">"Jendela yang menandai dirinya pribadi tampak kosong di gambar; Conduit menghormati batas privasi layar Android."</string>
+    <string name="l_900150668f0c" formatted="false">"Hubungkan ke Hermes sebelum mendikte dengan Hermes."</string>
+    <string name="l_9099fc280487" formatted="false">"Tidak dapat membaca pengaturan Pulse"</string>
+    <string name="l_90b05ae0b80b" formatted="false">"Ucapkan balasan"</string>
+    <string name="l_90b78b173551" formatted="false">"Tersimpan. Ikonnya dan salinan yang terpasang membuka versi ini (salinan terpasang diperbarui saat dibuka berikutnya selama Conduit berjalan)."</string>
+    <string name="l_90cb1350511b" formatted="false">"Akses teks layar Android mati untuk Conduit. Nyalakan di setelan Asisten digital."</string>
+    <string name="l_90d6320922ab" formatted="false">"Belum ada catatan"</string>
+    <string name="l_90fbca15076d" formatted="false">"Buka asisten dari layar kunci tanpa membuka kunci. Obrolan baru khusus suara, tanpa riwayat dan tanpa konteks layar."</string>
+    <string name="l_9101fc1744ab" formatted="false">"Sensor"</string>
+    <string name="l_910f2e21988e" formatted="false">"Cloudflare Access"</string>
+    <string name="l_91c132b610a9" formatted="false">"Alarm dan timer yang disetel Hermes."</string>
+    <string name="l_92379cbb8ecf" formatted="false">"Surat"</string>
+    <string name="l_924eddb4c364" formatted="false">"Hermes mengirim balasan alur kerja yang tidak bisa dibaca Conduit."</string>
+    <string name="l_9271fd29926c" formatted="false">"Menghitung obrolan belum dibaca serta persetujuan dan pertanyaan yang menunggu Anda."</string>
+    <string name="l_92febaf902b7" formatted="false">"Aplikasi apa pun di ponsel ini dapat mengirim siaran Catat ke Hermes tanpa token."</string>
+    <string name="l_934145721e28" formatted="false">"Obrolan ini tidak dapat dipadatkan saat ini."</string>
+    <string name="l_9397e7d2fc25" formatted="false">"Terhubung langsung ke host Hermes Anda untuk balasan, Bot Chat, laporan cron, persetujuan, pertanyaan, panggilan, Pulse, ruang, dan feed, tanpa relay atau Firebase."</string>
+    <string name="l_93e2a764ebee" formatted="false">"Ponsel ini tidak punya suara untuk membacakan. Pasang mesin teks ke ucapan di setelan Android."</string>
+    <string name="l_94303e3ea2e1" formatted="false">"Kirim ke agen"</string>
+    <string name="l_94d7d8ee473f" formatted="false">"Membuat…"</string>
+    <string name="l_95403628d5a5" formatted="false">"Kunci API Firebase"</string>
+    <string name="l_9547195fd231" formatted="false">"Profil yang diperiksa: %s"</string>
+    <string name="l_954a37b644eb" formatted="false">"Luaskan %s"</string>
+    <string name="l_95758764088b" formatted="false">"Tampilkan token"</string>
+    <string name="l_958fb4fa8aad" formatted="false">"Semua bot di host ini dipasangkan. Pemberitahuan dan panggilan sekarang masuk ke ponsel ini lewat Koneksi Langsung."</string>
+    <string name="l_95c9bd026e3c" formatted="false">"Laporan yang lebih lama dari ini langsung dihapus dari host, untuk semua perangkat."</string>
+    <string name="l_95ca3483d4d3" formatted="false">"Host melaporkan sedang berjalan: %s"</string>
+    <string name="l_95e8ccbe8c22" formatted="false">"Belum ada obrolan di sini."</string>
+    <string name="l_96141178bb89" formatted="false">"Memuat ulang…"</string>
+    <string name="l_96308068a585" formatted="false">"Pra-rilis"</string>
+    <string name="l_963d5901b5f2" formatted="false">"Percakapan langsung dengan Grok yang menyerahkan pekerjaannya ke Hermes. Memerlukan plugin pemberitahuan Hermes serta akun atau kunci xAI yang sudah masuk di server Hermes Anda."</string>
+    <string name="l_965e50182db8" formatted="false">"Perlu kunci"</string>
+    <string name="l_96a0dc481b16" formatted="false">"Belanja"</string>
+    <string name="l_96a3be6204df" formatted="false">"Dihapus. Jika Anda memasangnya, copot juga dari layar utama."</string>
+    <string name="l_96ab11addcb8" formatted="false">"Dibubarkan"</string>
+    <string name="l_96e4e63ef449" formatted="false">"Ingin alamat publik gratis tanpa memasang Tailscale? Pilih Cloudflare Tunnel."</string>
+    <string name="l_96f608c16cef" formatted="false">"Menunggu"</string>
+    <string name="l_9771f73ae8bf" formatted="false">"Masuk lewat Cloudflare"</string>
+    <string name="l_978afcb7a6f0" formatted="false">"%s m"</string>
+    <string name="l_980f65d59363" formatted="false">"Setelan Aplikasi asisten digital di Android menentukan asisten yang dibuka dengan tombol daya, tekan lama tombol Beranda, atau gestur. Di sebagian ponsel letaknya di Setelan &gt; Aplikasi &gt; Aplikasi default."</string>
+    <string name="l_98514f483b70" formatted="false">"Ini pemberitahuan uji lokal dari Conduit."</string>
+    <string name="l_9881e22b1d2e" formatted="false">"Baterai, pengisian daya, Hemat Daya, keluaran audio, jaringan, dan mode mobil."</string>
+    <string name="l_98b6ac4a3f54" formatted="false">"Kecilkan asisten"</string>
+    <string name="l_98e891bee2fe" formatted="false">"Token sesi diperlukan"</string>
+    <string name="l_990897a59f17" formatted="false">"Skema"</string>
+    <string name="l_999a03e8d245" formatted="false">"Seberapa jauh ke belakang data yang dikirim Conduit. Data lebih dari 30 hari memerlukan izin riwayat Health Connect."</string>
+    <string name="l_99bb24c8f8cc" formatted="false">"Hermes tidak pernah melihat kunci, frasa pemicu, atau izin panggilan Anda, dan tidak dapat mengubah pilihan ini."</string>
+    <string name="l_9a6591840083" formatted="false">"Izinkan di layar kunci"</string>
+    <string name="l_9a7563c1fe2d" formatted="false">"Dimuat ulang setiap %d menit"</string>
+    <string name="l_9a77c085c9e7" formatted="false">"Pembaruan tersedia! Versi %s"</string>
+    <string name="l_9a8e0d0f408c" formatted="false">"Jelajahi file dan folder host"</string>
+    <string name="l_9ac53cd61623" formatted="false">"Dasbor ini tidak menawarkan cara masuk yang dapat dipakai Conduit."</string>
+    <string name="l_9ad9dc2d2be6" formatted="false">"Hapus tugas"</string>
+    <string name="l_9aede4de3157" formatted="false">"Berbagi dengan %s"</string>
+    <string name="l_9b222cd5a406" formatted="false">"Hermes Conduit"</string>
+    <string name="l_9b34aebc7d2c" formatted="false">"Masukkan bilangan bulat, 0 atau lebih."</string>
+    <string name="l_9b35fd4184f5" formatted="false">"Tampilkan pemberitahuan"</string>
+    <string name="l_9b4592f9ae45" formatted="false">"Mengunduh"</string>
+    <string name="l_9bdadff3450b" formatted="false">"Kalender yang dibagikan"</string>
+    <string name="l_9bdf248a5faf" formatted="false">"Batas harian tercapai"</string>
+    <string name="l_9c0500d5907f" formatted="false">"Hermes menjawab permintaan saran tanpa isi sarannya."</string>
+    <string name="l_9c05737ed419" formatted="false">"Dikte atau panggilan sedang memakai mikrofon. Bacakan akan berfungsi setelah selesai."</string>
+    <string name="l_9c293ad46574" formatted="false">"Lepas pasangan"</string>
+    <string name="l_9c8171ea54b4" formatted="false">"Dasbor mengembalikan kesalahan."</string>
+    <string name="l_9ca43b04c3d2" formatted="false">"Pekerjaan Terjadwal"</string>
+    <string name="l_9cc177382880" formatted="false">"Pengiriman latar belakang instan"</string>
+    <string name="l_9ce98ab29d9f" formatted="false">"Laki-laki · Tiongkok Daratan"</string>
+    <string name="l_9d289590783f" formatted="false">"Tolong ingat ini:"</string>
+    <string name="l_9d3f3e25385d" formatted="false">"Persetujuan, pertanyaan, dan peringatan mendesak dari Hermes menunggu Anda, jadi langsung muncul di layar."</string>
+    <string name="l_9d8754aa0c0b" formatted="false">"Pilih distributor UnifiedPush dulu."</string>
+    <string name="l_9dd1589241ad" formatted="false">"Tanpa ini, Hermes hanya mendapat judul, waktu, tempat, dan daftar."</string>
+    <string name="l_9dedba0eb347" formatted="false">"Membetulkan salah ketik dan mengawali tiap kalimat dengan huruf besar."</string>
+    <string name="l_9e4e4dbac2bb" formatted="false">"Coba kirim lagi: %s"</string>
+    <string name="l_9e537d3c48b8" formatted="false">"Dasbor ini memakai token sesi untuk masuk. Lanjutkan ke layar masuk untuk memasukkannya."</string>
+    <string name="l_9e5ef8933e7f" formatted="false">"Tidak dapat memuat ulang dari Kontak"</string>
+    <string name="l_9e65ef47d7c7" formatted="false">"Relay push tidak lagi mengenali ponsel ini. Matikan lalu nyalakan lagi pemberitahuan."</string>
+    <string name="l_9e8653cedf3c" formatted="false">"Buka pengaturan pemberitahuan"</string>
+    <string name="l_9e8ac62fdb2a" formatted="false">"Bucket penyimpanan Firebase (opsional)"</string>
+    <string name="l_9eefd4d5c923" formatted="false">"Tampil di atas aplikasi lain"</string>
+    <string name="l_9f3edf3e52a4" formatted="false">"Jika mati, Return membuat baris baru di pesan Anda."</string>
+    <string name="l_9f68014cf4c9" formatted="false">"Sudah diunduh dan diverifikasi. Ketuk Instal untuk memperbarui Conduit."</string>
+    <string name="l_9f7049a8ecfc" formatted="false">"Permintaan itu berubah. Coba lagi."</string>
+    <string name="l_9f81414b28d8" formatted="false">"Hapus yang terakhir"</string>
+    <string name="l_9f8321612e5f" formatted="false">"Tidak dapat memuat suara bicara dari Hermes. Periksa koneksi lalu coba lagi."</string>
+    <string name="l_9f85163ffd9c" formatted="false">"File APK yang diunduh disimpan di cache aplikasi dan dibersihkan otomatis setelah pembaruan."</string>
+    <string name="l_9f892f765476" formatted="false">"Lepas sematan obrolan"</string>
+    <string name="l_9f9a7df18754" formatted="false">"Perempuan · Taiwan"</string>
+    <string name="l_9faa24ff0c21" formatted="false">"%s hari"</string>
+    <string name="l_9fd94edfb687" formatted="false">"%s baris ditambah, %s baris dihapus"</string>
+    <string name="l_a02107c35fb1" formatted="false">"Masuk sebagai"</string>
+    <string name="l_a07b2d7411d3" formatted="false">"Tidak dapat menjangkau dasbor halaman ini. Periksa koneksi jaringan perangkat ini, lalu coba lagi."</string>
+    <string name="l_a08f306e71c7" formatted="false">"Tidak dapat membuka pemasang paket Android."</string>
+    <string name="l_a0996bbf7aba" formatted="false">"Mulai kompresi di 85% untuk model ChatGPT Codex yang didukung lewat login."</string>
+    <string name="l_a0a01d07c52f" formatted="false">"Padatkan sekarang"</string>
+    <string name="l_a0cebc4b0235" formatted="false">"Putaran %s"</string>
+    <string name="l_a0d4f789a631" formatted="false">"Dari %s ke %s. Alamat semua feed berubah, jadi beri setiap pengirim alamat barunya."</string>
+    <string name="l_a1473c1b6b50" formatted="false">"Koneksi ke %s terputus."</string>
+    <string name="l_a16bcdcc0073" formatted="false">"Relay push menolak token pemberitahuan ponsel ini. Matikan lalu nyalakan lagi pemberitahuan."</string>
+    <string name="l_a16d4c23c544" formatted="false">"Yang Anda catat: energi, air, kafein, protein, karbohidrat, lemak"</string>
+    <string name="l_a1d0cd7869ea" formatted="false">"Hermes mungkin sudah menyimpannya. Periksa daftarnya sebelum mencoba lagi."</string>
+    <string name="l_a2534d55f301" formatted="false">"Undangan dan permintaan ruang"</string>
+    <string name="l_a26a5cdc9480" formatted="false">"Terenkripsi · %s aktif"</string>
+    <string name="l_a28a2e9da6d5" formatted="false">"Bertanya dulu"</string>
+    <string name="l_a29520cab7af" formatted="false">"Hermes tidak mengonfirmasi penyimpanan. Teks Anda masih ada di sini."</string>
+    <string name="l_a2a8cadafb78" formatted="false">"Jika Anda memakai otoritas sertifikat sendiri, pasang sertifikat root-nya di ponsel ini lewat Setelan Android."</string>
+    <string name="l_a2c4c9ae858d" formatted="false">"Tidak dapat menyinkronkan dengan ponsel ini."</string>
+    <string name="l_a3030d03558a" formatted="false">"Hermes memakai suara yang tidak ada di daftar ini: %s."</string>
+    <string name="l_a30b5b96b7a8" formatted="false">"Laporan baru di Kotak Masuk Anda."</string>
+    <string name="l_a3183dc8e9f6" formatted="false">"Masuk Cloudflare Access"</string>
+    <string name="l_a3385d327853" formatted="false">"Simpan token Cloudflare Access"</string>
+    <string name="l_a3839f9246be" formatted="false">"Buat tugas Kanban pertama Anda untuk mulai memantau pekerjaan."</string>
+    <string name="l_a3fff48a9af0" formatted="false">"Kunci biometrik"</string>
+    <string name="l_a42dbc1db28d" formatted="false">"Hubungkan lagi hanya menghubungkan ulang Conduit."</string>
+    <string name="l_a43a362f619e" formatted="false">"Transport aktif"</string>
+    <string name="l_a479c9c34e87" formatted="false">"Unduh"</string>
+    <string name="l_a4cde2826846" formatted="false">"Conduit tidak dapat membuka obrolan asisten."</string>
+    <string name="l_a53c5cae70d8" formatted="false">"Tutup asisten"</string>
+    <string name="l_a56aea2f7f0f" formatted="false">"Transport push"</string>
+    <string name="l_a5c4f83f38e3" formatted="false">"Menunggu endpoint distributor…"</string>
+    <string name="l_a5f0ddd4da63" formatted="false">"Tidak ada obrolan yang cocok"</string>
+    <string name="l_a5f764b031b9" formatted="false">"Bahasa aplikasi"</string>
+    <string name="l_a604ac34a653" formatted="false">"Hermes hanya mengetahui di tempat tersimpan mana Anda berada, dan zona waktu ponsel Anda."</string>
+    <string name="l_a608c30f5874" formatted="false">"Bagikan status Jangan Ganggu dan Fokus ke Hermes."</string>
+    <string name="l_a6171c23d1e5" formatted="false">"%s perlu persetujuan"</string>
+    <string name="l_a633dea5670c" formatted="false">"Jalankan `hermes dashboard` di komputer Anda (port 9119), atau `hermes webapp` (port 9120). Jika Tailscale ada di kedua perangkat, pakai alamat 100.x komputer itu atau nama .ts.net-nya. Di Wi-Fi yang sama, pakai alamat LAN-nya. Di tempat lain, pakai alamat https:// di belakang reverse proxy."</string>
+    <string name="l_a65857d98a4d" formatted="false">"Berbicara · Ketuk untuk menjeda"</string>
+    <string name="l_a65be6445587" formatted="false">"Mulai percakapan dengan %s atau ganti profil di atas."</string>
+    <string name="l_a67a8cc9bc50" formatted="false">"Permintaan yang aman ke Hermes tidak bisa dibuat (nama toolset tidak valid)."</string>
+    <string name="l_a6b77f376eaf" formatted="false">"Koneksi Langsung"</string>
+    <string name="l_a6dd1b60b9f7" formatted="false">"Gagal masuk lewat browser. Coba lagi."</string>
+    <string name="l_a71475ec9bc3" formatted="false">"ID kunci: %s"</string>
+    <string name="l_a73842af4c11" formatted="false">"%s menunggu"</string>
+    <string name="l_a7496aa90602" formatted="false">"Ruang kerja dan folder proyek milik server"</string>
+    <string name="l_a752fd904e07" formatted="false">"Server ucapan dan Local Live"</string>
+    <string name="l_a78ae1ca1caf" formatted="false">"Usap ke bawah dua kali dari atas layar, ketuk Edit, lalu seret Tanya tentang layar ke Setelan Cepat."</string>
+    <string name="l_a7a921cb86cf" formatted="false">"Dimatikan selama Penghemat Data Android aktif"</string>
+    <string name="l_a7b9d7dfebd0" formatted="false">"Pembaruan ini meminta kemampuan baru:"</string>
+    <string name="l_a7bce08e3d56" formatted="false">"Jika aktif, profil Hermes lain di %s yang dipasangkan dengan ponsel ini dapat membaca data kesehatan Anda."</string>
+    <string name="l_a7f8e7cc0d43" formatted="false">"baru saja"</string>
+    <string name="l_a7fe89819675" formatted="false">"Ganti ke dasbor widget ini"</string>
+    <string name="l_a858d047d571" formatted="false">"Tempel google-services.json"</string>
+    <string name="l_a897a5dcca03" formatted="false">"Tidak ada bot Anda yang dapat bergabung di sini."</string>
+    <string name="l_a8e02eac2f57" formatted="false">"Tidak ada model cadangan."</string>
+    <string name="l_a8fd00d7637e" formatted="false">"Diagnostik disimpan."</string>
+    <string name="l_a92b125735cb" formatted="false">"Ciutkan balasan yang lebih panjang dari"</string>
+    <string name="l_a9467cbd855b" formatted="false">"Ganti ke tampilan daftar"</string>
+    <string name="l_a96d073e6c59" formatted="false">"Alamat http:// ini tidak berada di jaringan pribadi atau Tailscale. Pengujian akan mengirim kredensial dasbor Anda tanpa enkripsi."</string>
+    <string name="l_a97f9029bc15" formatted="false">"Android tidak mengizinkan aplikasi memakai passkey di halaman masuk tersemat seperti ini. Pilih cara masuk lain di halaman ini, misalnya dengan perangkat lain atau kode. Anda dapat menyetujuinya di browser ponsel ini, tempat passkey Anda berfungsi."</string>
+    <string name="l_a9859c09a6f4" formatted="false">"Conduit tidak dapat memeriksanya di host Hermes Anda, jadi tidak ada yang diubah. Coba lagi."</string>
+    <string name="l_a99be166fb27" formatted="false">"1 thn"</string>
+    <string name="l_a9ee82b9ece5" formatted="false">"%s baru"</string>
+    <string name="l_aa48ad59eab8" formatted="false">"Arahkan kamera ke barcode atau kode QR."</string>
+    <string name="l_aae31c63cc87" formatted="false">"Tidak dapat memuat pengaturan profil."</string>
+    <string name="l_ab0b12d2d02c" formatted="false">"Tempel google-services.json proyek Firebase Anda di sini, lalu isi setelan di bawah dan simpan."</string>
+    <string name="l_ab0bec19ea80" formatted="false">"Melanjutkan…"</string>
+    <string name="l_ab3609cb5cd8" formatted="false">"Conduit tidak memahami jawaban relay push."</string>
+    <string name="l_ab669beae582" formatted="false">"Tailscale terpasang di ponsel ini."</string>
+    <string name="l_ab8051f5cb7e" formatted="false">"Berjalan di endpoint Anda di %s. Model dari penyedia lain memindahkannya dari sana."</string>
+    <string name="l_abcd7ab33735" formatted="false">"Bantu saya membereskan ini:"</string>
+    <string name="l_ac19e20b4a41" formatted="false">"Membaca pemberitahuan dari aplikasi lain"</string>
+    <string name="l_ac3f0647b0c2" formatted="false">"Belum disiapkan di Hermes untuk %s, jadi tidak ada yang berubah di sana."</string>
+    <string name="l_ac43a0f2e18c" formatted="false">"Terapkan %d perubahan"</string>
+    <string name="l_ac9156244080" formatted="false">"Izinkan sinkronisasi di latar belakang"</string>
+    <string name="l_ac9aa19f1c11" formatted="false">"Tidak dapat membuka tautan. Coba lagi."</string>
+    <string name="l_acad05276284" formatted="false">"Ponsel ini tidak punya kamera"</string>
+    <string name="l_acd08c202a0f" formatted="false">"Dasbor ini meminta masuk lewat layanan masuknya, yang belum dapat dibuka Conduit."</string>
+    <string name="l_ace279ad49dc" formatted="false">"Hapus gateway yang dipasangkan"</string>
+    <string name="l_ad70b1dd39d7" formatted="false">"Tidak ada yang dilewatkan"</string>
+    <string name="l_ada1b7255975" formatted="false">"Terakhir diperiksa"</string>
+    <string name="l_ae1cb5e2b985" formatted="false">"Belum ada plugin"</string>
+    <string name="l_ae2f2e9d222d" formatted="false">"Hapus token Cloudflare Access"</string>
+    <string name="l_ae3974f61d77" formatted="false">"%s detik"</string>
+    <string name="l_ae705c89402f" formatted="false">"Membaca gambar dasbor \"%s\""</string>
+    <string name="l_ae85e4ee1e6c" formatted="false">"Lampirkan file"</string>
+    <string name="l_ae9dbd293d60" formatted="false">"Tidak ada model yang tersedia."</string>
+    <string name="l_aec1322315e6" formatted="false">"Siap kapan pun Anda siap"</string>
+    <string name="l_af1398def216" formatted="false">"Belum ada dasbor tersimpan."</string>
+    <string name="l_af25607b5040" formatted="false">"Hanya menghitung persetujuan dan pertanyaan yang menunggu Anda."</string>
+    <string name="l_af26b5d22b1c" formatted="false">"Ganti ke kisi gambar mini"</string>
+    <string name="l_af7722e42daf" formatted="false">"Membaca "</string>
+    <string name="l_af8c2abd2da8" formatted="false">"Laki-laki · Amerika Serikat"</string>
+    <string name="l_afa54caf6036" formatted="false">"Versi Conduit ini tidak memilikinya"</string>
+    <string name="l_aff2a592a546" formatted="false">"Aplikasi ini sudah menampilkan %d pemberitahuan. Tutup sebagian dulu."</string>
+    <string name="l_b00cfeae4099" formatted="false">"Seret untuk mengurutkan. Ketuk folder untuk mengatur feed di dalamnya."</string>
+    <string name="l_b04c991e58e7" formatted="false">"Buat ulang"</string>
+    <string name="l_b0b223288894" formatted="false">"Aplikasi ini sudah punya %d pengingat. Batalkan salah satunya dulu."</string>
+    <string name="l_b1130b2556a3" formatted="false">"Folder ini berisi terlalu banyak item sehingga Conduit tidak dapat menemukan filenya."</string>
+    <string name="l_b1453e0f8d2e" formatted="false">"Izinkan tampil di atas aplikasi lain"</string>
+    <string name="l_b18bfe398825" formatted="false">"Balasan agen tidak menyertakan spesifikasi widget."</string>
+    <string name="l_b18ce81df55c" formatted="false">"Bertanya…"</string>
+    <string name="l_b1a20174b63e" formatted="false">"Anda sedang mengerjakan apa?"</string>
+    <string name="l_b2274271e5bb" formatted="false">"Izinkan Conduit membaca pemberitahuan di Setelan, lalu coba lagi."</string>
+    <string name="l_b228798c3372" formatted="false">"Tidak dapat membubarkan: %s"</string>
+    <string name="l_b23ae7f1e895" formatted="false">"Tombol \"%s\" membuka %s"</string>
+    <string name="l_b2524921babe" formatted="false">"Belum ada balasan. Periksa obrolannya"</string>
+    <string name="l_b28f7afcbca0" formatted="false">"Tidak dapat membaca pengaturan profil ini."</string>
+    <string name="l_b2bcf51c5610" formatted="false">"Gambar \"%s\" tidak dikenal"</string>
+    <string name="l_b348fce475fc" formatted="false">"Tambahkan judul atau teks"</string>
+    <string name="l_b35551437d8e" formatted="false">"Peristiwa host terakhir: %s dtk lalu"</string>
+    <string name="l_b3753cd5bf11" formatted="false">"Melihat lokasi akurat Anda"</string>
+    <string name="l_b39f19488bbe" formatted="false">"Sebuah bot"</string>
+    <string name="l_b3d42e8cf593" formatted="false">"Balasan dan Bot Chat"</string>
+    <string name="l_b3db22fa7044" formatted="false">"Salin token"</string>
+    <string name="l_b3f78345d589" formatted="false">"Pemberitahuan belum siap. Coba lagi."</string>
+    <string name="l_b3ff6a7d6599" formatted="false">"Asisten digital"</string>
+    <string name="l_b4421a58e4f7" formatted="false">"Buka Bot Chat"</string>
+    <string name="l_b44e12410511" formatted="false">"“%s” tidak dapat dipakai sebagai nama di host Hermes Anda. Ganti nama filenya lalu coba lagi."</string>
+    <string name="l_b4b21a2f5c35" formatted="false">"Ubah kecerahan layar"</string>
+    <string name="l_b4b7ffafccb3" formatted="false">"Saat sidik jarinya cocok"</string>
+    <string name="l_b4c1da3ec708" formatted="false">"Tidak ada izin untuk menyimpan"</string>
+    <string name="l_b4cb4af8cfb7" formatted="false">"Melihat perkiraan lokasi Anda"</string>
+    <string name="l_b5079d9e0044" formatted="false">"Tidak ada yang disaring dalam laporan Pulse terbaru."</string>
+    <string name="l_b50826bb8d9c" formatted="false">"Hapus tugas?"</string>
+    <string name="l_b5132168d12e" formatted="false">"Jadikan Conduit asisten ponsel untuk memakai ini."</string>
+    <string name="l_b51e02bf4b39" formatted="false">"Mati secara default"</string>
+    <string name="l_b52a642416fd" formatted="false">"Tidak ada distributor UnifiedPush yang terpasang"</string>
+    <string name="l_b653ca1eab67" formatted="false">"Hermes Conduit untuk Android"</string>
+    <string name="l_b65f2adaabb2" formatted="false">"Buka asisten di atas layar ini."</string>
+    <string name="l_b671e92bd057" formatted="false">"Widget ini sudah dihapus."</string>
+    <string name="l_b6b5da1e4795" formatted="false">"Tidak dapat memulai penyimpanan"</string>
+    <string name="l_b6c8ca176511" formatted="false">"Berapa lama Anda dapat berhenti untuk berpikir dalam giliran bebas genggam, termasuk panggilan dari Hermes, sebelum dikirim. Lebih lama menunggu sekitar 3,5 detik dan Paling lama sekitar 5 detik, jadi balasan juga mulai lebih lambat."</string>
+    <string name="l_b6c8cb27d55d" formatted="false">"Conduit belum masuk"</string>
+    <string name="l_b707f8311c16" formatted="false">"google-services.json itu bukan JSON yang valid. Tempel lagi isi filenya."</string>
+    <string name="l_b70a846ec7ed" formatted="false">"Firebase belum dikonfigurasi di ponsel ini. Tambahkan pengaturan Firebase Anda sendiri di bawah; hanya ponsel ini yang menerimanya."</string>
+    <string name="l_b71df5b9f1a1" formatted="false">"Tinggikan untuk melihat lebih banyak"</string>
+    <string name="l_b745fc68a7ca" formatted="false">"Tidak dapat menjadwalkan itu. Coba lagi."</string>
+    <string name="l_b75ce6ca8451" formatted="false">"Checksum rilis tidak cocok antara metadata GitHub dan file checksum"</string>
+    <string name="l_b76ad5455130" formatted="false">"%s karakter"</string>
+    <string name="l_b76aee974c5b" formatted="false">"Sama"</string>
+    <string name="l_b77bb4c57967" formatted="false">"Panggilan dari %s terhubung sendiri setelah waktu tunggu. Tolak saat berdering untuk menghentikannya. Panggilan tidak pernah terjawab sendiri saat Anda sedang dalam panggilan lain. Jika aplikasi tertutup, Android mungkin terus membunyikan dering sampai Anda mengetuk Jawab."</string>
+    <string name="l_b77ecd9e93cf" formatted="false">"Masukkan alamat dasbor Anda atau pindai kode QR yang dicetak Hermes."</string>
+    <string name="l_b7829c6f635d" formatted="false">"Ketukan membuka Bot Chat"</string>
+    <string name="l_b7a821d8054a" formatted="false">"Balasan suara"</string>
+    <string name="l_b7eed2bb6734" formatted="false">"Mikrofon terbuka tetapi tidak mengirim audio. Coba lagi, atau pilih mode mikrofon lain di pengaturan Suara."</string>
+    <string name="l_b7f766f4cdc7" formatted="false">"Masuk dengan akun yang diizinkan kebijakan Cloudflare Access Anda."</string>
+    <string name="l_b8004e353250" formatted="false">"Tidak dapat memuat plugin: %s"</string>
+    <string name="l_b81d0f5944d4" formatted="false">"Jika Conduit terbuka, pintasan yang masuk daftar izin langsung berjalan. Jika tidak, pintasan menunggu di kartu."</string>
+    <string name="l_b8d8f63e75fe" formatted="false">"Tidak ada obrolan yang belum dibaca di profil ini."</string>
+    <string name="l_b8fb43d5dfb6" formatted="false">"Ciutkan balasan panjang"</string>
+    <string name="l_b8fb717785e8" formatted="false">"Terapkan perubahan"</string>
+    <string name="l_b906deff5668" formatted="false">"Membacakan setiap balasan di obrolan yang terbuka saat tiba, baik pesan Anda diketik maupun didiktekan. Hentikan lewat pemutar atau tombol speaker. Pembacaan hanya dimulai saat Conduit tampil di layar, lalu berlanjut walaupun ponsel terkunci."</string>
+    <string name="l_b90e8969f750" formatted="false">"Perempuan · Jepang"</string>
+    <string name="l_b9db1d79e357" formatted="false">"Ini mengatur suara bicara Hermes untuk profil default. Bot lain tetap memakai suaranya sendiri."</string>
+    <string name="l_ba389c8fb4f9" formatted="false">"Setiap obrolan menampilkan pesan terbarunya di bawah nama. Matikan untuk daftar yang lebih sederhana, hanya nama dan waktu."</string>
+    <string name="l_ba7983277ded" formatted="false">"Cahaya lembut di belakang obrolan bergerak pelan. Matikan agar diam. Kurangi Gerakan dan Penghemat Baterai juga membuatnya diam."</string>
+    <string name="l_ba7a94241a78" formatted="false">"Mulai satu dengan dua bot atau lebih."</string>
+    <string name="l_bac83c299d82" formatted="false">"Konteks layar Android mati untuk Conduit. Nyalakan akses teks layar atau tangkapan layar di setelan Asisten digital."</string>
+    <string name="l_bad33a7ff094" formatted="false">"Tidak dapat menyimpan ucapan ke teks untuk %s. Pilihan sebelumnya masih dipakai."</string>
+    <string name="l_baf356dca352" formatted="false">"Ucapkan balasan untuk pesan ketikan"</string>
+    <string name="l_bb25940eaf3e" formatted="false">"Pengirim harus dapat menjangkau host Hermes itu sendiri di port ini. Proxy di depan dasbor tidak meneruskannya."</string>
+    <string name="l_bb6969cadaac" formatted="false">"Tetap berjalan di latar belakang"</string>
+    <string name="l_bb740a864763" formatted="false">"Kemajuan langsung saat Hermes mengerjakan balasan."</string>
+    <string name="l_bbacb2714d9a" formatted="false">"Setel semua (%d)"</string>
+    <string name="l_bbd6e32ee132" formatted="false">"Jum"</string>
+    <string name="l_bbfa4edb367c" formatted="false">"Beranda Bot, Obrolan Grup Baru, dan Sebut Bot mengikuti urutan ini. Bot yang disematkan tetap paling atas."</string>
+    <string name="l_bc3023b36063" formatted="false">"Halaman tidak ditemukan"</string>
+    <string name="l_bc47a3dce0c7" formatted="false">"Mobil"</string>
+    <string name="l_bc4a7cb202c8" formatted="false">"Keluar dari %s dan semua profilnya di perangkat ini."</string>
+    <string name="l_bc70153c8aa3" formatted="false">"Tidak mendengarkan"</string>
+    <string name="l_bc8691ad0672" formatted="false">"Jeda sampai saya menyalakannya lagi"</string>
+    <string name="l_bd1e385473c0" formatted="false">"Buat Bot"</string>
+    <string name="l_bd49ab683004" formatted="false">"Pengaturan Firebase terisi dari google-services.json. Periksa di bawah, lalu ketuk Simpan pengaturan Firebase."</string>
+    <string name="l_bd4b6eaa11ba" formatted="false">"Izinkan Conduit menyetel alarm dan pengingat di Setelan, lalu coba lagi."</string>
+    <string name="l_bd8f963acb59" formatted="false">"Simpan Model Cadangan"</string>
+    <string name="l_bdb3012720f6" formatted="false">"Obrolan yang Anda sematkan berikutnya akan berada di paling atas."</string>
+    <string name="l_bdc72d53723d" formatted="false">"Aplikasi otomatisasi: jalankan %s dengan URI gambar opsional."</string>
+    <string name="l_bdf8fdc0aaa6" formatted="false">"%s menunggu di ponsel ini untuk eksekusi berikutnya"</string>
+    <string name="l_be2cd0e66a61" formatted="false">"Relay push menolak permintaan ini (%s)."</string>
+    <string name="l_bee54c9cc30c" formatted="false">"Terjadi kesalahan."</string>
+    <string name="l_bf0c0034f432" formatted="false">"URL pembaruan yang tidak tepercaya diblokir"</string>
+    <string name="l_bf38bf8c8f6f" formatted="false">"Buka lagi pengingat"</string>
+    <string name="l_bf4cdcdb51c7" formatted="false">"Tidak ada browser yang dapat dipakai untuk masuk."</string>
+    <string name="l_bfa0d9d8a599" formatted="false">"Ketuk kartu Setelan Cepat di aplikasi mana pun dan Conduit mengambil tangkapan layar, siap untuk pertanyaan Anda."</string>
+    <string name="l_bff84a8dba79" formatted="false">"Hermes dapat mengusulkan penambahan, perubahan, atau penghapusan kontak lewat kartu konfirmasi."</string>
+    <string name="l_c009b194a095" formatted="false">"Mulai ulang gateway Hermes agar perubahan ini berlaku."</string>
+    <string name="l_c02290b49546" formatted="false">"Laporan yang dikirim ke feed Kotak Masuk Anda"</string>
+    <string name="l_c03ff7f33a9f" formatted="false">"Dasbor tidak menerima kunci enkripsi ponsel ini."</string>
+    <string name="l_c04921f8d946" formatted="false">"Belum ada pesan"</string>
+    <string name="l_c08e62f17f18" formatted="false">"Tindakan obrolan"</string>
+    <string name="l_c0a3ef619ab0" formatted="false">"Pindahkan ke…"</string>
+    <string name="l_c0af632ee42d" formatted="false">"Sentuhan yang ditanggapi ponsel ini dengan getaran."</string>
+    <string name="l_c105cb475068" formatted="false">"Menunggu browser…"</string>
+    <string name="l_c1161b922b09" formatted="false">"Ketik ya atau tidak…"</string>
+    <string name="l_c1335d3e7a03" formatted="false">"Menit"</string>
+    <string name="l_c155e0f70c53" formatted="false">"Izinkan pemberitahuan untuk memakai ini. Satu pemberitahuan tampil selama ponsel mendengarkan, dengan tombol untuk berhenti."</string>
+    <string name="l_c16638448bac" formatted="false">"%s sedang mengerjakannya. Percakapan Anda juga berlanjut di obrolan."</string>
+    <string name="l_c167957b4267" formatted="false">"Acara, pengingat, dan alarm baru langsung ditambahkan dengan banner Urungkan; timer mulai di aplikasi Jam selama Conduit terbuka. Perubahan, pembatalan, dan penghapusan selalu meminta persetujuan."</string>
+    <string name="l_c16f5afd2cdd" formatted="false">"Ketuk mikrofon untuk berbicara"</string>
+    <string name="l_c1a22a746f45" formatted="false">"Laporan harian"</string>
+    <string name="l_c23d9ce35136" formatted="false">"Kredensial soket tidak dikirim lewat ws:// yang tidak terenkripsi ke %s. Gunakan https://."</string>
+    <string name="l_c23f6c52e2ab" formatted="false">"Aplikasi ini sudah dihapus"</string>
+    <string name="l_c2dcef472d10" formatted="false">"Dikte dan pesan suara"</string>
+    <string name="l_c30e9712188b" formatted="false">"%s sekarang menjadi gateway utama untuk panggilan masuk."</string>
+    <string name="l_c319013ce4dc" formatted="false">"Semua bot dipasangkan. Pemberitahuan dan panggilan sekarang masuk ke ponsel ini."</string>
+    <string name="l_c3651dfc6a58" formatted="false">"Tanya agen Anda"</string>
+    <string name="l_c37cf838b0b9" formatted="false">"Jam"</string>
+    <string name="l_c395a3f3480a" formatted="false">"Verifikasi TLS selalu diterapkan. Kredensial dienkripsi di perangkat ini dan tidak pernah ditulis ke preferensi biasa."</string>
+    <string name="l_c3a86e62d860" formatted="false">"Seperti apa %s di obrolan?"</string>
+    <string name="l_c3de6f86f053" formatted="false">"Tersimpan di dasbor lain. Panggilan agennya menunggu sampai Anda kembali ke sana."</string>
+    <string name="l_c40b5810226c" formatted="false">"Izinkan Conduit memasang aplikasi di setelan Android untuk menyelesaikan pembaruan."</string>
+    <string name="l_c44b69d3526e" formatted="false">"Subagen"</string>
+    <string name="l_c4ab1d07129f" formatted="false">"Hermes menjawab pengaturan Pulse tanpa menyebut apakah Pulse aktif."</string>
+    <string name="l_c4c91fe6c2aa" formatted="false">"Mengapa ini tidak berguna?"</string>
+    <string name="l_c4f8d16b02c5" formatted="false">"Ketuk Baru untuk mengumpulkan beberapa bot dalam satu obrolan grup."</string>
+    <string name="l_c501fdbba86d" formatted="false">"Mati · memakai pemeriksaan latar belakang tiap ~15 menit (panggilan dapat terlewat saat aplikasi di latar belakang)."</string>
+    <string name="l_c504c5ed265b" formatted="false">"ID paket pembaruan tidak cocok dengan Conduit."</string>
+    <string name="l_c5108279cfab" formatted="false">"Batalkan %s"</string>
+    <string name="l_c52142bfd451" formatted="false">"%s, dan %s"</string>
+    <string name="l_c547efa1fa7a" formatted="false">"Pengingat paling jauh satu tahun ke depan"</string>
+    <string name="l_c56931a88e1c" formatted="false">"Build pra-rilis dari GitHub"</string>
+    <string name="l_c57b360f3b45" formatted="false">"Salin kutipan"</string>
+    <string name="l_c58c654db051" formatted="false">"Enkripsi ujung ke ujung"</string>
+    <string name="l_c5b82e6969a1" formatted="false">"Nada dering bawaan"</string>
+    <string name="l_c5c7566a5268" formatted="false">"Menghapus yang disimpan host dari ponsel ini dan mematikan berbagi."</string>
+    <string name="l_c612f4043559" formatted="false">"ID aplikasi Firebase"</string>
+    <string name="l_c66b2adcc5fc" formatted="false">"Sedang masuk…"</string>
+    <string name="l_c6fb01587a89" formatted="false">"Item itu tidak lagi ada di ponsel ini."</string>
+    <string name="l_c7200c1d446c" formatted="false">"Dasbor memberi jawaban yang tidak terduga. Coba lagi."</string>
+    <string name="l_c753dab68c38" formatted="false">"Sinkronisasi latar belakang"</string>
+    <string name="l_c7590ce60939" formatted="false">"Pasang aplikasi UnifiedPush seperti ntfy, NextPush, atau Sunup untuk menerima pemberitahuan yang dihosting sendiri tanpa Google Play Services, lalu ketuk Muat ulang."</string>
+    <string name="l_c75b33a28922" formatted="false">"Hermes mendengarkan di port %s untuk semua perangkat yang dapat menjangkau host-nya, lewat HTTP biasa. Setiap laporan memerlukan token feed-nya."</string>
+    <string name="l_c77784a93936" formatted="false">"Tidak ada yang sampai ke %s: layanan push menolaknya (%s)."</string>
+    <string name="l_c7ec04449df1" formatted="false">"Tidak dapat mengirim pemberitahuan uji. Periksa izin pemberitahuan Android."</string>
+    <string name="l_c7ffd34c8f69" formatted="false">"Tidak dapat memuat item yang dilewatkan"</string>
+    <string name="l_c8a103c73005" formatted="false">"Balasan"</string>
+    <string name="l_c8d7677e1949" formatted="false">"Masukan"</string>
+    <string name="l_c8f719e57a91" formatted="false">"Hapus %s (%s) dari pemberitahuan push %s? Anda dapat memasangkannya lagi kapan saja."</string>
+    <string name="l_c8fc491c8f36" formatted="false">"Konfirmasi bahwa Anda ingin memulai panggilan suara."</string>
+    <string name="l_c8fec5a53d0f" formatted="false">"Batas lampiran"</string>
+    <string name="l_c902a4619dd0" formatted="false">"Izinkan “%s” melakukan ini?"</string>
+    <string name="l_c931ffed71cb" formatted="false">"Tambahkan \"Tanya tentang layar\" ke Setelan Cepat"</string>
+    <string name="l_c995dfa3b4a5" formatted="false">"Masuk dengan browser"</string>
+    <string name="l_c9bc615e5dbe" formatted="false">"Pengingat yang ditambahkan Hermes tetap di dalam Conduit dan muncul di sini, bukan di aplikasi lain."</string>
+    <string name="l_c9cd066b6d5e" formatted="false">"GitHub mengembalikan HTTP %s"</string>
+    <string name="l_c9f3db9062b2" formatted="false">"Persetujuan alat dan perintah yang menunggu Anda"</string>
+    <string name="l_c9f83d72a70e" formatted="false">"Tidak dapat menghapus pengaturan Firebase dari ponsel ini."</string>
+    <string name="l_ca358650bd2d" formatted="false">"Aplikasi tidak dikenal"</string>
+    <string name="l_ca3ee0a1a240" formatted="false">"Balasan, kegagalan, kabar Pulse, dan tugas selesai dari Hermes."</string>
+    <string name="l_ca71d86104c4" formatted="false">"Belum ada gateway yang dipasangkan. Pasangkan semua bot untuk menerima pemberitahuan terenkripsi dan panggilan masuk."</string>
+    <string name="l_caa1ce7c624c" formatted="false">"Tidak dapat menemukan posisi Anda."</string>
+    <string name="l_cafa53d42884" formatted="false">"Lewat di dekat toko hanya mengenali toko di sekitar Anda jika Android mengizinkan Conduit memakai lokasi sepanjang waktu. Di layar berikutnya, pilih “Izinkan sepanjang waktu” untuk lokasi."</string>
+    <string name="l_cb169170e08d" formatted="false">"https://hermes.example.com atau http://100.x.y.z:9119"</string>
+    <string name="l_cb30da39b63c" formatted="false">"Hapus acara"</string>
+    <string name="l_cb4ce1779d01" formatted="false">"Gagal dikirim"</string>
+    <string name="l_cb6fa509d8af" formatted="false">"Bertanya kepada agen Anda: "</string>
+    <string name="l_cb9ce97bfc9a" formatted="false">"Pelajaran"</string>
+    <string name="l_cbc7904e5cb1" formatted="false">"Conduit tidak dapat menjangkau relay push. Periksa koneksi jaringan perangkat ini, lalu coba lagi."</string>
+    <string name="l_cbdd3be8a1eb" formatted="false">"Conduit membuka browser Anda untuk masuk. Setelah selesai di sana, kembali ke sini dan Conduit akan terhubung."</string>
+    <string name="l_cbe92eaac81a" formatted="false">"Hubungan (misalnya istri, atasan)"</string>
+    <string name="l_cc2147f0bad4" formatted="false">"Hubungkan lagi jika masuk ditolak."</string>
+    <string name="l_cc55d9411d0f" formatted="false">"Setiap dasbor menyimpan data masuk dan cookie-nya sendiri di perangkat ini."</string>
+    <string name="l_cc8b86d67b31" formatted="false">"Mendengarkan · Ketuk kartu untuk mengonfirmasi"</string>
+    <string name="l_cca435f248d2" formatted="false">"Siap untuk Koneksi Langsung tanpa menyiapkan Relay Push. Nyalakan Pemberitahuan untuk langsung menerima semua peringatan Hermes."</string>
+    <string name="l_ccbe06501160" formatted="false">"Izinkan Mikrofon untuk Conduit agar dapat memakai suara."</string>
+    <string name="l_ccd9090e2b9c" formatted="false">"Kabar Pulse dan laporan feed Kotak Masuk yang dikirim tanpa suara."</string>
+    <string name="l_cce8d5cfc131" formatted="false">"Dalam hari, dari 1 sampai 365."</string>
+    <string name="l_cd28111e21bc" formatted="false">"Jeda dan Hentikan untuk balasan yang sedang dibacakan."</string>
+    <string name="l_cd32c0f50ee4" formatted="false">"Tingkat penalaran"</string>
+    <string name="l_cd8b8b4719d7" formatted="false">"Mendengarkan · Katakan ya atau tidak"</string>
+    <string name="l_cdde4f20ba31" formatted="false">"Langkah"</string>
+    <string name="l_ce506feba136" formatted="false">"Nyalakan pemberitahuan di perangkat ini sebelum memasangkan."</string>
+    <string name="l_ce599b2eeaf1" formatted="false">"Ini mengatur suara bicara Hermes untuk profil %s. Bot lain tetap memakai suaranya sendiri."</string>
+    <string name="l_ceaec999d676" formatted="false">"Perintah %s disalin"</string>
+    <string name="l_cf03beb9dfc5" formatted="false">"Tersimpan (%s)"</string>
+    <string name="l_cf1a8b08de21" formatted="false">"Membaca pekerjaan cron \"%s\""</string>
+    <string name="l_cf21d566970e" formatted="false">"Hermes tidak menjawab, jadi feed itu mungkin sudah ada. Lihat Kotak Masuk sebelum membuatnya lagi."</string>
+    <string name="l_cf2bfdd83946" formatted="false">"Redam panggilan berdering dari Hermes selama Fokus atau Jangan Ganggu aktif."</string>
+    <string name="l_cf47c9316629" formatted="false">"Pemberitahuan kemajuan giliran"</string>
+    <string name="l_cf507788c39e" formatted="false">"Buka panggilan langsung di Conduit"</string>
+    <string name="l_cf5e8d8f8e79" formatted="false">"Yang dibaca dan diingat Pulse"</string>
+    <string name="l_cf6cb225cd89" formatted="false">"Pilih Hermes di atas untuk mengubah ini."</string>
+    <string name="l_cf8c5c232e8f" formatted="false">"Membaca feed Pulse"</string>
+    <string name="l_cffe5f3e726e" formatted="false">"Setelah memasangkan relay push, jalankan ini di host Hermes Anda untuk memeriksa pengiriman:"</string>
+    <string name="l_d010c89e2f4b" formatted="false">"Hermes menjawab hal yang dilewati Pulse tanpa daftarnya."</string>
+    <string name="l_d018fab471a8" formatted="false">"Tidak dapat menjangkau Skill Hub: %s"</string>
+    <string name="l_d0206d9ee563" formatted="false">"v%s"</string>
+    <string name="l_d02e0384d34c" formatted="false">"%s memerlukan kunci berikut di Hermes: %s"</string>
+    <string name="l_d06a8528c29c" formatted="false">"Senyapkan Pulse hari ini"</string>
+    <string name="l_d06e0ea1912b" formatted="false">"Ini sudah dihapus di Conduit. Anda dapat mencopotnya dari layar utama."</string>
+    <string name="l_d0a1ce6990bf" formatted="false">"Tambahkan tugas ke %s"</string>
+    <string name="l_d0a9d67052f9" formatted="false">"turun %s"</string>
+    <string name="l_d0d2d7c14345" formatted="false">"Feed pertama juga menyalakan pendengar di host, kecuali pemiliknya sudah mematikannya."</string>
+    <string name="l_d0dc98235c4b" formatted="false">"Menggunakan kamera"</string>
+    <string name="l_d10cc9c621c1" formatted="false">"Masuk lewat browser"</string>
+    <string name="l_d1301250833c" formatted="false">"Koneksi Langsung juga mencakup persetujuan, pertanyaan, Pulse, alur kerja yang menunggu, dan balasan yang selesai. Koneksi ini memeriksa host Hermes Anda secara berkala, jadi balasan yang selesai di latar belakang dapat muncul beberapa menit kemudian."</string>
+    <string name="l_d15dcb875a60" formatted="false">"Membagikan"</string>
+    <string name="l_d1788f386fb5" formatted="false">"host"</string>
+    <string name="l_d189b9f74fdc" formatted="false">"Izinkan Conduit tampil di atas aplikasi lain di Setelan, lalu coba lagi."</string>
+    <string name="l_d196ddce8199" formatted="false">"Hermes mengirim balasan obrolan grup yang tidak dipahami Conduit. Memperbarui Hermes dan Conduit biasanya mengatasinya."</string>
+    <string name="l_d1cbe3e8b86a" formatted="false">"Hermes ini belum punya Obrolan Grup."</string>
+    <string name="l_d215cf333c2b" formatted="false">"File itu tidak dapat dibaca. Pilih google-services.json yang Anda unduh dari konsol Firebase."</string>
+    <string name="l_d23258345c15" formatted="false">"Ubah Jangan Ganggu"</string>
+    <string name="l_d236f0599f1f" formatted="false">"Bantu saya mencari penyebab masalah"</string>
+    <string name="l_d2371d3dfd62" formatted="false">"Obrolan berubah saat sedang dipadatkan. Coba lagi."</string>
+    <string name="l_d27215fd0237" formatted="false">"Tidak dapat memuat pembelajaran Pulse"</string>
+    <string name="l_d285e47d88ef" formatted="false">"Tidak dapat mengunduh file checksum (HTTP %s)"</string>
+    <string name="l_d28fb41a2edb" formatted="false">"Laporan feed"</string>
+    <string name="l_d36529ae87b3" formatted="false">"Hubungkan ke Hermes"</string>
+    <string name="l_d36bbe6bde46" formatted="false">"Gunakan versi ini"</string>
+    <string name="l_d3b8d1424c77" formatted="false">"Tidak dapat membuka halaman ini. Periksa koneksi jaringan perangkat ini, lalu coba lagi."</string>
+    <string name="l_d3d1daaed9e8" formatted="false">"Pasangkan semua bot"</string>
+    <string name="l_d42713493ca8" formatted="false">"Tujuan"</string>
+    <string name="l_d49817dab217" formatted="false">"Memantau beberapa jenis toko di dekat Anda selama lokasi akurat dibagikan di latar belakang. Mematikannya akan menghapus toko yang disimpan gateway Anda."</string>
+    <string name="l_d4b43adca4f5" formatted="false">"Kecilkan menjadi gelembung"</string>
+    <string name="l_d4fb86e85e19" formatted="false">"Pekerjaan kecil yang dilakukan Hermes di samping obrolan. Masing-masing mengikuti model obrolan kecuali Anda memilih yang lain."</string>
+    <string name="l_d4febba174cc" formatted="false">"Layar Bot"</string>
+    <string name="l_d56aa36d6f0e" formatted="false">"Masuk ke dasbor Anda sebelum memasangkan."</string>
+    <string name="l_d59fa76ab4ee" formatted="false">"Percakapan langsung dengan Gemini yang menyerahkan pekerjaannya ke Hermes. Memerlukan plugin pemberitahuan Hermes dan kredensial Gemini Live di server Hermes Anda."</string>
+    <string name="l_d5a48e898b8d" formatted="false">"Berapa banyak pesan Anda sebelum Hermes mencari hal yang perlu diingat tentang Anda. 0 mematikan tinjauan memori."</string>
+    <string name="l_d5c7af57b605" formatted="false">"Waktu masuk lewat browser habis. Coba lagi."</string>
+    <string name="l_d621e41a603e" formatted="false">"Di Conduit · %s (Pengaturan &gt; Kalender dan ponsel)"</string>
+    <string name="l_d69ca0d332d1" formatted="false">"Simpan catatan"</string>
+    <string name="l_d6d13b73826e" formatted="false">"Suara disimpan, tetapi pratinjaunya tidak dapat diputar."</string>
+    <string name="l_d6eb6bef12ce" formatted="false">"Hermes masih membuka kunci %s. Mungkin masuknya memakai token, yang tidak dihapus oleh Kunci."</string>
+    <string name="l_d722c2480b7c" formatted="false">"Perbarui widget"</string>
+    <string name="l_d72ee4fac1bd" formatted="false">"%s dan %s lainnya"</string>
+    <string name="l_d746fbb68312" formatted="false">"Memeriksa layar…"</string>
+    <string name="l_d7708a3161c9" formatted="false">"Impor file google-services.json"</string>
+    <string name="l_d79053edb25b" formatted="false">"Berbagi terikat pada dasbor atau profil lain, bukan yang sedang Anda masuki, jadi tidak ada yang dikirim dari sini. Buka yang itu, atau hapus data lokasi di bawah untuk mulai dari awal."</string>
+    <string name="l_d82972bcfaa4" formatted="false">"Otomatisasi yang memakai token lama akan gagal sampai Anda memperbaruinya."</string>
+    <string name="l_d8824eb873b3" formatted="false">"Tidak dapat menyimpan pemakaian aplikasi. Coba lagi."</string>
+    <string name="l_d89e3499113f" formatted="false">"Penghitung \"%s\" disimpan di ponsel ini"</string>
+    <string name="l_d8d1a18eef2c" formatted="false">"Ucapan ke teks yang dipakai Hermes Anda saat Mesin atau Pesan suara diatur ke Hermes."</string>
+    <string name="l_d8d95f00d009" formatted="false">"Hapus semua yang dicatat ponsel ini?"</string>
+    <string name="l_d9150935e182" formatted="false">"Tidak ada pekerjaan terjadwal bernama “%s”. Buka widget untuk mengubahnya."</string>
+    <string name="l_d93dee0522c3" formatted="false">"Edit detail koneksi"</string>
+    <string name="l_d96e5b2dd07c" formatted="false">"Stabil"</string>
+    <string name="l_d9a2540f0eeb" formatted="false">"Android sudah memercayai sertifikat server ini, jadi bukan sertifikat yang menghalangi Conduit."</string>
+    <string name="l_d9f8096f8823" formatted="false">"Perempuan · Inggris Raya"</string>
+    <string name="l_da0276c4558a" formatted="false">"Conduit mengirim pilihan Anda ke profil %s di %s, terenkripsi ujung ke ujung. Catatan, peserta, dan email tetap di ponsel ini kecuali Anda menyalakannya. Anda dapat berhenti berbagi dan menghapus salinan di host kapan saja."</string>
+    <string name="l_da21d937746b" formatted="false">"Bot menyalin skill, alat, dan server MCP dari profil asalnya."</string>
+    <string name="l_da50260b71dd" formatted="false">"File yang diunduh bukan paket Android yang valid."</string>
+    <string name="l_da6285ec9735" formatted="false">"Ketuk untuk membuka Conduit dengan tangkapan layar Anda."</string>
+    <string name="l_da7880a12faa" formatted="false">"Berhenti berbagi dan hapus"</string>
+    <string name="l_da9a3eafac20" formatted="false">"Saluran pemberitahuan Android"</string>
+    <string name="l_dac22fd22a13" formatted="false">"Endpoint UnifiedPush terdaftar di relay push Anda dan siap mengirim peringatan."</string>
+    <string name="l_dada0252077d" formatted="false">"Layar tetap menyala selama percakapan suara terbuka. Jika mati, ponsel terkunci sesuai waktu biasanya. Berlaku untuk perangkat ini."</string>
+    <string name="l_daf4753b0100" formatted="false">"Sebelumnya: %s"</string>
+    <string name="l_db755d5092cf" formatted="false">"Kesalahan terakhir: %s"</string>
+    <string name="l_db868f7ab196" formatted="false">"Jika tunnel berada di belakang Cloudflare Access, buat token layanan di sana lalu tempel ID Klien dan rahasianya di layar masuk."</string>
+    <string name="l_dbaeefd33d58" formatted="false">"Kunci enkripsi pemberitahuan disiapkan otomatis saat Anda memasangkan ponsel ini dengan bot Hermes."</string>
+    <string name="l_dbc610dff175" formatted="false">"Yang dapat dilakukan aplikasi ini:"</string>
+    <string name="l_dbdcc4eaff57" formatted="false">"Server ucapan Anda terakhir meminta kata-kata pada %s. Server itu diarahkan ke sini."</string>
+    <string name="l_dbf8883d479b" formatted="false">"Pindahkan ke bawah"</string>
+    <string name="l_dc0c8295b855" formatted="false">"Ringkas ruang kerja saya"</string>
+    <string name="l_dc2db15eb09c" formatted="false">"Otomatisasi URI atau intent Android yang masuk daftar izin berjalan selama Conduit terbuka."</string>
+    <string name="l_dc65e75a50c5" formatted="false">"Pindai kode QR untuk masuk"</string>
+    <string name="l_dc6aca455562" formatted="false">"Tidak dapat menghapus aplikasi. Coba lagi."</string>
+    <string name="l_dccf34aa1f3e" formatted="false">"30 hr"</string>
+    <string name="l_dd4663f3fb0a" formatted="false">"Hermes tidak mengonfirmasi ini"</string>
+    <string name="l_dd96994d01e7" formatted="false">"Cadangan"</string>
+    <string name="l_dde85e46f999" formatted="false">"Ponsel ini berdering. Jawab untuk memastikan panggilan berfungsi."</string>
+    <string name="l_de4f9686703d" formatted="false">"Tolong pasang dasbor Hermes saya di belakang Cloudflare Tunnel gratis supaya Conduit bisa dipakai dari mana saja tanpa Tailscale: quick tunnel cukup untuk awal (cloudflared tunnel --url http://localhost:&lt;port dasbor&gt;), atau named tunnel di domain milik saya kalau ada. Biarkan autentikasi dasbor tetap aktif, dan beri tahu saya alamat HTTPS persis yang harus dimasukkan di Conduit."</string>
+    <string name="l_de60d57234d0" formatted="false">"Berat, lemak tubuh, tinggi, massa tubuh tanpa lemak"</string>
+    <string name="l_de757bd5e1f8" formatted="false">"Tidak dapat menjangkau alamat itu. Periksa URL dan jaringan Anda."</string>
+    <string name="l_de9b1be49dae" formatted="false">"Air"</string>
+    <string name="l_de9ca79b39d2" formatted="false">"Ubah koneksi"</string>
+    <string name="l_ded934f732ed" formatted="false">"%s feed"</string>
+    <string name="l_dedf4871ad71" formatted="false">"Gemini Live saat ini memerlukan GEMINI_API_KEY atau GOOGLE_API_KEY di server Hermes Anda. Plugin conduit_push belum dapat membuat token Live dari masuk OAuth Google AI Ultra."</string>
+    <string name="l_df15305cc141" formatted="false">"Widget"</string>
+    <string name="l_df1a2ba47e41" formatted="false">"%s tidak dapat menjawab."</string>
+    <string name="l_df3805ec16de" formatted="false">"Pilih semua, prioritas, alarm, atau tidak ada"</string>
+    <string name="l_df43423f1548" formatted="false">"Cloudflare Tunnel gratis memberi Conduit alamat HTTPS publik untuk dasbor Anda, tanpa Tailscale:"</string>
+    <string name="l_df4dd28da640" formatted="false">"Pembaruan gagal (v%s)"</string>
+    <string name="l_df784893d2f4" formatted="false">"Konfirmasi bahwa Anda ingin mengirim pesan ini."</string>
+    <string name="l_df937ec65203" formatted="false">"Tidak dapat memutar audio streaming."</string>
+    <string name="l_dfa6f098b9e8" formatted="false">"Conduit tidak punya akses ke kalender Anda. Izinkan di Setelan Android."</string>
+    <string name="l_dfd4ce37f4e6" formatted="false">"Halaman masuk tidak dapat dimuat."</string>
+    <string name="l_dfeaf80c9a07" formatted="false">"Balasan diucapkan dengan suara bawaan Android di ponsel ini. Tidak ada yang perlu disiapkan atau dibayar di Hermes."</string>
+    <string name="l_dfefe1f64607" formatted="false">"Feed ini ada di dasbor lain. Buka dasbor itu di Pengaturan, lalu coba lagi."</string>
+    <string name="l_dff1b7baf783" formatted="false">"Obrolan bot ini tidak dapat dipastikan. Coba lagi."</string>
+    <string name="l_e015d133e738" formatted="false">"Bantu saya menghubungkan ponsel Android yang menjalankan Conduit ke dasbor Hermes ini lewat Tailscale atau HTTPS, dan cetak kode QR jika tersedia."</string>
+    <string name="l_e01fa717bacc" formatted="false">"Offline"</string>
+    <string name="l_e0216e98099e" formatted="false">"Maju satu kalimat"</string>
+    <string name="l_e06243a648fc" formatted="false">"Masukkan kunci API, ID proyek, ID pengirim, dan ID aplikasi Firebase, lalu simpan."</string>
+    <string name="l_e0656033011e" formatted="false">"Saluran rilis"</string>
+    <string name="l_e093d51d93d9" formatted="false">"Peluncur Anda tidak dapat menambahkan ikon. Buka aplikasinya dari kartu ini."</string>
+    <string name="l_e0eb57d3253a" formatted="false">"Hanya dipakai ponsel ini."</string>
+    <string name="l_e134211eedf1" formatted="false">"Berhenti mendengarkan"</string>
+    <string name="l_e145bce6a527" formatted="false">"Satu pertanyaan dapat memuat hingga %s foto"</string>
+    <string name="l_e14ed43b0991" formatted="false">"Tinjauan · Putaran %s"</string>
+    <string name="l_e167cd6c4800" formatted="false">"Belum ada catatan dari ponsel ini. Tambahkan Catat ke Hermes ke sebuah otomatisasi."</string>
+    <string name="l_e1a2b65df8ed" formatted="false">"Kecerahan"</string>
+    <string name="l_e1e5b866b56b" formatted="false">"Siap di server Hermes ini (%s · %s)."</string>
+    <string name="l_e1f9d809f127" formatted="false">"Koneksi Langsung mengambil peringatan lewat sesi dasbor Anda yang terenkripsi. Kunci E2EE relay disiapkan otomatis jika Anda memasangkan relay push."</string>
+    <string name="l_e2745a520dd4" formatted="false">"Tampilkan laporan pekerjaan terjadwal di obrolan"</string>
+    <string name="l_e2879c70d718" formatted="false">"Rahasia yang hanya dapat ditulis"</string>
+    <string name="l_e28fa47d39ad" formatted="false">"Instal atau perbarui Health Connect untuk menampilkan total ini."</string>
+    <string name="l_e29dca7dc0c7" formatted="false">"Pembaruan otomatis"</string>
+    <string name="l_e2b47dd5214f" formatted="false">"%s proyek"</string>
+    <string name="l_e36893cb1194" formatted="false">"Server ucapan"</string>
+    <string name="l_e376e52bd29f" formatted="false">"%s agen"</string>
+    <string name="l_e39490496ffd" formatted="false">"Memeriksa host Hermes Anda langsung (~20 dtk saat terbuka, ~15 mnt di latar belakang). Nyalakan Pengiriman latar belakang instan di bawah untuk pemberitahuan dan panggilan seketika."</string>
+    <string name="l_e4115be258db" formatted="false">"Segera hadir"</string>
+    <string name="l_e424c5bfa508" formatted="false">"Tulis sesuatu. Pakai @ untuk menyapa satu bot, atau @all."</string>
+    <string name="l_e48da3e52131" formatted="false">"Tombol \"%s\" memuat ulang widget"</string>
+    <string name="l_e4c6097e1ae4" formatted="false">"Tulis pesan Anda…"</string>
+    <string name="l_e4ce6b505060" formatted="false">"Izinkan Hermes mengedit kontak"</string>
+    <string name="l_e53d42daa22f" formatted="false">"Jangkau Hermes dengan Cloudflare Tunnel"</string>
+    <string name="l_e5733788ef81" formatted="false">"Ketuk untuk memasang pembaruan."</string>
+    <string name="l_e5b8ef7df747" formatted="false">"Timer dimulai"</string>
+    <string name="l_e5c1c423664d" formatted="false">"Mengambil tangkapan layar…"</string>
+    <string name="l_e5f694b36b66" formatted="false">"Izinkan akses Kontak agar nomor telepon, email, dan ulang tahun orang yang dipilih selalu terbaru."</string>
+    <string name="l_e5f79aa13bd5" formatted="false">"Instal aplikasi"</string>
+    <string name="l_e629a80b0dab" formatted="false">"Bersiap bicara…"</string>
+    <string name="l_e66c504f0d9d" formatted="false">"Aplikasi mini"</string>
+    <string name="l_e6ccabb70763" formatted="false">"Tidak dapat memuat ucapan ke teks dari Hermes. Periksa koneksi lalu coba lagi."</string>
+    <string name="l_e6cd0bcfa258" formatted="false">"Dengarkan contoh"</string>
+    <string name="l_e6ce04aa1bfc" formatted="false">"%s, sudah usang"</string>
+    <string name="l_e6fb06210faf" formatted="false">"kode"</string>
+    <string name="l_e70a2d0ec790" formatted="false">"Hermes menjalankan tunnel cepat untuk dasbor (cloudflared tunnel --url http://localhost:9119, dengan port dasbor Anda), atau tunnel bernama di domain Anda sendiri."</string>
+    <string name="l_e70c5edf3f8c" formatted="false">"Coba pencarian lain atau hapus filter kategori."</string>
+    <string name="l_e77f93efe198" formatted="false">"Memakai ponsel Anda"</string>
+    <string name="l_e79fa9f9402f" formatted="false">"Microsoft menolak Edge TTS karena paket edge-tts di host Hermes Anda sudah usang. Perbarui di sana (pip install -U edge-tts) lalu mulai ulang Hermes, atau pilih penyedia suara lain di Pengaturan &gt; Suara."</string>
+    <string name="l_e7ba18ed8232" formatted="false">"Glukosa darah"</string>
+    <string name="l_e7f5553f6e81" formatted="false">"Tidak dapat memuat ulang. Ketuk untuk mencoba lagi."</string>
+    <string name="l_e7f58c9dec52" formatted="false">"Ciutkan %s"</string>
+    <string name="l_e8019d741f76" formatted="false">"Sertifikat ini tidak ditandai sebagai otoritas sertifikat, dan Android hanya memasang jenis itu. Buat yang baru dengan batasan dasar CA:TRUE, atau terbitkan dari otoritas sertifikat Anda sendiri."</string>
+    <string name="l_e86a7b9cb996" formatted="false">"Dengan %s"</string>
+    <string name="l_e872110ad2c2" formatted="false">"Penyimpanan terputus"</string>
+    <string name="l_e8ef65685057" formatted="false">"Dorongan"</string>
+    <string name="l_e9052146cbd5" formatted="false">"Izinkan pembacaan total"</string>
+    <string name="l_e93f35920d5e" formatted="false">"Diagnostik dihapus."</string>
+    <string name="l_e99db7eec14c" formatted="false">"Radius geofence"</string>
+    <string name="l_e9a348b82434" formatted="false">"token sesi diperlukan"</string>
+    <string name="l_e9d0b49407b1" formatted="false">"Dasbor ini memakai cara masuk browser lama yang belum didukung Conduit untuk Android."</string>
+    <string name="l_e9da46894dba" formatted="false">"Obrolan bot tidak pernah direset, jadi yang ini dipadatkan: Hermes melanjutkan dari ringkasan dengan konteks baru, dan tetap menyimpan memori serta skill-nya. Untuk obrolan terpisah, mulai satu di Obrolan."</string>
+    <string name="l_e9e7205b6f0b" formatted="false">"Tambahkan lagi"</string>
+    <string name="l_e9f00579eabb" formatted="false">"Health Connect tidak tersedia di ponsel ini."</string>
+    <string name="l_e9f5f90abcd4" formatted="false">"Tidak dapat melanjutkan pemberitahuan Pulse."</string>
+    <string name="l_e9fb8810c9e0" formatted="false">"Suara, getaran, dan prioritas untuk tiap kategori peringatan"</string>
+    <string name="l_ea09dabf9bec" formatted="false">"Tidak dapat mengirim: %s"</string>
+    <string name="l_ea90b3e15936" formatted="false">"Tidak dapat menyimpan diagnostik."</string>
+    <string name="l_ea96e229bc27" formatted="false">"Kunci data kesehatan tidak dapat disepakati."</string>
+    <string name="l_ea9c9b6affbe" formatted="false">"Belum disiapkan"</string>
+    <string name="l_eabe40071364" formatted="false">"Sertakan alamat email orang yang diundang ke acara Anda."</string>
+    <string name="l_eb49d3f50924" formatted="false">"Conduit memerlukan akses Kontak untuk mengubah kontak. Izinkan di Setelan Android."</string>
+    <string name="l_eb56239e9449" formatted="false">"Lepas sematan pesan"</string>
+    <string name="l_ebcd90aaf819" formatted="false">"Token siaran"</string>
+    <string name="l_ec12f32e4110" formatted="false">"Server tidak mengembalikan jalur gambar."</string>
+    <string name="l_ec544a99f3f8" formatted="false">"Ponsel ini tidak memantau toko: di Pengaturan &gt; Lokasi, bagikan di latar belakang dengan pilihan Akurat, dan izinkan lokasi Conduit sepanjang waktu dengan Lokasi akurat aktif."</string>
+    <string name="l_ec63a19eae61" formatted="false">"Berjalan saat interval memori atau skill di bawah tercapai. Jika mati, Hermes meninjau obrolan hanya saat Anda memintanya dengan /refine."</string>
+    <string name="l_ec724e74d043" formatted="false">"Pulse belum diaktifkan di dasbor Hermes ini."</string>
+    <string name="l_ed1ef6b8d208" formatted="false">"Pengingat · %s"</string>
+    <string name="l_ed26f6076cfc" formatted="false">"Agen tidak menjawab tepat waktu."</string>
+    <string name="l_ed2e1b1174db" formatted="false">"Pembaruan otomatis, saluran rilis, dan preferensi Wi-Fi"</string>
+    <string name="l_ed3200a5dc91" formatted="false">"Berhenti menerima laporan di host ini?"</string>
+    <string name="l_ed3b3651fb60" formatted="false">"Tampilkan lagi (%s baris tersisa)"</string>
+    <string name="l_ed3e77d2276a" formatted="false">"Pesan gagal dikirim. Ketuk untuk meninjau atau mencoba lagi."</string>
+    <string name="l_ed6683c9b203" formatted="false">"Koneksi tidak aman: alamat http:// ini tidak berada di jaringan pribadi atau Tailscale."</string>
+    <string name="l_ed95b95175b9" formatted="false">"Siapkan obrolan Pulse"</string>
+    <string name="l_ed9bc428ed9c" formatted="false">"Profil yang dipakai obrolan asisten baru."</string>
+    <string name="l_edda804b95c3" formatted="false">"Pencarian tidak selesai: %s"</string>
+    <string name="l_ede741f7184f" formatted="false">"Simpan ke file"</string>
+    <string name="l_edeba88513b9" formatted="false">"Sinkronisasi berkala"</string>
+    <string name="l_ee14050617b7" formatted="false">"Huruf"</string>
+    <string name="l_ee40ac7be9d8" formatted="false">"Tampilkan pratinjau obrolan di daftar sesi"</string>
+    <string name="l_eeb35d331bdd" formatted="false">"foto"</string>
+    <string name="l_eef9f92e4e0e" formatted="false">"perangkat ini"</string>
+    <string name="l_ef5b298a4cc0" formatted="false">"(meminta ketukan kedua)"</string>
+    <string name="l_ef8c659daf55" formatted="false">"Ponsel ini tidak memantau toko: tempat tersimpan Anda sudah memakai semua tempat yang boleh dipantau Conduit di Android. Hapus satu di Pengaturan &gt; Lokasi untuk memberi ruang."</string>
+    <string name="l_ef9791a03d7c" formatted="false">"Pemberitahuan seketika yang hemat baterai lewat Firebase Cloud Messaging dan relay push."</string>
+    <string name="l_efbee3529724" formatted="false">"%s tersimpan"</string>
+    <string name="l_efc070bf4f91" formatted="false">"Belum ada bot"</string>
+    <string name="l_efc4880aa70e" formatted="false">"Buat ulang token siaran?"</string>
+    <string name="l_efd68339d24c" formatted="false">"Menyelesaikan proses masuk…"</string>
+    <string name="l_eff897a3a968" formatted="false">"Jadikan Utama"</string>
+    <string name="l_f00c8c4a9c6e" formatted="false">"Hermes menunggu persetujuan atau jawaban Anda."</string>
+    <string name="l_f02766de736b" formatted="false">"Ganti profil Hermes yang aktif"</string>
+    <string name="l_f0314ab07bdf" formatted="false">"Di layar Anda"</string>
+    <string name="l_f046997b473f" formatted="false">"Health Connect tidak tersedia di ponsel ini."</string>
+    <string name="l_f074231cc62f" formatted="false">"Hermes Conduit untuk iOS"</string>
+    <string name="l_f08beb18ae2f" formatted="false">"besok pukul %s"</string>
+    <string name="l_f0af9ce99977" formatted="false">"Hanya teks UTF-8 biasa dengan satu jenis akhir baris yang dapat diedit di sini."</string>
+    <string name="l_f0d0b0e94360" formatted="false">"Menerima rilis GitHub yang stabil."</string>
+    <string name="l_f0e3acf77826" formatted="false">"Ketuk untuk menjawab."</string>
+    <string name="l_f104e81fdb78" formatted="false">"Koneksi tidak terenkripsi"</string>
+    <string name="l_f104f7fe214e" formatted="false">"Buka dasbor ini untuk berbicara dengan bot-botnya."</string>
+    <string name="l_f11951cd371e" formatted="false">"Masuk ke dasbor dulu"</string>
+    <string name="l_f16c77c459d9" formatted="false">"Tidak dapat menyimpan aplikasi. Coba lagi."</string>
+    <string name="l_f1da6ab77a83" formatted="false">"Perangkat tanpa nama"</string>
+    <string name="l_f1fbb2b43dca" formatted="false">"Pratinjau"</string>
+    <string name="l_f25ce1b8a399" formatted="false">"Keamanan"</string>
+    <string name="l_f277fd295763" formatted="false">"Relay push meminta bukti pendaftaran yang tidak dapat diselesaikan Conduit. Matikan lalu nyalakan lagi pemberitahuan, kemudian coba lagi."</string>
+    <string name="l_f2846eefa9bf" formatted="false">"Cari laporan"</string>
+    <string name="l_f29e174a671b" formatted="false">"Tombol \"%s\" bertanya kepada agen Anda: %s"</string>
+    <string name="l_f2f8570ddd7b" formatted="false">"Diperbarui"</string>
+    <string name="l_f2ff6dacaf1a" formatted="false">"Eksekusi berulang, blueprint, dan jadwal"</string>
+    <string name="l_f31e188e3cd4" formatted="false">"Konteks layar dan layar kunci"</string>
+    <string name="l_f3cf7d2b7a41" formatted="false">"Tidak dapat menjalankan server aplikasi Conduit. Tambahkan pintasan saja."</string>
+    <string name="l_f3d22910ac77" formatted="false">"Jarak langkah alat antar tinjauan skill"</string>
+    <string name="l_f3ea88f944c3" formatted="false">"Pulse senyap hari ini (hari terjadwal). %s."</string>
+    <string name="l_f43099920c8a" formatted="false">"Pengaturan Pulse"</string>
+    <string name="l_f4935aba7919" formatted="false">"Terima laporan di host ini?"</string>
+    <string name="l_f4d8cfb5cd94" formatted="false">"Tanya tentang layar sudah ditambahkan ke Setelan Cepat."</string>
+    <string name="l_f4fb534baf61" formatted="false">"Minta %s mengatur tugas, memeriksa file, atau menjalankan alat."</string>
+    <string name="l_f508e099438d" formatted="false">"Membaca %s dari Health Connect di ponsel ini. Widget tidak pernah mengirim total ini ke mana pun."</string>
+    <string name="l_f5414db6d634" formatted="false">"Tidak dapat menyimpan suara bicara. Suara sebelumnya masih dipakai."</string>
+    <string name="l_f5e80dd9bb68" formatted="false">"Mulai panggilan suara"</string>
+    <string name="l_f5f97b769cb1" formatted="false">"Setel %d alarm"</string>
+    <string name="l_f620c1519b83" formatted="false">"Konektor ini masuk dengan OAuth. Selesaikan proses masuk dari dasbor Hermes."</string>
+    <string name="l_f638b14cab60" formatted="false">"Buka kunci Conduit untuk melihat pengingat ini"</string>
+    <string name="l_f6886ce23e31" formatted="false">"Lantai yang dinaiki"</string>
+    <string name="l_f6b38904cc0d" formatted="false">"Kekurangan"</string>
+    <string name="l_f6c8e2995138" formatted="false">"Langkah, jarak, energi aktif, lantai yang dinaiki"</string>
+    <string name="l_f749ca612cb2" formatted="false">"Perempuan · Tiongkok Daratan"</string>
+    <string name="l_f79c57afd917" formatted="false">"Tanyakan apa saja…"</string>
+    <string name="l_f7c69142d8d5" formatted="false">"Tidak dapat menjangkau dasbor"</string>
+    <string name="l_f7d9e1abb23c" formatted="false">"Pengaturan Firebase disimpan di ponsel ini."</string>
+    <string name="l_f7fa38c5d78d" formatted="false">"Membaca obrolan, melacak janji, dan menampilkan kartu di layar Pulse."</string>
+    <string name="l_f8405a8bd0aa" formatted="false">"Periksa obrolan sekarang"</string>
+    <string name="l_f8787a49cfaa" formatted="false">"Itu termasuk semua yang tidak ditampilkan Conduit, seperti .git, folder build, dan file berisi kunci."</string>
+    <string name="l_f89d5cf6c3c5" formatted="false">"Tidak dapat memuat obrolan grup Anda."</string>
+    <string name="l_f8a77e3f6906" formatted="false">"Belum terverifikasi: %s"</string>
+    <string name="l_f92c73b039e7" formatted="false">"Laporan tugas terjadwal muncul di obrolannya saat tugas berjalan."</string>
+    <string name="l_f9492eedcd30" formatted="false">"1 byte"</string>
+    <string name="l_f9547866358e" formatted="false">"Pilih distributor UnifiedPush di bawah (ntfy, NextPush, atau Sunup) untuk menerima pemberitahuan yang dihosting sendiri."</string>
+    <string name="l_f954ea547319" formatted="false">"Belum ada suara terdengar. Jika Anda sedang berbicara, periksa mikrofon."</string>
+    <string name="l_f96052d7a78d" formatted="false">"Bot / Profil"</string>
+    <string name="l_f971209e2e1b" formatted="false">"Tidak termasuk: %s"</string>
+    <string name="l_f9a4440fa3c1" formatted="false">"Tetap hubungkan"</string>
+    <string name="l_f9af7bdd58b8" formatted="false">"Conduit tidak dapat mengambil tangkapan layar. Coba lagi."</string>
+    <string name="l_f9b1f400d23f" formatted="false">"Tempat pribadi"</string>
+    <string name="l_f9d50d49eb19" formatted="false">"Balasan diucapkan dengan teks ke ucapan yang dipakai Hermes Anda. Jika Hermes tidak dapat mengucapkannya, ponsel ini yang melakukannya."</string>
+    <string name="l_f9d7498872ed" formatted="false">"Ringkas pembaruan terbaru"</string>
+    <string name="l_f9dfdfdfbd01" formatted="false">"Buka Conduit untuk meninjau dan mencoba lagi."</string>
+    <string name="l_fa1e9a996135" formatted="false">"Tidak dapat menghapus gateway yang dipasangkan."</string>
+    <string name="l_fa87ebd9eb59" formatted="false">"Ketuk untuk membuka Pulse dan coba lagi."</string>
+    <string name="l_fa8ee493dc37" formatted="false">"Lanjutkan di gelembung"</string>
+    <string name="l_fb26c54190a8" formatted="false">"1 feed"</string>
+    <string name="l_fb2744f3a7f5" formatted="false">"Paket tujuan (wajib)"</string>
+    <string name="l_fb28d6b441d1" formatted="false">"Tidak dapat membaca layar."</string>
+    <string name="l_fb360f9c09ac" formatted="false">"ya"</string>
+    <string name="l_fb87681bca01" formatted="false">"Relay push tidak menerima permintaan ini (%s)."</string>
+    <string name="l_fc379894463e" formatted="false">"Bot pemimpin"</string>
+    <string name="l_fc5c0d67b604" formatted="false">"Akses siaran"</string>
+    <string name="l_fc7dfe33d88e" formatted="false">"Aktif · %s"</string>
+    <string name="l_fc86bcf4153f" formatted="false">"Simpan pengaturan Firebase"</string>
+    <string name="l_fc9368f5f880" formatted="false">"Hermes melupakan pengaturan konektor ini untuk profil ini."</string>
+    <string name="l_fc9d311a3240" formatted="false">"Matikan untuk Hermes"</string>
+    <string name="l_fcb7965e0aed" formatted="false">"Lokasi mati untuk Conduit di ponsel ini."</string>
+    <string name="l_fd1286353570" formatted="false">"tidak"</string>
+    <string name="l_fd3cd11bbe88" formatted="false">"Unduh rilis baru secara otomatis dan tawarkan pemasangan"</string>
+    <string name="l_fd821c3d8069" formatted="false">"Tidak ada aplikasi kamera yang tersedia."</string>
+    <string name="l_fdd696a4d1df" formatted="false">"Ucapkan frasa ini saat Conduit terbuka untuk memulai suara di profil ini. Pendengaran berjalan di ponsel ini, berhenti selama panggilan dan di latar belakang, dan indikator mikrofon tetap menyala selama mendengarkan."</string>
+    <string name="l_fdda80fabde8" formatted="false">"Ganti ke dasbor widget ini untuk memuat ulangnya."</string>
+    <string name="l_fddfa8a287c2" formatted="false">"Ruang yang dihosting"</string>
+    <string name="l_fde2572dd38c" formatted="false">"Teks layar"</string>
+    <string name="l_fe247ca77d53" formatted="false">"Profil ini memakai %s (%s) untuk berbicara, bukan Edge. Suara Edge tidak dapat dipilih sampai penyedia ucapan diubah di Hermes."</string>
+    <string name="l_fe8267994028" formatted="false">"Kontak itu tidak lagi ada di ponsel ini."</string>
+    <string name="l_febb6025f347" formatted="false">"Jadikan Conduit asisten ponsel Anda dan pilih pengaturan default-nya"</string>
+    <string name="l_ff49db956dea" formatted="false">"Menampilkan nilai yang tertulis di spesifikasinya; tanpa akses jaringan."</string>
+    <string name="l_ff61df6e7295" formatted="false">"Tidak dapat menerapkan perubahan itu di ponsel ini."</string>
+    <string name="l_ff66a936ab04" formatted="false">"Terbuka di dalam Conduit, di balik Kunci Aplikasi"</string>
+    <string name="l_ffe6784e6589" formatted="false">"Undangan Ruang Tertaut dan permintaan antarbot"</string>
+</resources>

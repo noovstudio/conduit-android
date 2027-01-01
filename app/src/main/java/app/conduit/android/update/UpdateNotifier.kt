@@ -120,7 +120,7 @@ class UpdateNotifier(context: Context) : UpdateNotificationSink {
     /** Creates the updates channel once; also called at startup so it exists in Android Settings early. */
     fun ensureChannel() {
         val manager = appContext.getSystemService(NotificationManager::class.java) ?: return
-        if (manager.getNotificationChannel(CHANNEL_UPDATES) == null) {
+        if (manager.getNotificationChannel(CHANNEL_UPDATES)?.name?.toString() != tr("App updates")) {
             manager.createNotificationChannel(
                 NotificationChannel(
                     CHANNEL_UPDATES,

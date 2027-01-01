@@ -453,7 +453,7 @@ class BotWorkStore(
         try {
             setRefusal(null, profile)
             noteAction(profile)
-            val client = api() ?: throw IOException("Not connected")
+            val client = api() ?: throw IOException(tr("Not connected"))
             val updated = client.act(
                 profile = profile,
                 ref = ref,
@@ -500,7 +500,7 @@ class BotWorkStore(
         try {
             setRefusal(null, profile)
             noteAction(profile)
-            val client = api() ?: throw IOException("Not connected")
+            val client = api() ?: throw IOException(tr("Not connected"))
             client.answerQuestion(profile, questionId, answer)
             if (synchronized(lock) { epoch } != startEpoch) return true
             noteAction(profile)
@@ -538,7 +538,7 @@ class BotWorkStore(
         setResolvedList(existing.copy(isLoading = true, failed = false), profile)
         val mark = mark(profile)
         try {
-            val client = api() ?: throw IOException("Not connected")
+            val client = api() ?: throw IOException(tr("Not connected"))
             val page = client.fetchResolved(profile, before = before)
             if (mark(profile).epoch != mark.epoch) return
             if (!isCurrent(mark, profile)) {

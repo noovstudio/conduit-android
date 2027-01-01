@@ -11,8 +11,10 @@ import java.io.IOException
 /** A Kanban write the plugin accepted only in part (iOS `KanbanServiceError.taskCreatedButMoveFailed`). */
 class KanbanCreateMoveException(val taskId: String?, val targetStatus: String, reason: String) :
     IOException(
-        "The task was created${taskId?.let { " (task $it)" } ?: ""}, but Hermes could not move it to " +
-            "$targetStatus. It was not duplicated; close this form and refresh the board. $reason",
+        trf(
+            "The task was created%s, but Hermes could not move it to %s. It was not duplicated; close this form and refresh the board. %s",
+            taskId?.let { " ($it)" }.orEmpty(), targetStatus, reason,
+        ),
     )
 
 /**

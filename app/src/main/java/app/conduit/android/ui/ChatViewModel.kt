@@ -2240,7 +2240,7 @@ class ChatViewModel(
         if (mode == HeldSendMode.Queue &&
             t.message.orEmpty().contains("queued", ignoreCase = true)
         ) {
-            return QUEUE_UNSUPPORTED
+            return tr(QUEUE_UNSUPPORTED)
         }
         // iOS: "Failed to send: <the words for the failure>"
         // (AppState+SendMessage showSendFailure); a bare refusal token
@@ -3443,7 +3443,7 @@ class ChatViewModel(
             try {
                 connection.setPinnedFromChat(target, pinned, activeProfile)
             } catch (t: Throwable) {
-                val where = if (pinned) "Pinned on this phone only." else "Unpinned on this phone only."
+                val where = tr(if (pinned) "Pinned on this phone only." else "Unpinned on this phone only.")
                 applyImmediate { it.copy(error = "$where ${reason(t)}") }
             }
         }

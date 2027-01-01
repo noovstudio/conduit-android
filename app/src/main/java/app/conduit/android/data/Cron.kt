@@ -506,8 +506,8 @@ object CronScheduleText {
         val names = ordered.filter { it in wanted }.map { it.getDisplayName(TextStyle.FULL, locale) }
         return when (names.size) {
             1 -> names[0]
-            2 -> "${names[0]} and ${names[1]}"
-            else -> names.dropLast(1).joinToString(", ") + ", and " + names.last()
+            2 -> trf("%s and %s", names[0], names[1])
+            else -> trf("%s, and %s", names.dropLast(1).joinToString(", "), names.last())
         }
     }
 
@@ -539,8 +539,8 @@ object CronScheduleText {
                 // Only an overdue run gets here: "3 days ago", not "72 hours ago".
                 else -> (magnitude / 86_400.0).roundToInt().toLong() to "day"
             }
-            val noun = if (count == 1L) unit else "${unit}s"
-            return if (interval < 0) "$count $noun ago" else "in $count $noun"
+            val span = countedUnit(count, unit)
+            return if (interval < 0) trf("%s ago", span) else trf("in %s", span)
         }
         val timeFormat = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)
         val at = date.atZone(zone)
@@ -548,8 +548,8 @@ object CronScheduleText {
         val time = timeFormat.format(at)
         return when {
             // Later today but too far off for "in N hours" says "today", like tomorrow.
-            dayOffset == 0L -> "today at $time"
-            dayOffset == 1L -> "tomorrow at $time"
+            dayOffset == 0L -> trf("today at %s", time)
+            dayOffset == 1L -> trf("tomorrow at %s", time)
             dayOffset < 7 -> "${at.dayOfWeek.getDisplayName(TextStyle.FULL, locale)} $time"
             at.year == now.atZone(zone).year ->
                 "${DateTimeFormatter.ofPattern("MMM d", locale).format(at)}, $time"

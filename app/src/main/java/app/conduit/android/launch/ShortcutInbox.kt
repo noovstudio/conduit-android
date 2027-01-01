@@ -1,6 +1,7 @@
 package app.conduit.android.launch
 
 import android.content.Context
+import app.conduit.android.data.tr
 import app.conduit.android.location.HostKeyConflict
 import app.conduit.android.location.SealedHostClient
 import app.conduit.android.location.SealingScheme
@@ -508,7 +509,7 @@ class ShortcutInboxSender(
         )
         val hostPublic = answer.stringValue("host_public_key")
         val kid = answer.stringValue("kid")
-        if (hostPublic == null || kid == null) throw IOException("The host didn't return a key.")
+        if (hostPublic == null || kid == null) throw IOException(tr("The host didn't return a key."))
         return ShortcutInboxCrypto.agree(device, deviceId, hostPublic, kid).also(keys::save)
     }
 

@@ -145,9 +145,9 @@ object GroupTranscript {
                 e.isUserMessage -> e.messageText?.takeIf { it.isNotBlank() }
                     ?.let { GroupRow.User(e, it, e.isScheduledPost) }
                 e.isMemberMessage -> e.messageText?.takeIf { it.isNotBlank() }
-                    ?.let { GroupRow.Member(e, it, e.actor.displayLabel(members).ifEmpty { "Bot" }) }
-                e.kind == "turn.failed" -> GroupRow.Notice(e, "${who(e, members)} couldn't answer.")
-                e.kind == "turn.cancelled" -> GroupRow.Notice(e, "${who(e, members)} was stopped.")
+                    ?.let { GroupRow.Member(e, it, e.actor.displayLabel(members).ifEmpty { tr("Bot") }) }
+                e.kind == "turn.failed" -> GroupRow.Notice(e, trf("%s couldn't answer.", who(e, members)))
+                e.kind == "turn.cancelled" -> GroupRow.Notice(e, trf("%s was stopped.", who(e, members)))
                 GroupRoomSettings.isCaptionKind(e) -> GroupRow.Caption(
                     e, GroupRoomSettings.caption(e, members),
                     turnLimit = e.kind == "room.activity" && GroupRoomSettings.outcome(e) == GroupRoomSettings.Outcome.Bounded,
@@ -159,7 +159,7 @@ object GroupTranscript {
     private fun who(e: GroupEvent, members: List<GroupMember>): String {
         val id = (e.payload["member_id"] as? kotlinx.serialization.json.JsonPrimitive)?.content
         return members.firstOrNull { it.memberId.equals(id, true) || it.profile.equals(id, true) }?.label
-            ?: id ?: "A bot"
+            ?: id ?: tr("A bot")
     }
 
     /**

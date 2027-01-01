@@ -2,6 +2,7 @@ package app.conduit.android.voice
 
 import app.conduit.android.data.MarkdownPlainText
 
+import app.conduit.android.data.tr
 import java.util.Base64 as JavaBase64
 
 /**
@@ -682,8 +683,10 @@ object HermesSpeech {
         val isEdge = lowered.contains("(edge)") || lowered.contains("speech.platform.bing.com")
         val refusal = Regex("""\b40[13],|\b(status|code|http)\W{0,3}40[13]\b|\b40[13] (forbidden|unauthorized)""")
         if (isEdge && refusal.containsMatchIn(lowered)) {
-            return "Microsoft turned away Edge TTS because the edge-tts package on your Hermes host is out of date. " +
-                "Update it there (pip install -U edge-tts) and restart Hermes, or choose another speech provider in Settings > Voice."
+            return tr(
+                "Microsoft turned away Edge TTS because the edge-tts package on your Hermes host is out of date. " +
+                    "Update it there (pip install -U edge-tts) and restart Hermes, or choose another speech provider in Settings > Voice.",
+            )
         }
         return cleaned(raw)
     }
@@ -695,7 +698,7 @@ object HermesSpeech {
             text = pattern.replace(text, "")
         }
         text = text.split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ")
-        if (text.length <= 240) return text.ifEmpty { "Hermes speech stream failed." }
+        if (text.length <= 240) return text.ifEmpty { tr("Hermes speech stream failed.") }
         return text.take(240) + "…"
     }
 }

@@ -164,7 +164,7 @@ data class SessionCompress(
             if (isAborted) {
                 val detail = listOfNotNull(headline, note, message)
                     .firstOrNull { it.isNotBlank() }
-                    ?: "Context compression was aborted; the transcript is unchanged."
+                    ?: tr("Context compression was aborted; the transcript is unchanged.")
                 return "⚠️ $detail"
             }
             val summary = listOfNotNull(headline, tokenLine, note).filter { it.isNotBlank() }

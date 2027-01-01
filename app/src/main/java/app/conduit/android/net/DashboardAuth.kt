@@ -1,6 +1,7 @@
 package app.conduit.android.net
 
 import app.conduit.android.data.tr
+import app.conduit.android.data.trf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -220,7 +221,7 @@ class DashboardAuth(
         val endpoint = DashboardUrl.endpoint(baseUrl, path)
         val wsScheme = webSocketScheme(baseUrl)
         if (requireSecure && wsScheme != "wss" && !DashboardUrl.isLoopbackHost(endpoint.host)) {
-            throw IOException("Refusing to send socket credentials over cleartext ws:// to ${endpoint.host}. Use https://.")
+            throw IOException(trf("Refusing to send socket credentials over cleartext ws:// to %s. Use https://.", endpoint.host))
         }
         val builder = endpoint.newBuilder()
         when (mode) {

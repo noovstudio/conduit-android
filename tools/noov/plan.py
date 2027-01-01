@@ -51,7 +51,7 @@ def choose(changes, tests_for):
             if not path.endswith("Test.kt"):
                 return full(f"{path} is shared by tests")
             tests.append(path)
-        elif re.fullmatch(r"app/src/main/res/values[^/]*/l10n_strings\.xml", path):
+        elif re.fullmatch(r"app/src/main/res/values[^/]*/l10n_(?:strings|noov)\.xml", path):
             if removed:
                 return full(f"{path} changes text other screens may show")
         elif path.startswith(UI) and path.removeprefix(UI).removesuffix(".kt") in SCREENS:
@@ -122,6 +122,9 @@ def check():
     assert len(every) == len(set(every)) and len(every) > 400
     assert sorted(c for i in range(3) for c in every[i::3]) == sorted(every)
     print("check: ok,", len(every), "test classes")
+    # Here and not in noov.yml: a release may not move a branch whose workflow files changed.
+    for mode in (["test"], []):
+        subprocess.run([sys.executable, "tools/l10n/check_id.py", *mode], check=True)
 
 
 if __name__ == "__main__":

@@ -329,12 +329,12 @@ private fun PromptCachePill(warmUntil: Double?) {
 /** "4 min", "1 hr, 5 min", "<1 min" in the last minute (iOS `PromptCacheState.timeLeft`). */
 internal fun promptCacheTimeLeft(warmUntil: Double, nowSeconds: Double): String {
     val remaining = (warmUntil - nowSeconds).coerceIn(0.0, 365.0 * 86_400.0).toInt()
-    if (remaining < 60) return "<1 min"
+    if (remaining < 60) return tr("<1 min")
     val hours = remaining / 3600
     val minutes = (remaining % 3600) / 60
     return when {
-        hours > 0 && minutes > 0 -> "$hours hr, $minutes min"
-        hours > 0 -> "$hours hr"
+        hours > 0 && minutes > 0 -> trf("%s hr, %s min", hours, minutes)
+        hours > 0 -> trf("%s hr", hours)
         else -> trf("%s min", minutes)
     }
 }

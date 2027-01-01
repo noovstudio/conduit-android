@@ -1,5 +1,6 @@
 package app.conduit.android.net
 
+import app.conduit.android.data.tr
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -192,33 +193,33 @@ class LoopbackCallbackServer(private val expectedState: String) {
             } ?: return
             val parts = requestLine.split(" ").filter { it.isNotEmpty() }
             if (parts.size != 3) {
-                writeResponse(conn, 400, "Bad Request", "The sign-in response was invalid.")
+                writeResponse(conn, 400, "Bad Request", tr("The sign-in response was invalid."))
                 return
             }
             if (parts[0] != "GET") {
-                writeResponse(conn, 405, "Method Not Allowed", "Only GET callbacks are accepted.")
+                writeResponse(conn, 405, "Method Not Allowed", tr("Only GET callbacks are accepted."))
                 return
             }
             when (val parsed = NativeOAuthFlow.parseCallback(parts[1], expectedState, port)) {
                 is NativeOAuthFlow.CallbackParse.Code -> {
                     writeResponse(
                         conn, 200, "OK",
-                        "Signed in to Hermes. You can close this window and return to Conduit.",
+                        tr("Signed in to Hermes. You can close this window and return to Conduit."),
                     )
                     finish { it.complete(parsed.code) }
                 }
                 is NativeOAuthFlow.CallbackParse.Rejected -> {
-                    writeResponse(conn, 400, "Bad Request", "Sign-in was not completed. You can return to Conduit.")
+                    writeResponse(conn, 400, "Bad Request", tr("Sign-in was not completed. You can return to Conduit."))
                     finish { it.completeExceptionally(BrowserSignInRejectedException(parsed.error)) }
                 }
                 NativeOAuthFlow.CallbackParse.StateMismatch -> writeResponse(
-                    conn, 400, "Bad Request", "The sign-in response failed its security check.",
+                    conn, 400, "Bad Request", tr("The sign-in response failed its security check."),
                 )
                 NativeOAuthFlow.CallbackParse.MethodNotAllowed -> writeResponse(
-                    conn, 405, "Method Not Allowed", "Only GET callbacks are accepted.",
+                    conn, 405, "Method Not Allowed", tr("Only GET callbacks are accepted."),
                 )
                 NativeOAuthFlow.CallbackParse.Malformed -> writeResponse(
-                    conn, 400, "Bad Request", "The sign-in response was invalid.",
+                    conn, 400, "Bad Request", tr("The sign-in response was invalid."),
                 )
             }
         }

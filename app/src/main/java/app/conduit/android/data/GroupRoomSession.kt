@@ -111,7 +111,7 @@ class GroupRoomSession(
             }
             val (room, driver) = api.state(replay.roomId)
             if (room.isDisbanded) return@withLock close(room)
-            publish(room, driver, loading = false, error = _state.value.error?.takeUnless { it.startsWith("Could not load") })
+            publish(room, driver, loading = false, error = _state.value.error?.takeUnless { it.startsWith(trf("Could not load this group chat: %s", "")) })
         } catch (e: Throwable) {
             if (isCancellation(e)) throw e
             // A transient failure keeps the room and tries again next tick.
@@ -143,7 +143,7 @@ class GroupRoomSession(
             _state.update { it.copy(sending = false) }
             throw e
         } catch (e: Throwable) {
-            _state.update { it.copy(sending = false, error = "Could not send: ${describe(e)}") }
+            _state.update { it.copy(sending = false, error = trf("Could not send: %s", describe(e))) }
         }
         return true
     }
@@ -151,15 +151,15 @@ class GroupRoomSession(
     /** Retries the pending message under its first id. */
     suspend fun retry(): Boolean = _state.value.pendingText?.let { send(it) } ?: false
 
-    suspend fun stop() = act("stop") {
+    suspend fun stop() = act("Could not stop: %s") {
         api.stop(replay.roomId)
         poll()
     }
 
-    suspend fun disband(): Boolean = act("disband") { api.disband(replay.roomId) }
+    suspend fun disband(): Boolean = act("Could not disband: %s") { api.disband(replay.roomId) }
         .also { if (it) close(null) }
 
-    suspend fun rename(name: String): Boolean = act("rename") {
+    suspend fun rename(name: String): Boolean = act("Could not rename: %s") {
         api.rename(replay.roomId, name.trim())
         poll()
     }
@@ -209,7 +209,7 @@ class GroupRoomSession(
 
     suspend fun approve(approval: GroupPendingApproval, choice: String): Boolean {
         if (!approval.allows(choice)) return false
-        return act("answer") {
+        return act("Could not answer: %s") {
             api.approve(replay.roomId, approval, choice)
             poll()
         }
@@ -217,13 +217,13 @@ class GroupRoomSession(
 
     fun clearError() = _state.update { it.copy(error = null) }
 
-    private suspend fun act(what: String, block: suspend () -> Unit): Boolean = try {
+    private suspend fun act(failure: String, block: suspend () -> Unit): Boolean = try {
         block()
         true
     } catch (e: CancellationException) {
         throw e
     } catch (e: Throwable) {
-        _state.update { it.copy(error = "Could not $what: ${describe(e)}") }
+        _state.update { it.copy(error = trf(failure, describe(e))) }
         false
     }
 

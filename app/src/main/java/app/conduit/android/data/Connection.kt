@@ -539,7 +539,7 @@ class Connection(
                 synchronized(lifecycleLock) {
                     if (lifecycleGen == attemptGen) applyCloudflareAccess(store.load())
                 }
-                throw IOException("Couldn't clear previous account's queued messages before switching accounts.")
+                throw IOException(tr("Couldn't clear previous account's queued messages before switching accounts."))
             }
         }
         val (previousDashboard, previousProfile, nextDashboard) = synchronized(lifecycleLock) {
@@ -1242,7 +1242,7 @@ class Connection(
             // cancellation ends the read.
             if (!currentCoroutineContext().isActive) throw e
             null
-        } ?: throw IOException("Hermes didn't answer.")
+        } ?: throw IOException(tr("Hermes didn't answer."))
         val batch = (answer["sessions"] as? JsonArray)?.size ?: 0
         // A store Hermes couldn't read answers 200 with no chats and a total of 0: a failure, not the end.
         val failure = (answer["errors"] as? JsonArray)?.firstOrNull() as? JsonObject

@@ -186,7 +186,7 @@ object MiniAppParse {
         val title = titleText(page)?.let(::decodeEntities)?.replace(WHITESPACE, " ")?.trim()?.takeIf { it.isNotEmpty() }
         return MiniAppSpec(
             id = meta("conduit-app-id")?.lowercase(Locale.US)?.takeIf(::isSafeId) ?: contentId(page),
-            title = cut(title ?: "Mini app", MAX_TITLE),
+            title = cut(title ?: tr("Mini app"), MAX_TITLE),
             icon = meta("conduit-app-icon")?.let(::icon),
             color = meta("theme-color")?.takeIf { HEX_COLOR.matches(it) }
                 ?.let { (0xFF000000 or it.substring(1).toLong(16)).toInt() },

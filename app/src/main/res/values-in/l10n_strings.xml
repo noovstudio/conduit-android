@@ -177,7 +177,7 @@
     <string name="l_0f53911eaa4e" formatted="false">"Saya sudah tahu"</string>
     <string name="l_0f6afd173e88" formatted="false">"Melengkapi detail tugas Kanban baru."</string>
     <string name="l_0f7169e8aa96" formatted="false">"Hermes tidak bisa membuka halaman masuk. Coba lagi."</string>
-    <string name="l_0f729c8a388f" formatted="false">"Fokus dan status iPhone"</string>
+    <string name="l_0f729c8a388f" formatted="false">"Fokus dan status ponsel"</string>
     <string name="l_0f90fc62a582" formatted="false">"Tampilkan di Obrolan"</string>
     <string name="l_10038ecb1efc" formatted="false">"Semua kecuali kartu, peta, notifikasi, ingatan, dan pertanyaannya untukmu berjalan di latar belakang, jadi Obrolan Bot-nya selalu bebas untuk mengobrol."</string>
     <string name="l_101f5a419317" formatted="false">"Pemantau berjalan lebih dulu, dan bot hanya berjalan saat outputnya berubah."</string>
@@ -1802,7 +1802,7 @@
     <string name="l_9e253470c876" formatted="false">"Hentikan"</string>
     <string name="l_9e25a34e635a" formatted="false">"Jam"</string>
     <string name="l_9e47d8624d2c" formatted="false">"Catatan bersama"</string>
-    <string name="l_9e4fd06d8e28" formatted="false">"Status iPhone"</string>
+    <string name="l_9e4fd06d8e28" formatted="false">"Status ponsel"</string>
     <string name="l_9e63e8bdf785" formatted="false">"Windows, Mac, dan Linux"</string>
     <string name="l_9e7dc4117128" formatted="false">"Direkomendasikan untuk akses jarak jauh"</string>
     <string name="l_9ecde8751aca" formatted="false">"Muat Lainnya"</string>
@@ -2161,7 +2161,7 @@
     <string name="l_bf4c47836eb8" formatted="false">"%s: Lewati yang sudah Anda ketahui"</string>
     <string name="l_bf6eb89957f0" formatted="false">"Grok Live"</string>
     <string name="l_bfb8b8807a97" formatted="false">"Jawab di obrolannya, dengan kata-kata Anda sendiri."</string>
-    <string name="l_bfc697181043" formatted="false">"Kalender &amp; iPhone"</string>
+    <string name="l_bfc697181043" formatted="false">"Kalender &amp; ponsel"</string>
     <string name="l_bfd58ee3a270" formatted="false">"Komunitas"</string>
     <string name="l_bfd5ef2267c1" formatted="false">"Bacakan"</string>
     <string name="l_c0508fdb76b2" formatted="false">"DIJAWAB"</string>
@@ -2418,7 +2418,7 @@
     <string name="l_d668f223a9c7" formatted="false">" · default papan"</string>
     <string name="l_d66b444f9bad" formatted="false">"Slug dibuat dari nama (seperti Desktop) dan tidak dapat diubah setelah dibuat."</string>
     <string name="l_d6a63936235d" formatted="false">"Tambahkan ke Folder"</string>
-    <string name="l_d6aaae678386" formatted="false">"Setelah terpasang, pilih “Pasangkan dengan iPhone Anda” di komputer dan pindai kodenya dari sini. Komputer masuk dengan info masuk iPhone ini."</string>
+    <string name="l_d6aaae678386" formatted="false">"Setelah terpasang, pilih “Pasangkan dengan iPhone Anda” di komputer dan pindai kodenya dari sini. Komputer masuk dengan info masuk ponsel ini."</string>
     <string name="l_d6afa8f12c23" formatted="false">"Cari di skills.sh, GitHub, ClawHub, dan sumber lain yang dimiliki Hermes."</string>
     <string name="l_d6b15c609236" formatted="false">"Mesin konteks"</string>
     <string name="l_d6d8324e1a87" formatted="false">"Ini muncul di chat saya yang lain (sesi %s). Lihat di sana jika perlu lebih banyak dari yang dibicarakan."</string>
@@ -2624,7 +2624,7 @@
     <string name="l_e7ebc3c2bdf8" formatted="false">"Pendengaran"</string>
     <string name="l_e7f55c9bbc25" formatted="false">"Tolong konfirmasi URL HTTPS yang harus saya gunakan untuk mengakses dasbor Hermes melalui reverse proxy saya yang sudah ada, termasuk port khusus atau awalan jalur apa pun. Pastikan juga autentikasi dasbor tetap aktif."</string>
     <string name="l_e810f0276586" formatted="false">"Ditambahkan ke pengingat Anda"</string>
-    <string name="l_e8156f69d2fc" formatted="false">"Bagikan kalender, pengingat, Fokus, dan status iPhone Anda dengan Hermes"</string>
+    <string name="l_e8156f69d2fc" formatted="false">"Bagikan kalender, pengingat, Fokus, dan status ponsel Anda dengan Hermes"</string>
     <string name="l_e81c69a19459" formatted="false">"Kosongkan untuk mewarisi %s"</string>
     <string name="l_e8249c664732" formatted="false">"Hapus semua"</string>
     <string name="l_e82fd8d14987" formatted="false">"Ceria"</string>
@@ -2739,7 +2739,7 @@
     <string name="l_f1de8beca8bc" formatted="false">"Conduit tidak dapat menghubungi dasbor Hermes Anda. Periksa koneksi jaringan perangkat ini dan pastikan dasbor sedang berjalan."</string>
     <string name="l_f2151bf6f4c1" formatted="false">"Memori, pemadatan, dan subagen"</string>
     <string name="l_f226bef92420" formatted="false">"Ketuk untuk meninjaunya di Conduit."</string>
-    <string name="l_f25178a76077" formatted="false">"Dijeda: perbarui plugin Conduit di host ini untuk membagikan kalender dan status iPhone Anda."</string>
+    <string name="l_f25178a76077" formatted="false">"Dijeda: perbarui plugin Conduit di host ini untuk membagikan kalender dan status ponsel Anda."</string>
     <string name="l_f264604373df" formatted="false">"Di latar belakang"</string>
     <string name="l_f27a59a10c21" formatted="false">"Tidak bisa memilih siapa yang menjawab, jadi semua akan menjawab."</string>
     <string name="l_f288d699a3bb" formatted="false">"Obrolan baru di"</string>

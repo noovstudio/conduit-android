@@ -17,13 +17,17 @@ private val AFFIRMATIVE = setOf(
     "y", "yes", "yeah", "yep", "yup", "ya", "ok", "okay", "sure",
     "confirm", "confirmed", "approve", "approved", "allow", "accept", "agree",
     "go ahead", "do it", "please do", "yes please", "yeah please", "sure thing", "sounds good",
+    "iya", "oke", "setuju", "boleh", "izinkan", "lanjut", "lanjutkan", "silakan",
 )
 
 private val NEGATIVE = setOf(
     "n", "no", "nope", "nah", "not now", "no thanks", "no thank you", "no way",
     "deny", "decline", "reject", "dismiss", "skip", "abort", "stop",
     "dont", "do not", "dont do it", "never mind", "nevermind", "forget it",
+    "tidak", "nggak", "enggak", "gak", "jangan", "tolak", "tidak jadi", "gak jadi",
 )
+
+private val CANCEL = setOf("cancel", "batal", "batalkan")
 
 private fun normalize(text: String): String = text.trim()
     .replace(',', ' ')
@@ -47,7 +51,7 @@ internal fun parsePhoneConfirmation(raw: String, change: PhoneChange, batchSize:
     }
     if (norm in AFFIRMATIVE || (verb.isNotEmpty() && (norm == verb || norm == "$verb it")) || (batchVerb.isNotEmpty() && norm == batchVerb) || norm in extras) return true
     // Bare "cancel" on CANCEL_ALARM is ambiguous between confirming alarm cancellation and declining the card.
-    return if (norm in NEGATIVE || norm == normalize(tr("Not now")) || (change.kind != PhoneChange.Kind.CANCEL_ALARM && norm == "cancel")) false else null
+    return if (norm in NEGATIVE || norm == normalize(tr("Not now")) || (change.kind != PhoneChange.Kind.CANCEL_ALARM && norm in CANCEL)) false else null
 }
 
 /** Parses an unambiguous approval choice (`"once"`, `"session"`, `"always"`, `"deny"`) allowed by [approval]. */
@@ -62,7 +66,7 @@ internal fun parseApprovalConfirmation(raw: String, approval: Approval): String?
         "allow for this session", normalize(tr("This session")),
         -> "session".takeIf(::allowed)
         "always", "allow always", "always allow", normalize(tr("Always")) -> "always".takeIf(::allowed)
-        "cancel", normalize(tr("Deny")), in NEGATIVE -> "deny".takeIf(::allowed)
+        normalize(tr("Deny")), in CANCEL, in NEGATIVE -> "deny".takeIf(::allowed)
         in AFFIRMATIVE -> "once".takeIf(::allowed)
         else -> null
     }

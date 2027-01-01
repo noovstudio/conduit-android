@@ -1,0 +1,803 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Words the iOS catalogs have no Indonesian for; the other languages keep English. Kept apart from the generated
+     l10n_strings.xml so upstream releases merge cleanly. Checked by tools/l10n/check_id.py. -->
+<resources>
+    <string name="l_00255ab4d69d" formatted="false">"Refreshes every %d hours"</string>
+    <string name="l_0099fe461eb8" formatted="false">"Notifications need Firebase in this build, and it doesn't have a google-services.json. Install a build that does."</string>
+    <string name="l_00f03b1d11e1" formatted="false">"URI template"</string>
+    <string name="l_0123c280af26" formatted="false">"today at %s"</string>
+    <string name="l_01b2b7827b9c" formatted="false">"The agent didn't answer in time"</string>
+    <string name="l_01c4b3d2d125" formatted="false">"Conduit stops sending your calendar, reminders, status, Focus, alarms, people, and shortcuts. Delete what the host already has too?"</string>
+    <string name="l_01cfd22302c0" formatted="false">"%s hour"</string>
+    <string name="l_02308a8dca7a" formatted="false">"Pin the Conduit widget from your launcher"</string>
+    <string name="l_02381a217243" formatted="false">"Switch to this widget's dashboard to change it."</string>
+    <string name="l_02419d90c67c" formatted="false">"Sign in to this widget's dashboard"</string>
+    <string name="l_025d3550a2c6" formatted="false">"That photo is too large"</string>
+    <string name="l_02620de0bb28" formatted="false">"Critical only leaves ordinary reports waiting without lighting the dot."</string>
+    <string name="l_02b2bfe5f68b" formatted="false">"Allow health access"</string>
+    <string name="l_02b783d6c8e0" formatted="false">"The connection dropped while compressing. Hermes keeps going on the server: reopen the chat in a minute to see the result."</string>
+    <string name="l_03300955a8e7" formatted="false">"Couldn't clear previous account's queued messages before switching accounts."</string>
+    <string name="l_03f497317fc0" formatted="false">"On this phone"</string>
+    <string name="l_042ae9c88084" formatted="false">"Say which reminder to cancel"</string>
+    <string name="l_04ecb9a28741" formatted="false">"Mini apps"</string>
+    <string name="l_04f6b3ea183e" formatted="false">"Clock"</string>
+    <string name="l_05664fb52eae" formatted="false">"Conduit is your phone's assistant."</string>
+    <string name="l_05beef5ea06d" formatted="false">"Shared keys and accounts stay one set with the main profile, so a sign-in refresh in one never signs the other out. Turn it off for a separate copy."</string>
+    <string name="l_06822a2763d4" formatted="false">"Share attendee emails"</string>
+    <string name="l_0796cb42433c" formatted="false">"Mini app task"</string>
+    <string name="l_0798a86b61cc" formatted="false">"Calls work. Hermes can ring this phone."</string>
+    <string name="l_07d294e3d77d" formatted="false">"Answer ready"</string>
+    <string name="l_07e5d38cecce" formatted="false">"Delete Everything From This Phone"</string>
+    <string name="l_084523d2c076" formatted="false">"Hermes picks one itself for this bot until you choose."</string>
+    <string name="l_08ed25eb86f4" formatted="false">"Tell the agent what to change"</string>
+    <string name="l_0906fbc649b5" formatted="false">"Conduit needs location access for this. You can allow it in Settings."</string>
+    <string name="l_09930f6074f1" formatted="false">"The answer didn't fit this widget. Refresh to try again."</string>
+    <string name="l_099b5f4985aa" formatted="false">"These Firebase values stay only on this phone, in the same encrypted store as your pairing settings. While saved, they are used instead of any Firebase configuration in this build."</string>
+    <string name="l_099cabc7c289" formatted="false">"%s ago"</string>
+    <string name="l_09bc4e3d22b1" formatted="false">"Not heard while locked: %s. Use English words of the letters A to Z."</string>
+    <string name="l_0a2065094fd2" formatted="false">"Reminder · %s · %s"</string>
+    <string name="l_0a58c7aa35e9" formatted="false">"Optional. The widget and health sharing will both update while Conduit is closed."</string>
+    <string name="l_0ab0ad89321f" formatted="false">"Added to Conduit reminders"</string>
+    <string name="l_0b6489e34f0e" formatted="false">"Changed — tap again"</string>
+    <string name="l_0bfcedb7b534" formatted="false">"Require broadcast token"</string>
+    <string name="l_0c03c9a810ff" formatted="false">"Offer the current screen's text or a screenshot in the assistant overlay. Nothing is sent unless you turn it on for that turn. Password, OTP, and payment fields and hidden views are skipped in extracted screen text when apps mark them, but screenshots are not redacted and may include visible sensitive content."</string>
+    <string name="l_0c40b888f728" formatted="false">"For 15 minutes"</string>
+    <string name="l_0cbacfc89af4" formatted="false">"Env: %s"</string>
+    <string name="l_0cc438e1c4b9" formatted="false">"The bubble needs Android's permission to display over other apps. Conduit uses it only for the bubble. Without it, replies still carry on when you leave, with Pause and Stop in the media controls."</string>
+    <string name="l_0cdab332324a" formatted="false">"This report is no longer on its host. It may have been deleted, or its feed's time limit passed."</string>
+    <string name="l_0cfc5e370a20" formatted="false">"Some permissions are still missing. You can allow them in Health Connect."</string>
+    <string name="l_0d4dba850582" formatted="false">"Rang Conduit on your computer. No phone is paired with this profile."</string>
+    <string name="l_0d5db0d03aa0" formatted="false">"Back one sentence"</string>
+    <string name="l_0d9174e061ac" formatted="false">"Unlock Conduit to save"</string>
+    <string name="l_0d95b0d8e343" formatted="false">"If the dashboard doesn’t use HTTPS, start its address with http://."</string>
+    <string name="l_0db4ac1f8cfc" formatted="false">"Couldn't cancel that refresh. Try again."</string>
+    <string name="l_0e75de4c3ec5" formatted="false">"Couldn't add the tile automatically. Add it from the Quick Settings editor instead."</string>
+    <string name="l_0e7f9251773e" formatted="false">"These files are larger than the %s MB Hermes takes: %s."</string>
+    <string name="l_0ea522301d84" formatted="false">"Finish the call before opening this page."</string>
+    <string name="l_0f03826097e1" formatted="false">"up %s"</string>
+    <string name="l_0f3ac6444dc2" formatted="false">"That reminder name isn't allowed"</string>
+    <string name="l_0f5202775c58" formatted="false">"Refresh didn't finish — check the widget."</string>
+    <string name="l_0f618194ff51" formatted="false">"This file changed while Conduit was reading it. Try again."</string>
+    <string name="l_0fd2aee11b2f" formatted="false">"Couldn't open your photos."</string>
+    <string name="l_102d139e95e6" formatted="false">"%s second"</string>
+    <string name="l_1034bcffc443" formatted="false">"Turn on the floating bubble?"</string>
+    <string name="l_107ab79e1352" formatted="false">"Reset to automatic order"</string>
+    <string name="l_10a9028f122d" formatted="false">"Only programs on the Hermes host itself can post to this address."</string>
+    <string name="l_112acc0e20c3" formatted="false">"Failures &amp; background tasks"</string>
+    <string name="l_11923bd9aa05" formatted="false">"Set as default assistant"</string>
+    <string name="l_11b6f37345bb" formatted="false">"Couldn't save reminder change."</string>
+    <string name="l_127115b40e25" formatted="false">"Conduit couldn't verify this chat name on this device."</string>
+    <string name="l_12dc1940dfae" formatted="false">"UnifiedPush endpoint is ready. Enter a Push Relay URL under Advanced below to deliver through UnifiedPush — Direct Connection covers alerts meanwhile."</string>
+    <string name="l_136e543b6ca2" formatted="false">"Conduit needs microphone access for this. You can allow it in Settings."</string>
+    <string name="l_140f8c58ded9" formatted="false">"Hear the phrase with the screen off or the phone locked. You unlock the phone, then the assistant listens. Works best in a quiet room."</string>
+    <string name="l_145dc0eff5f6" formatted="false">"Updated."</string>
+    <string name="l_14cba2b4bf4a" formatted="false">"Add %d reminders"</string>
+    <string name="l_14e264add222" formatted="false">"Search titles and text"</string>
+    <string name="l_165f2d332d8d" formatted="false">"Disabled while App Lock is on."</string>
+    <string name="l_16ad8894abec" formatted="false">"Tap to load picture"</string>
+    <string name="l_1758792c7beb" formatted="false">"Pass this token in the extra_token extra when sending Log to Hermes broadcasts."</string>
+    <string name="l_175c84d2683f" formatted="false">"%s folder, %s, %s"</string>
+    <string name="l_17a348474156" formatted="false">"Turn Off"</string>
+    <string name="l_17b24d963d02" formatted="false">"Conduit isn't signed in. Sign in to Conduit first, then try again."</string>
+    <string name="l_17d3a3db00d5" formatted="false">"Include with messages"</string>
+    <string name="l_180034c808cb" formatted="false">"The listener takes the same addresses as the dashboard. If the network reaches the dashboard, it reaches this port too."</string>
+    <string name="l_18ae8527b61d" formatted="false">"Awaiting your approval"</string>
+    <string name="l_18c56d432191" formatted="false">"Diagnostics copied to clipboard."</string>
+    <string name="l_18cf079683ea" formatted="false">"Delete reminder"</string>
+    <string name="l_18d18940eca2" formatted="false">"Lock screen · voice only"</string>
+    <string name="l_195693ba66b5" formatted="false">"That alarm isn't on this phone any more."</string>
+    <string name="l_1981891dee6b" formatted="false">"Pinned on this phone only."</string>
+    <string name="l_19aa3429f4c4" formatted="false">"Not set as your phone's assistant yet."</string>
+    <string name="l_1a5aadc1f7f2" formatted="false">"Keeps a quiet Direct Connection to Hermes for instant replies, Bot Chat, approvals, and calls."</string>
+    <string name="l_1a80a0a66635" formatted="false">"Turn progress"</string>
+    <string name="l_1b17acaa9c69" formatted="false">"Use your Hermes dashboard username and password. These are not your Tailscale, Cloudflare, or device credentials."</string>
+    <string name="l_1b205c3b8617" formatted="false">"Picked chat"</string>
+    <string name="l_1b5d8d6d61a3" formatted="false">"critical report unread"</string>
+    <string name="l_1bdee0dde8eb" formatted="false">"Ask %s for answers, up to %s times a day"</string>
+    <string name="l_1d7cfa91919e" formatted="false">"Update reminder"</string>
+    <string name="l_1dc043bb8eb5" formatted="false">"Money"</string>
+    <string name="l_1dea28c5fa1e" formatted="false">"Please check whether the Hermes dashboard is running. Make sure Tailscale is available on this machine, then configure Tailscale Serve so I can securely access the dashboard from my phone. Keep dashboard authentication enabled. When it is ready, tell me the hostname/address and port I should use with Hermes Conduit."</string>
+    <string name="l_1e15989ce2f7" formatted="false">"Refresh in the background"</string>
+    <string name="l_1eea7cf1317d" formatted="false">"Couldn't cancel that reminder. Try again."</string>
+    <string name="l_1f4698382842" formatted="false">"Both"</string>
+    <string name="l_1f6efbc306d1" formatted="false">"Listen while locked"</string>
+    <string name="l_201c76e9e55e" formatted="false">"Add reminder"</string>
+    <string name="l_20d475fb8017" formatted="false">"The photo couldn't be sent, so the question wasn't either. Try again."</string>
+    <string name="l_20f35b806000" formatted="false">"Floating bubble"</string>
+    <string name="l_20f7c2db2689" formatted="false">"If your dashboard uses its own certificate authority or a self-signed certificate, Conduit can save it as a file for you to install in Android’s Settings."</string>
+    <string name="l_214068a6f258" formatted="false">"Photos you take during a call go to %s too."</string>
+    <string name="l_21530bd794a9" formatted="false">"Health Connect denied access to some selected health data."</string>
+    <string name="l_218558409e89" formatted="false">"%s hr, %s min"</string>
+    <string name="l_218e1e6903a2" formatted="false">"Couldn't update queued message. Try again."</string>
+    <string name="l_21b299981393" formatted="false">"Connects to: %s"</string>
+    <string name="l_2265d8b248f1" formatted="false">"Runs on this phone and can use the internet"</string>
+    <string name="l_22859fa3d407" formatted="false">"Caffeine"</string>
+    <string name="l_22ab2b6305d0" formatted="false">"No mini apps yet. Ask your agent in chat for a small app, like a timer or a tracker, then tap Install app on its card."</string>
+    <string name="l_22e250e3f0b3" formatted="false">"This is what the home-screen widget shows. Counters and buttons work on the widget itself."</string>
+    <string name="l_22fb76e46f64" formatted="false">"Travel"</string>
+    <string name="l_230294dc9208" formatted="false">"Set reminders"</string>
+    <string name="l_23408b19b29e" formatted="false">"Wed"</string>
+    <string name="l_23b9672cab07" formatted="false">"%s hours"</string>
+    <string name="l_240213250cb3" formatted="false">"This folder is too big to search all of it. There may be more in files that weren't reached."</string>
+    <string name="l_240286cf4238" formatted="false">"Starting microphone…"</string>
+    <string name="l_24b2a0993d0c" formatted="false">"Mon"</string>
+    <string name="l_25969f21280c" formatted="false">"A reminder needs a time"</string>
+    <string name="l_25cd0376d499" formatted="false">"Calories eaten"</string>
+    <string name="l_265fc525514e" formatted="false">"%s %s"</string>
+    <string name="l_267088a3f4b3" formatted="false">"That reminder isn't set"</string>
+    <string name="l_26ed353d0b23" formatted="false">"Protein"</string>
+    <string name="l_26f20e35750d" formatted="false">"No Clock app on this phone can handle timers."</string>
+    <string name="l_27088f4deb1a" formatted="false">"Couldn't open Bot Chat"</string>
+    <string name="l_276c8446f5ce" formatted="false">"Saved. The old installation is retired; Chrome opens the new version to install again."</string>
+    <string name="l_277c877ab038" formatted="false">"On Android, reminders are stored privately in Conduit and synced with Hermes."</string>
+    <string name="l_27ec03ad3be8" formatted="false">"In Android’s Settings, search for “certificate”, choose to install a CA certificate and pick the saved file. Android warns about every certificate you add this way."</string>
+    <string name="l_2810cebb553b" formatted="false">"Those photos are too large together"</string>
+    <string name="l_284af3e8882b" formatted="false">"Weather"</string>
+    <string name="l_288b3e2843cf" formatted="false">"1 chat"</string>
+    <string name="l_29664b3f2384" formatted="false">"Refresh now"</string>
+    <string name="l_296d4b28a765" formatted="false">"The job hasn't run yet. Run it in Scheduled Jobs."</string>
+    <string name="l_29e2c6c81547" formatted="false">"Couldn't share diagnostics."</string>
+    <string name="l_2a0343b166e1" formatted="false">"Background delivery"</string>
+    <string name="l_2a21b52075e0" formatted="false">"Couldn't copy diagnostics."</string>
+    <string name="l_2a2e43db530b" formatted="false">"Calendar and phone sharing is turned off."</string>
+    <string name="l_2b0b3af5aeb5" formatted="false">"Conduit couldn't get this phone's notification token. Check Google Play services and this device's network connection, then try again."</string>
+    <string name="l_2b711456582b" formatted="false">"Conduit widget"</string>
+    <string name="l_2b7c08c3ab75" formatted="false">"Names"</string>
+    <string name="l_2b9352e1c914" formatted="false">"Working dir: %s"</string>
+    <string name="l_2bfc1acf5cbe" formatted="false">"Delivers pushes through an installed UnifiedPush distributor such as ntfy, NextPush, or Sunup."</string>
+    <string name="l_2c067b1cc163" formatted="false">"That automation couldn't be opened."</string>
+    <string name="l_2c08f8201e76" formatted="false">"Automatic review"</string>
+    <string name="l_2c322b2e8ac6" formatted="false">"Show full-screen alerts"</string>
+    <string name="l_2d1467a8f4b3" formatted="false">"Forward 15 seconds"</string>
+    <string name="l_2d17abf85aca" formatted="false">"Paused · Tap to resume"</string>
+    <string name="l_2d412881ea63" formatted="false">"The agent didn't answer in time. Refresh to try again."</string>
+    <string name="l_2e062db20779" formatted="false">"What to check"</string>
+    <string name="l_2e1a4f8ea964" formatted="false">"Carbohydrates"</string>
+    <string name="l_2f1a5fd3e1ac" formatted="false">"The text box opens this page to ask your agent"</string>
+    <string name="l_2f3cc7b8a22e" formatted="false">"Choose between %d minutes and %d hours."</string>
+    <string name="l_2fa079af0939" formatted="false">"This device has no WebView available for embedded sign-in."</string>
+    <string name="l_2ff2948b0fab" formatted="false">"Inbox feeds"</string>
+    <string name="l_2ff8d430c7c5" formatted="false">"Active calories burned"</string>
+    <string name="l_3021fea85c00" formatted="false">"Until I unmute it"</string>
+    <string name="l_302958b7e54a" formatted="false">"Allow background reading"</string>
+    <string name="l_3041e6aea7dc" formatted="false">"Conduit isn't allowed to set exact alarms. Allow it in Android Settings."</string>
+    <string name="l_3071e3f4f40d" formatted="false">"Apps your agent made for this phone"</string>
+    <string name="l_30c5011d1670" formatted="false">"Save Certificate"</string>
+    <string name="l_30d8757d6d50" formatted="false">"Conduit couldn't keep this on the phone. Open Conduit, then try again."</string>
+    <string name="l_3183a5d100e6" formatted="false">"%s of %s agent calls used today"</string>
+    <string name="l_3193a3212e3a" formatted="false">"Remove from Hermes"</string>
+    <string name="l_31ec3b96ba57" formatted="false">"Conduit will ask Android for permission to read and edit contacts so it can keep picked people up to date and apply contact edits you approve for the %s profile on %s. Only the people you pick are shared, sealed end to end."</string>
+    <string name="l_3263035d6982" formatted="false">"Hermes picks one itself until you choose."</string>
+    <string name="l_32b6ad191333" formatted="false">"No events yet."</string>
+    <string name="l_330ee73091bc" formatted="false">"Intent action"</string>
+    <string name="l_3375b504337e" formatted="false">"Open Conduit to start a timer in the Clock app."</string>
+    <string name="l_33d0ea58c2a6" formatted="false">"Hermes speech timed out."</string>
+    <string name="l_34c788194cdc" formatted="false">"Keeps its state on this phone"</string>
+    <string name="l_34c808d0a63f" formatted="false">"News"</string>
+    <string name="l_350b5499e018" formatted="false">"Allow Unrestricted battery use so Android doesn't pause background delivery"</string>
+    <string name="l_3593ccd96f6c" formatted="false">"Thu"</string>
+    <string name="l_35bbf795574d" formatted="false">"in %s"</string>
+    <string name="l_361421780df6" formatted="false">"Update event"</string>
+    <string name="l_3616cc709a9b" formatted="false">"Allow Conduit to change Do Not Disturb in Settings, then try again."</string>
+    <string name="l_365626f706b6" formatted="false">"Could not confirm delivery. Check above, then Retry or Dismiss."</string>
+    <string name="l_368479d399ec" formatted="false">"Start all (%d)"</string>
+    <string name="l_368e66464bb0" formatted="false">"Profile %s · %s of %s agent calls today"</string>
+    <string name="l_36a98da9ad23" formatted="false">"Contacts access for Hermes"</string>
+    <string name="l_36cfcf2b0009" formatted="false">"The task was created%s, but Hermes could not move it to %s. It was not duplicated; close this form and refresh the board. %s"</string>
+    <string name="l_3748f386509c" formatted="false">"Local command"</string>
+    <string name="l_37db3bc6f4ec" formatted="false">"Ask about screen is already in Quick Settings."</string>
+    <string name="l_37e4711d47a4" formatted="false">"That approval changed — try again."</string>
+    <string name="l_389a5c7b719d" formatted="false">"Reads %s pictures from the dashboard folder \"%s\": %s"</string>
+    <string name="l_38c3aa7c9879" formatted="false">"%s bytes"</string>
+    <string name="l_393e38c3a2be" formatted="false">"Chats &amp; waits"</string>
+    <string name="l_39bcd2128ae1" formatted="false">"Couldn't undo. %s"</string>
+    <string name="l_3a3192e2791c" formatted="false">"Bot"</string>
+    <string name="l_3acbb4adb0fd" formatted="false">"Hides the notification badge count."</string>
+    <string name="l_3af2279f9e30" formatted="false">"Diagnostics"</string>
+    <string name="l_3bb72644852e" formatted="false">"Couldn't save message to send later. Try again."</string>
+    <string name="l_3c24b2f79a65" formatted="false">"Didn't finish — check the chat"</string>
+    <string name="l_3c695f8639bf" formatted="false">"Location is turned off on this phone."</string>
+    <string name="l_3c7106b796f3" formatted="false">"The calendar or list to move it to isn't on this phone any more."</string>
+    <string name="l_3ca525c14d56" formatted="false">"Ask about screen"</string>
+    <string name="l_3cbea86bdded" formatted="false">"Chrome opens the app. Tap Install app in Chrome's menu (⋮)."</string>
+    <string name="l_3cf7818ffbf6" formatted="false">"Listening · Tap to resume reply"</string>
+    <string name="l_3da4c59c3d68" formatted="false">"Running in the background"</string>
+    <string name="l_3dd250d18d68" formatted="false">"%s is larger than your server takes in one upload. If Hermes is behind a proxy, raise the proxy's upload limit."</string>
+    <string name="l_3dd8e9f73655" formatted="false">"This app now opens inside Conduit"</string>
+    <string name="l_3e49ae940a0d" formatted="false">"Nothing to send"</string>
+    <string name="l_3e81cae4816a" formatted="false">"Couldn't agree a location key."</string>
+    <string name="l_3fad06d52aa0" formatted="false">"%s: only what %s recorded."</string>
+    <string name="l_401957a52dfd" formatted="false">"The dashboard returned an error (HTTP %s)."</string>
+    <string name="l_401d8e67a365" formatted="false">"Put tabs in the order you want, and turn off the ones you don't use. Conduit opens on the first tab. Chats and Settings always stay in the bar, which holds up to five tabs."</string>
+    <string name="l_40be377eb652" formatted="false">"Conduit needs notification access for this. You can allow it in Settings."</string>
+    <string name="l_413930653306" formatted="false">"Message failed to send."</string>
+    <string name="l_416e904bc508" formatted="false">"That notification name isn't allowed"</string>
+    <string name="l_4241af2bd501" formatted="false">"The log keeps only explicit, redacted events."</string>
+    <string name="l_426c5cfac57e" formatted="false">"Couldn't clear a failed image from the server. Try again before sending."</string>
+    <string name="l_429e82eba18c" formatted="false">"Could not start audio playback."</string>
+    <string name="l_42f5cd5430a3" formatted="false">"This report is on another dashboard. Open that dashboard in Settings, then try again."</string>
+    <string name="l_4306bbe63928" formatted="false">"Finish placing it on your home screen."</string>
+    <string name="l_434632577bb2" formatted="false">"%s, %s"</string>
+    <string name="l_43681c6cd783" formatted="false">"Health Connect stopped answering for now. The next sync carries on from here."</string>
+    <string name="l_443c5817d637" formatted="false">"%s minutes"</string>
+    <string name="l_44afa6c4ec3f" formatted="false">"Move to top"</string>
+    <string name="l_44ca1f6ac303" formatted="false">"The page didn't accept the save"</string>
+    <string name="l_458ff35965ac" formatted="false">"Sign in to Conduit to use the assistant."</string>
+    <string name="l_45cc28a3b41c" formatted="false">"On your home screen. Tap Edit to change it."</string>
+    <string name="l_46024a464db0" formatted="false">"App URI"</string>
+    <string name="l_46f649946f17" formatted="false">"Conduit couldn't prepare that screenshot."</string>
+    <string name="l_478b24cda4af" formatted="false">"What this widget does:"</string>
+    <string name="l_481df2ecdf70" formatted="false">"Switch camera"</string>
+    <string name="l_4876a94f1a8e" formatted="false">"Could not rename %s: %s"</string>
+    <string name="l_489463268aa5" formatted="false">"This will switch your active profile from %s to %s."</string>
+    <string name="l_48b6f72ef2c5" formatted="false">"Add Quick Settings tile"</string>
+    <string name="l_48bb59546a11" formatted="false">"Please make me a sign-in code for Hermes Conduit. It is this link, with each value percent-encoded: conduit://connect?url=ADDRESS&amp;username=USERNAME&amp;password=PASSWORD. For ADDRESS, use the full dashboard address my phone reaches, with http:// or https://, such as its Tailscale or local network address, never localhost. Leave out the password if you don't know it. If we are talking in a terminal, show the link there as a QR code so the password stays out of chat history; otherwise send me the link. Keep dashboard authentication enabled."</string>
+    <string name="l_48c98cab7866" formatted="false">"Sun"</string>
+    <string name="l_49ef8457d849" formatted="false">"Failed turns and finished delegated workstreams"</string>
+    <string name="l_4c03dcf98a39" formatted="false">"%s is larger than the %s MB Hermes takes."</string>
+    <string name="l_4c60d7308f05" formatted="false">"For 1 day"</string>
+    <string name="l_4c8b0de5a390" formatted="false">"Couldn't start the timer in the Clock app."</string>
+    <string name="l_4c9acf8f1da1" formatted="false">"from %s to %s"</string>
+    <string name="l_4cee22753c20" formatted="false">"Allow Conduit to show full-screen alerts in Settings, then try again."</string>
+    <string name="l_4ed5f7d973ac" formatted="false">"Speech playback was interrupted."</string>
+    <string name="l_4f223b15effe" formatted="false">"Open this dashboard to change its Pulse settings."</string>
+    <string name="l_4f29f974e1b9" formatted="false">"Open Health Connect"</string>
+    <string name="l_4f5790abede6" formatted="false">"Couldn't keep the task running. Try again."</string>
+    <string name="l_506414d07e3b" formatted="false">"Managed in your Android Clock app."</string>
+    <string name="l_50bc7e60e27b" formatted="false">"Conduit needs camera access for this. You can allow it in Settings."</string>
+    <string name="l_50d8b4a941c2" formatted="false">"unknown"</string>
+    <string name="l_518c7470cee4" formatted="false">"Couldn't load picture"</string>
+    <string name="l_51cd4bd113d7" formatted="false">"Could not answer: %s"</string>
+    <string name="l_520b8903c435" formatted="false">"Open linked task"</string>
+    <string name="l_521f4751e37e" formatted="false">"Paired %s, but couldn't load the other bots."</string>
+    <string name="l_523b3d667ec3" formatted="false">"Last sweep: %ss ago"</string>
+    <string name="l_529541bb390c" formatted="false">"Tue"</string>
+    <string name="l_52a73a9c1c2e" formatted="false">"Open assistant settings"</string>
+    <string name="l_52ac30b0fb3f" formatted="false">"Sign-in did not complete. Try again."</string>
+    <string name="l_52ae9bf41687" formatted="false">"Couldn't open the Quick Settings prompt. Add the tile from the Quick Settings editor instead."</string>
+    <string name="l_52bffd3b3750" formatted="false">"Optional. Let the widget update while Conduit is closed."</string>
+    <string name="l_536968bd9af7" formatted="false">"Hermes didn't say where the job's output is. Refresh to try again."</string>
+    <string name="l_539f196125d1" formatted="false">"Category display"</string>
+    <string name="l_53f7acceb0ec" formatted="false">"Let's talk about this:"</string>
+    <string name="l_5493d8b0ef87" formatted="false">"What your Shortcuts automations logged with Log to Hermes. Hermes can look these up, and Pulse reads them when it's on. Only this phone's events show here, and they're deleted after 30 days."</string>
+    <string name="l_54d1a1d29579" formatted="false">"Battery optimization"</string>
+    <string name="l_55348a925b5d" formatted="false">"Not uploaded: %s"</string>
+    <string name="l_555d6ad9b337" formatted="false">"Refreshes every hour"</string>
+    <string name="l_55606e18fd44" formatted="false">"Clarifying questions and workstream waits"</string>
+    <string name="l_55d5b016e1f6" formatted="false">"Remove app"</string>
+    <string name="l_56036f7bf58d" formatted="false">"Conduit reached the server, but Android does not trust its TLS certificate. If you use your own certificate authority, make sure its root certificate is installed on this phone."</string>
+    <string name="l_570dc0793e23" formatted="false">"Background connection"</string>
+    <string name="l_57c8d022e2b2" formatted="false">"Tap opens Live Page \"%s\""</string>
+    <string name="l_57f907dd77da" formatted="false">"Health totals updated."</string>
+    <string name="l_581019490893" formatted="false">"Unable to start the Hermes session."</string>
+    <string name="l_581f7d563dab" formatted="false">"Proposed change"</string>
+    <string name="l_589c67c1a79f" formatted="false">"Android's screenshot access is off for Conduit. Turn it on in Digital assistant settings."</string>
+    <string name="l_5938a48348df" formatted="false">"Listening all day drains the battery faster."</string>
+    <string name="l_5970183ae357" formatted="false">"Your launcher can't add icons. Open the app from here instead."</string>
+    <string name="l_59c15fc3cf78" formatted="false">"Widget health access"</string>
+    <string name="l_5a05d8ab96a8" formatted="false">"Preparing the assistant…"</string>
+    <string name="l_5a2903f67e25" formatted="false">"Your launcher can't add icons. Open this page from Live Pages instead."</string>
+    <string name="l_5b44df7c605e" formatted="false">"Conduit can't change files or folders whose path starts or ends with a space."</string>
+    <string name="l_5b595c383b9a" formatted="false">"Removed %s. If you installed it, uninstall it from your home screen too."</string>
+    <string name="l_5c0f70f915a6" formatted="false">"Notification types"</string>
+    <string name="l_5c4f1b74f49b" formatted="false">"Complete reminder"</string>
+    <string name="l_5c5e919919ba" formatted="false">"Pick a person"</string>
+    <string name="l_5d37362f037b" formatted="false">"&lt;1 min"</string>
+    <string name="l_5d57b50660ed" formatted="false">"The host isn't listening on port %s. Another program may have it: choose another port below."</string>
+    <string name="l_5d86f4146738" formatted="false">"Pick individual people without sharing your whole address book."</string>
+    <string name="l_5e2ede0fd737" formatted="false">"Mute…"</string>
+    <string name="l_5fcc9a679f32" formatted="false">"Open Conduit and unlock it, then try again"</string>
+    <string name="l_5fcd5f2b152c" formatted="false">"Uses Firebase when configured with a push relay, otherwise UnifiedPush, or Direct Connection to your Hermes host."</string>
+    <string name="l_5fe35c3a8418" formatted="false">"The server doesn’t send its full certificate chain, so Conduit can’t save the root. Set the server to send the full chain. If you made the authority yourself, also install its root certificate from wherever you made it."</string>
+    <string name="l_60c821098bdb" formatted="false">"Keeps a quiet Direct Connection to Hermes for instant notifications and calls."</string>
+    <string name="l_61833d22294f" formatted="false">"Leave a chat and a small bubble with the bot's picture stays on top of other apps. Tap it to talk and tap again to stop, hold it to open the chat, or drag it to the bottom to close it. Some screens, such as Android's permission pages and some banking apps, hide it."</string>
+    <string name="l_619c010a490e" formatted="false">"Tailscale"</string>
+    <string name="l_61ee61b1577d" formatted="false">"Point the camera at the code Hermes shows."</string>
+    <string name="l_61f48e75aa49" formatted="false">"%s day"</string>
+    <string name="l_621521f9a878" formatted="false">"Untitled"</string>
+    <string name="l_625c269c8a18" formatted="false">"Message not sent"</string>
+    <string name="l_626df2c8c919" formatted="false">"Approvals and questions"</string>
+    <string name="l_628ec72d4546" formatted="false">"Unverified chat"</string>
+    <string name="l_629a4c0289b8" formatted="false">"Button \"%s\" saves to Live Page \"%s\""</string>
+    <string name="l_62bc91791938" formatted="false">"Sign in to this page's dashboard again, then try again."</string>
+    <string name="l_62bd92cceb9f" formatted="false">"Switch to this widget's dashboard and profile"</string>
+    <string name="l_62c23e7176ec" formatted="false">"Nothing new"</string>
+    <string name="l_6306b40f7928" formatted="false">"Delete widget"</string>
+    <string name="l_633531b988b1" formatted="false">"Health totals couldn't update."</string>
+    <string name="l_64202ae4f120" formatted="false">"Conduit was interrupted while sending. Check the chat in Conduit before trying again."</string>
+    <string name="l_644100d8472b" formatted="false">"This bot chat never resets. Remove the attachments to compact it instead."</string>
+    <string name="l_646daf154995" formatted="false">"Please tell me the SHA-256 fingerprint of the TLS certificate my Hermes dashboard serves, and of the root certificate that issued it if there is one, so I can check it before I trust it on my phone. Only read the certificates; don't change them. Keep dashboard authentication enabled."</string>
+    <string name="l_64941e6fbff0" formatted="false">"%d more waiting"</string>
+    <string name="l_64ab4f3b53b4" formatted="false">"Quick Settings: pull down the shade and tap Ask about screen."</string>
+    <string name="l_64de343cf05b" formatted="false">"Group room"</string>
+    <string name="l_651138e01228" formatted="false">"Sign in to the dashboard this app was saved on"</string>
+    <string name="l_6618167c5bd8" formatted="false">"%s was stopped."</string>
+    <string name="l_662d1675cdd5" formatted="false">"Sign in on your dashboard's own sign-in page here. Conduit will keep the session on this device."</string>
+    <string name="l_663a29b09d1d" formatted="false">"This page's dashboard is signed out. Sign in to it to open this page."</string>
+    <string name="l_663f97e08161" formatted="false">"Couldn't open widget settings"</string>
+    <string name="l_66ace06151c0" formatted="false">"Preview picture"</string>
+    <string name="l_66af28c6d10d" formatted="false">"Only while charging"</string>
+    <string name="l_66c7734789e1" formatted="false">"Chart"</string>
+    <string name="l_66d0c5e6b170" formatted="false">"Pro"</string>
+    <string name="l_66e12969c225" formatted="false">"Count"</string>
+    <string name="l_67b44d1dcaca" formatted="false">"That time has passed"</string>
+    <string name="l_67c62f6d725d" formatted="false">"Locked — tap to open Conduit"</string>
+    <string name="l_67fb6441b93a" formatted="false">"Add all (%d)"</string>
+    <string name="l_690c1bef8aca" formatted="false">"Open in Conduit"</string>
+    <string name="l_699db6de72bf" formatted="false">"Android's screen text and screenshot access are off for Conduit. Turn them on in Digital assistant settings."</string>
+    <string name="l_69d4d5c24972" formatted="false">"Opens Bot Chat"</string>
+    <string name="l_6a0f4e5ce091" formatted="false">"%s and %s"</string>
+    <string name="l_6a20b2e95b10" formatted="false">"Back 15 seconds"</string>
+    <string name="l_6acf87176288" formatted="false">"Conduit can't read this app right now. Try again."</string>
+    <string name="l_6ad66bd5bd8f" formatted="false">"Start %d timers"</string>
+    <string name="l_6b3ee4c873c7" formatted="false">"Quick Settings tile for screenshots"</string>
+    <string name="l_6b551f39eb23" formatted="false">"Callback URI"</string>
+    <string name="l_6b782d41b0c2" formatted="false">"Sat"</string>
+    <string name="l_6b89746b594e" formatted="false">"Reads Live Page \"%s\""</string>
+    <string name="l_6bc6febcd70e" formatted="false">"Last poll result: %s"</string>
+    <string name="l_6be3059e5196" formatted="false">"Share your calendar and reminders with Hermes so your agent can plan around your day and keep your reminders. Everything goes straight from this phone to your Hermes host, sealed end to end, never through the push relay."</string>
+    <string name="l_6c53052a9671" formatted="false">"How many tool-using steps before Hermes looks for a skill to create or improve. 0 turns skill review off."</string>
+    <string name="l_6c80c5b76fa5" formatted="false">"Last host event: —"</string>
+    <string name="l_6cbdfb662b6c" formatted="false">"%s unread, not lighting the Inbox dot"</string>
+    <string name="l_6d12705d4447" formatted="false">"Saved. The old installation is retired; install this version again."</string>
+    <string name="l_6d53b9755f44" formatted="false">"The automation didn't report a result in time."</string>
+    <string name="l_6d8560a6b186" formatted="false">"Make the widget taller to see more"</string>
+    <string name="l_6da6d31c8e85" formatted="false">"This app isn't allowed to do that. You can allow it in Settings &gt; Mini apps."</string>
+    <string name="l_6da94ef9dbac" formatted="false">"Interrupted — check the chat"</string>
+    <string name="l_6eb2b058039d" formatted="false">"When this is on, other Hermes profiles on %s that are paired with this phone can read your calendar and reminders."</string>
+    <string name="l_6ebbda501f6a" formatted="false">"Screen text · %s"</string>
+    <string name="l_6eeda4cd0ede" formatted="false">"Share notes, attendees and links"</string>
+    <string name="l_6f174c0de851" formatted="false">"Wait for callback result"</string>
+    <string name="l_6f37515ed70e" formatted="false">"Switch profile"</string>
+    <string name="l_6f672f6bca18" formatted="false">"e.g. Show my next meeting instead"</string>
+    <string name="l_6f9cf532c427" formatted="false">"While Hermes works on a message you sent: what it's doing, how long it has run, its tools and context."</string>
+    <string name="l_6fb91c566623" formatted="false">"The speech to text your Hermes uses, such as Whisper. Audio goes to your Hermes. Words appear when you stop."</string>
+    <string name="l_6fdd776f7d0a" formatted="false">"The job's last run failed. Check it in Scheduled Jobs."</string>
+    <string name="l_7026ca32cf9d" formatted="false">"Morning briefs, noticed items, and follow-ups"</string>
+    <string name="l_70862ba3c593" formatted="false">"Couldn't start Conduit's app server."</string>
+    <string name="l_70cb647a88bd" formatted="false">"Behavior"</string>
+    <string name="l_70dfbdfee1b1" formatted="false">"That photo can't be read"</string>
+    <string name="l_710b5c61e05e" formatted="false">"Last sweep: —"</string>
+    <string name="l_716f63b96e0c" formatted="false">"Icon"</string>
+    <string name="l_7185b77f7a14" formatted="false">"Tap again to remove"</string>
+    <string name="l_71a6338c898d" formatted="false">"Connects straight to your Hermes host for replies, Bot Chat, approvals, questions, calls, Pulse, and rooms with no relay or Google services needed."</string>
+    <string name="l_72e2e86ff271" formatted="false">"Offer screen context"</string>
+    <string name="l_73c0f3a2c577" formatted="false">"Mini app tasks"</string>
+    <string name="l_73cbbf0426fc" formatted="false">"Unlocked. Hermes can use its logins without asking you."</string>
+    <string name="l_73e264ab7ffa" formatted="false">"Each phone keeps its own list: install it on every device you connect from, even if another one already works."</string>
+    <string name="l_741475f4971a" formatted="false">"The host's listener can't take reports for this profile."</string>
+    <string name="l_750c47e45931" formatted="false">"Include your shared battery, Power Save, car mode, and Focus state with messages sent from Conduit."</string>
+    <string name="l_7572c757c3cd" formatted="false">"Connected to Hermes"</string>
+    <string name="l_75b1aba4ca76" formatted="false">"Installs as its own app through Chrome"</string>
+    <string name="l_7689f39969f2" formatted="false">"Uploaded %s of %s"</string>
+    <string name="l_76a1c6c71a7a" formatted="false">"Saved reminders"</string>
+    <string name="l_76d862086085" formatted="false">"Messages between memory reviews"</string>
+    <string name="l_76f4e9b8b7df" formatted="false">"Tap opens %s"</string>
+    <string name="l_770e7fffa4a0" formatted="false">"Signed in to Hermes. You can close this window and return to Conduit."</string>
+    <string name="l_77180ef36902" formatted="false">"Conduit couldn't check that %s is locked. Pull down to check again."</string>
+    <string name="l_77ca3fc6500e" formatted="false">"Broadcast"</string>
+    <string name="l_77cee3df10bb" formatted="false">"Save the certificate to this phone."</string>
+    <string name="l_781c7e1b475b" formatted="false">"Item buttons can save to Live Page \"%s\""</string>
+    <string name="l_7839aa6c71eb" formatted="false">"Ask your agent in chat to make a widget, then pin it."</string>
+    <string name="l_78892535e678" formatted="false">"Choose the order of the tabs, hide the ones you don't use, and add Pulse, Artifacts or Inbox as tabs. Conduit opens on the first tab."</string>
+    <string name="l_78fc19e728a1" formatted="false">"Tap opens widget settings"</string>
+    <string name="l_79c8b692488a" formatted="false">"It keeps this chat on top of other apps. Android may ask you to allow it."</string>
+    <string name="l_79cc4c1c8041" formatted="false">"Default assistant"</string>
+    <string name="l_79cd7c971fe3" formatted="false">"Change Connection signs out of this dashboard so you can enter the new address."</string>
+    <string name="l_7af936fc7703" formatted="false">"goal %s"</string>
+    <string name="l_7b1b17d2c65d" formatted="false">"Too many attempts. Try again shortly."</string>
+    <string name="l_7b597c0f485d" formatted="false">"Try assistant overlay"</string>
+    <string name="l_7b60a3b27ac4" formatted="false">"Context compression was aborted; the transcript is unchanged."</string>
+    <string name="l_7b6ed3eee2ea" formatted="false">"Incoming rings when Hermes calls you"</string>
+    <string name="l_7b71bd0c3d76" formatted="false">"Fat"</string>
+    <string name="l_7b7e223f75cf" formatted="false">"Its dashboard uses App Lock, so it can't run outside Conduit. Open it from Conduit, and uninstall this copy from your home screen."</string>
+    <string name="l_7ba349392eb8" formatted="false">"Couldn't quiet Pulse"</string>
+    <string name="l_7c5773d723c1" formatted="false">"Use the microphone"</string>
+    <string name="l_7c727c5f6a01" formatted="false">"Conduit will ask Android for permission to read contacts so it can refresh phone numbers, emails, and birthdays for the people you pick and share them with the %s profile on %s, sealed end to end."</string>
+    <string name="l_7c78c70c4653" formatted="false">"Direct Connection armed: %s"</string>
+    <string name="l_7c7fc10b24ed" formatted="false">"Thinking · Mic muted"</string>
+    <string name="l_7ca3f7912703" formatted="false">"Timers run in your Android Clock app. Hermes sees only alarms Conduit set and always asks before cancelling one."</string>
+    <string name="l_7ce3b1780645" formatted="false">"Sign in in Conduit"</string>
+    <string name="l_7d3de8119b20" formatted="false">"Open Conduit to run this automation."</string>
+    <string name="l_7d7f8f23dcf2" formatted="false">"Listening for your wake phrase"</string>
+    <string name="l_7dee080a42df" formatted="false">"%s hr"</string>
+    <string name="l_7e472fb7b783" formatted="false">"Missed calls from Hermes"</string>
+    <string name="l_7ee71186775f" formatted="false">"Unlock with biometrics to use the assistant."</string>
+    <string name="l_7f0895cb6aa1" formatted="false">"Could not rename: %s"</string>
+    <string name="l_7f60f69e4d99" formatted="false">"Notifications and reminders"</string>
+    <string name="l_7f8a6fad8b7c" formatted="false">"Add event"</string>
+    <string name="l_7fa63324ceb8" formatted="false">"Open this dashboard to change your calendar or reminders from its Pulse."</string>
+    <string name="l_7fd8d5b96c7c" formatted="false">"Swipe up to open in Conduit"</string>
+    <string name="l_7fe2cd72939c" formatted="false">"Walking and running distance"</string>
+    <string name="l_7ff5a6dafd80" formatted="false">"Sections"</string>
+    <string name="l_8057e9987888" formatted="false">"Scan codes with the camera"</string>
+    <string name="l_80a41a0965de" formatted="false">"Local Whisper"</string>
+    <string name="l_81dc6f2233f4" formatted="false">"Your bots use different ones. Picking one sets it for all of them."</string>
+    <string name="l_8227214af13c" formatted="false">"The bot whose Bot Chat the assistant opens."</string>
+    <string name="l_82b3f8e94417" formatted="false">"Tap to refresh"</string>
+    <string name="l_83321467e261" formatted="false">"%s minute"</string>
+    <string name="l_835ad06db685" formatted="false">"Tap Interrupt to speak over %s."</string>
+    <string name="l_837d9c4283d8" formatted="false">"Chrome opens the app. Tap Install app in Chrome's menu (⋮) to add it to your home screen and app drawer."</string>
+    <string name="l_841cd03a97cd" formatted="false">"Timers"</string>
+    <string name="l_8428b5bc56b6" formatted="false">"Quiet updates"</string>
+    <string name="l_843140bc50b3" formatted="false">"Listening for replies, approvals, and calls."</string>
+    <string name="l_84395152bda9" formatted="false">"Show an ongoing notification"</string>
+    <string name="l_84bf6916d0da" formatted="false">"%s The rest of the widget couldn't refresh."</string>
+    <string name="l_84ff5b60e0bb" formatted="false">"Mic muted"</string>
+    <string name="l_85773bc941e4" formatted="false">"Add to home screen"</string>
+    <string name="l_85b465b159f3" formatted="false">"Wrong username or password."</string>
+    <string name="l_85daf9a8bdb1" formatted="false">"Too many at once. Try again later."</string>
+    <string name="l_85f302b8387e" formatted="false">"Add a shortcut instead"</string>
+    <string name="l_863b2f275112" formatted="false">"Finish the call before opening this widget"</string>
+    <string name="l_864b7b2f0e80" formatted="false">"Open the app, then try again"</string>
+    <string name="l_86ad0e2257ca" formatted="false">"Could not stop: %s"</string>
+    <string name="l_870fc52367fa" formatted="false">"Your phone's own dictation, on this phone when it has an on-device model. Words appear as you speak."</string>
+    <string name="l_871371302724" formatted="false">"Alarm set"</string>
+    <string name="l_87279c5666a1" formatted="false">"No app can open this file"</string>
+    <string name="l_874f1d697cf7" formatted="false">"%s chats"</string>
+    <string name="l_875ba794155d" formatted="false">"Do Not Disturb"</string>
+    <string name="l_8797d05f315c" formatted="false">"This app now opens only inside Conduit"</string>
+    <string name="l_87f5d5ed6c4b" formatted="false">"Some health totals updated."</string>
+    <string name="l_88201c14d59b" formatted="false">"Only the first 20 blocks are shown"</string>
+    <string name="l_882afe6d4fb2" formatted="false">"Not connected."</string>
+    <string name="l_8835b377e84a" formatted="false">"Unlock Conduit, then open the app again"</string>
+    <string name="l_886ac7b8124c" formatted="false">"%s (copy)"</string>
+    <string name="l_88d86b7721d5" formatted="false">"Closed"</string>
+    <string name="l_8954a5c97aef" formatted="false">"Untitled item"</string>
+    <string name="l_896d2a8214bc" formatted="false">"This is a link, or its path leads somewhere else, so nothing was changed. Change it from your computer."</string>
+    <string name="l_8971d59561bb" formatted="false">"Read replies aloud in the assistant overlay when you ask with the keyboard."</string>
+    <string name="l_898b4d9313a4" formatted="false">"Couldn't change Do Not Disturb. Try again."</string>
+    <string name="l_89d10ac1f94a" formatted="false">"No longer in Contacts"</string>
+    <string name="l_8a10dcbc1be7" formatted="false">"Every feed on this host stops taking reports, and senders get an error."</string>
+    <string name="l_8a3ac25d7257" formatted="false">"%s The rest of the widget refreshed."</string>
+    <string name="l_8a3ae181800b" formatted="false">"Hermes listens on port %s for programs on its own host. Each report needs its feed's token."</string>
+    <string name="l_8aac3d2866ec" formatted="false">"Unpinned on this phone only."</string>
+    <string name="l_8afa3b8b8a55" formatted="false">"It may have been done. Check the folder before you try again."</string>
+    <string name="l_8b817f118b1f" formatted="false">"Recent app events, for troubleshooting"</string>
+    <string name="l_8b908560b10b" formatted="false">"Add shortcut"</string>
+    <string name="l_8c5e3cb1fbc1" formatted="false">"Couldn't load the speech to text for %s. Check the connection and try again."</string>
+    <string name="l_8ca01ea681bb" formatted="false">"The app can send what it gets to the internet."</string>
+    <string name="l_8ce119d925bb" formatted="false">"Add %d events"</string>
+    <string name="l_8d107f5c1b9f" formatted="false">"The job's last runs said nothing. Check it in Scheduled Jobs."</string>
+    <string name="l_8dd950b3f60d" formatted="false">"Target package (optional)"</string>
+    <string name="l_8ea925281526" formatted="false">"This page's dashboard is no longer in Conduit. Add it again to open this page."</string>
+    <string name="l_8ec58fc04ded" formatted="false">"Finished replies in chats, Bot Chats, and scheduled jobs"</string>
+    <string name="l_8ecbbe72393c" formatted="false">"Sign in to open this page"</string>
+    <string name="l_8efc24827b10" formatted="false">"Hermes settings follow the active profile. Appearance, notifications, and privacy controls stay on this device."</string>
+    <string name="l_8f26c6520d61" formatted="false">"Loading"</string>
+    <string name="l_8ff13841b932" formatted="false">"Windows that mark themselves private appear blank in captures; Conduit respects Android's screen privacy boundary."</string>
+    <string name="l_90b05ae0b80b" formatted="false">"Speak replies"</string>
+    <string name="l_90b78b173551" formatted="false">"Saved. Its icon and any installed copy open this version (an installed copy updates the next time it opens while Conduit is running)."</string>
+    <string name="l_90cb1350511b" formatted="false">"Android's on-screen text access is off for Conduit. Turn it on in Digital assistant settings."</string>
+    <string name="l_90d6320922ab" formatted="false">"Nothing logged yet"</string>
+    <string name="l_90fbca15076d" formatted="false">"Open the assistant from the lock screen without unlocking. Voice-only new chat, no history and no screen context."</string>
+    <string name="l_9101fc1744ab" formatted="false">"Sensor"</string>
+    <string name="l_91c132b610a9" formatted="false">"Alarms and timers set by Hermes."</string>
+    <string name="l_92379cbb8ecf" formatted="false">"Mail"</string>
+    <string name="l_924eddb4c364" formatted="false">"Hermes sent a workstreams reply Conduit can't read."</string>
+    <string name="l_9271fd29926c" formatted="false">"Counts unread chats alongside approvals and questions waiting on you."</string>
+    <string name="l_92febaf902b7" formatted="false">"Any app on this phone can send Log to Hermes broadcasts without a token."</string>
+    <string name="l_934145721e28" formatted="false">"This chat can't be compacted right now."</string>
+    <string name="l_9397e7d2fc25" formatted="false">"Connected directly to your Hermes host for replies, Bot Chat, cron reports, approvals, questions, calls, Pulse, rooms, and feeds — no relay or Firebase needed."</string>
+    <string name="l_94303e3ea2e1" formatted="false">"Send to agent"</string>
+    <string name="l_94d7d8ee473f" formatted="false">"Creating…"</string>
+    <string name="l_9547195fd231" formatted="false">"Profiles polled: %s"</string>
+    <string name="l_958fb4fa8aad" formatted="false">"Paired for all bots on this host. Notifications and calls now come to this phone over Direct Connection."</string>
+    <string name="l_95c9bd026e3c" formatted="false">"Reports older than this are deleted from the host now, for every device."</string>
+    <string name="l_95ca3483d4d3" formatted="false">"Host reports running: %s"</string>
+    <string name="l_96141178bb89" formatted="false">"Refreshing…"</string>
+    <string name="l_96a0dc481b16" formatted="false">"Shopping"</string>
+    <string name="l_96a3be6204df" formatted="false">"Removed. If you installed it, uninstall it from your home screen too."</string>
+    <string name="l_980f65d59363" formatted="false">"Android's Digital assistant app setting controls which assistant opens from the power button, Home long press, or gesture. On some phones it is under Settings &gt; Apps &gt; Default apps."</string>
+    <string name="l_9881e22b1d2e" formatted="false">"Battery, charging, Power Save, audio route, network, and car mode."</string>
+    <string name="l_98b6ac4a3f54" formatted="false">"Minimize assistant"</string>
+    <string name="l_98e891bee2fe" formatted="false">"Session token required"</string>
+    <string name="l_990897a59f17" formatted="false">"Scheme"</string>
+    <string name="l_99bb24c8f8cc" formatted="false">"Hermes never sees your keys, wake phrase or call permissions, and can't change this choice."</string>
+    <string name="l_9a6591840083" formatted="false">"Allow on lock screen"</string>
+    <string name="l_9a7563c1fe2d" formatted="false">"Refreshes every %d minutes"</string>
+    <string name="l_9b34aebc7d2c" formatted="false">"Enter a whole number, 0 or more."</string>
+    <string name="l_9b35fd4184f5" formatted="false">"Show notifications"</string>
+    <string name="l_9bdadff3450b" formatted="false">"Calendars to share"</string>
+    <string name="l_9bdf248a5faf" formatted="false">"Daily limit reached"</string>
+    <string name="l_9c8171ea54b4" formatted="false">"The dashboard returned an error."</string>
+    <string name="l_9cc177382880" formatted="false">"Instant background delivery"</string>
+    <string name="l_9d289590783f" formatted="false">"Please remember this:"</string>
+    <string name="l_9d3f3e25385d" formatted="false">"Approvals, questions, and time-sensitive alerts from Hermes wait on you, so they interrupt."</string>
+    <string name="l_9dd1589241ad" formatted="false">"Without this, Hermes gets titles, times, places and lists only."</string>
+    <string name="l_9e537d3c48b8" formatted="false">"This dashboard signs in with a session token. Continue on the sign-in screen to enter it."</string>
+    <string name="l_9e5ef8933e7f" formatted="false">"Couldn't refresh from Contacts"</string>
+    <string name="l_9e8653cedf3c" formatted="false">"Open notification settings"</string>
+    <string name="l_9eefd4d5c923" formatted="false">"Draw over other apps"</string>
+    <string name="l_9f7049a8ecfc" formatted="false">"That request changed — try again."</string>
+    <string name="l_9faa24ff0c21" formatted="false">"%s days"</string>
+    <string name="l_a07b2d7411d3" formatted="false">"Couldn't reach this page's dashboard. Check this device's network connection, then try again."</string>
+    <string name="l_a0996bbf7aba" formatted="false">"Start compression at 85% for supported ChatGPT Codex sign-in models."</string>
+    <string name="l_a0d4f789a631" formatted="false">"From %s to %s. Every feed's address changes, so give each sender its new one."</string>
+    <string name="l_a1d0cd7869ea" formatted="false">"Hermes may have saved this. Check the list before you try again."</string>
+    <string name="l_a2534d55f301" formatted="false">"Room invites &amp; asks"</string>
+    <string name="l_a29520cab7af" formatted="false">"Hermes didn't confirm the save. Your text is still here."</string>
+    <string name="l_a2a8cadafb78" formatted="false">"If you use your own certificate authority, install its root certificate on this phone, in Android’s Settings."</string>
+    <string name="l_a2c4c9ae858d" formatted="false">"Couldn't sync with this phone."</string>
+    <string name="l_a30b5b96b7a8" formatted="false">"New report in your Inbox."</string>
+    <string name="l_a4cde2826846" formatted="false">"Conduit couldn't open the assistant chat."</string>
+    <string name="l_a53c5cae70d8" formatted="false">"Close assistant"</string>
+    <string name="l_a608c30f5874" formatted="false">"Share Do Not Disturb and Focus status with Hermes."</string>
+    <string name="l_a65857d98a4d" formatted="false">"Speaking · Tap to pause"</string>
+    <string name="l_a6b77f376eaf" formatted="false">"Direct Connection"</string>
+    <string name="l_a78ae1ca1caf" formatted="false">"Swipe down twice from the top of your screen, tap Edit, and drag Ask about screen into Quick Settings."</string>
+    <string name="l_a7fe89819675" formatted="false">"Switch to this widget's dashboard"</string>
+    <string name="l_a8fd00d7637e" formatted="false">"Diagnostics saved."</string>
+    <string name="l_a96d073e6c59" formatted="false">"This http:// address isn't on a private or Tailscale network. Testing will send your dashboard credentials unencrypted."</string>
+    <string name="l_a97f9029bc15" formatted="false">"Android doesn't let apps use passkeys on an embedded sign-in page like this one. Choose another way to sign in on this page, such as with another device or a code. You can approve that sign-in in your browser on this phone, where your passkeys work."</string>
+    <string name="l_a9859c09a6f4" formatted="false">"Conduit couldn't check this on your Hermes host, so nothing was changed. Try again."</string>
+    <string name="l_aa48ad59eab8" formatted="false">"Point the camera at a barcode or QR code."</string>
+    <string name="l_aae31c63cc87" formatted="false">"Could not load profile settings."</string>
+    <string name="l_ab8051f5cb7e" formatted="false">"Runs on your endpoint at %s. A model from another provider moves it off."</string>
+    <string name="l_abcd7ab33735" formatted="false">"Help me sort this out:"</string>
+    <string name="l_ac19e20b4a41" formatted="false">"Read notifications from other apps"</string>
+    <string name="l_ac3f0647b0c2" formatted="false">"Not set up on Hermes for %s, so nothing changed there."</string>
+    <string name="l_ac43a0f2e18c" formatted="false">"Apply %d changes"</string>
+    <string name="l_ac9156244080" formatted="false">"Allow background sync"</string>
+    <string name="l_acad05276284" formatted="false">"This phone has no camera"</string>
+    <string name="l_ae3974f61d77" formatted="false">"%s seconds"</string>
+    <string name="l_ae705c89402f" formatted="false">"Reads dashboard picture \"%s\""</string>
+    <string name="l_af25607b5040" formatted="false">"Counts only approvals and questions waiting on you."</string>
+    <string name="l_af7722e42daf" formatted="false">"Reads "</string>
+    <string name="l_afa54caf6036" formatted="false">"This version of Conduit doesn't have that"</string>
+    <string name="l_aff2a592a546" formatted="false">"This app already has %d notifications showing. Dismiss some first."</string>
+    <string name="l_b00cfeae4099" formatted="false">"Drag to reorder. Tap a folder to arrange its feeds."</string>
+    <string name="l_b04c991e58e7" formatted="false">"Regenerate"</string>
+    <string name="l_b0b223288894" formatted="false">"This app already has %d reminders. Cancel one first."</string>
+    <string name="l_b1130b2556a3" formatted="false">"This folder has too many items for Conduit to find the file in it."</string>
+    <string name="l_b1453e0f8d2e" formatted="false">"Allow display over other apps"</string>
+    <string name="l_b18bfe398825" formatted="false">"The agent's reply didn't include a widget spec."</string>
+    <string name="l_b18ce81df55c" formatted="false">"Asking…"</string>
+    <string name="l_b2274271e5bb" formatted="false">"Allow Conduit to read notifications in Settings, then try again."</string>
+    <string name="l_b228798c3372" formatted="false">"Could not disband: %s"</string>
+    <string name="l_b23ae7f1e895" formatted="false">"Button \"%s\" opens %s"</string>
+    <string name="l_b2524921babe" formatted="false">"No reply yet — check the chat"</string>
+    <string name="l_b28f7afcbca0" formatted="false">"Couldn't read this profile's settings."</string>
+    <string name="l_b2bcf51c5610" formatted="false">"Unknown picture \"%s\""</string>
+    <string name="l_b348fce475fc" formatted="false">"Add a title or some text"</string>
+    <string name="l_b35551437d8e" formatted="false">"Last host event: %ss ago"</string>
+    <string name="l_b3753cd5bf11" formatted="false">"See your precise location"</string>
+    <string name="l_b39f19488bbe" formatted="false">"A bot"</string>
+    <string name="l_b3d42e8cf593" formatted="false">"Replies &amp; Bot Chat"</string>
+    <string name="l_b3db22fa7044" formatted="false">"Copy token"</string>
+    <string name="l_b3f78345d589" formatted="false">"Notifications aren't ready. Try again."</string>
+    <string name="l_b3ff6a7d6599" formatted="false">"Digital assistant"</string>
+    <string name="l_b44e12410511" formatted="false">"“%s” can't be used as a name on your Hermes host. Rename the file and try again."</string>
+    <string name="l_b4b21a2f5c35" formatted="false">"Change the screen brightness"</string>
+    <string name="l_b4b7ffafccb3" formatted="false">"When the fingerprint matches"</string>
+    <string name="l_b4c1da3ec708" formatted="false">"No permission to save"</string>
+    <string name="l_b4cb4af8cfb7" formatted="false">"See your approximate location"</string>
+    <string name="l_b5132168d12e" formatted="false">"Set Conduit as the phone's assistant to use this."</string>
+    <string name="l_b65f2adaabb2" formatted="false">"Open the assistant over this screen."</string>
+    <string name="l_b671e92bd057" formatted="false">"This widget was deleted."</string>
+    <string name="l_b6b5da1e4795" formatted="false">"Couldn't start the save"</string>
+    <string name="l_b6c8ca176511" formatted="false">"How long you can stop to think in a hands-free turn, calls from Hermes included, before it is sent. Longer waits about 3.5 seconds and Longest about 5, so replies start later too."</string>
+    <string name="l_b6c8cb27d55d" formatted="false">"Conduit isn't signed in"</string>
+    <string name="l_b71df5b9f1a1" formatted="false">"Make taller for more"</string>
+    <string name="l_b745fc68a7ca" formatted="false">"Couldn't schedule that. Try again."</string>
+    <string name="l_b7829c6f635d" formatted="false">"Tap opens Bot Chat"</string>
+    <string name="l_b7a821d8054a" formatted="false">"Spoken replies"</string>
+    <string name="l_b81d0f5944d4" formatted="false">"When Conduit is open, an allowlisted shortcut runs straight away. Otherwise it waits on a card."</string>
+    <string name="l_b8fb717785e8" formatted="false">"Apply changes"</string>
+    <string name="l_ba7983277ded" formatted="false">"The soft glows behind your chats drift slowly. Turn this off to keep them still. Reduce Motion and Battery Saver keep them still too."</string>
+    <string name="l_bac83c299d82" formatted="false">"Android's screen context is off for Conduit. Turn on screen text or screenshot access in Digital assistant settings."</string>
+    <string name="l_bad33a7ff094" formatted="false">"Couldn't save the speech to text for %s. The previous choice is still in use."</string>
+    <string name="l_baf356dca352" formatted="false">"Speak typed replies"</string>
+    <string name="l_bb25940eaf3e" formatted="false">"Senders must reach the Hermes host itself on this port. A proxy in front of the dashboard doesn't pass it on."</string>
+    <string name="l_bb6969cadaac" formatted="false">"Keep running in the background"</string>
+    <string name="l_bb740a864763" formatted="false">"Live progress while Hermes works on a reply."</string>
+    <string name="l_bbacb2714d9a" formatted="false">"Set all (%d)"</string>
+    <string name="l_bbd6e32ee132" formatted="false">"Fri"</string>
+    <string name="l_bc3023b36063" formatted="false">"Page not found"</string>
+    <string name="l_bc47a3dce0c7" formatted="false">"Car"</string>
+    <string name="l_bc70153c8aa3" formatted="false">"Not listening"</string>
+    <string name="l_bd4b6eaa11ba" formatted="false">"Allow Conduit to set alarms and reminders in Settings, then try again."</string>
+    <string name="l_bdc72d53723d" formatted="false">"Automation apps: launch %s with an optional image URI."</string>
+    <string name="l_bdf8fdc0aaa6" formatted="false">"%s waiting on this phone for the next run"</string>
+    <string name="l_bf38bf8c8f6f" formatted="false">"Reopen reminder"</string>
+    <string name="l_bfa0d9d8a599" formatted="false">"Tap the Quick Settings tile in any app and Conduit captures the screen, ready for your question."</string>
+    <string name="l_bff84a8dba79" formatted="false">"Hermes can propose adding, updating, or deleting contacts behind a confirmation card."</string>
+    <string name="l_c02290b49546" formatted="false">"Reports posted to your Inbox feeds"</string>
+    <string name="l_c1161b922b09" formatted="false">"Type yes or no…"</string>
+    <string name="l_c155e0f70c53" formatted="false">"Allow notifications to use this. One shows while the phone listens, with a button to stop."</string>
+    <string name="l_c16638448bac" formatted="false">"%s is working on it. Your conversation also continues in chat."</string>
+    <string name="l_c167957b4267" formatted="false">"New events, reminders, and alarms go in right away with an Undo banner; timers start in your Clock app while Conduit is open. Updates, cancellations, and deletions always ask."</string>
+    <string name="l_c16f5afd2cdd" formatted="false">"Tap mic to speak"</string>
+    <string name="l_c23d9ce35136" formatted="false">"Refusing to send socket credentials over cleartext ws:// to %s. Use https://."</string>
+    <string name="l_c23f6c52e2ab" formatted="false">"This app was removed"</string>
+    <string name="l_c319013ce4dc" formatted="false">"Paired all bots. Notifications and calls now come to this phone."</string>
+    <string name="l_c3651dfc6a58" formatted="false">"Ask your agent"</string>
+    <string name="l_c3de6f86f053" formatted="false">"Saved on another dashboard. Its agent calls wait until you switch back."</string>
+    <string name="l_c501fdbba86d" formatted="false">"Off · falls back to ~15 min periodic background checks (calls may miss while backgrounded)."</string>
+    <string name="l_c5108279cfab" formatted="false">"Cancel %s"</string>
+    <string name="l_c52142bfd451" formatted="false">"%s, and %s"</string>
+    <string name="l_c547efa1fa7a" formatted="false">"Reminders can be at most a year ahead"</string>
+    <string name="l_c57b360f3b45" formatted="false">"Copy quote"</string>
+    <string name="l_c5b82e6969a1" formatted="false">"Default ringtone"</string>
+    <string name="l_c6fb01587a89" formatted="false">"That item isn't on this phone any more."</string>
+    <string name="l_c753dab68c38" formatted="false">"Background sync"</string>
+    <string name="l_c75b33a28922" formatted="false">"Hermes listens on port %s for every device that can reach its host, over plain HTTP. Each report needs its feed's token."</string>
+    <string name="l_c77784a93936" formatted="false">"Nothing reached %s: the push service refused it (%s)."</string>
+    <string name="l_c8fc491c8f36" formatted="false">"Confirm you want to start a voice call."</string>
+    <string name="l_c902a4619dd0" formatted="false">"Allow “%s” to do this?"</string>
+    <string name="l_c931ffed71cb" formatted="false">"Add 'Ask about screen' to Quick Settings"</string>
+    <string name="l_c9bc615e5dbe" formatted="false">"Reminders Hermes adds stay inside Conduit and appear here, not in another app."</string>
+    <string name="l_c9f3db9062b2" formatted="false">"Tool and command approvals waiting on you"</string>
+    <string name="l_ca358650bd2d" formatted="false">"Unknown app"</string>
+    <string name="l_ca3ee0a1a240" formatted="false">"Replies, failures, Pulse updates, and finished tasks from Hermes."</string>
+    <string name="l_ca71d86104c4" formatted="false">"No paired gateways yet. Pair all bots to receive encrypted push alerts and incoming calls."</string>
+    <string name="l_cb30da39b63c" formatted="false">"Delete event"</string>
+    <string name="l_cb4ce1779d01" formatted="false">"Failed to send"</string>
+    <string name="l_cb6fa509d8af" formatted="false">"Asks your agent: "</string>
+    <string name="l_cbe92eaac81a" formatted="false">"Relation (e.g. wife, boss)"</string>
+    <string name="l_cc8b86d67b31" formatted="false">"Listening · Tap a card to confirm"</string>
+    <string name="l_cca435f248d2" formatted="false">"Ready for Direct Connection with zero Push Relay setup. Turn on Notifications to receive all Hermes alerts immediately."</string>
+    <string name="l_ccbe06501160" formatted="false">"Allow Microphone for Conduit to use voice."</string>
+    <string name="l_ccd9090e2b9c" formatted="false">"Passive Pulse notices and informational Inbox feed reports delivered without sound."</string>
+    <string name="l_cce8d5cfc131" formatted="false">"In days, from 1 to 365."</string>
+    <string name="l_cd28111e21bc" formatted="false">"Pause and Stop for a reply being read aloud."</string>
+    <string name="l_cd8b8b4719d7" formatted="false">"Listening · Say yes or no"</string>
+    <string name="l_cdde4f20ba31" formatted="false">"Steps"</string>
+    <string name="l_cf1a8b08de21" formatted="false">"Reads the cron job \"%s\""</string>
+    <string name="l_cf21d566970e" formatted="false">"Hermes didn't answer, so the feed may exist already. Look in the Inbox before you make it again."</string>
+    <string name="l_cf2bfdd83946" formatted="false">"Suppress ringing calls from Hermes while Focus or Do Not Disturb is active."</string>
+    <string name="l_cf47c9316629" formatted="false">"Turn progress notification"</string>
+    <string name="l_cf507788c39e" formatted="false">"Open live call in Conduit"</string>
+    <string name="l_cf6cb225cd89" formatted="false">"Choose Hermes above to change this."</string>
+    <string name="l_cf8c5c232e8f" formatted="false">"Reads the Pulse feed"</string>
+    <string name="l_d06e0ea1912b" formatted="false">"It was removed in Conduit. You can uninstall it from your home screen."</string>
+    <string name="l_d0a9d67052f9" formatted="false">"down %s"</string>
+    <string name="l_d0d2d7c14345" formatted="false">"The first feed also turns on the host's listener, unless its owner turned it off."</string>
+    <string name="l_d0dc98235c4b" formatted="false">"Use the camera"</string>
+    <string name="l_d189b9f74fdc" formatted="false">"Allow Conduit to draw over other apps in Settings, then try again."</string>
+    <string name="l_d196ddce8199" formatted="false">"Hermes sent a group chat reply Conduit didn't understand. Updating Hermes and Conduit usually fixes this."</string>
+    <string name="l_d23258345c15" formatted="false">"Change Do Not Disturb"</string>
+    <string name="l_d28fb41a2edb" formatted="false">"Feed report"</string>
+    <string name="l_d36bbe6bde46" formatted="false">"Use this version"</string>
+    <string name="l_d3b8d1424c77" formatted="false">"Couldn't open this page. Check this device's network connection, then try again."</string>
+    <string name="l_d4b43adca4f5" formatted="false">"Minimize to bubble"</string>
+    <string name="l_d5a48e898b8d" formatted="false">"How many of your messages before Hermes looks for what to remember about you. 0 turns memory review off."</string>
+    <string name="l_d621e41a603e" formatted="false">"In Conduit · %s (Settings &gt; Calendar &amp; phone)"</string>
+    <string name="l_d6eb6bef12ce" formatted="false">"Hermes still has %s unlocked. It may be signed in with a token, which Lock doesn't remove."</string>
+    <string name="l_d722c2480b7c" formatted="false">"Update widget"</string>
+    <string name="l_d72ee4fac1bd" formatted="false">"%s and %s more"</string>
+    <string name="l_d746fbb68312" formatted="false">"Checking screen…"</string>
+    <string name="l_d82972bcfaa4" formatted="false">"Automations using the old token will fail until you update them."</string>
+    <string name="l_d8824eb873b3" formatted="false">"Couldn't save the app's usage. Try again."</string>
+    <string name="l_d89e3499113f" formatted="false">"Counter \"%s\" is kept on this phone"</string>
+    <string name="l_d8d1a18eef2c" formatted="false">"The speech to text your Hermes uses when Engine or Voice message is set to Hermes."</string>
+    <string name="l_d8d95f00d009" formatted="false">"Delete everything this phone logged?"</string>
+    <string name="l_d9150935e182" formatted="false">"No scheduled job is named “%s”. Open the widget to change it."</string>
+    <string name="l_d93dee0522c3" formatted="false">"Edit connection details"</string>
+    <string name="l_d9a2540f0eeb" formatted="false">"Android already trusts this server’s certificate, so certificates aren’t what’s stopping Conduit."</string>
+    <string name="l_da0276c4558a" formatted="false">"Conduit sends what you chose to the %s profile on %s, sealed end to end. Notes, attendees and emails stay on this phone unless you turn them on, and you can stop sharing and delete the host's copy at any time."</string>
+    <string name="l_da21d937746b" formatted="false">"The bot copies the skills, tools and MCP servers of the profile it starts from."</string>
+    <string name="l_da6285ec9735" formatted="false">"Tap to open Conduit with your screenshot."</string>
+    <string name="l_da7880a12faa" formatted="false">"Stop sharing and delete"</string>
+    <string name="l_dac22fd22a13" formatted="false">"UnifiedPush endpoint is registered with your push relay and ready to deliver alerts."</string>
+    <string name="l_daf4753b0100" formatted="false">"Previously: %s"</string>
+    <string name="l_db755d5092cf" formatted="false">"Last error: %s"</string>
+    <string name="l_dbaeefd33d58" formatted="false">"Sealed push encryption keys are provisioned automatically when you pair this phone with your Hermes bots."</string>
+    <string name="l_dbc610dff175" formatted="false">"What this app can do:"</string>
+    <string name="l_dbf8883d479b" formatted="false">"Move to bottom"</string>
+    <string name="l_dc2db15eb09c" formatted="false">"Allowlisted Android URI or intent automations run while Conduit is open."</string>
+    <string name="l_dc6aca455562" formatted="false">"Couldn't remove the app. Try again."</string>
+    <string name="l_dd4663f3fb0a" formatted="false">"Hermes didn't confirm this"</string>
+    <string name="l_dd96994d01e7" formatted="false">"Backup"</string>
+    <string name="l_dde85e46f999" formatted="false">"Rang this phone. Answer it to hear that calls work."</string>
+    <string name="l_de757bd5e1f8" formatted="false">"Couldn't reach that address. Check the URL and your network."</string>
+    <string name="l_de9b1be49dae" formatted="false">"Water"</string>
+    <string name="l_ded934f732ed" formatted="false">"%s feeds"</string>
+    <string name="l_df15305cc141" formatted="false">"Widget"</string>
+    <string name="l_df1a2ba47e41" formatted="false">"%s couldn't answer."</string>
+    <string name="l_df3805ec16de" formatted="false">"Choose all, priority, alarms or none"</string>
+    <string name="l_df784893d2f4" formatted="false">"Confirm you want to send this message."</string>
+    <string name="l_df937ec65203" formatted="false">"Could not play streamed audio."</string>
+    <string name="l_dfa6f098b9e8" formatted="false">"Conduit doesn't have access to your calendar. Allow it in Android Settings."</string>
+    <string name="l_dfefe1f64607" formatted="false">"These feeds are on another dashboard. Open that dashboard in Settings, then try again."</string>
+    <string name="l_e0216e98099e" formatted="false">"Forward one sentence"</string>
+    <string name="l_e093d51d93d9" formatted="false">"Your launcher can't add icons. Open the app from this card instead."</string>
+    <string name="l_e0eb57d3253a" formatted="false">"Only this phone uses it."</string>
+    <string name="l_e134211eedf1" formatted="false">"Stop listening"</string>
+    <string name="l_e145bce6a527" formatted="false">"A question can have up to %s photos"</string>
+    <string name="l_e14ed43b0991" formatted="false">"Review · Round %s"</string>
+    <string name="l_e167cd6c4800" formatted="false">"Nothing logged from this phone. Add Log to Hermes to an automation."</string>
+    <string name="l_e28fa47d39ad" formatted="false">"Install or update Health Connect to show these totals."</string>
+    <string name="l_e36893cb1194" formatted="false">"Speech server"</string>
+    <string name="l_e39490496ffd" formatted="false">"Polling your Hermes host directly (~20 s while open, ~15 min in the background). Turn on Instant background delivery below for real-time background alerts and calls."</string>
+    <string name="l_e4115be258db" formatted="false">"Coming soon"</string>
+    <string name="l_e48da3e52131" formatted="false">"Button \"%s\" refreshes the widget"</string>
+    <string name="l_e4ce6b505060" formatted="false">"Let Hermes edit contacts"</string>
+    <string name="l_e5b8ef7df747" formatted="false">"Timer started"</string>
+    <string name="l_e5c1c423664d" formatted="false">"Capturing screen…"</string>
+    <string name="l_e5f694b36b66" formatted="false">"Allow Contacts access to keep phone numbers, emails, and birthdays up to date for picked people."</string>
+    <string name="l_e5f79aa13bd5" formatted="false">"Install app"</string>
+    <string name="l_e629a80b0dab" formatted="false">"Preparing to speak…"</string>
+    <string name="l_e66c504f0d9d" formatted="false">"Mini app"</string>
+    <string name="l_e6ccabb70763" formatted="false">"Couldn't load the speech to text from Hermes. Check the connection and try again."</string>
+    <string name="l_e6ce04aa1bfc" formatted="false">"%s, out of date"</string>
+    <string name="l_e77f93efe198" formatted="false">"Using your phone"</string>
+    <string name="l_e79fa9f9402f" formatted="false">"Microsoft turned away Edge TTS because the edge-tts package on your Hermes host is out of date. Update it there (pip install -U edge-tts) and restart Hermes, or choose another speech provider in Settings &gt; Voice."</string>
+    <string name="l_e7f5553f6e81" formatted="false">"Couldn't refresh. Tap to try again."</string>
+    <string name="l_e8019d741f76" formatted="false">"This certificate isn’t marked as a certificate authority, and Android only installs those. Make a new one with the basic constraint CA:TRUE, or issue it from your own certificate authority."</string>
+    <string name="l_e872110ad2c2" formatted="false">"Save interrupted"</string>
+    <string name="l_e9052146cbd5" formatted="false">"Allow reading totals"</string>
+    <string name="l_e93f35920d5e" formatted="false">"Diagnostics cleared."</string>
+    <string name="l_e9a348b82434" formatted="false">"session token required"</string>
+    <string name="l_e9d0b49407b1" formatted="false">"This dashboard uses an older browser sign-in that Conduit for Android doesn't support yet."</string>
+    <string name="l_e9da46894dba" formatted="false">"Bot chats never reset, so this one is compacted instead: Hermes carries on from a summary with fresh context, and keeps its memory and skills. For a separate chat, start one in Chats."</string>
+    <string name="l_e9e7205b6f0b" formatted="false">"Add another"</string>
+    <string name="l_ea09dabf9bec" formatted="false">"Could not send: %s"</string>
+    <string name="l_ea90b3e15936" formatted="false">"Couldn't save diagnostics."</string>
+    <string name="l_ea96e229bc27" formatted="false">"Couldn't agree a health key."</string>
+    <string name="l_eabe40071364" formatted="false">"Include email addresses of people invited to your events."</string>
+    <string name="l_eb49d3f50924" formatted="false">"Conduit needs Contacts access to change contacts. Allow it in Android Settings."</string>
+    <string name="l_ebcd90aaf819" formatted="false">"Broadcast token"</string>
+    <string name="l_ec12f32e4110" formatted="false">"The server didn't return an image path."</string>
+    <string name="l_ec63a19eae61" formatted="false">"Runs when the memory or skill interval below is reached. Off, Hermes reviews a chat only when you ask with /refine."</string>
+    <string name="l_ed1ef6b8d208" formatted="false">"Reminder · %s"</string>
+    <string name="l_ed26f6076cfc" formatted="false">"The agent didn't answer in time."</string>
+    <string name="l_ed3200a5dc91" formatted="false">"Stop taking reports on this host?"</string>
+    <string name="l_ed3e77d2276a" formatted="false">"Message failed to send. Tap to review or retry."</string>
+    <string name="l_ed9bc428ed9c" formatted="false">"The profile new assistant chats use."</string>
+    <string name="l_ede741f7184f" formatted="false">"Save to file"</string>
+    <string name="l_ee14050617b7" formatted="false">"Letter"</string>
+    <string name="l_eeb35d331bdd" formatted="false">"photo"</string>
+    <string name="l_ef5b298a4cc0" formatted="false">"(asks for a second tap)"</string>
+    <string name="l_ef9791a03d7c" formatted="false">"Instant low-power push delivery through Firebase Cloud Messaging and a push relay."</string>
+    <string name="l_efc4880aa70e" formatted="false">"Regenerate broadcast token?"</string>
+    <string name="l_f00c8c4a9c6e" formatted="false">"Hermes is waiting for your approval or input."</string>
+    <string name="l_f046997b473f" formatted="false">"Health Connect is unavailable on this phone."</string>
+    <string name="l_f08beb18ae2f" formatted="false">"tomorrow at %s"</string>
+    <string name="l_f0af9ce99977" formatted="false">"Only plain UTF-8 text with one kind of line ending can be edited here."</string>
+    <string name="l_f0e3acf77826" formatted="false">"Tap to answer."</string>
+    <string name="l_f104f7fe214e" formatted="false">"Open this dashboard to talk to its bots."</string>
+    <string name="l_f11951cd371e" formatted="false">"Sign in to a dashboard first"</string>
+    <string name="l_f16c77c459d9" formatted="false">"Couldn't save the app. Try again."</string>
+    <string name="l_f1fbb2b43dca" formatted="false">"Preview"</string>
+    <string name="l_f25ce1b8a399" formatted="false">"Security"</string>
+    <string name="l_f2846eefa9bf" formatted="false">"Search reports"</string>
+    <string name="l_f29e174a671b" formatted="false">"Button \"%s\" asks your agent: %s"</string>
+    <string name="l_f2f8570ddd7b" formatted="false">"Updated"</string>
+    <string name="l_f31e188e3cd4" formatted="false">"Screen context &amp; lock screen"</string>
+    <string name="l_f3cf7d2b7a41" formatted="false">"Couldn't start Conduit's app server. Add a shortcut instead."</string>
+    <string name="l_f3d22910ac77" formatted="false">"Tool steps between skill reviews"</string>
+    <string name="l_f4935aba7919" formatted="false">"Take reports on this host?"</string>
+    <string name="l_f4d8cfb5cd94" formatted="false">"Added Ask about screen to Quick Settings."</string>
+    <string name="l_f508e099438d" formatted="false">"Reads %s from Health Connect on this phone. The widget never sends these totals anywhere."</string>
+    <string name="l_f5e80dd9bb68" formatted="false">"Start voice call"</string>
+    <string name="l_f5f97b769cb1" formatted="false">"Set %d alarms"</string>
+    <string name="l_f638b14cab60" formatted="false">"Unlock Conduit to see this reminder"</string>
+    <string name="l_f6886ce23e31" formatted="false">"Floors climbed"</string>
+    <string name="l_f6b38904cc0d" formatted="false">"Con"</string>
+    <string name="l_f79c57afd917" formatted="false">"Ask anything…"</string>
+    <string name="l_f7c69142d8d5" formatted="false">"Can't reach the dashboard"</string>
+    <string name="l_f8787a49cfaa" formatted="false">"That includes anything Conduit doesn't list, such as .git, build folders and files that hold keys."</string>
+    <string name="l_f8a77e3f6906" formatted="false">"Unverified: %s"</string>
+    <string name="l_f9492eedcd30" formatted="false">"1 byte"</string>
+    <string name="l_f954ea547319" formatted="false">"No voice heard yet. If you're speaking, check the microphone."</string>
+    <string name="l_f96052d7a78d" formatted="false">"Bot / Profile"</string>
+    <string name="l_f9dfdfdfbd01" formatted="false">"Open Conduit to review and retry."</string>
+    <string name="l_fa87ebd9eb59" formatted="false">"Tap to open Pulse and try again."</string>
+    <string name="l_fa8ee493dc37" formatted="false">"Continue in bubble"</string>
+    <string name="l_fb26c54190a8" formatted="false">"1 feed"</string>
+    <string name="l_fb2744f3a7f5" formatted="false">"Target package (required)"</string>
+    <string name="l_fb360f9c09ac" formatted="false">"yes"</string>
+    <string name="l_fc5c0d67b604" formatted="false">"Broadcast access"</string>
+    <string name="l_fc9d311a3240" formatted="false">"Turn off for Hermes"</string>
+    <string name="l_fd1286353570" formatted="false">"no"</string>
+    <string name="l_fd821c3d8069" formatted="false">"No camera app is available."</string>
+    <string name="l_fdda80fabde8" formatted="false">"Switch to this widget's dashboard to refresh it."</string>
+    <string name="l_fde2572dd38c" formatted="false">"Screen text"</string>
+    <string name="l_fe8267994028" formatted="false">"That contact isn't on this phone any more."</string>
+    <string name="l_febb6025f347" formatted="false">"Set Conduit as your phone's assistant and choose its defaults"</string>
+    <string name="l_ff49db956dea" formatted="false">"Shows the values written in its spec; no network access."</string>
+    <string name="l_ff61df6e7295" formatted="false">"Couldn't apply that change on this phone."</string>
+    <string name="l_ff66a936ab04" formatted="false">"Opens inside Conduit, behind App Lock"</string>
+    <string name="l_ffe6784e6589" formatted="false">"Linked Room invitations and cross-bot asks"</string>
+</resources>

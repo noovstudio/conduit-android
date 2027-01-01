@@ -1,5 +1,6 @@
 package app.conduit.android.location
 
+import app.conduit.android.data.tr
 import app.conduit.android.net.DashboardHttpException
 import app.conduit.android.push.NotificationE2E
 import kotlinx.serialization.json.JsonObject
@@ -112,7 +113,7 @@ class SealedHostClient(
         }
         val hostPublic = (answer["host_public_key"] as? JsonPrimitive)?.contentOrNull
         val kid = (answer["kid"] as? JsonPrimitive)?.contentOrNull
-        if (hostPublic == null || kid == null) throw IOException("The host didn't return a key.")
+        if (hostPublic == null || kid == null) throw IOException(tr("The host didn't return a key."))
         val key = scheme.agree(device, deviceId, hostPublic, kid)
         if (keys.save(key)) unsavedKey = null else unsavedKey = key
         keyAgreements++

@@ -37,14 +37,14 @@ class GroupsApi(private val rpc: GroupsRpc) {
         } catch (e: RpcError) {
             if (e.code == METHOD_NOT_FOUND) return null else throw e
         }
-        return GroupDecoders.capabilities(result) ?: throw IOException(INVALID)
+        return GroupDecoders.capabilities(result) ?: throw IOException(tr(INVALID))
     }
 
     /** Rooms hosted by this gateway, most recently changed first. */
     suspend fun list(includeDisbanded: Boolean = false): List<GroupRoom> {
         val result = rpc.call("groups.list", buildJsonObject { put("include_disbanded", includeDisbanded) })
         val rows = (result as? JsonObject)?.get("rooms") as? kotlinx.serialization.json.JsonArray
-            ?: throw IOException(INVALID)
+            ?: throw IOException(tr(INVALID))
         return rows.mapNotNull { GroupDecoders.room(it) }
     }
 
@@ -73,7 +73,7 @@ class GroupsApi(private val rpc: GroupsRpc) {
             "groups.create",
             buildJsonObject { put("room_id", roomId); put("name", name); put("members", members) },
         )
-        return GroupDecoders.room((result as? JsonObject)?.get("room")) ?: throw IOException(INVALID)
+        return GroupDecoders.room((result as? JsonObject)?.get("room")) ?: throw IOException(tr(INVALID))
     }
 
     /** A room's authority state and live driver view; tombstones are opted into so a poller can see a disband. */
@@ -81,8 +81,8 @@ class GroupsApi(private val rpc: GroupsRpc) {
         val result = rpc.call(
             "groups.state",
             buildJsonObject { put("room_id", roomId); put("include_disbanded", includeDisbanded) },
-        ) as? JsonObject ?: throw IOException(INVALID)
-        val room = GroupDecoders.room(result["room"]) ?: throw IOException(INVALID)
+        ) as? JsonObject ?: throw IOException(tr(INVALID))
+        val room = GroupDecoders.room(result["room"]) ?: throw IOException(tr(INVALID))
         return room to GroupDecoders.driverStatus(result["driver_status"], result["context"])
     }
 
@@ -97,7 +97,7 @@ class GroupsApi(private val rpc: GroupsRpc) {
                 limit?.let { put("limit", it) }
             },
         )
-        return GroupDecoders.logPage(result) ?: throw IOException(INVALID)
+        return GroupDecoders.logPage(result) ?: throw IOException(tr(INVALID))
     }
 
     /**
@@ -113,8 +113,8 @@ class GroupsApi(private val rpc: GroupsRpc) {
                 put("event_id", eventId)
                 put("payload", buildJsonObject { put("text", text); put("thread_id", threadId) })
             },
-        ) as? JsonObject ?: throw IOException(INVALID)
-        val event = GroupDecoders.event(result["event"]) ?: throw IOException(INVALID)
+        ) as? JsonObject ?: throw IOException(tr(INVALID))
+        val event = GroupDecoders.event(result["event"]) ?: throw IOException(tr(INVALID))
         return GroupSendResult(
             event = event,
             accepted = (result["accepted"] as? JsonPrimitive)?.content?.toBooleanStrictOrNull() ?: true,
@@ -156,8 +156,8 @@ class GroupsApi(private val rpc: GroupsRpc) {
                     put("lead_member_id", context.leadMemberId)
                 }
             },
-        ) as? JsonObject ?: throw IOException(INVALID)
-        return GroupDecoders.context(result["context"]) ?: throw IOException(INVALID)
+        ) as? JsonObject ?: throw IOException(tr(INVALID))
+        return GroupDecoders.context(result["context"]) ?: throw IOException(tr(INVALID))
     }
 
     /** Gives a discussion paused at its cap another budget of rounds and messages (`groups.continue`). */

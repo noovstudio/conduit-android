@@ -29,11 +29,21 @@ MORE = [
     {"name": "95-new-chat-light", "steps": [["tapall"], ["taplow", "New chat"], ["sleep", 2]]},
     {"name": "96-new-chat-search", "steps": [["tapall"], ["taplow", "New chat"], ["field"], ["type", "che"], ["sleep", 2]]},
     {"name": "98-new-chat-id", "steps": [["tapchip", "semua"], ["taplow", "Chat baru"], ["see", "Obrolan baru di"], ["sleep", 2]], "lang": "id"},
+    # The same screens in Indonesian, whose words run longer: nothing may be cut off.
+    {"name": "99-bots-id", "steps": [["taplow", "Bot"], ["sleep", 3], ["swipe", "up"]], "lang": "id"},
+    {"name": "99-settings-id", "steps": [["taplow", "Pengaturan"], ["sleep", 2], ["swipe", "up"]], "lang": "id"},
+    {"name": "99-tasks-id", "steps": [["taplow", "Tugas"], ["sleep", 3]], "lang": "id"},
+    {"name": "99-places-id-large", "steps": [["taplow", "Tempat"], ["sleep", 3]], "lang": "id", "text": "large"},
+    {"name": "99-settings-id-large", "steps": [["taplow", "Pengaturan"], ["sleep", 2]], "lang": "id", "text": "large"},
 ]
 
 
 def read(path):
-    return json.loads(Path(path).read_text()) + MORE
+    shots = json.loads(Path(path).read_text()) + MORE
+    for shot in shots:  # The button has an Indonesian name here; the shared list still has the English one.
+        if shot["name"] == "81-filter-id":
+            shot["android"] = [["tap", "Saring obrolan"]]
+    return shots
 
 
 def steps(shot):

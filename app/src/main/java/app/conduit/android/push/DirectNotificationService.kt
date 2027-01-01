@@ -101,7 +101,7 @@ class DirectNotificationService : Service() {
         /** Ensures the silent ongoing status channel exists at startup. */
         fun ensureChannel(context: Context) {
             val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
-            if (manager.getNotificationChannel(CHANNEL_LIVE_CONNECTION) == null) {
+            if (manager.getNotificationChannel(CHANNEL_LIVE_CONNECTION)?.name?.toString() != tr("Background connection")) {
                 manager.createNotificationChannel(
                     NotificationChannel(
                         CHANNEL_LIVE_CONNECTION,

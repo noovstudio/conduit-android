@@ -83,7 +83,7 @@ class DashboardHttpException(
             val trimmed = detail.trim()
             val meaningful = trimmed.isNotEmpty() && trimmed.lowercase() !in GENERIC_DETAILS
             return when {
-                status == 0 -> NETWORK_MESSAGE
+                status == 0 -> tr(NETWORK_MESSAGE)
                 status == 403 && trimmed.contains("profile_mismatch", ignoreCase = true) ->
                     tr("Hermes says this chat belongs to another profile. Switch to that profile, then try again.")
                 status == 403 && (trimmed.contains("permission_denied", ignoreCase = true)) ->

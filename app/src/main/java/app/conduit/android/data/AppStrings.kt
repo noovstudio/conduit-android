@@ -71,3 +71,14 @@ fun trf(pattern: String, vararg args: Any?): String =
         )
     }
         .getOrElse { String.format(Locale.ROOT, pattern, *args) }
+
+/** "1 minute", "3 hours": [count] of [unit] ("second", "minute", "hour", else days), in the app language. */
+fun countedUnit(count: Long, unit: String): String = trf(
+    when (unit) {
+        "second" -> if (count == 1L) "%s second" else "%s seconds"
+        "minute" -> if (count == 1L) "%s minute" else "%s minutes"
+        "hour" -> if (count == 1L) "%s hour" else "%s hours"
+        else -> if (count == 1L) "%s day" else "%s days"
+    },
+    count,
+)

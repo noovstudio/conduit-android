@@ -282,7 +282,7 @@ object BotDuplicate {
             merged.remove("imageKind")
         }
         val title = source.botTitle.orEmpty().trim()
-        merged["title"] = JsonPrimitive(if (title.isEmpty()) "" else "$title (copy)")
+        merged["title"] = JsonPrimitive(if (title.isEmpty()) "" else trf("%s (copy)", title))
         return JsonObject(merged)
     }
 }

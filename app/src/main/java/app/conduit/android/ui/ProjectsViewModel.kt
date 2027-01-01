@@ -207,7 +207,7 @@ class ProjectsViewModel(
         } catch (t: CancellationException) {
             throw t
         } catch (t: Throwable) {
-            _state.update { it.copy(error = mutationError("rename", project, t)) }
+            _state.update { it.copy(error = mutationError("Could not rename %s: %s", project, t)) }
             false
         } finally {
             _state.update { it.copy(mutating = false) }
@@ -226,7 +226,7 @@ class ProjectsViewModel(
         } catch (t: CancellationException) {
             throw t
         } catch (t: Throwable) {
-            _state.update { it.copy(error = mutationError("delete", project, t)) }
+            _state.update { it.copy(error = mutationError("Could not delete %s: %s", project, t)) }
             false
         } finally {
             _state.update { it.copy(mutating = false) }
@@ -234,9 +234,9 @@ class ProjectsViewModel(
     }
 
     /** iOS words: a Hermes without the verb says so once; else "Could not rename X: reason". */
-    private fun mutationError(verb: String, project: ProjectSummary, t: Throwable): String {
+    private fun mutationError(failure: String, project: ProjectSummary, t: Throwable): String {
         if (t is RpcError && t.code == METHOD_NOT_FOUND) return tr("This Hermes version can't rename or delete projects.")
-        return "Could not $verb ${project.title}: ${reason(t)}"
+        return trf(failure, project.title, reason(t))
     }
 
     /** `session.title`-style rename of a chat on a project's page (iOS `renameSession`). */

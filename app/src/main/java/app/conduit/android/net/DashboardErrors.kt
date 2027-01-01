@@ -63,14 +63,14 @@ fun dashboardErrorMessage(error: Throwable): String = when (error) {
         AuthError.BadCredentials -> DashboardHttpException(401, "").userMessage
         AuthError.AccessDenied -> ConnectionSetupTestFailure.of(error).message
         AuthError.RateLimited -> DashboardHttpException(429, "").userMessage
-        is AuthError.Network -> DashboardHttpException.NETWORK_MESSAGE
+        is AuthError.Network -> tr(DashboardHttpException.NETWORK_MESSAGE)
         AuthError.NotHermes -> tr("That address isn't a Hermes dashboard.")
         AuthError.SessionExpired -> DashboardHttpException(401, "").userMessage
         AuthError.NoSignInMethod -> tr("This dashboard offers no sign-in Conduit can use.")
         AuthError.UnexpectedResponse -> tr("The dashboard answered unexpectedly. Try again.")
     }
     is TimeoutCancellationException -> tr("Hermes didn't answer.")
-    is IOException -> error.message?.takeIf { it.isNotBlank() } ?: DashboardHttpException.NETWORK_MESSAGE
+    is IOException -> error.message?.takeIf { it.isNotBlank() } ?: tr(DashboardHttpException.NETWORK_MESSAGE)
     else -> error.message?.takeIf { it.isNotBlank() } ?: tr("Hermes didn't answer.")
 }
 

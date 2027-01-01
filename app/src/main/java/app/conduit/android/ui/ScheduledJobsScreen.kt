@@ -1431,7 +1431,7 @@ private fun WeekdayCircles(days: Set<Int>, enabled: Boolean, onToggle: (Int) -> 
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = label.take(1),
+                    text = tr(label).take(1),
                     color = if (on) ConduitColors.OnAccent else ConduitColors.TextPrimary,
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.SemiBold,

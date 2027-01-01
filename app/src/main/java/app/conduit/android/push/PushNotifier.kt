@@ -1266,28 +1266,28 @@ class PushNotifier(
     /** Creates the notification channels once; an existing one keeps the person's own settings. */
     fun ensureChannels() {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (manager.getNotificationChannel(CHANNEL_APPROVALS) == null) {
+        if (manager.getNotificationChannel(CHANNEL_APPROVALS)?.name?.toString() != tr("Approvals and questions")) {
             manager.createNotificationChannel(
-                NotificationChannel(CHANNEL_APPROVALS, "Approvals and questions", NotificationManager.IMPORTANCE_HIGH).apply {
-                    description = "Approvals, questions, and time-sensitive alerts from Hermes wait on you, so they interrupt."
+                NotificationChannel(CHANNEL_APPROVALS, tr("Approvals and questions"), NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = tr("Approvals, questions, and time-sensitive alerts from Hermes wait on you, so they interrupt.")
                 },
             )
         }
-        if (manager.getNotificationChannel(CHANNEL_REPLIES) == null) {
+        if (manager.getNotificationChannel(CHANNEL_REPLIES)?.name?.toString() != tr("Replies")) {
             manager.createNotificationChannel(
-                NotificationChannel(CHANNEL_REPLIES, "Replies", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                    description = "Replies, failures, Pulse updates, and finished tasks from Hermes."
+                NotificationChannel(CHANNEL_REPLIES, tr("Replies"), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    description = tr("Replies, failures, Pulse updates, and finished tasks from Hermes.")
                 },
             )
         }
-        if (manager.getNotificationChannel(CHANNEL_PASSIVE) == null) {
+        if (manager.getNotificationChannel(CHANNEL_PASSIVE)?.name?.toString() != tr("Quiet updates")) {
             manager.createNotificationChannel(
-                NotificationChannel(CHANNEL_PASSIVE, "Quiet updates", NotificationManager.IMPORTANCE_LOW).apply {
-                    description = "Passive Pulse notices and informational Inbox feed reports delivered without sound."
+                NotificationChannel(CHANNEL_PASSIVE, tr("Quiet updates"), NotificationManager.IMPORTANCE_LOW).apply {
+                    description = tr("Passive Pulse notices and informational Inbox feed reports delivered without sound.")
                 },
             )
         }
-        if (manager.getNotificationChannel(CHANNEL_TURN_PROGRESS) == null) {
+        if (manager.getNotificationChannel(CHANNEL_TURN_PROGRESS)?.name?.toString() != tr("Turn progress")) {
             manager.createNotificationChannel(
                 NotificationChannel(
                     CHANNEL_TURN_PROGRESS,

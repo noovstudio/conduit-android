@@ -524,7 +524,7 @@ fun ProgressCardView(card: ProgressCard) {
 /** "1,250 of 5,000 USD", in the user's number format (`RichProgressCard.amount`). */
 private fun progressAmount(item: CardProgress): String {
     val unit = item.unit?.let { " $it" } ?: ""
-    return "${number(item.value)} of ${number(item.goal)}$unit"
+    return trf("%s of %s", number(item.value), number(item.goal) + unit)
 }
 
 private fun number(value: Double): String {

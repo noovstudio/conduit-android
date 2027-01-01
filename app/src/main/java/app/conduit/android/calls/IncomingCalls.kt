@@ -206,7 +206,7 @@ class IncomingCalls(private val context: Context, private val prefs: HermesCallP
         val builder = NotificationCompat.Builder(context, channel)
             .setSmallIcon(app.conduit.android.R.drawable.ic_stat_conduit)
             .setContentTitle(NotificationCopy.callTitle(ring.botName))
-            .setContentText(ring.line ?: "Tap to answer.")
+            .setContentText(ring.line ?: tr("Tap to answer."))
             .setCategory(NotificationCompat.CATEGORY_CALL)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -344,9 +344,9 @@ class IncomingCalls(private val context: Context, private val prefs: HermesCallP
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val uri: Uri = tone?.let(Uri::parse) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
         val id = ringChannelId(tone)
-        if (manager.getNotificationChannel(id) == null) {
+        if (manager.getNotificationChannel(id)?.name?.toString() != tr("Calls from Hermes")) {
             val channel = NotificationChannel(id, tr("Calls from Hermes"), NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "Rings like a phone call when Hermes calls you."
+                description = tr("Rings like a phone call when Hermes calls you.")
                 setSound(
                     uri,
                     AudioAttributes.Builder()
@@ -365,10 +365,10 @@ class IncomingCalls(private val context: Context, private val prefs: HermesCallP
 
     private fun ensureMissedChannel(): String {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (manager.getNotificationChannel(MISSED_CHANNEL) == null) {
+        if (manager.getNotificationChannel(MISSED_CHANNEL)?.name?.toString() != tr("Missed calls from Hermes")) {
             manager.createNotificationChannel(
-                NotificationChannel(MISSED_CHANNEL, "Missed calls from Hermes", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                    description = "Calls from Hermes you didn't answer."
+                NotificationChannel(MISSED_CHANNEL, tr("Missed calls from Hermes"), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    description = tr("Calls from Hermes you didn't answer.")
                 },
             )
         }
@@ -416,5 +416,5 @@ class IncomingCalls(private val context: Context, private val prefs: HermesCallP
 fun ringtoneTitle(context: Context, tone: String?): String {
     val uri = tone?.let(Uri::parse) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
     return runCatching { RingtoneManager.getRingtone(context, uri)?.getTitle(context) }.getOrNull()
-        ?: if (tone == null) "Default ringtone" else tr("Custom")
+        ?: if (tone == null) tr("Default ringtone") else tr("Custom")
 }

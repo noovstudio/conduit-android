@@ -77,7 +77,7 @@ class ProfileConfigApi(private val http: DashboardHttp) {
             val config = http.json("GET", CONFIG_PATH, profileQuery(profile))
             // DashboardHttp reads a non-JSON answer as {}; putting that back
             // would replace the whole config with this one key.
-            if (config.isEmpty()) throw IOException("The dashboard returned no config.")
+            if (config.isEmpty()) throw IOException(tr("The dashboard returned no config."))
             val updated = ProfileSettings.writeValue(config, key, value) ?: return@withLock false
             val body = buildJsonObject {
                 put("config", updated)
@@ -98,7 +98,7 @@ class ProfileConfigApi(private val http: DashboardHttp) {
     suspend fun update(profile: String, change: (JsonObject) -> JsonObject) {
         writeQueue.withLock {
             val config = http.json("GET", CONFIG_PATH, profileQuery(profile))
-            if (config.isEmpty()) throw IOException("The dashboard returned no config.")
+            if (config.isEmpty()) throw IOException(tr("The dashboard returned no config."))
             val body = buildJsonObject {
                 put("config", change(config))
                 put("profile", profile)

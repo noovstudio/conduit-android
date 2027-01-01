@@ -974,7 +974,7 @@ object Parse {
                 sessionId = sessionId,
                 message = stringOf(payload["message"])
                     ?: stringOf(payload["error"])
-                    ?: "Hermes reported an error.",
+                    ?: tr("Hermes reported an error."),
             )
 
             "session.title" -> {

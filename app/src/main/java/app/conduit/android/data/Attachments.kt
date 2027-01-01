@@ -77,7 +77,7 @@ object AttachmentSizeLimit {
 
     /** Binary, like the limit, so a file at exactly 16 MB reads "16 MB". */
     fun formattedSize(byteCount: Long): String {
-        if (byteCount < 0) return "0 bytes"
+        if (byteCount < 0) return trf("%s bytes", 0)
         val kilobyte = 1024.0
         val megabyte = kilobyte * 1024
         val gigabyte = megabyte * 1024
@@ -85,8 +85,8 @@ object AttachmentSizeLimit {
             byteCount >= gigabyte -> oneDecimal(byteCount / gigabyte) + " GB"
             byteCount >= megabyte -> oneDecimal(byteCount / megabyte) + " MB"
             byteCount >= kilobyte -> Math.round(byteCount / kilobyte).toString() + " KB"
-            byteCount == 1L -> "1 byte"
-            else -> "$byteCount bytes"
+            byteCount == 1L -> tr("1 byte")
+            else -> trf("%s bytes", byteCount)
         }
     }
 
@@ -115,7 +115,7 @@ object AttachmentSizeLimit {
     }
 
     /** iOS `AttachmentError.unreadableFile` (`AttachmentHelper.swift:76-83`). */
-    fun unreadableMessage(name: String): String = "Could not read $name."
+    fun unreadableMessage(name: String): String = trf("Could not read %s.", name)
 }
 
 /**
@@ -907,11 +907,11 @@ object AttachmentStaging {
         file: File,
         limitMegabytes: Int = AttachmentSizeLimit.DEFAULT_MEGABYTES,
     ): StageResult {
-        if (!file.exists()) return StageResult.Failed(AttachmentSizeLimit.unreadableMessage("photo"))
+        if (!file.exists()) return StageResult.Failed(AttachmentSizeLimit.unreadableMessage(tr("photo")))
         if (file.length() > AttachmentSizeLimit.byteLimit(limitMegabytes)) {
             file.delete()
             return StageResult.TooLarge(
-                AttachmentSizeLimit.tooLargeMessage(listOf("photo"), limitMegabytes),
+                AttachmentSizeLimit.tooLargeMessage(listOf(tr("photo")), limitMegabytes),
             )
         }
         return finishStaging(file, "photo.jpg", "image/jpeg", limitMegabytes)

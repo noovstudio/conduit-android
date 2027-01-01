@@ -1,6 +1,7 @@
 package app.conduit.android.proto
 
 import app.conduit.android.data.GatewayMediaTags
+import app.conduit.android.data.countedUnit
 import app.conduit.android.data.tr
 import app.conduit.android.data.trf
 import kotlinx.serialization.json.JsonArray
@@ -378,18 +379,18 @@ data class HermesTestCallResult(
         val name = deviceName ?: tr("The paired device")
         return when (outcome) {
             Outcome.Rang ->
-                if (here) "Rang this phone. Answer it to hear that calls work."
+                if (here) tr("Rang this phone. Answer it to hear that calls work.")
                 else trf("Rang %s. Calls from this profile go to that device.", name)
             Outcome.Computer ->
-                if (directArmed) "Rang this phone. Answer it to hear that calls work."
-                else "Rang Conduit on your computer. No phone is paired with this profile."
+                if (directArmed) tr("Rang this phone. Answer it to hear that calls work.")
+                else tr("Rang Conduit on your computer. No phone is paired with this profile.")
             Outcome.NotRung -> trf("%s got a notification instead of a ring.", name)
             Outcome.Muted -> trf("Nothing rang: %s turned off this kind of notification.", name)
-            Outcome.AppleRefused -> "Nothing reached $name: the push service refused it (${reason ?: "?"})."
+            Outcome.AppleRefused -> trf("Nothing reached %s: the push service refused it (%s).", name, reason ?: "?")
             Outcome.Refused -> tr("Nothing rang: the relay no longer knows this profile's devices. Pair this profile again in Settings > Notifications.")
             Outcome.Blocked -> tr("Nothing rang: something in front of the push relay, such as a firewall or blocklist, refused your Hermes host.")
             Outcome.RelayFailed ->
-                if (rangViaDirectFeed) "Rang this phone. Answer it to hear that calls work."
+                if (rangViaDirectFeed) tr("Rang this phone. Answer it to hear that calls work.")
                 else tr("Nothing rang: the push relay couldn't take the call. Try again in a moment.")
             Outcome.Nowhere -> tr("Nothing rang: no device is paired with this profile, and no computer running Conduit is asking for its calls.")
         }
@@ -490,13 +491,12 @@ object HermesCallCopy {
         val h = seconds / 3600
         val m = seconds % 3600 / 60
         val s = seconds % 60
-        fun unit(n: Int, word: String) = "$n $word" + if (n == 1) "" else "s"
         val parts = buildList {
-            if (h > 0) add(unit(h, "hour"))
-            if (m > 0) add(unit(m, "minute"))
-            if (s > 0) add(unit(s, "second"))
+            if (h > 0) add(countedUnit(h.toLong(), "hour"))
+            if (m > 0) add(countedUnit(m.toLong(), "minute"))
+            if (s > 0) add(countedUnit(s.toLong(), "second"))
         }
-        return if (parts.isEmpty()) "0 seconds" else parts.joinToString(", ")
+        return if (parts.isEmpty()) countedUnit(0, "second") else parts.joinToString(", ")
     }
 
     /** The note as the host keeps it: each line trimmed, no empty lines. */

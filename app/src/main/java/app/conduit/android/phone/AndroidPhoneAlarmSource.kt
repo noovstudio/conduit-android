@@ -350,7 +350,7 @@ class AndroidPhoneAlarmSource(
 
         fun ensureChannel(context: Context): String {
             val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            if (manager.getNotificationChannel(CHANNEL_ALARMS) == null) {
+            if (manager.getNotificationChannel(CHANNEL_ALARMS)?.name?.toString() != tr("Alarms and timers")) {
                 val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
                     ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
                 manager.createNotificationChannel(

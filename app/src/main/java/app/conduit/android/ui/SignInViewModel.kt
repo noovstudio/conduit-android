@@ -8,6 +8,7 @@ import app.conduit.android.data.ConnectionSetupTestFailure
 import app.conduit.android.data.CredentialStore
 import app.conduit.android.data.Credentials
 import app.conduit.android.data.RegistryCredentialStore
+import app.conduit.android.data.trf
 import app.conduit.android.net.AuthError
 import app.conduit.android.net.AuthMode
 import app.conduit.android.net.BrowserSignInRejectedException
@@ -1314,11 +1315,11 @@ class SignInViewModel(
     companion object {
         /** User-facing message for each [AuthError]. */
         fun messageFor(e: AuthError): String = when (e) {
-            AuthError.BadCredentials -> "Wrong username or password."
-            AuthError.RateLimited -> "Too many attempts. Try again shortly."
-            AuthError.NotHermes -> "That address isn't a Hermes dashboard."
+            AuthError.BadCredentials -> tr("Wrong username or password.")
+            AuthError.RateLimited -> tr("Too many attempts. Try again shortly.")
+            AuthError.NotHermes -> tr("That address isn't a Hermes dashboard.")
             AuthError.AccessDenied, is AuthError.Network -> ConnectionSetupTestFailure.of(e).message
-            is AuthError.Server -> "The dashboard returned an error (HTTP ${e.status})."
+            is AuthError.Server -> trf("The dashboard returned an error (HTTP %s).", e.status)
             AuthError.SessionExpired -> tr("Your sign-in expired. Sign in again.")
             AuthError.NoSignInMethod -> tr("This dashboard offers no sign-in Conduit can use.")
             AuthError.UnexpectedResponse -> tr("The dashboard answered unexpectedly. Try again.")

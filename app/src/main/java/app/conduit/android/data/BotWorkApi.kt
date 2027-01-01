@@ -43,7 +43,7 @@ fun interface BotWorkTransport {
 
 /** Thrown when the plugin answers without the required shape (`ok: true`, expected fields). */
 class BotWorkMalformedResponseException(
-    message: String = "Malformed workstreams response",
+    message: String = tr("Hermes sent a workstreams reply Conduit can't read."),
 ) : IOException(message)
 
 /** Result of fetching a bot's workstreams snapshot, including raw JSON for offline caching. */

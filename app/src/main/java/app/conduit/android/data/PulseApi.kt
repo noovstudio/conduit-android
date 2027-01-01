@@ -30,7 +30,7 @@ class PulseApi(
         if (proposals) query += "proposals" to "1"
         if (looks) query += "looks" to "1"
         val page = PulseParse.feedPage(http.json("GET", "$BASE/feed", query))
-        if (page == null) throw IOException("Hermes answered the Pulse feed without a cards list.")
+        if (page == null) throw IOException(tr("Hermes answered the Pulse feed without a cards list."))
         return page
     }
 
@@ -89,12 +89,12 @@ class PulseApi(
     /** Everything Settings > Pulse shows (iOS `PulseState`). */
     suspend fun state(): PulseState =
         PulseStateParse.state(http.json("GET", BASE))
-            ?: throw IOException("Hermes answered Pulse's settings without saying whether Pulse is on.")
+            ?: throw IOException(tr("Hermes answered Pulse's settings without saying whether Pulse is on."))
 
     /** Changes settings; answers with the new state. */
     suspend fun update(changes: JsonObject): PulseState =
         PulseStateParse.state(http.json("PUT", BASE, body = changes))
-            ?: throw IOException("Hermes answered Pulse's settings without saying whether Pulse is on.")
+            ?: throw IOException(tr("Hermes answered Pulse's settings without saying whether Pulse is on."))
 
     /** Sends today's look through the chats now (POST /pulse/report). */
     suspend fun sendReport() {
@@ -105,7 +105,7 @@ class PulseApi(
     suspend fun learned(): PulseLearned {
         val answer = http.json("GET", "$BASE/learned")
         return PulseStateParse.learned(answer)
-            ?: throw IOException("Hermes answered what Pulse learned without a lessons list.")
+            ?: throw IOException(tr("Hermes answered what Pulse learned without a lessons list."))
     }
 
     /** Undoes one lesson (POST /pulse/learned/undo). */
@@ -115,7 +115,7 @@ class PulseApi(
             body = buildJsonObject { put("id", lesson) },
         )
         return PulseStateParse.learned(answer)
-            ?: throw IOException("Hermes answered what Pulse learned without a lessons list.")
+            ?: throw IOException(tr("Hermes answered what Pulse learned without a lessons list."))
     }
 
     /** Forgets what Pulse learned about one thing, or everything for null (POST /pulse/learned/reset). */
@@ -133,7 +133,7 @@ class PulseApi(
         }
         val answer = http.json("POST", "$BASE/learned/reset", body = body)
         return PulseStateParse.learned(answer)
-            ?: throw IOException("Hermes answered what Pulse learned without a lessons list.")
+            ?: throw IOException(tr("Hermes answered what Pulse learned without a lessons list."))
     }
 
     /** Sets one kind's loudness on the ladder (PUT /pulse/levels). */
@@ -144,14 +144,14 @@ class PulseApi(
         }
         val answer = http.json("PUT", "$BASE/levels", body = body)
         return PulseStateParse.learned(answer)
-            ?: throw IOException("Hermes answered what Pulse learned without a lessons list.")
+            ?: throw IOException(tr("Hermes answered what Pulse learned without a lessons list."))
     }
 
     /** What the latest reports left out, and why (GET /pulse/left_out). */
     suspend fun leftOut(): List<PulseLeftOut> {
         val answer = http.json("GET", "$BASE/left_out")
         val entries = answer["left_out"] as? JsonArray
-            ?: throw IOException("Hermes answered what Pulse left out without its list.")
+            ?: throw IOException(tr("Hermes answered what Pulse left out without its list."))
         return entries.mapNotNull(PulseStateParse::leftOut)
     }
 
@@ -162,7 +162,7 @@ class PulseApi(
             body = buildJsonObject { put("id", id) },
         )
         return PulseParse.card(answer["card"])
-            ?: throw IOException("Hermes brought the item up without its card.")
+            ?: throw IOException(tr("Hermes brought the item up without its card."))
     }
 
     /** Add on a suggestion (POST /pulse/proposals/{id}/add): returns the proposal with its `change_id`. */
@@ -177,7 +177,7 @@ class PulseApi(
     private suspend fun proposalAction(id: Int, action: String): PulseProposal {
         val answer = http.json("POST", "$BASE/proposals/$id/$action", body = buildJsonObject {})
         return PulseParse.proposal(answer["proposal"])
-            ?: throw IOException("Hermes answered the suggestion without the suggestion.")
+            ?: throw IOException(tr("Hermes answered the suggestion without the suggestion."))
     }
 
     companion object {

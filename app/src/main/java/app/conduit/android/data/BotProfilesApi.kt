@@ -53,7 +53,7 @@ class BotProfilesApi(
     /** `profiles.describe`: the editor snapshot. */
     suspend fun describe(name: String): BotProfileDetails {
         val result = rpc.call("profiles.describe", buildJsonObject { put("name", name) }, DEFAULT_MS)
-        return BotProfileDetails.parse(result) ?: throw java.io.IOException("Hermes sent a profile the app can't read.")
+        return BotProfileDetails.parse(result) ?: throw java.io.IOException(tr("Hermes sent a profile the app can't read."))
     }
 
     /** `profiles.configure` model pin; [confirmed] resends a pick the gateway first answered with `confirm_required`. */
@@ -431,7 +431,7 @@ class BotManager(
     }
 
     private suspend fun writePatch(bot: BotProfile, patch: Map<String, JsonElement?>): String? {
-        val failed = "Could not update ${bot.displayLabel}."
+        val failed = trf("Could not update %s.", bot.displayLabel)
         return try {
             val result = api.configure(
                 bot.name,

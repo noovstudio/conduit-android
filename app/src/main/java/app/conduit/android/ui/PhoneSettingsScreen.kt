@@ -459,7 +459,7 @@ fun PhoneSettingsScreen(
                         )
                         ConduitHairlineDivider()
                         PhoneServiceListRow(
-                            title = currentFocus?.label?.takeIf { it.isNotBlank() } ?: if (ui.systemDndActive) tr("Do Not Disturb") else tr("Focus"),
+                            title = currentFocus?.label?.takeIf { it.isNotBlank() }?.let { tr(it) } ?: if (ui.systemDndActive) tr("Do Not Disturb") else tr("Focus"),
                             subtitle = if (currentFocus?.active == true) tr("Active") else tr("Off"),
                             trailing = {
                                 TextButton(onClick = { showFocusDialog = true }) { Text(tr("Edit"), color = ConduitColors.Accent) }

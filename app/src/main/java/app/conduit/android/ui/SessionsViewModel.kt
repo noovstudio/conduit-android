@@ -1,5 +1,6 @@
 package app.conduit.android.ui
 
+import app.conduit.android.data.tr
 import app.conduit.android.data.trf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -602,7 +603,7 @@ class SessionsViewModel(
                 if (!pinned && pinTurns[session.id] == turn) dropFromPinOrder(session, profile, dashboard)
                 reloadInternal(clearError = false)
             } catch (t: Throwable) {
-                val where = if (pinned) "Pinned on this phone only." else "Unpinned on this phone only."
+                val where = tr(if (pinned) "Pinned on this phone only." else "Unpinned on this phone only.")
                 fail("$where ${reason(t)}")
             }
         }

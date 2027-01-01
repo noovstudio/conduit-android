@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_launcher_description">Buka Conduit, mulai obrolan baru, atau bicara.</string>
+    <string name="widget_agent_label">Widget agen</string>
+    <string name="widget_agent_description">Widget yang dibuat agen Anda di obrolan: isi dan tombol langsung di layar utama.</string>
+    <string name="tile_ask_screen_label">Tanya tentang layar</string>
+</resources>

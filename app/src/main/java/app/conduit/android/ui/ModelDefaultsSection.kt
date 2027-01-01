@@ -84,7 +84,7 @@ fun ModelDefaultsSection(connection: ConduitConnection) {
         val current = defaults
         when {
             current == null && failed -> {
-                Footnote("Couldn't load Hermes' model catalog.")
+                Footnote(tr("Couldn't load Hermes' model catalog."))
                 ActionButton(tr("Try Again"), ConduitColors.Accent) { reload += 1 }
             }
             current == null -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {

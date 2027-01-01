@@ -1190,8 +1190,8 @@ object PulseText {
             magnitude < 20 * 3600 -> (magnitude / 3_600.0).roundToInt().toLong() to "hour"
             else -> (magnitude / 86_400.0).roundToInt().toLong() to "day"
         }
-        val noun = if (count == 1L) unit else "${unit}s"
-        return if (future) "$count $noun" else "$count $noun ago"
+        val span = countedUnit(count, unit)
+        return if (future) span else trf("%s ago", span)
     }
 
     /** "08:00 · 2 left", or "08:00" for a brief that brought no cards. */

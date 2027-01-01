@@ -258,7 +258,7 @@ fun LiveUpdatedLine(title: String?) {
         )
         Spacer(Modifier.width(4.dp))
         Text(
-            text = if (title != null) "$title · Updated below" else tr("Updated below"),
+            text = if (title != null) "$title · ${tr("Updated below")}" else tr("Updated below"),
             color = ConduitColors.TextSecondary,
             fontSize = 13.sp,
         )

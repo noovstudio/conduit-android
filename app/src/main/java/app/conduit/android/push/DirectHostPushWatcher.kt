@@ -6,6 +6,7 @@ import app.conduit.android.data.FeedSeverity
 import app.conduit.android.data.FeedsApi
 import app.conduit.android.data.NeedsYouWorkWait
 import app.conduit.android.data.tr
+import app.conduit.android.data.trf
 import app.conduit.android.net.DashboardHttpException
 import app.conduit.android.proto.BotMode
 import app.conduit.android.proto.HermesCallsStatus
@@ -2117,7 +2118,7 @@ class DirectHostPushWatcher(
                 val id = row.scalarText("id") ?: return@forEach
                 val sender = row.str("name")
                 val asked = row.str("asked")
-                val title = if (sender != null) "$sender's Hermes asks" else tr("Hermes has a change for you")
+                val title = if (sender != null) trf("%s's Hermes asks", sender) else tr("Hermes has a change for you")
                 alerts += DirectAlert(
                     id = "linkask:$id",
                     type = "phone.changes",

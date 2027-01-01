@@ -642,7 +642,7 @@ object AgentWidgetParse {
             )
             "counter" -> AgentWidgetBlock.Counter(
                 id = id,
-                label = obj.text("label", MAX_LABEL) ?: "Count",
+                label = obj.text("label", MAX_LABEL) ?: tr("Count"),
                 unit = obj.text("unit", MAX_UNIT),
                 step = (obj.integer("step") ?: 1).coerceIn(1, MAX_STEP),
                 value = obj.integer("value") ?: 0,
@@ -661,7 +661,7 @@ object AgentWidgetParse {
             "button" -> button(obj, id, localHealth)
             "input" -> AgentWidgetBlock.Input(
                 id = id,
-                placeholder = obj.text("placeholder", MAX_LABEL) ?: "Ask your agent",
+                placeholder = obj.text("placeholder", MAX_LABEL) ?: tr("Ask your agent"),
             )
             else -> null
         }

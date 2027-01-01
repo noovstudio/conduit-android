@@ -521,7 +521,7 @@ fun BotEditorScreen(
                 } else if (catalog == null) {
                     CircularProgressIndicator(color = ConduitColors.Accent, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
                 } else {
-                    Footnote("Couldn't load Hermes' model catalog.")
+                    Footnote(tr("Couldn't load Hermes' model catalog."))
                 }
                 if (isCreating) {
                     MenuRow(
@@ -532,15 +532,17 @@ fun BotEditorScreen(
                     )
                     SwitchRow(tr("Share Keys and Accounts"), draft.shareAuth) { draft = draft.copy(shareAuth = it) }
                     Footnote(
-                        "Shared keys and accounts stay one set with the main profile, so a sign-in refresh in one never " +
-                            "signs the other out. Turn it off for a separate copy.",
+                        tr(
+                            "Shared keys and accounts stay one set with the main profile, so a sign-in refresh in one never " +
+                                "signs the other out. Turn it off for a separate copy.",
+                        ),
                     )
                     SwitchRow(tr("Skip Bundled Skills"), draft.noSkills) { draft = draft.copy(noSkills = it) }
                     Footnote(
                         if (draft.cloneFrom.isBlank()) {
                             tr("A fresh profile starts with Hermes' bundled skills and default tools. Edit the bot afterwards to change them.")
                         } else {
-                            "The bot copies the skills, tools and MCP servers of the profile it starts from."
+                            tr("The bot copies the skills, tools and MCP servers of the profile it starts from.")
                         },
                     )
                 }
@@ -564,7 +566,7 @@ fun BotEditorScreen(
 
         ActionButton(
             label = when {
-                saving -> if (isCreating) "Creating…" else tr("Saving…")
+                saving -> if (isCreating) tr("Creating…") else tr("Saving…")
                 isCreating -> tr("Create")
                 else -> tr("Save")
             },

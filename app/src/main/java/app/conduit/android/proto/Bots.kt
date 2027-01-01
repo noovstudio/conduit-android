@@ -1,6 +1,7 @@
 package app.conduit.android.proto
 
 import app.conduit.android.data.BotCategories
+import app.conduit.android.data.tr
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -241,7 +242,7 @@ sealed interface BotChatResolution {
 }
 
 /** The lookup answered empty while the roster still confirms a canonical chat: never mint. */
-class BotChatUnconfirmedAbsence : Exception("This bot's chat could not be confirmed. Try again.")
+class BotChatUnconfirmedAbsence : Exception(tr("This bot's chat could not be confirmed. Try again."))
 
 object BotChatResolver {
     /** iOS `BotChatResolver.resolve`: open the confirmed row, or create only once absence is confirmed. */
