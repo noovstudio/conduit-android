@@ -4,7 +4,7 @@ back from the background and losing the connection; then a workstream beside its
 a tablet-wide screen, opened halfway and losing the connection. The screen must show the reply
 from its first word, go on growing and end as Hermes saved it. Then replies that fail, refused by
 the model and cut off halfway: the screen must say why, and Retry must send once. Then the unread dots
-on Bots, and a muted unread chat under All. Sample data only.
+on Bots, and a muted unread chat under All. Then the name on top of another bot's chat. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
 import asyncio, functools, html, json, os, re, subprocess, sys, threading, time, uuid
@@ -12,7 +12,7 @@ from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots"]
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles"]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
@@ -290,6 +290,85 @@ def fail(way, gateway):
     return not problems
 
 
+def change(chat, **what):
+    """Changes a chat of the bot the way another device does."""
+    now = dashboard("GET", f"/api/sessions/{chat}/mutation-snapshot", params={"profile": BOT})
+    dashboard("PATCH", f"/api/sessions/{chat}", json={
+        **what, "profile": BOT, "request_id": str(uuid.uuid4()),
+        "expected_revision": now["runtime_revision"], "expected_generation": now["runtime_generation"]})
+
+
+def titles(way, gateway):
+    """A chat of a bot the dashboard doesn't run as carries its own name, however it is opened."""
+    name, problems = "Ferries between Lisbon, Porto and the Azores, every day of the spring", []
+
+    def chat_of_bot():
+        made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop", "profile": BOT}))
+        wait_for(gateway.run_turns(made["session_id"], [{"match": f"hello {way}"}]))
+        return made.get("stored_session_id") or made["session_id"]
+
+    def on_top():
+        words = [(text, label) for text, label, *_ in nodes()]
+        backs = [n for n, (_, label) in enumerate(words) if label == "Back"]
+        return next((text for text, _ in words[backs[-1] + 1:] if text), "") if backs else ""
+
+    def expect(title, when):
+        end = time.time() + 40
+        while on_top() != title and time.time() < end:
+            time.sleep(0.5)
+        time.sleep(4)
+        photograph(f"{way}-{when}")
+        if on_top() != title:
+            problems.append(f"{when}, the top read {on_top()!r}, not {title!r}")
+
+    def list_of(chip):
+        sh(f"am force-stop {package}")
+        start_app()
+        tap("the Chats tab", lambda n, kind, top: n.startswith("Chats") and top > 2100)
+        tap(chip, lambda n, kind, top: n.lower().startswith(chip) and top < 300)
+        time.sleep(4)
+
+    def tap_chat():
+        tap("the chat", lambda n, kind, top: n.startswith(name[:20]) and 300 < top < 2100)
+
+    def notification(chat):
+        sh(f"am force-stop {package}")
+        extra = "--es app.conduit.android.push."
+        sh(f"am start -n {package}/app.conduit.android.MainActivity {extra}session_id {chat} {extra}profile {BOT} {extra}type response.ready")
+
+    chat = chat_of_bot()
+    change(chat, title=name)
+    list_of("all")
+    tap_chat()
+    expect(name, "1-from-all")
+    list_of(BOT)
+    tap_chat()
+    expect(name, "2-from-the-bot")
+    list_of("all")
+    tap("Search", lambda n, kind, top: n == "Search")
+    tap("the search field", lambda n, kind, top: kind == "android.widget.EditText")
+    time.sleep(1)
+    phone.send_keys(f"hello {way}")
+    time.sleep(3)
+    tap_chat()
+    expect(name, "3-from-search")
+    notification(chat)
+    expect(name, "4-from-a-notification")
+    change(chat, title="Ferry plan")
+    expect("Ferry plan", "5-renamed-while-open")
+
+    home = Path(os.environ["DEMO_WORK"])
+    subprocess.run([home / "src/.venv/bin/hermes", "-p", BOT, "config", "set", "auxiliary.title_generation.enabled", "false"],
+                   env={**os.environ, "HERMES_HOME": str(home / "home")}, check=True, capture_output=True, timeout=90)
+    chat = chat_of_bot()
+    given = dashboard("GET", f"/api/sessions/{chat}", params={"profile": BOT}).get("title")
+    notification(chat)
+    expect(given or f"hello {way}", "6-without-a-title")
+    print("NOTE the chat without a title:", f"Hermes named it {given!r} after all" if given else "Hermes has no title for it", flush=True)
+    print("MIDREPLY", way, "; ".join(problems) or "ok: every way in showed the chat's own name", flush=True)
+    return not problems
+
+
 def dots(way, gateway):
     """A reply in the bot's own chat puts a dot on its face and the tab, until it is read here or elsewhere."""
     chat = json.loads(Path(os.environ["DEMO_WORK"], "bot-chats.json").read_text())[BOT]
@@ -350,11 +429,7 @@ def dots(way, gateway):
         sh("input keyevent BACK")
 
     def mark_read_elsewhere():
-        where = {"params": {"profile": BOT}}
-        now = dashboard("GET", f"/api/sessions/{chat}/mutation-snapshot", **where)
-        dashboard("PATCH", f"/api/sessions/{chat}", json={
-            "unread": False, "profile": BOT, "request_id": str(uuid.uuid4()),
-            "expected_revision": now["runtime_revision"], "expected_generation": now["runtime_generation"]})
+        change(chat, unread=False)
 
     def mute(session, profile):
         dashboard("PUT", "/api/plugins/conduit_push/notifications/muted-chats", params={"conduit_profile": profile},
@@ -422,9 +497,11 @@ ways = sys.argv[6:] or WAYS
 # The dots share that phone. Named here, not in the workflow: a fix that edits a workflow can't publish itself.
 if "notification" in ways and "dots" not in ways:
     ways.append("dots")
+if "background" in ways and "titles" not in ways:
+    ways.append("titles")
 for way in ways:
     try:
-        ok = (dots if way == "dots" else fail if way in FAILS else join)(way, gateway)
+        ok = (dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)
