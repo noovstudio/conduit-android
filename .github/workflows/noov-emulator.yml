@@ -132,6 +132,7 @@ jobs:
         timeout-minutes: 20
         run: |
           python3 iphone/scripts/parity/make_script.py "$DEMO_SCRIPT"
+          python3 tools/noov/midreply.py script "$DEMO_SCRIPT"
           bash iphone/scripts/app-store/start-demo-hermes.sh
           HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set approvals.mode manual >/dev/null
           nohup "$DEMO_WORK/src/.venv/bin/python" iphone/scripts/parity/live.py "$DEMO_SCRIPT" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" > "$DEMO_WORK/live.log" 2>&1 &
@@ -180,7 +181,7 @@ jobs:
           sha256sum apk/*.apk
           if [ -d older ]; then adb install -r older/*.apk; else adb install -r apk/*.apk; fi
           adb shell dumpsys package "$PACKAGE" | grep -m1 versionName
-          pip install -q uiautomator2
+          pip install -q uiautomator2 httpx websockets
       - name: Walk the screens
         timeout-minutes: 40
         env:
@@ -193,6 +194,10 @@ jobs:
           if [ -d older ]; then NEXT=(apk/*.apk); fi
           if [ -d older ] && [ -d apk/rollback ]; then NEXT+=(apk/rollback/*.apk apk/*.apk); fi
           python3 tools/noov/parity.py iphone/scripts/parity/shots.json shots "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" "$ONLY" "$PART" "${NEXT[@]}"
+      - name: Join replies while they are written
+        if: ${{ !cancelled() && (strategy.job-index == 1 || strategy.job-total == 1) }}
+        timeout-minutes: 15
+        run: python3 tools/noov/midreply.py shots/midreply "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

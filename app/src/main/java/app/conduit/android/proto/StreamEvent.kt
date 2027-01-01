@@ -18,6 +18,15 @@ sealed interface StreamEvent {
         override val sessionId: String,
         val text: String,
         val turnId: String? = null,
+        /** Where [text] starts in all the turn has streamed; known only before the turn's first step is sealed. */
+        val turnOffset: Int? = null,
+    ) : StreamEvent
+
+    /** The words of a step that goes on with a tool, whole: the turn's next words start after them. */
+    data class MessageInterim(
+        override val sessionId: String,
+        val text: String,
+        val turnId: String? = null,
     ) : StreamEvent
 
     data class ReasoningDelta(override val sessionId: String, val text: String) : StreamEvent

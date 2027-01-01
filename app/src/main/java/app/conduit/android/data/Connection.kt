@@ -166,6 +166,8 @@ data class Resumed(
     val model: String? = null,
     val provider: String? = null,
     val reasoningEffort: String? = null,
+    /** All the running turn has streamed so far (`inflight.assistant`), its saved steps included; null when Hermes doesn't say. */
+    val inflight: String? = null,
 )
 
 class Connection(
@@ -1858,6 +1860,7 @@ class Connection(
             model = model?.trim()?.takeIf { it.isNotEmpty() },
             provider = provider?.trim()?.takeIf { it.isNotEmpty() },
             reasoningEffort = reasoningEffort?.trim()?.takeIf { it.isNotEmpty() },
+            inflight = (obj["inflight"] as? JsonObject)?.takeIf { running }?.let { stringOf(it["assistant"]).orEmpty() },
         )
     }
 

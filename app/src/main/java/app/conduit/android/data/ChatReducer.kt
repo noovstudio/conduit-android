@@ -107,6 +107,7 @@ object ChatReducer {
         return when (e) {
             is StreamEvent.MessageStart -> startStreaming(s, e.turnId)
             is StreamEvent.MessageDelta -> messageDelta(s, e.text, e.turnId)
+            is StreamEvent.MessageInterim -> messageInterim(s, e)
             is StreamEvent.ReasoningDelta -> reasoningDelta(s, e.text)
             is StreamEvent.MessageComplete -> messageComplete(s, e)
             is StreamEvent.ToolStart -> toolStart(s, e)
@@ -708,6 +709,21 @@ object ChatReducer {
         return updateLastAssistant(named) { it.copy(text = it.text + text) }
     }
 
+    /** A step's whole words replace what it streamed and stay when the turn's next words complete. */
+    private fun messageInterim(s: ChatState, e: StreamEvent.MessageInterim): ChatState {
+        if (e.text.isBlank()) return s
+        val base = ensureStreaming(s, e.turnId)
+        val shown = base.messages.last().text
+        val streamed = shown.drop(base.segmentBase).filterNot { it.isWhitespace() }
+        // Words that are not the ones it streamed don't replace them.
+        val text = if (e.text.filterNot { it.isWhitespace() }.startsWith(streamed)) {
+            joinSegments(shown.take(base.segmentBase), e.text)
+        } else {
+            shown
+        }
+        return updateLastAssistant(base) { it.copy(text = text) }.copy(segmentBase = text.length)
+    }
+
     private fun reasoningDelta(s: ChatState, text: String): ChatState {
         if (text.isEmpty()) return s
         val base = ensureStreaming(s, s.turnId)
@@ -734,7 +750,7 @@ object ChatReducer {
                 msgs = msgs.toMutableList().also {
                     it[it.lastIndex] = last.copy(text = joinSegments(last.text, e.content))
                 }
-            } else if (last?.role != Role.Assistant || last.text != e.content) {
+            } else if (last?.role != Role.Assistant || joinSegments(last.text, e.content) != last.text) {
                 // Not streaming + content: append a new assistant message;
                 // never merge into a finished reply. A completion whose words
                 // the transcript already ends with is that reply settling, not
@@ -774,6 +790,8 @@ object ChatReducer {
         // A running turn's step belongs to its reply; without a turn it never
         // attaches to an earlier finished reply.
         val base = ensureStreaming(s, s.turnId)
+        // A chat opened or refreshed meanwhile already lists the step.
+        if (e.toolId != null && base.messages.last().tools.any { it.id == e.toolId }) return base
         return updateLastAssistant(base) { it.copy(tools = it.tools + step) }
     }
 
@@ -781,7 +799,7 @@ object ChatReducer {
         val base = ensureStreaming(s, s.turnId)
         return updateLastAssistant(base) { a ->
             val tools = a.tools.toMutableList()
-            val idx = tools.indexOfLast { t -> t.id != null && t.id == e.toolId && !t.done }
+            val idx = tools.indexOfLast { t -> t.id != null && t.id == e.toolId }
                 .takeIf { it >= 0 }
                 ?: tools.indexOfLast { !it.done }.takeIf { it >= 0 }
             if (idx != null) {
@@ -795,6 +813,102 @@ object ChatReducer {
                 tools += ToolStep(id = e.toolId, name = e.name, input = null, output = e.output, done = true)
             }
             a.copy(tools = tools)
+        }
+    }
+
+    // --- a turn joined while it runs ---
+
+    /**
+     * [messages] as `session.resume` lists them, plus the words of the running
+     * turn that only [inflight] has yet, so the reply shows from its start and
+     * goes on growing. [show] holds back a silence marker.
+     */
+    fun resumed(
+        messages: List<ChatMessage>,
+        running: Boolean,
+        inflight: String?,
+        show: (String) -> String,
+    ): ChatState {
+        if (!running) return ChatState(messages)
+        // An older Hermes doesn't say what is still unsaved.
+        if (inflight == null) {
+            val reply = messages.lastOrNull()?.takeIf { it.role == Role.Assistant }
+            return ChatState(messages, busy = true, streaming = reply != null, segmentBase = reply?.text?.length ?: 0)
+        }
+        val prompt = messages.indexOfLast { it.role == Role.User && it.displayKind != "steer" }
+        val saved = messages.drop(prompt + 1).filter { it.role == Role.Assistant }.map { it.text }.filter { it.isNotBlank() }
+        val cut = savedEnd(inflight, saved)
+        val words = show(inflight.substring(cut))
+        val last = messages.lastOrNull()?.takeIf { it.role == Role.Assistant }
+        // Words the turn didn't write are an earlier turn's reply.
+        if (last == null || (cut == 0 && last.text.isNotBlank())) {
+            if (words.isBlank()) return ChatState(messages, busy = true)
+            val started = startStreaming(ChatState(messages), null)
+            return updateLastAssistant(started) { it.copy(text = words.trimStart()) }
+        }
+        val text = when {
+            words.isBlank() -> last.text + words
+            last.text.isBlank() -> words.trimStart()
+            else -> last.text + "\n\n" + words.trimStart()
+        }
+        return ChatState(messages.dropLast(1) + last.copy(text = text), busy = true, streaming = true, segmentBase = last.text.length)
+    }
+
+    /** Where the [saved] words end in [inflight]. White space may differ, and a paragraph Hermes reworded is passed over. */
+    private fun savedEnd(inflight: String, saved: List<String>): Int {
+        var end = 0
+        for (paragraph in saved.flatMap { it.split("\n\n") }.map { it.trim() }.filter { it.isNotEmpty() }) {
+            var at = end
+            var matched = 0
+            while (at < inflight.length && matched < paragraph.length) {
+                when {
+                    inflight[at].isWhitespace() -> at++
+                    paragraph[matched].isWhitespace() -> matched++
+                    inflight[at] == paragraph[matched] -> { at++; matched++ }
+                    else -> break
+                }
+            }
+            // The saved words can be ahead: Hermes reads them after [inflight].
+            if (matched == paragraph.length || inflight.substring(at).isBlank()) {
+                end = at
+            } else if (paragraph.length >= 24) { // Shorter ones ("Done.") could be found in the wrong place.
+                inflight.indexOf(paragraph, end).takeIf { it >= 0 }?.let { end = it + paragraph.length }
+            }
+        }
+        return end
+    }
+
+    /** The [held] events of a chat that came while it was resumed, without those its answer already shows. */
+    fun notResumed(held: List<StreamEvent>, running: Boolean, inflight: String?, lastReply: String): List<StreamEvent> {
+        var shown = 0
+        var started = false
+        var streamed = ""
+        held.forEachIndexed { i, e ->
+            when (e) {
+                is StreamEvent.MessageStart -> {
+                    started = true
+                    streamed = ""
+                }
+                is StreamEvent.MessageDelta -> {
+                    streamed += e.text
+                    val covered = when {
+                        !running -> !started
+                        inflight.isNullOrEmpty() -> false
+                        e.turnOffset != null -> inflight.startsWith(e.text, e.turnOffset)
+                        else -> inflight.endsWith(streamed)
+                    }
+                    if (covered) shown = i + 1
+                }
+                // The completion itself stays: it settles the turn and adds no second reply.
+                is StreamEvent.MessageComplete ->
+                    if (!running && !e.content.isNullOrBlank() && joinSegments(lastReply, e.content) == lastReply) shown = i
+                else -> Unit
+            }
+        }
+        return held.filterIndexed { i, e ->
+            i >= shown || e is StreamEvent.InputPromptRequest || e is StreamEvent.InputPromptExpired || e is StreamEvent.Connection ||
+                e is StreamEvent.ApprovalRequest || e is StreamEvent.ApprovalWithdrawn ||
+                e is StreamEvent.ClarifyRequest || e is StreamEvent.ClarifyExpired
         }
     }
 

@@ -65,6 +65,7 @@ import app.conduit.android.data.ChatDeviceSettings
 import app.conduit.android.data.ChatIds
 import app.conduit.android.data.ChatReducer
 import app.conduit.android.data.ChatState
+import app.conduit.android.data.Resumed
 import app.conduit.android.data.SilenceMarkerStreamFilter
 import app.conduit.android.data.tr
 import app.conduit.android.data.trf
@@ -86,6 +87,7 @@ import app.conduit.android.ui.theme.ConduitHairlineDivider
 import app.conduit.android.ui.theme.ConduitSpacing
 import coil3.ImageLoader
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 
 /** Pure routing and state helpers for [BotWorkBesidePane] (matches iOS `AppState+WorkBeside.swift`). */
@@ -248,7 +250,53 @@ fun BotWorkBesidePane(
     // Resume the workstream chat on entry, then stream live events and handle reconnects.
     LaunchedEffect(item.sessionId, profile, connection) {
         isOpening = true
-        silenceFilter.reset()
+        // Events wait while a resume is on its way, then follow its answer.
+        val held = mutableListOf<StreamEvent>()
+        var resuming = true
+
+        fun receive(event: StreamEvent) {
+            val ids = chatIds
+            if (event.sessionId != ids.live && event.sessionId != ids.stored) return
+            var next = chatState
+            for (released in silenceFilter.filter(event)) {
+                next = ChatReducer.reduce(next, ids, released)
+                if (released is StreamEvent.MessageComplete) {
+                    val tail = next.messages.lastOrNull()
+                    if (tail != null &&
+                        tail.role == Role.Assistant &&
+                        tail.text.isEmpty() &&
+                        tail.tools.isEmpty() &&
+                        tail.reasoning.isNullOrBlank() &&
+                        tail.clarify == null
+                    ) {
+                        next = next.copy(messages = next.messages.dropLast(1))
+                    }
+                }
+            }
+            chatState = next
+        }
+
+        fun show(resumed: Resumed) {
+            chatIds = resumed.ids
+            silenceFilter.reset()
+            val messages = BotWorkBesideLogic.sanitizeResumedMessages(resumed.messages)
+            val shown = ChatReducer.resumed(messages, resumed.running, resumed.inflight) {
+                silenceFilter.feed(resumed.ids.live ?: resumed.ids.stored, it)
+            }.copy(approval = resumed.approval)
+            chatState = resumed.pendingClarify?.let { ChatReducer.upsertClarify(shown, it) } ?: shown
+            val own = held.filter { it.sessionId == resumed.ids.live || it.sessionId == resumed.ids.stored }
+            val lastReply = shown.messages.lastOrNull { it.role == Role.Assistant }?.text.orEmpty()
+            held.clear()
+            ChatReducer.notResumed(own, resumed.running, resumed.inflight, lastReply).forEach(::receive)
+        }
+
+        // Undispatched, so nothing written during the first resume is missed.
+        launch(start = CoroutineStart.UNDISPATCHED) {
+            connection.events.collect { event ->
+                if (resuming) held.add(event) else receive(event)
+            }
+        }
+
         val resumed = try {
             connection.resume(item.sessionId, profile)
         } catch (e: CancellationException) {
@@ -258,63 +306,23 @@ fun BotWorkBesidePane(
             onBack()
             return@LaunchedEffect
         }
-        chatIds = resumed.ids
-        val seeded = ChatState(
-            messages = BotWorkBesideLogic.sanitizeResumedMessages(resumed.messages),
-            busy = resumed.running,
-            streaming = false,
-            error = null,
-            approval = resumed.approval,
-        )
-        chatState = resumed.pendingClarify?.let { ChatReducer.upsertClarify(seeded, it) } ?: seeded
+        show(resumed)
+        resuming = false
         isOpening = false
 
         launch {
-            connection.events.collect { event ->
-                val ids = chatIds
-                if (event.sessionId != ids.live && event.sessionId != ids.stored) return@collect
-                val filtered = silenceFilter.filter(event)
-                if (filtered.isEmpty()) return@collect
-                var next = chatState
-                for (released in filtered) {
-                    next = ChatReducer.reduce(next, ids, released)
-                    if (released is StreamEvent.MessageComplete) {
-                        val tail = next.messages.lastOrNull()
-                        if (tail != null &&
-                            tail.role == Role.Assistant &&
-                            tail.text.isEmpty() &&
-                            tail.tools.isEmpty() &&
-                            tail.reasoning.isNullOrBlank() &&
-                            tail.clarify == null
-                        ) {
-                            next = next.copy(messages = next.messages.dropLast(1))
-                        }
-                    }
-                }
-                chatState = next
-            }
-        }
-
-        launch {
             connection.reconnected.collect {
+                resuming = true
                 try {
-                    val fresh = connection.resume(item.sessionId, profile)
-                    silenceFilter.reset()
-                    chatIds = fresh.ids
-                    val clean = BotWorkBesideLogic.sanitizeResumedMessages(fresh.messages)
-                    val refreshed = ChatState(
-                        messages = clean,
-                        busy = fresh.running,
-                        streaming = fresh.running && clean.lastOrNull()?.role == Role.Assistant,
-                        error = null,
-                        approval = fresh.approval,
-                    )
-                    chatState = fresh.pendingClarify?.let { ChatReducer.upsertClarify(refreshed, it) } ?: refreshed
+                    show(connection.resume(item.sessionId, profile))
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Throwable) {
                     // Keep last rendered transcript if reconnect resume fails.
+                    held.forEach(::receive)
+                    held.clear()
                 }
+                resuming = false
             }
         }
     }

@@ -750,8 +750,15 @@ object Parse {
                     sessionId = sessionId,
                     text = text,
                     turnId = turnId(payload) ?: turnId(obj),
+                    turnOffset = longOf(payload["offset"])?.takeIf { longOf(payload["segment"]) == 0L }?.toInt(),
                 )
             }
+
+            "message.interim" -> StreamEvent.MessageInterim(
+                sessionId = sessionId,
+                text = stringOf(payload["text"]) ?: "",
+                turnId = turnId(payload) ?: turnId(obj),
+            )
 
             "reasoning.delta", "thinking.delta" -> {
                 val text = stringOf(payload["reasoning"])

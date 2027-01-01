@@ -343,10 +343,11 @@ class ChatViewModel(
     private var cacheWrite: Job? = null
 
     /**
-     * Turn-state edges that arrived while a resume was in flight, applied
-     * after its answer is seeded (see [withResumeGap]).
+     * The running turn's events that arrived while a resume was in flight,
+     * applied after its answer is seeded (see [withResumeGap]).
      */
     private val resumeEdges = mutableListOf<StreamEvent>()
+    private var resumeAnswer: Resumed? = null
     private var resumesInFlight = 0
     /** Active input-prompt sends; value is null while live, or the cancel reason if withdrawn mid-flight. */
     private val inFlightInputPrompts = mutableMapOf<String, String?>()
@@ -738,20 +739,22 @@ class ChatViewModel(
                             null
                         }
                         if (resumed != null) {
-                            silenceFilter.reset()
                             applyResolvedIds(resumed.ids)
                             hasResumed = true
                             _folder.value = resumed.cwd
                             seedContext(resumed)
-                            val merged = mergeStoredNotes(sanitizeSilenceMarkers(resumed.messages))
+                            val shown = shownAfter(resumed)
+                            val merged = mergeStoredNotes(shown.messages, pinTail = shown.streaming)
                             markDiagRunning(resumed.running)
                             applyImmediate {
                                 val seeded = it.copy(
-                                    messages = mergeLocalSlashNotes(it.messages, merged, includeNotices = cache == null),
+                                    messages = mergeLocalSlashNotes(it.messages, merged, pinTail = shown.streaming, includeNotices = cache == null),
                                     busy = resumed.running,
-                                    streaming = false,
+                                    streaming = shown.streaming,
                                     error = null,
                                     approval = resumed.approval,
+                                    turnId = null,
+                                    segmentBase = shown.segmentBase,
                                 )
                                 // Pending questions and private-input prompts land after the
                                 // turn that asked them, as live requests would have put them.
@@ -856,13 +859,12 @@ class ChatViewModel(
     }
 
     /**
-     * Runs a resume and the seeding of its answer, holding the turn-state
-     * edges the gateway writes meanwhile. Hermes persists a reply's last words
-     * and then emits `message.complete`; an event written between the resume
+     * Runs a resume and the seeding of its answer, holding the running turn's
+     * events the gateway writes meanwhile. One written between the resume
      * answer and this phone applying it would otherwise be dropped (this chat
      * has no live id yet) or overwritten by the seeded snapshot, leaving a
-     * finished turn looking busy. Held edges are applied after the seed, in
-     * order.
+     * hole in the reply or a finished turn looking busy. What the answer
+     * doesn't show yet is applied after the seed, in order.
      */
     private suspend fun withResumeGap(block: suspend () -> Unit) {
         resumesInFlight++
@@ -875,11 +877,32 @@ class ChatViewModel(
     }
 
     private fun drainResumeEdges() {
-        if (resumeEdges.isEmpty()) return
+        if (resumeEdges.isEmpty()) {
+            resumeAnswer = null
+            return
+        }
         val held = resumeEdges.toList()
         resumeEdges.clear()
-        held.forEach { edge -> applyStreamEvent(edge) }
+        val resumed = resumeAnswer
+        resumeAnswer = null
+        val unseen = if (resumed == null) held else {
+            val lastReply = _source.value.messages.lastOrNull { it.role == Role.Assistant }?.text.orEmpty()
+            val own = held.filter {
+                it.sessionId == ids.live || it.sessionId == ids.stored || connection.durableIdFor(it.sessionId) == ids.stored
+            }
+            ChatReducer.notResumed(own, resumed.running, resumed.inflight, lastReply)
+        }
+        unseen.forEach { edge -> applyStreamEvent(edge) }
         scheduleThrottledPublish()
+    }
+
+    /** What a resume's answer shows, the words its running turn hasn't saved yet included. */
+    private fun shownAfter(resumed: Resumed): ChatState {
+        resumeAnswer = resumed
+        silenceFilter.reset()
+        return ChatReducer.resumed(sanitizeSilenceMarkers(resumed.messages), resumed.running, resumed.inflight) {
+            silenceFilter.feed(resumed.ids.live ?: resumed.ids.stored, it)
+        }
     }
 
     // --- slash commands ---
@@ -3516,23 +3539,23 @@ class ChatViewModel(
                     val resumeStoredId = ids.stored.takeIf { it.isNotBlank() }
                         ?: (source as? ChatSource.Stored)?.stored.orEmpty()
                     val resumed = resumeStored(resumeStoredId, activeProfile)
-                    silenceFilter.reset()
                     applyResolvedIds(resumed.ids)
                     hasResumed = true
                     _folder.value = resumed.cwd
                     seedContext(resumed)
                     applyPendingSessionModel()
-                    val merged = mergeStoredNotes(sanitizeSilenceMarkers(resumed.messages))
+                    val shown = shownAfter(resumed)
+                    val merged = mergeStoredNotes(shown.messages, pinTail = shown.streaming)
                     markDiagRunning(resumed.running)
                     applyImmediate {
                         val seeded = it.copy(
-                            messages = mergeLocalSlashNotes(it.messages, merged, includeNotices = cache == null),
+                            messages = mergeLocalSlashNotes(it.messages, merged, pinTail = shown.streaming, includeNotices = cache == null),
                             busy = resumed.running,
-                            streaming = false,
+                            streaming = shown.streaming,
                             error = null,
                             approval = resumed.approval,
                             turnId = null,
-                            segmentBase = 0,
+                            segmentBase = shown.segmentBase,
                         )
                         seedPendingPrompts(seeded, resumed, previousMessages = it.messages)
                     }
@@ -3560,10 +3583,7 @@ class ChatViewModel(
         // The window, cache pill, and runtime model follow every tick, held or not.
         applyContextEvent(event)
         applySessionRuntimeEvent(event)
-        // The gateway's word on the turn, held across a resume so a turn that
-        // ended while its answer was on the way still settles (see
-        // [withResumeGap]).
-        if (resumesInFlight > 0 && settlesTurn(event)) {
+        if (resumesInFlight > 0 && waitsForResume(event)) {
             resumeEdges += event
             return
         }
@@ -3756,7 +3776,9 @@ class ChatViewModel(
     }
 
     /** Whether [event] must wait across an in-flight resume instead of being overwritten by the snapshot. */
-    private fun settlesTurn(event: StreamEvent): Boolean = when (event) {
+    private fun waitsForResume(event: StreamEvent): Boolean = when (event) {
+        is StreamEvent.MessageStart, is StreamEvent.MessageDelta, is StreamEvent.MessageInterim,
+        is StreamEvent.ReasoningDelta, is StreamEvent.ToolStart, is StreamEvent.ToolComplete,
         is StreamEvent.MessageComplete, is StreamEvent.Interrupted, is StreamEvent.Error,
         is StreamEvent.Busy, is StreamEvent.Running,
         is StreamEvent.InputPromptRequest, is StreamEvent.InputPromptExpired, is StreamEvent.Connection -> true
@@ -3776,7 +3798,6 @@ class ChatViewModel(
                     val resumeStoredId = ids.stored.takeIf { it.isNotBlank() }
                         ?: (source as? ChatSource.Stored)?.stored.orEmpty()
                     val resumed = resumeStored(resumeStoredId, activeProfile)   // resume again for its session
-                    silenceFilter.reset()
                     applyResolvedIds(resumed.ids)
                     hasResumed = true
                     _folder.value = resumed.cwd
@@ -3787,10 +3808,10 @@ class ChatViewModel(
                     // A send that may have been written is resent only when the resumed
                     // transcript shows it did not arrive (iOS keeps such a send out of
                     // the transcript; AppState+PendingSend.swift:307-360, 367-391).
-                    val cleanResumedMessages = sanitizeSilenceMarkers(resumed.messages)
+                    val shown = shownAfter(resumed)
                     HeldSends.reconcileArrived(
                         key,
-                        cleanResumedMessages,
+                        shown.messages,
                         dashboardScope = connection.savedCredentials()?.baseUrl,
                         profile = activeProfile,
                         allowTextHeuristic = true,
@@ -3798,12 +3819,7 @@ class ChatViewModel(
                     val stillHeld = HeldSends.all(key)
                     // Pending questions and private-input prompts go after the turn that asked
                     // them, before this phone's held rows.
-                    val seededMessages = seedPendingPrompts(
-                        ChatState(messages = cleanResumedMessages),
-                        resumed,
-                        previousMessages = _source.value.messages,
-                    ).messages
-                    val lastIsAssistant = seededMessages.lastOrNull()?.role == Role.Assistant
+                    val seeded = seedPendingPrompts(shown, resumed, previousMessages = _source.value.messages)
                     // The resume snapshot is the truth about the turn: a turn
                     // that ended while this phone was away must not keep the
                     // local Stop lit (iOS "The resume snapshot is authoritative
@@ -3818,9 +3834,9 @@ class ChatViewModel(
                     }
                     val busy = resumed.running || deliverable.isNotEmpty()
                     // continue an in-flight assistant message instead of a duplicate
-                    val streaming = resumed.running && lastIsAssistant
+                    val streaming = seeded.streaming
                     // REPLACE messages (no duplicates), keeping stored notices & local slash notes (and a streaming tail last), then held sends.
-                    val merged = mergeStoredNotes(seededMessages, pinTail = streaming)
+                    val merged = mergeStoredNotes(seeded.messages, pinTail = streaming)
                     val messages = mergeLocalSlashNotes(_source.value.messages, merged, pinTail = streaming, includeNotices = cache == null) +
                         stillHeld.map { pending ->
                             val failedError = pending.failedErrorOrNull()
@@ -3841,7 +3857,7 @@ class ChatViewModel(
                             error = if (settlementsPersisted) null else tr("Couldn't update queued message. Try again."),
                             // A resumed reply's later segment completes with only
                             // its own words; keep the text already saved above them.
-                            segmentBase = if (streaming) seededMessages.lastOrNull()?.text?.length ?: 0 else 0,
+                            segmentBase = seeded.segmentBase,
                             turnId = null,
                             // The resume is the whole truth: a card it no longer
                             // lists was answered, timed out or ended while away.
@@ -4162,7 +4178,9 @@ class ChatViewModel(
                 it.inputPrompt?.requestId in openIds ||
                     (connection != null && it.connection?.opId == connection.opId && it.connection.sentAtSeq != null)
             }
-            val seed = if (carried.isEmpty()) withClarify else withClarify.copy(messages = withClarify.messages + carried)
+            val seed = if (carried.isEmpty()) withClarify else withClarify.copy(
+                messages = withClarify.messages + carried, streaming = false, segmentBase = 0,
+            )
             val withPrompts = resumed.pendingInputPrompts.fold(seed) { acc, prompt ->
                 ChatReducer.upsertInputPrompt(acc, prompt.copy(profile = profile), authoritative = true, activeSubmissions)
             }

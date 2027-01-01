@@ -1097,6 +1097,13 @@ setting.
 without being asked, as on iOS. It is off by default and saved in the profile
 (`display.conduit_proactive_boards`), so every device of the profile shares it.
 
+### A reply joined while it is written
+
+Open a chat, tap its notification, come back to the app or get the connection
+back while Hermes is writing, and the reply shows from its first word and goes
+on growing. When it is done it reads as Hermes saved it, with nothing missing
+or repeated.
+
 ### A reply's steps
 
 Two or more thinking and tool steps fold into one line of their icons and

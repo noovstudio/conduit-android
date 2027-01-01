@@ -138,6 +138,8 @@ class SilenceMarkerStreamFilter {
             val shown = hold.feed(event.text)
             if (shown.isEmpty()) emptyList() else listOf(event.copy(text = shown))
         }
+        is StreamEvent.MessageInterim ->
+            listOfNotNull(filterInterim(event.sessionId, event.text)?.let { event.copy(text = it.interimText) })
         is StreamEvent.MessageComplete -> {
             val rest = endSegment(event.sessionId)
             val completed = event.copy(content = event.content?.let(::shown))
