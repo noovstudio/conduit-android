@@ -71,7 +71,8 @@ def holds(target):
 
 
 def chip(n):
-    return n["box"][1] < 420 and n["box"][3] - n["box"][1] < 200 and n.get("clickable") == "true"
+    """A bot in the top row. Its label sits inside the part that takes the tap."""
+    return 140 < n["box"][1] < 200 and 100 < n["box"][3] - n["box"][1] < 200 and n["name"] != ""
 
 
 def run(step):
@@ -91,7 +92,8 @@ def run(step):
     elif kind == "tapchip":
         return press(find(lambda n: chip(n) and n["name"].lower().startswith(target)))
     elif kind == "holdchip":
-        return press(find(lambda n: chip(n) and n.get("selected") == "true"), True)
+        # Only the picked one has its name written out, so it is the widest.
+        return press(max(filter(chip, nodes()), key=lambda n: n["box"][2] - n["box"][0], default=None), True)
     elif kind == "scrollto":
         for _ in range(6):
             hit = find(starts(target), 2)

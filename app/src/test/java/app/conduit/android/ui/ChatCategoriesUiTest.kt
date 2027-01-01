@@ -54,6 +54,7 @@ import app.conduit.android.ui.theme.AccentChoice
 import app.conduit.android.ui.theme.ConduitColors
 import app.conduit.android.ui.theme.CustomAccentColor
 import app.conduit.android.ui.theme.CustomAccentColorPick
+import app.conduit.android.ui.orbs.OrbClock
 import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -99,9 +100,14 @@ class ChatCategoriesUiTest {
 
     @Before fun setUp() {
         AppStrings.resolver = null
+        // The orb of a running chat would never come to rest.
+        OrbClock.isHeldStillForTests = true
     }
 
-    @After fun tearDown() = scope.coroutineContext[Job]!!.cancel()
+    @After fun tearDown() {
+        OrbClock.isHeldStillForTests = false
+        scope.coroutineContext[Job]!!.cancel()
+    }
 
     /** A chat last active [days] ago (0: just now). */
     private fun chat(
@@ -347,10 +353,8 @@ class ChatCategoriesUiTest {
         )
         val home = DashboardMark("home", "Home", "H", 0)
         val list = CombinedChatsViewModel(MutableStateFlow(listOf(CombinedDashboard(home, connection))))
-        // The orb of a running chat never comes to rest, so the clock is moved by hand.
-        compose.mainClock.autoAdvance = false
         show(all = AllChats(list, listOf(home), faceOf = { null }, onOpen = {}, onRename = {}, onDelete = {}))
-        repeat(20) { compose.mainClock.advanceTimeByFrame() }
+        compose.waitForIdle()
         compose.onAllNodesWithText("Running", useUnmergedTree = true).assertCountEquals(1)
         compose.onAllNodesWithText("Approve", useUnmergedTree = true).assertCountEquals(1)
         val shown = list.state.value

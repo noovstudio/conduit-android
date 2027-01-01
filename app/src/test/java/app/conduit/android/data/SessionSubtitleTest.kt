@@ -132,6 +132,12 @@ class SessionSubtitleTest {
     // --- shaping ---
 
     @Test
+    fun `Markdown marks are left out, also of a preview cut short`() {
+        assertEquals("Q3 came in at $4,112 against $4,040", SessionSubtitle.snippet("## Q3\ncame in at **$4,112** against **$4,040"))
+        assertEquals("Run npm test, see the log", SessionSubtitle.snippet("- Run `npm test`, see [the log](https://example.com)"))
+    }
+
+    @Test
     fun `whitespace folds to one line and the length is bounded`() {
         assertEquals("one two three", SessionSubtitle.snippet("  one\n two\t\nthree  "))
         val long = SessionSubtitle.snippet("word ".repeat(200))!!

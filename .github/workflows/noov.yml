@@ -67,6 +67,8 @@ jobs:
           key: robolectric-${{ runner.os }}-newest
           restore-keys: robolectric-${{ runner.os }}-
       - name: Unit tests
+        # Takes about 10 minutes; a test that never ends must not hold the run for an hour.
+        timeout-minutes: 25
         # A few upstream tests race a background read, and Maven Central can refuse the test jars
         # of several classes. Those classes get one more go; a real break fails again. No results
         # at all means it didn't compile.

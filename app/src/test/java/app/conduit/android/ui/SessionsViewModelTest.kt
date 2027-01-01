@@ -493,8 +493,12 @@ class SessionsViewModelTest {
         vm.setUnread(chat, unread = true)
         advanceUntilIdle()
         assertEquals(true, unread())
+        // Marking a chat unread must not make it look like one that runs.
+        assertEquals(chat.hasUnreadActivity, vm.state.value.sessions.first { it.id == chat.id }.hasUnreadActivity)
         assertEquals(FakeConnection.UnreadCall(chat.id, true, "default"), conn.unreadCalls.single())
 
+        // The host kept that mark, and a refused one reads the list again.
+        conn.sessionsResult = rows.map { if (it.id == chat.id) it.copy(unread = true) else it }
         conn.unreadError = java.io.IOException("refused")
         vm.setUnread(vm.state.value.sessions.first { it.id == chat.id }, unread = false)
         advanceUntilIdle()

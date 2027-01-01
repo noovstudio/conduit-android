@@ -707,7 +707,7 @@ class SessionsViewModel(
     /** Mark as Read / Unread: shown at once, then on Hermes, so Desktop and other phones follow. */
     fun setUnread(session: SessionSummary, unread: Boolean) {
         fun show(now: Boolean?) {
-            fun List<SessionSummary>.marked() = map { if (it.id == session.id) it.copy(unread = now, hasUnreadActivity = now == true) else it }
+            fun List<SessionSummary>.marked() = map { if (it.id == session.id) it.copy(unread = now) else it }
             rows = rows.marked()
             cronRows = cronRows.marked()
             publish()
