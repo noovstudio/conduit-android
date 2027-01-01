@@ -7,7 +7,7 @@ the model and cut off halfway: the screen must say why, and Retry must send once
 on Bots, and a muted unread chat under All. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
-import asyncio, html, json, os, re, subprocess, sys, threading, time, uuid
+import asyncio, functools, html, json, os, re, subprocess, sys, threading, time, uuid
 from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
@@ -120,10 +120,16 @@ def open_chat(way):
     tap(title(way), lambda name, kind, top: name.startswith(title(way)) and top < 2100)
 
 
+@functools.cache
+def signed_in():
+    """Signed in once: Hermes refuses an eleventh password within a minute."""
+    http = httpx.Client(base_url=url, timeout=30, trust_env=False, limits=httpx.Limits(max_keepalive_connections=0))
+    http.post("/auth/password-login", json={"provider": "basic", "username": user, "password": password}).raise_for_status()
+    return http
+
+
 def dashboard(method, path, **more):
-    with httpx.Client(base_url=url, timeout=30, trust_env=False) as http:
-        http.post("/auth/password-login", json={"provider": "basic", "username": user, "password": password}).raise_for_status()
-        answer = http.request(method, path, **more)
+    answer = signed_in().request(method, path, **more)
     if answer.is_error:
         raise RuntimeError(f"{path} answered {answer.status_code}: {answer.text[:200]}")
     return answer.json()
@@ -283,9 +289,29 @@ def dots(way, gateway):
     def bot(name, kind, top):
         return name.lower() in (BOT, f"open {BOT}") and top < 2100
 
+    replies = 0
+
     def reply():
+        nonlocal replies
+        replies += 1
         live = wait_for(gateway.resume_bot_chat(BOT, chat))
         wait_for(gateway.run_turns(live, [{"match": f"hello {way}"}]))
+        note("just replied")
+
+    def note(when):
+        """What Hermes and the app know at this point, to tell them apart when a dot is wrong."""
+        where = {"params": {"profile": BOT}}
+        rows = dashboard("GET", f"/api/sessions/{chat}/messages", **where)["messages"]
+        kept = dashboard("GET", f"/api/sessions/{chat}", **where)
+        bots = wait_for(gateway.rpc("profiles.list"))["profiles"]
+        listed = next(b for b in bots if b["name"] == BOT).get("canonical_session") or {}
+        shown_at = dashboard("POST", "/api/plugins/conduit_push/sessions/last-visible",
+                             params={"profile": BOT, "conduit_profile": BOT}, json={"ids": [chat]})
+        print("NOTE", when, f"now={time.time():.1f} rows={len(rows)} newest={[(r['role'], r.get('timestamp')) for r in rows[-2:]]}",
+              f"roster={listed.get('last_active')} id={listed.get('id')} resolved={listed.get('resolved_id')} chat={chat}",
+              f"detail={kept.get('last_active')} activity={kept.get('last_activity_at')} read={kept.get('last_read_at')}",
+              f"last-visible={shown_at.get('sessions')}", flush=True)
+        print("   the app's dot:", tab_dot(), flush=True)
 
     def tab_dot():
         """None while the tab bar is not on screen. A tab with a dot still holds the plain word too."""
@@ -298,6 +324,7 @@ def dots(way, gateway):
             time.sleep(0.5)
         time.sleep(6)  # Hermes was asked again meanwhile: a dot that only this phone hid is back.
         photograph(f"{way}-{when}")
+        note(when)
         if tab_dot() is not dot:
             problems.append(f"{when}, the Bots tab had {'no' if dot else 'a'} dot")
 
@@ -305,6 +332,12 @@ def dots(way, gateway):
         tap("the bot", bot)
         find("its chat", lambda name, kind, top: kind == "android.widget.EditText")
         time.sleep(4)
+        end = time.time() + 60  # Until the newest reply shows: what nobody saw stays unread.
+        while (seen := " ".join(text for text, *_ in nodes()).count("Ready.")) < replies:
+            if time.time() > end:
+                raise RuntimeError(f"the chat showed {seen} of {replies} replies")
+            time.sleep(0.5)
+        print(f"   the chat showed its {replies} replies {time.time() - end + 64:.0f} s after it opened", flush=True)
         sh("input keyevent BACK")
 
     def mark_read_elsewhere():
@@ -329,6 +362,10 @@ def dots(way, gateway):
     expect(False, "3-read-here")
     reply()
     expect(True, "4-another-reply")
+    read_here()
+    expect(False, "4b-read-here-again")
+    reply()
+    expect(True, "4c-third-reply")
     mark_read_elsewhere()
     expect(False, "5-read-elsewhere")
     if not problems:  # An app without dots has no such item either.
@@ -372,8 +409,11 @@ async def sign_in():
 sh(f"settings put system font_scale 0.9; cmd locale set-app-locales {package} --user 0 --locales en")
 print(sh(f"dumpsys package {package} | grep -m1 versionName").strip(), flush=True)
 gateway, failed = wait_for(sign_in()), dialog.faults
-# "dots" only by name, until the app has them (fix/bot-unread-dot).
-for way in sys.argv[6:] or WAYS[:-1]:
+ways = sys.argv[6:] or WAYS
+# The dots share that phone. Named here, not in the workflow: a fix that edits a workflow can't publish itself.
+if "notification" in ways and "dots" not in ways:
+    ways.append("dots")
+for way in ways:
     try:
         ok = (dots if way == "dots" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:

@@ -22,6 +22,7 @@ import app.conduit.android.net.SocketState
 import app.conduit.android.proto.Approval
 import app.conduit.android.proto.ApprovalRespondOutcome
 import app.conduit.android.proto.BotChatLookupRow
+import app.conduit.android.proto.BotProfile
 import app.conduit.android.proto.BotRosterSnapshot
 import app.conduit.android.proto.ReplySpeeds
 import app.conduit.android.proto.ClarifyOutcome
@@ -327,6 +328,9 @@ interface ConduitConnection {
 
     /** `PATCH /api/sessions/{id} {unread}`: the shared read watermark (`docs/protocol/plan2.md` §12). */
     suspend fun setUnread(sessionId: String, unread: Boolean, profile: String)
+
+    /** Whether [bot]'s Bot Chat got a reply since it was last read on any device. */
+    suspend fun botChatUnread(bot: BotProfile): Boolean = false
 
     /** `DELETE /api/sessions/{id}` with the mutation identity. */
     suspend fun deleteSession(sessionId: String, profile: String)
@@ -722,6 +726,8 @@ class ConnectionAdapter(val inner: Connection) : ConduitConnection {
 
     override suspend fun setUnread(sessionId: String, unread: Boolean, profile: String) =
         inner.setUnread(sessionId, unread, profile)
+
+    override suspend fun botChatUnread(bot: BotProfile): Boolean = inner.botChatUnread(bot)
 
     override suspend fun deleteSession(sessionId: String, profile: String) {
         inner.deleteSession(sessionId, profile)

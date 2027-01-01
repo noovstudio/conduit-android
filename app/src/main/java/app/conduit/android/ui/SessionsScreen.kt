@@ -211,6 +211,7 @@ import app.conduit.android.proto.BotMode
 import app.conduit.android.proto.BotProfile
 import app.conduit.android.proto.ProjectSummary
 import app.conduit.android.proto.SessionSummary
+import app.conduit.android.proto.StreamEvent
 import app.conduit.android.push.PushPairingClient
 import app.conduit.android.ui.orbs.ConduitOrb
 import app.conduit.android.ui.orbs.OrbState
@@ -264,7 +265,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
@@ -581,6 +584,24 @@ fun SessionsScreen(
     )
 
     val botsState by botsVm.state.collectAsStateWithLifecycle()
+    // The unread dots: once a minute for the tab's (iOS `runTabMarksPoll`), and soon after
+    // a chat changed while Bots shows (iOS `scheduleBotsHomeRosterReread`).
+    val tabsLifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(selectedTab == V2Tab.BOTS, socketState) {
+        if (socketState != SocketState.Open) return@LaunchedEffect
+        tabsLifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            if (selectedTab == V2Tab.BOTS) launch {
+                connection.events.filterIsInstance<StreamEvent.SessionsChanged>().conflate().collect {
+                    delay(BOTS_UNREAD_AFTER_CHANGE_MS)
+                    botsVm.recheckRoster()
+                }
+            }
+            while (true) {
+                botsVm.recheckRoster()
+                delay(BOTS_UNREAD_POLL_MS)
+            }
+        }
+    }
     val profilePictures = rememberBotPictures(
         { name -> connection.botAvatar(name) },
         (botContext.applicationContext as? ConduitApp)?.botPictureStore,
@@ -1206,6 +1227,7 @@ fun SessionsScreen(
                                 selected = selectedTab,
                                 actionMode = actionMode,
                                 pulseHasUnseen = places.unseen > 0 && V2Tab.PULSE in availablePlaces,
+                                botsHaveUnread = botsState.visible.any(botsState::isUnread),
                                 inboxHasUnread = inboxUnread > 0,
                                 inboxHasCritical = feedsState.hasCriticalDot(criticalOnlyFeeds),
                                 settingsHasUpdate = hasAvailableUpdate,
@@ -3988,6 +4010,8 @@ internal fun showsChatListUpdating(state: SessionsUiState, socketState: SocketSt
 
 /** Between reads of the waiting list while on screen (iOS `NeedsYouStore.pollInterval`). */
 private const val NEEDS_YOU_POLL_MS = 20_000L
+private const val BOTS_UNREAD_POLL_MS = 60_000L
+private const val BOTS_UNREAD_AFTER_CHANGE_MS = 3_000L
 private const val UPDATING_SHOW_DELAY_MS = 400L
 private const val UPDATING_HIDE_DELAY_MS = 300L
 
