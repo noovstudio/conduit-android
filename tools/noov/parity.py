@@ -98,8 +98,9 @@ def holds(target):
 
 
 def chip(n):
-    """A bot in the top row. Its label sits inside the part that takes the tap."""
-    return 140 < n["box"][1] < 200 and 100 < n["box"][3] - n["box"][1] < 200 and n["name"] != ""
+    """A bot in the top row. Its label sits inside the part that takes the tap.
+    The status bar above it isn't equally tall on every runner."""
+    return n.get("class") == "android.view.View" and n["box"][1] < 200 and 100 < n["box"][3] - n["box"][1] < 200 and n["name"] != ""
 
 
 def run(step):
