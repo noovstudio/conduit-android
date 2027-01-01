@@ -6,7 +6,7 @@ Usage: parity.py SHOTS.json OUT_DIR PACKAGE URL USER PASSWORD [PREFIXES [PART [A
 PART 2/5 takes the second of five even parts. Each APK is installed over the app in
 turn after signing in, and the app must stay signed in.
        parity.py split SHOTS.json 5   prints the parts, needs no phone
-Exits 1 when a step found nothing to act on or the app crashed."""
+Exits 1 when a step found nothing to act on or the app crashed, 75 when Android's own dialog stayed."""
 import html, json, re, subprocess, sys, time
 from pathlib import Path
 from urllib.parse import quote
@@ -33,6 +33,8 @@ if sys.argv[1] == "split":
 
 import uiautomator2
 
+import dialog
+
 shots, out, package, url, user, password = sys.argv[1:7]
 only, part = (sys.argv[7:9] + ["", ""])[:2]
 only = tuple(p for p in only.split(",") if p)
@@ -56,18 +58,7 @@ phone = uiautomator2.connect()
 
 
 def screen():
-    """What is on screen. A slow runner can make Android's own System UI hang, and its dialog then
-    hides the app, so that one is waited out. A dialog about the app itself stays: that is a fault."""
-    for _ in range(5):
-        seen = phone.dump_hierarchy()
-        wait = re.search(r'text="Wait"[^>]*? bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', seen)
-        if "System UI isn't responding" not in html.unescape(seen) or not wait:
-            break
-        left, top, right, bottom = map(int, wait.groups())
-        print("waited out: System UI isn't responding", flush=True)
-        sh(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
-        time.sleep(3)
-    return seen
+    return dialog.screen(phone.dump_hierarchy, sh, package)
 
 
 def nodes():
@@ -201,7 +192,7 @@ for turn, apk in enumerate(sys.argv[9:], 1):
     if not kept:
         sys.exit("signed out by the new version")
 
-missed = []
+missed = dialog.faults
 for shot in shots:
     name = shot["name"]
     sh(f"settings put system font_scale {'1.35' if shot.get('text') == 'large' else FONT}")

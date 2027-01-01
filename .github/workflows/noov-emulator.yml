@@ -176,11 +176,9 @@ jobs:
       - name: Install the app
         timeout-minutes: 10
         run: |
-          timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
-          adb shell 'cmd overlay enable com.android.internal.systemui.navbar.gestural; settings put secure show_ime_with_hard_keyboard 1; wm size; wm density'
           sha256sum apk/*.apk
-          if [ -d older ]; then adb install -r older/*.apk; else adb install -r apk/*.apk; fi
-          adb shell dumpsys package "$PACKAGE" | grep -m1 versionName
+          tools/noov/phone.sh install
+          adb shell 'cmd overlay enable com.android.internal.systemui.navbar.gestural; settings put secure show_ime_with_hard_keyboard 1; wm size; wm density'
           pip install -q uiautomator2 httpx websockets
       - name: Walk the screens
         timeout-minutes: 40
@@ -193,7 +191,7 @@ jobs:
           # Update, go back, update again: the sign-in has to survive all three.
           if [ -d older ]; then NEXT=(apk/*.apk); fi
           if [ -d older ] && [ -d apk/rollback ]; then NEXT+=(apk/rollback/*.apk apk/*.apk); fi
-          python3 tools/noov/parity.py iphone/scripts/parity/shots.json shots "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" "$ONLY" "$PART" "${NEXT[@]}"
+          tools/noov/phone.sh walk python3 tools/noov/parity.py iphone/scripts/parity/shots.json shots "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" "$ONLY" "$PART" "${NEXT[@]}"
       - name: Join replies while they are written
         if: ${{ !cancelled() }}
         timeout-minutes: 25
@@ -208,7 +206,7 @@ jobs:
             4/*) WAYS=(panel lostpanel) ;;
             *) exit 0 ;;
           esac
-          python3 tools/noov/midreply.py shots/midreply "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" "${WAYS[@]}"
+          tools/noov/phone.sh again python3 tools/noov/midreply.py shots/midreply "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" "${WAYS[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

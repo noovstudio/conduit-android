@@ -1,11 +1,15 @@
 name: NOOV release
+# The card waiting on the Mac reads this: a trial never holds up a release.
+run-name: ${{ inputs.trial != '' && format('NOOV trial {0}', inputs.trial) || 'NOOV release test' }}
 
 # Tests this branch, builds the signed APK, walks it on emulators and publishes
 # it as the release the in-app updater reads, all side by side. tools/noov/plan.py
 # decides between the full tests and the fast lane, which covers only the screens
 # that changed since the last commit that passed the full tests. Nothing is published
 # when a job fails, so the previous version stays the latest one. Code or tests that
-# don't compile cancel the whole run at once (tools/noov/build.py).
+# don't compile cancel the whole run at once (tools/noov/build.py), and so does a fix
+# whose own tests fail or also pass on the old code (the "proof" part of units).
+# Run it on fix/... with tests and old: once all is green it moves noov there and publishes.
 
 on:
   workflow_dispatch:
@@ -22,7 +26,7 @@ on:
         description: "Try the test tools on these shots only, e.g. 60 (publishes nothing)"
         default: ""
       tests:
-        description: "Test files for a trial, e.g. ChatsPickIsKeptTest (space-separated)"
+        description: "Test files of the fix, e.g. ChatsPickIsKeptTest (space-separated)"
         default: ""
       old:
         description: "Commit whose app code must fail an assertion in those test files"
@@ -43,6 +47,7 @@ jobs:
     outputs:
       lane: ${{ steps.plan.outputs.lane }}
       tests: ${{ steps.plan.outputs.tests }}
+      proof: ${{ steps.plan.outputs.proof }}
       shots: ${{ steps.plan.outputs.shots }}
       units: ${{ steps.plan.outputs.units }}
       phones: ${{ steps.plan.outputs.phones }}
@@ -53,6 +58,7 @@ jobs:
           python3 tools/ci/check_repo.py
           python3 tools/noov/plan.py check
           python3 tools/noov/build.py check
+          python3 tools/noov/dialog.py check
       - name: Pick the lane
         id: plan
         env:
@@ -60,7 +66,9 @@ jobs:
           FULL: ${{ inputs.full }}
           TRIAL: ${{ inputs.trial }}
           TESTS: ${{ inputs.tests }}
+          OLD: ${{ inputs.old }}
         run: |
+          if [ -n "$OLD" ] && [ -z "$TESTS" ]; then echo "::error::old needs tests"; exit 1; fi
           BASE=""
           if [ "$FULL" != true ]; then
             BASE=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=full-tests-passed&per_page=1" \
@@ -117,7 +125,7 @@ jobs:
       - name: Unit tests
         env:
           PART: ${{ matrix.part }}
-          CHOSEN: ${{ needs.plan.outputs.tests }}
+          CHOSEN: ${{ matrix.part == 'proof' && needs.plan.outputs.proof || needs.plan.outputs.tests }}
         # A test that never ends must not hold the run for an hour.
         timeout-minutes: 25
         # A few upstream tests race a background read, and Maven Central can refuse the test jars
@@ -133,11 +141,18 @@ jobs:
           echo "::warning::Ran again: $FAILED"
           ./gradlew :app:testDebugUnitTest $(printf -- '--tests %s ' $FAILED) $GRADLE_FLAGS
       - name: Old code must fail an assertion
-        if: inputs.old != '' && startsWith(matrix.part, '1/')
+        if: inputs.old != '' && (matrix.part == 'proof' || inputs.trial != '')
         env:
           OLD: ${{ inputs.old }}
           TESTS: ${{ inputs.tests }}
         run: python3 tools/noov/build.py old "$OLD" $TESTS
+      - name: Stop the whole run
+        if: failure() && matrix.part == 'proof'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "::error::The fix is not proven, so the whole run stops here"
+          gh run cancel "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY"
       # Kept after a failed test too, or a refused download would leave every later run without them.
       - name: List Robolectric SDK jars
         id: jars
@@ -288,6 +303,8 @@ jobs:
           name: conduit-noov
       - name: Publish release
         run: |
+          # Refused when noov moved on meanwhile; then nothing is published either.
+          case "$GITHUB_REF_NAME" in fix/*) git push origin "$GITHUB_SHA:refs/heads/noov" ;; esac
           git log --format='- %s' -30 --grep='^NOOV: ' > notes.md
           # The installer on the Mac refuses a release without this file.
           { cat checksums-sha256.txt rollback/sha256.txt; echo "lane: $LANE $SHOTS"; } > emulator-passed.txt

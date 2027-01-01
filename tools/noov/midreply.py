@@ -31,6 +31,8 @@ if sys.argv[1] == "script":
 
 import httpx, uiautomator2
 
+import dialog
+
 sys.path.insert(0, "iphone/scripts/app-store")
 from seed_demo import Gateway
 
@@ -51,7 +53,7 @@ def sh(command):
 
 
 def nodes():
-    for tag in re.findall(r"<node [^>]*>", phone.dump_hierarchy()):
+    for tag in re.findall(r"<node [^>]*>", dialog.screen(phone.dump_hierarchy, sh, package)):
         n = {k: html.unescape(v) for k, v in re.findall(r'([\w-]+)="([^"]*)"', tag)}
         yield n.get("text", ""), n.get("content-desc", ""), n.get("class", ""), list(map(int, re.findall(r"\d+", n["bounds"])))
 
@@ -202,7 +204,7 @@ async def sign_in():
 
 sh(f"settings put system font_scale 0.9; cmd locale set-app-locales {package} --user 0 --locales en")
 print(sh(f"dumpsys package {package} | grep -m1 versionName").strip(), flush=True)
-gateway, failed = wait_for(sign_in()), []
+gateway, failed = wait_for(sign_in()), dialog.faults
 for way in sys.argv[6:] or WAYS:
     try:
         ok = join(way, gateway)
