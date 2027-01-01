@@ -108,7 +108,8 @@ object LiveTurnProgressReducer {
             }
             is StreamEvent.ContextUpdated -> clampPercent(event.percent)?.let { state.copy(contextPercent = it) } ?: state
             is StreamEvent.UsageTick -> event.context?.percent?.let(::clampPercent)?.let { state.copy(contextPercent = it) } ?: state
-            is StreamEvent.MessageComplete -> return finished(state, TurnPhase.DONE, nowMs)
+            is StreamEvent.MessageComplete ->
+                return finished(state, if (event.failure != null) TurnPhase.FAILED else TurnPhase.DONE, nowMs)
             is StreamEvent.Error -> return finished(state, TurnPhase.FAILED, nowMs)
             is StreamEvent.Interrupted -> return finished(state, TurnPhase.STOPPED, nowMs)
             is StreamEvent.Busy, is StreamEvent.Running -> {

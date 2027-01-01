@@ -341,7 +341,7 @@ class ChatReducerTest {
         )
 
         val errored = reduce(active, StreamEvent.Error(LIVE, "boom"))
-        assertEquals("boom", errored.error)
+        assertEquals("Hermes reported an error.", errored.error)
         assertFalse(errored.busy)
         assertFalse(errored.streaming)
         assertNull(errored.approval)

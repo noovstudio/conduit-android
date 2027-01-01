@@ -182,6 +182,8 @@ fun MessageItem(
     onDismissFailedSend: (String) -> Unit = {},
     /** Only the chat's last reply offers Retry. */
     canRetry: Boolean = false,
+    /** Opens the model picker from a failed reply; null hides the button. */
+    onSwitchModel: (() -> Unit)? = null,
     canRemove: Boolean = false,
     onRemoveLocalNote: ((String) -> Unit)? = null,
     /** Whether this reply is pinned on this device. */
@@ -293,6 +295,7 @@ fun MessageItem(
             onRetry = onRetry,
             onPinReply = onPinReply,
             canRetry = canRetry,
+            onSwitchModel = onSwitchModel,
             pinned = pinned,
             readPreview = readPreview,
             isComplete = isComplete,
@@ -885,6 +888,7 @@ private fun AssistantMessage(
     onRetry: (String) -> Unit,
     onPinReply: (String) -> Unit,
     canRetry: Boolean,
+    onSwitchModel: (() -> Unit)?,
     pinned: Boolean,
     readPreview: (suspend (String) -> String?)?,
     isComplete: Boolean,
@@ -944,7 +948,7 @@ private fun AssistantMessage(
     } else {
         proseForDisplay
     }
-    val hasVisibleReply = proseForDisplay.isNotEmpty() || workLinks.isNotEmpty()
+    val hasVisibleReply = proseForDisplay.isNotEmpty() || workLinks.isNotEmpty() || message.failure != null
     val mine = message.reactions.firstOrNull { it.isFromUser }?.emoji
     val parsedTools = remember(message.id, message.tools) {
         message.tools.map { tool -> tool to Cards.boardFor(tool) }
@@ -1174,6 +1178,15 @@ private fun AssistantMessage(
                         }
                         if (showsFollowUps) BoardFollowUps(boards.last().followUps)
                     }
+                }
+
+                message.failure?.let { failure ->
+                    TurnFailureCard(
+                        failure = failure,
+                        ranSteps = message.tools.isNotEmpty(),
+                        onRetry = { onRetry(message.id) }.takeIf { canRetry },
+                        onSwitchModel = onSwitchModel.takeIf { canRetry },
+                    )
                 }
             }
             MessageLongPressMenu(

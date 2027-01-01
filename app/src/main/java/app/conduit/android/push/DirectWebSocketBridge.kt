@@ -164,7 +164,8 @@ class DirectWebSocketBridge(
                         sessionId = sessionId,
                         durableSessionId = durableId ?: sessionId,
                         sessionIds = allIds,
-                        body = message,
+                        // Not Hermes' own words: they can name a server address or a key.
+                        body = NotificationCopy.generic("turn.failed").body,
                         collapseId = "direct-error-$profile-${durableId ?: sessionId}",
                     ),
                 )

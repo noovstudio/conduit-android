@@ -56,6 +56,7 @@ import app.conduit.android.proto.SessionUsageReadout
 import app.conduit.android.proto.SlashCatalog
 import app.conduit.android.proto.SlashExecResult
 import app.conduit.android.proto.StreamEvent
+import app.conduit.android.proto.TurnFailure
 import app.conduit.android.proto.WorkspaceFolders
 import app.conduit.android.ui.certainlyNotSent
 import kotlinx.coroutines.CoroutineDispatcher
@@ -1827,7 +1828,9 @@ class Connection(
         sessionRevisions.noteFromResult(result, stored, ids.live, ids.stored)
         sessionGenerations.noteFromResult(result, stored, ids.live, ids.stored)
         val running = (obj["running"] as? JsonPrimitive)?.booleanOrNull ?: false
-        val messages = Parse.transcript(result)
+        val messages = Parse.transcript(result).let { rows ->
+            (obj["inflight"] as? JsonObject)?.takeIf { !running }?.let { TurnFailure.shownIn(rows, it) } ?: rows
+        }
         val approval = Parse.pendingApproval(result)
         val pendingClarify = Parse.pendingClarify(result)
         replayOpenDisplaySudoRequests(obj["open_requests"])

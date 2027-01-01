@@ -8,6 +8,7 @@ import app.conduit.android.proto.Parse
 import app.conduit.android.proto.Role
 import app.conduit.android.proto.SessionSummary
 import app.conduit.android.proto.ToolStep
+import app.conduit.android.proto.TurnFailure
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -456,6 +457,10 @@ class ChatCache(
         // the transcript can no longer tell it from an ordinary row.
         m.displayKind?.let { put("display_kind", it) }
         m.detail?.let { put("detail", it) }
+        m.failure?.let {
+            put("failure", it.kind.name)
+            put("retryable", it.retryable)
+        }
         m.reasoning?.let { put("reasoning", it) }
         m.timestamp?.let { put("timestamp", it) }
         m.rowId?.let { put("row_id", it) }
@@ -563,6 +568,8 @@ class ChatCache(
             attachments = attachments,
             displayKind = decodedKind,
             detail = obj.string("detail"),
+            failure = TurnFailure.Kind.entries.firstOrNull { it.name == obj.string("failure") }
+                ?.let { TurnFailure(it, obj.boolean("retryable") ?: true) },
         )
     }
 

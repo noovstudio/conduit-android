@@ -898,6 +898,7 @@ class ChatViewModel(
 
     /** What a resume's answer shows, the words its running turn hasn't saved yet included. */
     private fun shownAfter(resumed: Resumed): ChatState {
+        retryInDoubt = false
         resumeAnswer = resumed
         silenceFilter.reset()
         return ChatReducer.resumed(sanitizeSilenceMarkers(resumed.messages), resumed.running, resumed.inflight) {
@@ -2609,6 +2610,12 @@ class ChatViewModel(
 
     // --- reply actions (Retry, Branch, Pin reply) ---
 
+    /** A retry is on its way. Hermes undoes whatever turn is last, so a second one would take an earlier turn. */
+    private var retrying = false
+
+    /** A retry's answer was lost, so this phone can't tell which turn is last until the chat is resumed. */
+    private var retryInDoubt = false
+
     /**
      * Retry the last reply: `session.undo {intent:"retry"}` rewinds the user
      * turn that produced it, the transcript drops those rows, and the same
@@ -2616,6 +2623,12 @@ class ChatViewModel(
      * a message that carried files, or an older reply does nothing.
      */
     fun retry(messageId: String) {
+        if (retrying || resumesInFlight > 0) return
+        if (retryInDoubt) {
+            refresh()
+            applyImmediate { it.copy(error = tr(DashboardHttpException.NETWORK_MESSAGE)) }
+            return
+        }
         if (_source.value.busy) {
             applyImmediate { it.copy(error = tr("Wait for the reply to finish")) }
             return
@@ -2626,6 +2639,11 @@ class ChatViewModel(
         // Only the last reply may be retried (iOS hides it on older ones).
         val lastReplyId = messages.lastOrNull { it.role == Role.Assistant && it.clarify == null }?.id
         if (messageId != lastReplyId) return
+        // A newer message still waits to go out: undoing now would take the wrong turn.
+        if (messages.drop(replyIndex + 1).any { it.role == Role.User }) {
+            applyImmediate { it.copy(error = tr("Wait for the reply to finish")) }
+            return
+        }
         val userIndex = (replyIndex - 1 downTo 0).firstOrNull { messages[it].role == Role.User } ?: return
         val userMessage = messages[userIndex]
         if (userMessage.attachments.isNotEmpty()) {
@@ -2635,17 +2653,24 @@ class ChatViewModel(
         val text = userMessage.text
         if (text.isBlank()) return
         val target = ids.live ?: ids.stored.takeIf { it.isNotBlank() } ?: return
+        retrying = true
         viewModelScope.launch {
             try {
                 connection.retry(target)
                 applyImmediate { s -> s.copy(messages = s.messages.take(userIndex), error = null) }
                 sendOrHold(text, text, HeldSendMode.Send, reference = null)
-            } catch (t: CancellationException) {
-                throw t
             } catch (t: Throwable) {
-                if (!isSocketDown(t)) {
-                    applyImmediate { it.copy(error = dashboardErrorMessage(t)) }
+                if (t is CancellationException && t !is TimeoutCancellationException) throw t
+                val lost = t is TimeoutCancellationException || isSocketDown(t)
+                applyImmediate { it.copy(error = if (lost) tr(DashboardHttpException.NETWORK_MESSAGE) else dashboardErrorMessage(t)) }
+                if (lost && !certainlyNotSent(t)) {
+                    // Hermes may have undone the turn: keep its words, send nothing by itself.
+                    retryInDoubt = true
+                    if (_composer.value.isBlank()) _composer.value = text
+                    refresh()
                 }
+            } finally {
+                retrying = false
             }
         }
     }
@@ -3660,6 +3685,7 @@ class ChatViewModel(
                     tail.text.isEmpty() &&
                     tail.tools.isEmpty() &&
                     tail.reasoning.isNullOrBlank() &&
+                    tail.failure == null &&
                     tail.clarify == null
                 ) {
                     next = next.copy(messages = next.messages.dropLast(1))
@@ -4135,6 +4161,7 @@ class ChatViewModel(
                 if (shown.isEmpty() &&
                     message.tools.isEmpty() &&
                     message.reasoning.isNullOrBlank() &&
+                    message.failure == null &&
                     message.clarify == null
                 ) {
                     null

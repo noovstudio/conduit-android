@@ -18,6 +18,7 @@ import app.conduit.android.proto.ReactionTarget
 import app.conduit.android.proto.Role
 import app.conduit.android.proto.StreamEvent
 import app.conduit.android.proto.ToolStep
+import app.conduit.android.proto.TurnFailure
 
 /**
  * Identity of one chat. `session.list` rows and `session.resume` / `session.create`
@@ -130,7 +131,8 @@ object ChatReducer {
                 // (a compaction) is busy until it says otherwise.
                 if (e.running) s.copy(busy = true) else settleTurn(s)
             is StreamEvent.Interrupted -> settleTurn(s, clearApproval = true)
-            is StreamEvent.Error -> settleTurn(s, error = e.message, clearApproval = true)
+            // Its own words can name a server address or a key.
+            is StreamEvent.Error -> settleTurn(s, error = tr("Hermes reported an error."), clearApproval = true)
             is StreamEvent.TitleChanged -> s
             is StreamEvent.SessionsChanged -> s
             is StreamEvent.MessageReaction -> agentReaction(s, e)
@@ -620,6 +622,7 @@ object ChatReducer {
             clarify == null &&
             attachments.isEmpty() &&
             reactions.isEmpty() &&
+            failure == null &&
             rowId == null
 
     private fun settleTurn(
@@ -731,6 +734,7 @@ object ChatReducer {
     }
 
     private fun messageComplete(s: ChatState, e: StreamEvent.MessageComplete): ChatState {
+        if (e.failure != null) return failTurn(s, e, e.failure)
         var msgs = s.messages
         val last = msgs.lastOrNull()
         if (s.streaming && last?.role == Role.Assistant) {
@@ -771,6 +775,32 @@ object ChatReducer {
             turnId = if (ended) null else s.turnId,
         )
     }
+
+    /** The reply keeps what was written before the turn failed, and says why it stopped. */
+    private fun failTurn(s: ChatState, e: StreamEvent.MessageComplete, failure: TurnFailure): ChatState {
+        val last = s.messages.lastOrNull()?.takeIf {
+            it.role == Role.Assistant && (s.streaming || s.turnId != null || it.failure != null)
+        }
+        val reply = last ?: ChatMessage(newLiveId(s.messages), Role.Assistant, "", timestamp = System.currentTimeMillis() / 1000.0)
+        val earlier = reply.text.take(s.segmentBase)
+        val text = when {
+            e.content.isNullOrBlank() -> reply.text
+            // Hermes' part can hold the turn's earlier steps too.
+            squeezed(e.content).startsWith(squeezed(earlier)) -> e.content
+            else -> joinSegments(earlier, e.content)
+        }
+        val failed = reply.copy(text = text, tools = reply.tools.map { it.copy(done = true) }, failure = failure)
+        return s.copy(
+            messages = (if (last == null) s.messages else s.messages.dropLast(1)) + failed,
+            streaming = false,
+            busy = false,
+            approval = null,
+            segmentBase = 0,
+            turnId = null,
+        )
+    }
+
+    private fun squeezed(text: String) = text.filterNot { it.isWhitespace() }
 
     /** Segment words a paragraph apart, as [Parse] joins a turn re-read from Hermes. */
     private fun joinSegments(earlier: String, later: String): String = when {
@@ -901,7 +931,7 @@ object ChatReducer {
                 }
                 // The completion itself stays: it settles the turn and adds no second reply.
                 is StreamEvent.MessageComplete ->
-                    if (!running && !e.content.isNullOrBlank() && joinSegments(lastReply, e.content) == lastReply) shown = i
+                    if (!running && (e.failure != null || !e.content.isNullOrBlank() && joinSegments(lastReply, e.content) == lastReply)) shown = i
                 else -> Unit
             }
         }

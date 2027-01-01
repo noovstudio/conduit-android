@@ -667,7 +667,7 @@ private fun AssistantConversationStream(state: AssistantStageState) {
     val messages = remember(state.chatState.messages) {
         state.chatState.messages.filter {
             (it.role == MessageRole.User && (it.text.isNotBlank() || it.attachments.isNotEmpty())) ||
-                (it.role == MessageRole.Assistant && it.clarify == null && it.text.isNotBlank())
+                (it.role == MessageRole.Assistant && it.clarify == null && (it.text.isNotBlank() || it.failure != null))
         }
     }
     val showPending = pendingUser.isNotBlank() && messages.lastOrNull()?.let { it.role == MessageRole.User && it.text.contains(pendingUser) } != true
@@ -690,7 +690,11 @@ private fun AssistantConversationStream(state: AssistantStageState) {
             messages.forEachIndexed { i, msg ->
                 when (msg.role) {
                     MessageRole.User -> remember(msg.text) { parseScreenContextBubble(msg.text) }.let { UserBubble(it.body, msg.attachments.isNotEmpty(), it.screenContextApp) }
-                    MessageRole.Assistant -> MarkdownContent(content = msg.text, isComplete = !(state.chatState.streaming && i == messages.lastIndex) && !state.chatState.busy, modifier = Modifier.fillMaxWidth())
+                    MessageRole.Assistant -> {
+                        if (msg.text.isNotBlank()) MarkdownContent(content = msg.text, isComplete = !(state.chatState.streaming && i == messages.lastIndex) && !state.chatState.busy, modifier = Modifier.fillMaxWidth())
+                        // Retry is in the chat itself, where its steps show too.
+                        msg.failure?.let { TurnFailureCard(it, ranSteps = false, onRetry = null, onSwitchModel = null) }
+                    }
                     else -> Unit
                 }
             }

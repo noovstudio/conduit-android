@@ -1424,6 +1424,14 @@ approvals, clarify cards, attachments, quote/react/copy, branch/retry/pin,
 and the context meter) is covered in the [README](../README.md) feature list
 and the [wire-protocol notes](protocol/plan2.md).
 
+A reply that fails says why in plain words, under whatever part of it was already
+written: the model service is busy or having trouble, a usage limit, a model that
+isn't available, and so on. **Retry** takes back the failed turn and sends the same
+message once, however often you tap it, and asks first when the reply had already run
+steps. If the connection drops during a retry, the message returns to the message field
+and nothing is sent by itself. The raw error is never shown, since it can name a server
+address. The assistant panel shows the same card without the buttons.
+
 `/new`, `/reset`, and `/clear` start a new chat with the same profile. A Bot
 Chat is one continuous conversation, so there they compact the same chat
 instead and say so. With attachments waiting in a Bot Chat, or when it can't

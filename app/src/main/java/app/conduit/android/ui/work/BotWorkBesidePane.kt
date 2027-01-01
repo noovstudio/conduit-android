@@ -146,6 +146,7 @@ object BotWorkBesideLogic {
             if (shown.isEmpty() &&
                 message.tools.isEmpty() &&
                 message.reasoning.isNullOrBlank() &&
+                message.failure == null &&
                 message.clarify == null
             ) {
                 null
@@ -267,6 +268,7 @@ fun BotWorkBesidePane(
                         tail.text.isEmpty() &&
                         tail.tools.isEmpty() &&
                         tail.reasoning.isNullOrBlank() &&
+                        tail.failure == null &&
                         tail.clarify == null
                     ) {
                         next = next.copy(messages = next.messages.dropLast(1))

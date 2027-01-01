@@ -466,12 +466,14 @@
     <string name="l_266171450699" formatted="false">"Zachowaj zdjęcie"</string>
     <string name="l_268964d84e34" formatted="false">"Wpisz nazwę nagłówka."</string>
     <string name="l_26af1ef2bbec" formatted="false">"Brak wyników"</string>
+    <string name="l_26eae19e3c0f" formatted="false">"Usługa modelu jest przeciążona"</string>
     <string name="l_2700cc152567" formatted="false">"Łagodny"</string>
     <string name="l_271635761a00" formatted="false">"Usuń z Artefaktów"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes zmienił: %s"</string>
     <string name="l_2745debaa64a" formatted="false">"Okolica"</string>
     <string name="l_27550c4e6dac" formatted="false">"Wstrzymaj cel"</string>
     <string name="l_27a01d477203" formatted="false">"Bursztynowy"</string>
+    <string name="l_27a65e79bf72" formatted="false">"Ten model jest niedostępny"</string>
     <string name="l_27b42150e42a" formatted="false">"Wybierz język interfejsu Conduit. Nie wpływa to na ustawienia języka mowy, transkrypcji ani dostawców."</string>
     <string name="l_27bed13a88c6" formatted="false">"Sygnał"</string>
     <string name="l_280576578484" formatted="false">"Ponownie połączono z Hermesem."</string>
@@ -884,6 +886,7 @@
     <string name="l_4932342a1de4" formatted="false">"%s zakończył(a) pokój"</string>
     <string name="l_4946792d2016" formatted="false">"Przestań czekać"</string>
     <string name="l_4965587ae567" formatted="false">"Skrzynka Skrótów"</string>
+    <string name="l_498a0e2f50be" formatted="false">"Usługa modelu ma problemy"</string>
     <string name="l_49a5ef12fd4e" formatted="false">"%s robi wszystko w swoim czacie bota, a pracę w tle uruchamia tylko na twoją prośbę albo gdy wyraźnie potrwa długo. Czat jest zajęty, gdy pracuje."</string>
     <string name="l_49ea3bc96399" formatted="false">"Pokaż wpisywany tekst"</string>
     <string name="l_4a22732e7f45" formatted="false">"Pytanie poboczne"</string>
@@ -964,6 +967,7 @@
     <string name="l_50213704433e" formatted="false">"Uruchamia kod"</string>
     <string name="l_502b0d6570a8" formatted="false">"Szukaj umiejętności"</string>
     <string name="l_504c14f93148" formatted="false">"Uruchom ekran"</string>
+    <string name="l_504fde1e3506" formatted="false">"Zmień model"</string>
     <string name="l_5064ab725bb6" formatted="false">"Dodaj słowo lub nazwę"</string>
     <string name="l_5073a5bb6726" formatted="false">"POMINIĘTO"</string>
     <string name="l_5083b74bf016" formatted="false">"Operacja została przerwana przed zakończeniem. Spróbuj ponownie."</string>
@@ -1029,6 +1033,7 @@
     <string name="l_54ac8eb3adf4" formatted="false">"Przywróć karty"</string>
     <string name="l_54b50c708cc3" formatted="false">"Conduit pyta raz dla każdego dostawcy. Zgodę możesz wycofać w sekcji Ustawienia &gt; Głos."</string>
     <string name="l_54c45c033f5e" formatted="false">"Blokuje"</string>
+    <string name="l_54d8c1b99672" formatted="false">"Nie udało się uzyskać odpowiedzi"</string>
     <string name="l_54ec03f5849c" formatted="false">"Brak ustawień pasujących do „%s”"</string>
     <string name="l_54eebea3536f" formatted="false">"Szukaj stron na żywo"</string>
     <string name="l_5500eef9fdb1" formatted="false">"Następny krok"</string>
@@ -1080,9 +1085,11 @@
     <string name="l_58f9d2025c9c" formatted="false">"Liczba sekund oczekiwania na model kompresji przy każdym wywołaniu. Zwiększ dla wolnych modeli lokalnych."</string>
     <string name="l_59368de46d4a" formatted="false">"Połącz się z Hermes, aby wysyłać pliki do tego pokoju."</string>
     <string name="l_596ab555f333" formatted="false">"Wyślij JSON z tytułem oraz opcjonalnie treścią w Markdown, poziomem (info, warning lub critical) i linkami, z tokenem jako tokenem Bearer."</string>
+    <string name="l_598cb5467ccd" formatted="false">"Administrator musi sprawdzić połączenie z dostawcą modelu."</string>
     <string name="l_59953fcbbe8d" formatted="false">"Wywołania API"</string>
     <string name="l_59acfe5899da" formatted="false">"Dzwonek"</string>
     <string name="l_5a000ad7bd1b" formatted="false">"Pominięto"</string>
+    <string name="l_5a05f6226ca7" formatted="false">"Osiągnięto limit użycia"</string>
     <string name="l_5a20763adfb0" formatted="false">"W przyszłym tygodniu"</string>
     <string name="l_5a2c286b5b47" formatted="false">"Odpowiedź logowania była nieprawidłowa."</string>
     <string name="l_5a3452581943" formatted="false">"Wyślij do %s"</string>
@@ -1184,7 +1191,9 @@
     <string name="l_630d148b2d76" formatted="false">"Nic nie zostanie zapisane, dopóki logowanie się nie powiedzie."</string>
     <string name="l_6311d20ab69f" formatted="false">"Nazwa hosta / adres Tailscale"</string>
     <string name="l_6313c5a7a5ba" formatted="false">"Wybierz tę opcję, jeśli już łączysz się z Hermesem przez zarządzaną przez siebie nazwę hosta HTTPS."</string>
+    <string name="l_63187a386053" formatted="false">"Odnowi się, gdy zacznie się nowy okres budżetu. Administrator może go zwiększyć."</string>
     <string name="l_633018f5a717" formatted="false">"Zmień nazwę projektu"</string>
+    <string name="l_6352ade209aa" formatted="false">"Spróbuj ponownie za kilka minut lub zmień model."</string>
     <string name="l_635bf2cb801f" formatted="false">"Wróć do połączenia"</string>
     <string name="l_636dcca964fb" formatted="false">"Co za tym stało"</string>
     <string name="l_6395d82a9c63" formatted="false">"Automatyczne podnoszenie kompresji Codex"</string>
@@ -1250,6 +1259,7 @@
     <string name="l_6988ce5021b0" formatted="false">"Instalowanie na hoście…"</string>
     <string name="l_699f6800d4fa" formatted="false">"Edytuj dane logowania"</string>
     <string name="l_69bbb6aa2742" formatted="false">"Conduit nie mógł otworzyć profilu wskazanego w skrócie, więc zrzut ekranu jest w tym profilu."</string>
+    <string name="l_69ef7e133da7" formatted="false">"Zmień model, aby kontynuować."</string>
     <string name="l_6a1cb9bc67a5" formatted="false">"Skrót zatrzymał się z błędem: %s"</string>
     <string name="l_6a598ceaaabf" formatted="false">"Limit %s"</string>
     <string name="l_6a6fee240369" formatted="false">"Nie udało się odczytać odpowiedzi hosta. Zaktualizuj wtyczkę Conduit i spróbuj ponownie."</string>
@@ -1344,11 +1354,13 @@
     <string name="l_7165203eda3e" formatted="false">"Sekundy, przez które pytanie od Hermesa czeka na twoją odpowiedź, zanim Hermes pójdzie dalej bez niej. 0 oznacza brak limitu."</string>
     <string name="l_716ab159a842" formatted="false">"Praca: %s"</string>
     <string name="l_719ea396ad92" formatted="false">"Wyraźny"</string>
+    <string name="l_71b0dc1acea5" formatted="false">"Ponowna próba w ten sam sposób prawdopodobnie się nie powiedzie. Zmień model lub zacznij nowy czat."</string>
     <string name="l_71cde71ce679" formatted="false">"Gotowe, widać w czacie"</string>
     <string name="l_722233dbba0c" formatted="false">"Punkty kontrolne plików"</string>
     <string name="l_7223a70dac7d" formatted="false">"Cel osiągnięty"</string>
     <string name="l_72331f91c870" formatted="false">"Pulse działa na panelu."</string>
     <string name="l_723d81c0918d" formatted="false">"Powiadamianie…"</string>
+    <string name="l_723eb883af1d" formatted="false">"Zacznij nowy czat lub wyślij /compress, aby skrócić ten."</string>
     <string name="l_72af4a1bc705" formatted="false">"Hermes konfiguruje Tailscale Serve dla panelu."</string>
     <string name="l_72c0bb5a2c01" formatted="false">"WYGASŁO"</string>
     <string name="l_72cb02a7e792" formatted="false">"Wartości nagłówków nie mogą zawierać podziałów wierszy."</string>
@@ -1439,6 +1451,7 @@
     <string name="l_7b2c7f146aba" formatted="false">"Zatwierdź"</string>
     <string name="l_7b36e6ce7aab" formatted="false">"%s wykonuje do %s kroków zadania w swoim czacie bota. Zadanie, które wymaga więcej, jest kontynuowane w tle."</string>
     <string name="l_7b38cd40bd0e" formatted="false">"„%s” zostało zakończone."</string>
+    <string name="l_7b67884853c1" formatted="false">"Nie udało się połączyć z usługą modelu"</string>
     <string name="l_7b6aa4f83c07" formatted="false">"Hermes usunie stronę, wszystkie jej wersje i to, co zapisała."</string>
     <string name="l_7b6d8276984e" formatted="false">"Hermes nie rozpoczął usuwania."</string>
     <string name="l_7b70d6b295c4" formatted="false">"Audio"</string>
@@ -1616,6 +1629,7 @@
     <string name="l_89c8a2851d17" formatted="false">"Pamięć"</string>
     <string name="l_89cbbc2a50a0" formatted="false">"Nowe zaplanowane zadanie"</string>
     <string name="l_89f322c4c70b" formatted="false">"Pokazuj w każdym czacie"</string>
+    <string name="l_8a379dd20c93" formatted="false">"Ten czat jest za długi dla modelu"</string>
     <string name="l_8a3a16979622" formatted="false">"%s · rozwiązane przez ciebie"</string>
     <string name="l_8a8b956178c8" formatted="false">"Ponowne łączenie…"</string>
     <string name="l_8a92d8aab6e6" formatted="false">"Na tym serwerze nie ma jeszcze projektów — tablica pozostaje bez zakresu (tymczasowe obszary robocze)."</string>
@@ -1748,6 +1762,7 @@
     <string name="l_94ac9a58b609" formatted="false">"Zmień nazwę…"</string>
     <string name="l_94b582c544b7" formatted="false">"Co robi (opcjonalnie)"</string>
     <string name="l_94e9278d73e1" formatted="false">"Wysłać Twój głos do %s?"</string>
+    <string name="l_94ff9952e652" formatted="false">"Budżet modelu wyczerpany"</string>
     <string name="l_952f375412e8" formatted="false">"Włącz"</string>
     <string name="l_956bfe263fad" formatted="false">"Model, którym Hermes odpowiada w rozmowie głosowej. Rozumowanie jest domyślnie wyłączone, aby odpowiedzi zaczynały się szybciej; wpisywane wiadomości używają modelu czatu. Hermes Desktop również używa tego ustawienia."</string>
     <string name="l_9586ee780fc2" formatted="false">"Zaktualizuj wtyczkę Conduit na hoście Hermes, aby używać Local Live."</string>
@@ -1796,6 +1811,7 @@
     <string name="l_992039ae89c7" formatted="false">"Nieodebrane połączenie od Hermesa"</string>
     <string name="l_9920ca2fa6ec" formatted="false">"Za późno"</string>
     <string name="l_992e46a66f1d" formatted="false">"Kto może znaleźć co"</string>
+    <string name="l_995facefb1f7" formatted="false">"Usługa modelu odrzuciła to żądanie"</string>
     <string name="l_99613c74ce01" formatted="false">"Zablokowane"</string>
     <string name="l_9967b30c0dde" formatted="false">"Nazwy czatów"</string>
     <string name="l_99720da5ba4d" formatted="false">"Zajmujesz się nimi wieczorem"</string>
@@ -1960,6 +1976,7 @@
     <string name="l_a615f3415335" formatted="false">"W ramach Twojego planu"</string>
     <string name="l_a628cc9a8fe4" formatted="false">"%s zakłada"</string>
     <string name="l_a62da9010119" formatted="false">"Podgląd na żywo"</string>
+    <string name="l_a656c1f2ed1d" formatted="false">"Ponowić tę odpowiedź?"</string>
     <string name="l_a6863cd951d1" formatted="false">"Brak odpowiedzi od pracy tego bota. Jego czat pokaże, czy dotarło."</string>
     <string name="l_a689a999a5e6" formatted="false">"Wygasła"</string>
     <string name="l_a68ba60896fb" formatted="false">"Potrzebujesz dostępu poza domem, a nie masz zdalnego dostępu? Wybierz Tailscale — najprostszą bezpieczną opcję."</string>
@@ -2096,6 +2113,7 @@
     <string name="l_b013d0796330_one" formatted="false">"%s agent działa"</string>
     <string name="l_b013d0796330_other" formatted="false">"%s agenta działa"</string>
     <string name="l_b0180962e790" formatted="false">"Hermes Conduit to niezależny klient, niepowiązany z firmą Nous Research ani przez nią niepopierany. © 2026 Hermes Conduit."</string>
+    <string name="l_b018c8039cb2" formatted="false">"Dla tej odpowiedzi wykonano kroki, a ponowienie wykona je jeszcze raz."</string>
     <string name="l_b0555bc229ec" formatted="false">"Oto czego potrzebujesz, aby połączyć Conduit przez sieć lokalną:"</string>
     <string name="l_b06792894d44" formatted="false">"Adres serwera"</string>
     <string name="l_b09bc0a0243c" formatted="false">"To, co Twoje automatyzacje zapisały dla Hermesa"</string>

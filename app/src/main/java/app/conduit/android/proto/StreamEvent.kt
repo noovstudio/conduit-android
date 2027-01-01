@@ -36,6 +36,8 @@ sealed interface StreamEvent {
         val messageId: String?,
         val content: String?,
         val status: String? = null,
+        /** Set when the turn failed; [content] is then null or the part of the answer Hermes kept. */
+        val failure: TurnFailure? = null,
     ) : StreamEvent
 
     data class ToolStart(

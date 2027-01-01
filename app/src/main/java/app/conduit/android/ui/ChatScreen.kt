@@ -1665,6 +1665,7 @@ fun ChatScreen(
                                                 onRetryFailedSend = viewModel::retryFailedOutbox,
                                                 onDismissFailedSend = viewModel::dismissFailedOutbox,
                                                 canRetry = msg.id == latestAssistantId,
+                                                onSwitchModel = { modelPickerOpen = true },
                                                 canRemove = socketState == SocketState.Open,
                                                 onRemoveLocalNote = viewModel::removeLocalNote,
                                                 pinned = msg.id in pinnedReplyIds,

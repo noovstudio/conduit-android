@@ -442,12 +442,14 @@
     <string name="l_266171450699" formatted="false">"Pertahankan Foto"</string>
     <string name="l_268964d84e34" formatted="false">"Masukkan nama header."</string>
     <string name="l_26af1ef2bbec" formatted="false">"Tidak Ada Hasil"</string>
+    <string name="l_26eae19e3c0f" formatted="false">"Layanan model sedang sibuk"</string>
     <string name="l_2700cc152567" formatted="false">"Lemah lembut"</string>
     <string name="l_271635761a00" formatted="false">"Keluarkan dari Artefak"</string>
     <string name="l_273506aba87f" formatted="false">"Hermes mengubah %s"</string>
     <string name="l_2745debaa64a" formatted="false">"Area"</string>
     <string name="l_27550c4e6dac" formatted="false">"Jeda Tujuan"</string>
     <string name="l_27a01d477203" formatted="false">"Kuning amber"</string>
+    <string name="l_27a65e79bf72" formatted="false">"Model ini tidak tersedia"</string>
     <string name="l_27b42150e42a" formatted="false">"Pilih bahasa yang digunakan antarmuka Conduit. Pengaturan bahasa ucapan, transkripsi, dan penyedia tidak terpengaruh."</string>
     <string name="l_27bed13a88c6" formatted="false">"Sinyal"</string>
     <string name="l_280576578484" formatted="false">"Terhubung kembali ke Hermes."</string>
@@ -833,6 +835,7 @@
     <string name="l_4932342a1de4" formatted="false">"%s mengakhiri ruang"</string>
     <string name="l_4946792d2016" formatted="false">"Berhenti Menunggu"</string>
     <string name="l_4965587ae567" formatted="false">"Kotak Masuk Pintasan"</string>
+    <string name="l_498a0e2f50be" formatted="false">"Layanan model sedang bermasalah"</string>
     <string name="l_49a5ef12fd4e" formatted="false">"%s mengerjakan semuanya di Obrolan Bot-nya, dan menjalankan pekerjaan di latar belakang hanya jika kamu memintanya atau jelas akan lama. Obrolan sibuk selama ia bekerja."</string>
     <string name="l_49ea3bc96399" formatted="false">"Tampilkan Ketikan"</string>
     <string name="l_4a22732e7f45" formatted="false">"Pertanyaan sampingan"</string>
@@ -913,6 +916,7 @@
     <string name="l_50213704433e" formatted="false">"Menjalankan kode"</string>
     <string name="l_502b0d6570a8" formatted="false">"Cari skill"</string>
     <string name="l_504c14f93148" formatted="false">"Mulai Layar"</string>
+    <string name="l_504fde1e3506" formatted="false">"Ganti model"</string>
     <string name="l_5064ab725bb6" formatted="false">"Tambahkan kata atau nama"</string>
     <string name="l_5073a5bb6726" formatted="false">"DILEWATI"</string>
     <string name="l_5083b74bf016" formatted="false">"Proses tersebut terputus sebelum selesai. Coba lagi."</string>
@@ -975,6 +979,7 @@
     <string name="l_54ac8eb3adf4" formatted="false">"Atur Ulang Tab"</string>
     <string name="l_54b50c708cc3" formatted="false">"Conduit bertanya sekali untuk setiap penyedia. Anda dapat menariknya kembali di Pengaturan &gt; Suara."</string>
     <string name="l_54c45c033f5e" formatted="false">"Memblokir"</string>
+    <string name="l_54d8c1b99672" formatted="false">"Tidak bisa mendapatkan balasan"</string>
     <string name="l_54ec03f5849c" formatted="false">"Tidak ada pengaturan yang cocok dengan “%s”"</string>
     <string name="l_54eebea3536f" formatted="false">"Cari Halaman Langsung"</string>
     <string name="l_5500eef9fdb1" formatted="false">"Langkah berikutnya"</string>
@@ -1023,9 +1028,11 @@
     <string name="l_58f9d2025c9c" formatted="false">"Detik menunggu model pemadatan di setiap panggilan. Naikkan untuk model lokal yang lambat."</string>
     <string name="l_59368de46d4a" formatted="false">"Hubungkan ke Hermes untuk mengirim file ke ruang ini."</string>
     <string name="l_596ab555f333" formatted="false">"Kirim JSON berisi judul, dan opsional isi dalam Markdown, tingkat (info, warning, atau critical) dan tautan, dengan token sebagai token Bearer."</string>
+    <string name="l_598cb5467ccd" formatted="false">"Administrator perlu memeriksa koneksi ke penyedia model."</string>
     <string name="l_59953fcbbe8d" formatted="false">"Panggilan API"</string>
     <string name="l_59acfe5899da" formatted="false">"Nada dering"</string>
     <string name="l_5a000ad7bd1b" formatted="false">"Dilewati"</string>
+    <string name="l_5a05f6226ca7" formatted="false">"Batas penggunaan tercapai"</string>
     <string name="l_5a20763adfb0" formatted="false">"Minggu depan"</string>
     <string name="l_5a2c286b5b47" formatted="false">"Respons masuk tidak valid."</string>
     <string name="l_5a3452581943" formatted="false">"Kirim ke %s"</string>
@@ -1124,7 +1131,9 @@
     <string name="l_630d148b2d76" formatted="false">"Tidak ada yang disimpan sampai berhasil masuk."</string>
     <string name="l_6311d20ab69f" formatted="false">"Nama host / alamat Tailscale"</string>
     <string name="l_6313c5a7a5ba" formatted="false">"Gunakan opsi ini jika Anda sudah mengakses Hermes melalui nama host HTTPS yang Anda kelola."</string>
+    <string name="l_63187a386053" formatted="false">"Anggaran diperbarui saat periode anggaran dimulai lagi. Administrator dapat menaikkannya."</string>
     <string name="l_633018f5a717" formatted="false">"Ganti nama proyek"</string>
+    <string name="l_6352ade209aa" formatted="false">"Coba lagi dalam beberapa menit, atau ganti ke model lain."</string>
     <string name="l_635bf2cb801f" formatted="false">"Kembali ke panggilan"</string>
     <string name="l_636dcca964fb" formatted="false">"Yang melatarbelakanginya"</string>
     <string name="l_6395d82a9c63" formatted="false">"Naikkan otomatis pemadatan Codex"</string>
@@ -1187,6 +1196,7 @@
     <string name="l_6988ce5021b0" formatted="false">"Menginstal di host…"</string>
     <string name="l_699f6800d4fa" formatted="false">"Edit Kredensial"</string>
     <string name="l_69bbb6aa2742" formatted="false">"Conduit tidak dapat membuka profil yang diminta pintasan, jadi jepretan layar ada di profil ini."</string>
+    <string name="l_69ef7e133da7" formatted="false">"Ganti ke model lain untuk melanjutkan."</string>
     <string name="l_6a1cb9bc67a5" formatted="false">"Pintasan berhenti karena kesalahan: %s"</string>
     <string name="l_6a598ceaaabf" formatted="false">"Batas %s"</string>
     <string name="l_6a6fee240369" formatted="false">"Jawaban host tidak dapat dibaca. Perbarui plugin Conduit lalu coba lagi."</string>
@@ -1281,11 +1291,13 @@
     <string name="l_7165203eda3e" formatted="false">"Detik sebuah pertanyaan dari Hermes menunggu jawabanmu sebelum Hermes melanjutkan tanpanya. 0 berarti tanpa batas."</string>
     <string name="l_716ab159a842" formatted="false">"Pekerjaan %s"</string>
     <string name="l_719ea396ad92" formatted="false">"Jernih"</string>
+    <string name="l_71b0dc1acea5" formatted="false">"Mencoba lagi dengan cara yang sama kemungkinan gagal. Ganti model atau mulai obrolan baru."</string>
     <string name="l_71cde71ce679" formatted="false">"Selesai, terlihat di chat"</string>
     <string name="l_722233dbba0c" formatted="false">"Checkpoint file"</string>
     <string name="l_7223a70dac7d" formatted="false">"Tujuan tercapai"</string>
     <string name="l_72331f91c870" formatted="false">"Pulse berjalan di dasbor."</string>
     <string name="l_723d81c0918d" formatted="false">"Memberi tahu…"</string>
+    <string name="l_723eb883af1d" formatted="false">"Mulai obrolan baru, atau kirim /compress untuk memendekkan yang ini."</string>
     <string name="l_72af4a1bc705" formatted="false">"Hermes mengonfigurasi Tailscale Serve untuk dasbor."</string>
     <string name="l_72c0bb5a2c01" formatted="false">"KEDALUWARSA"</string>
     <string name="l_72cb02a7e792" formatted="false">"Nilai header tidak boleh berisi baris baru."</string>
@@ -1370,6 +1382,7 @@
     <string name="l_7b2c7f146aba" formatted="false">"Setujui"</string>
     <string name="l_7b36e6ce7aab" formatted="false">"%s mengerjakan hingga %s langkah tugas di Obrolan Bot-nya. Tugas yang butuh lebih banyak dilanjutkan di latar belakang."</string>
     <string name="l_7b38cd40bd0e" formatted="false">"“%s” selesai."</string>
+    <string name="l_7b67884853c1" formatted="false">"Tidak dapat terhubung ke layanan model"</string>
     <string name="l_7b6aa4f83c07" formatted="false">"Hermes menghapus halaman ini, setiap versinya, dan apa yang disimpannya."</string>
     <string name="l_7b6d8276984e" formatted="false">"Hermes tidak mulai menghapusnya."</string>
     <string name="l_7b70d6b295c4" formatted="false">"Audio"</string>
@@ -1541,6 +1554,7 @@
     <string name="l_89c8a2851d17" formatted="false">"Memori"</string>
     <string name="l_89cbbc2a50a0" formatted="false">"Tugas terjadwal baru"</string>
     <string name="l_89f322c4c70b" formatted="false">"Tampilkan di setiap obrolan"</string>
+    <string name="l_8a379dd20c93" formatted="false">"Obrolan ini terlalu panjang untuk model"</string>
     <string name="l_8a3a16979622" formatted="false">"%s · diselesaikan olehmu"</string>
     <string name="l_8a8b956178c8" formatted="false">"Menghubungkan ulang…"</string>
     <string name="l_8a92d8aab6e6" formatted="false">"Belum ada proyek di server ini — papan tetap tanpa cakupan (ruang kerja sementara)."</string>
@@ -1664,6 +1678,7 @@
     <string name="l_94ac9a58b609" formatted="false">"Ganti Nama…"</string>
     <string name="l_94b582c544b7" formatted="false">"Fungsinya (opsional)"</string>
     <string name="l_94e9278d73e1" formatted="false">"Kirim suara Anda ke %s?"</string>
+    <string name="l_94ff9952e652" formatted="false">"Anggaran model habis"</string>
     <string name="l_952f375412e8" formatted="false">"Mulai"</string>
     <string name="l_956bfe263fad" formatted="false">"Model yang digunakan Hermes untuk menjawab Anda dalam percakapan suara. Penalaran mati secara default agar balasan dimulai lebih cepat; pesan yang diketik tetap menggunakan model obrolan. Hermes Desktop juga menggunakan pengaturan ini."</string>
     <string name="l_9586ee780fc2" formatted="false">"Perbarui plugin Conduit di host Hermes Anda untuk memakai Local Live."</string>
@@ -1712,6 +1727,7 @@
     <string name="l_992039ae89c7" formatted="false">"Panggilan tak terjawab dari Hermes"</string>
     <string name="l_9920ca2fa6ec" formatted="false">"Terlambat"</string>
     <string name="l_992e46a66f1d" formatted="false">"Siapa bisa menemukan apa"</string>
+    <string name="l_995facefb1f7" formatted="false">"Layanan model menolak permintaan ini"</string>
     <string name="l_99613c74ce01" formatted="false">"Diblokir"</string>
     <string name="l_9967b30c0dde" formatted="false">"Nama obrolan"</string>
     <string name="l_99720da5ba4d" formatted="false">"Anda menindaklanjutinya di malam hari"</string>
@@ -1867,6 +1883,7 @@
     <string name="l_a615f3415335" formatted="false">"Termasuk dalam paket Anda"</string>
     <string name="l_a628cc9a8fe4" formatted="false">"%s mengandalkan"</string>
     <string name="l_a62da9010119" formatted="false">"Pratinjau langsung"</string>
+    <string name="l_a656c1f2ed1d" formatted="false">"Coba lagi balasan ini?"</string>
     <string name="l_a6863cd951d1" formatted="false">"Tidak ada jawaban dari pekerjaan bot ini. Chat-nya menunjukkan apakah permintaan itu masuk."</string>
     <string name="l_a689a999a5e6" formatted="false">"Kedaluwarsa"</string>
     <string name="l_a68ba60896fb" formatted="false">"Perlu akses dari luar rumah tanpa akses jarak jauh yang sudah ada? Pilih Tailscale — opsi aman yang paling sederhana."</string>
@@ -1991,6 +2008,7 @@
     <string name="l_afea59a3523b" formatted="false">"Proses latar selesai"</string>
     <string name="l_b013d0796330_other" formatted="false">"%s agen berjalan"</string>
     <string name="l_b0180962e790" formatted="false">"Hermes Conduit adalah klien independen dan tidak berafiliasi dengan atau didukung oleh Nous Research. © 2026 Hermes Conduit."</string>
+    <string name="l_b018c8039cb2" formatted="false">"Ada langkah yang dijalankan untuk balasan ini, dan mencoba lagi akan menjalankannya lagi."</string>
     <string name="l_b0555bc229ec" formatted="false">"Inilah yang Anda perlukan untuk menghubungkan Conduit melalui jaringan lokal Anda:"</string>
     <string name="l_b06792894d44" formatted="false">"Alamat server"</string>
     <string name="l_b09bc0a0243c" formatted="false">"Apa yang dicatat otomatisasi Anda untuk Hermes"</string>

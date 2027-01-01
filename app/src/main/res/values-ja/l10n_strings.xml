@@ -442,12 +442,14 @@
     <string name="l_266171450699" formatted="false">"写真を保持"</string>
     <string name="l_268964d84e34" formatted="false">"ヘッダ名を入力してください。"</string>
     <string name="l_26af1ef2bbec" formatted="false">"結果なし"</string>
+    <string name="l_26eae19e3c0f" formatted="false">"モデルサービスが混雑しています"</string>
     <string name="l_2700cc152567" formatted="false">"優しい"</string>
     <string name="l_271635761a00" formatted="false">"アーティファクトから外す"</string>
     <string name="l_273506aba87f" formatted="false">"Hermesが%sを変更しました"</string>
     <string name="l_2745debaa64a" formatted="false">"エリア"</string>
     <string name="l_27550c4e6dac" formatted="false">"目標を一時停止"</string>
     <string name="l_27a01d477203" formatted="false">"アンバー"</string>
+    <string name="l_27a65e79bf72" formatted="false">"このモデルは利用できません"</string>
     <string name="l_27b42150e42a" formatted="false">"Conduitのインターフェイスで使用する言語を選択します。音声、文字起こし、プロバイダの言語設定には影響しません。"</string>
     <string name="l_27bed13a88c6" formatted="false">"シグナル"</string>
     <string name="l_280576578484" formatted="false">"Hermesに再接続しました。"</string>
@@ -833,6 +835,7 @@
     <string name="l_4932342a1de4" formatted="false">"%sがグループを終了しました"</string>
     <string name="l_4946792d2016" formatted="false">"待機を中止"</string>
     <string name="l_4965587ae567" formatted="false">"ショートカット受信箱"</string>
+    <string name="l_498a0e2f50be" formatted="false">"モデルサービスに問題が発生しています"</string>
     <string name="l_49a5ef12fd4e" formatted="false">"%s はすべてをボットチャットで行い、頼まれたときや明らかに時間がかかるときだけバックグラウンドで作業します。作業中はチャットがふさがります。"</string>
     <string name="l_49ea3bc96399" formatted="false">"入力を表示"</string>
     <string name="l_4a22732e7f45" formatted="false">"別の質問"</string>
@@ -913,6 +916,7 @@
     <string name="l_50213704433e" formatted="false">"コードを実行中"</string>
     <string name="l_502b0d6570a8" formatted="false">"スキルを検索"</string>
     <string name="l_504c14f93148" formatted="false">"画面を開始"</string>
+    <string name="l_504fde1e3506" formatted="false">"モデルを切り替え"</string>
     <string name="l_5064ab725bb6" formatted="false">"単語や名前を追加"</string>
     <string name="l_5073a5bb6726" formatted="false">"スキップ済み"</string>
     <string name="l_5083b74bf016" formatted="false">"完了する前に中断されました。もう一度お試しください。"</string>
@@ -975,6 +979,7 @@
     <string name="l_54ac8eb3adf4" formatted="false">"タブをリセット"</string>
     <string name="l_54b50c708cc3" formatted="false">"Conduitはプロバイダごとに一度だけ確認します。「設定」&gt;「音声」でいつでも取り消せます。"</string>
     <string name="l_54c45c033f5e" formatted="false">"ブロック対象"</string>
+    <string name="l_54d8c1b99672" formatted="false">"返信を取得できませんでした"</string>
     <string name="l_54ec03f5849c" formatted="false">"「%s」に一致する設定はありません"</string>
     <string name="l_54eebea3536f" formatted="false">"ライブページを検索"</string>
     <string name="l_5500eef9fdb1" formatted="false">"次のステップ"</string>
@@ -1023,9 +1028,11 @@
     <string name="l_58f9d2025c9c" formatted="false">"各呼び出しで圧縮モデルを待つ秒数です。遅いローカルモデルでは大きくしてください。"</string>
     <string name="l_59368de46d4a" formatted="false">"このグループにファイルを送るにはHermesに接続してください。"</string>
     <string name="l_596ab555f333" formatted="false">"タイトルと、任意でMarkdownの本文、重要度（info、warning、critical）、リンクを含むJSONを、トークンをBearerトークンとして送信します。"</string>
+    <string name="l_598cb5467ccd" formatted="false">"管理者がモデルプロバイダーへの接続を確認する必要があります。"</string>
     <string name="l_59953fcbbe8d" formatted="false">"API 呼び出し"</string>
     <string name="l_59acfe5899da" formatted="false">"着信音"</string>
     <string name="l_5a000ad7bd1b" formatted="false">"スキップ済み"</string>
+    <string name="l_5a05f6226ca7" formatted="false">"使用上限に達しました"</string>
     <string name="l_5a20763adfb0" formatted="false">"来週"</string>
     <string name="l_5a2c286b5b47" formatted="false">"サインインの応答が無効でした。"</string>
     <string name="l_5a3452581943" formatted="false">"%sに送信"</string>
@@ -1124,7 +1131,9 @@
     <string name="l_630d148b2d76" formatted="false">"サインインが成功するまで何も保存されません。"</string>
     <string name="l_6311d20ab69f" formatted="false">"Tailscaleのホスト名/アドレス"</string>
     <string name="l_6313c5a7a5ba" formatted="false">"自分で管理しているHTTPSホスト名経由でHermesにすでにアクセスしている場合は、これを使用してください。"</string>
+    <string name="l_63187a386053" formatted="false">"予算期間が新しくなると更新されます。管理者が上限を引き上げることもできます。"</string>
     <string name="l_633018f5a717" formatted="false">"プロジェクト名を変更"</string>
+    <string name="l_6352ade209aa" formatted="false">"数分後にもう一度試すか、別のモデルに切り替えてください。"</string>
     <string name="l_635bf2cb801f" formatted="false">"通話に戻る"</string>
     <string name="l_636dcca964fb" formatted="false">"その根拠"</string>
     <string name="l_6395d82a9c63" formatted="false">"Codex の圧縮しきい値を自動で引き上げ"</string>
@@ -1187,6 +1196,7 @@
     <string name="l_6988ce5021b0" formatted="false">"ホストにインストール中…"</string>
     <string name="l_699f6800d4fa" formatted="false">"認証情報を編集"</string>
     <string name="l_69bbb6aa2742" formatted="false">"Conduitはショートカットで指定されたプロファイルを開けなかったため、スクリーンショットはこのプロファイルに追加されました。"</string>
+    <string name="l_69ef7e133da7" formatted="false">"続けるには別のモデルに切り替えてください。"</string>
     <string name="l_6a1cb9bc67a5" formatted="false">"ショートカットがエラーで停止しました: %s"</string>
     <string name="l_6a598ceaaabf" formatted="false">"上限 %s"</string>
     <string name="l_6a6fee240369" formatted="false">"ホストの応答を読み取れませんでした。Conduit プラグインを更新してもう一度お試しください。"</string>
@@ -1281,11 +1291,13 @@
     <string name="l_7165203eda3e" formatted="false">"Hermes の質問があなたの回答を待つ秒数。過ぎると Hermes は回答なしで進みます。0 は無制限です。"</string>
     <string name="l_716ab159a842" formatted="false">"%sの作業"</string>
     <string name="l_719ea396ad92" formatted="false">"クリアな"</string>
+    <string name="l_71b0dc1acea5" formatted="false">"同じ方法で再試行しても失敗する可能性が高いです。別のモデルに切り替えるか、新しいチャットを始めてください。"</string>
     <string name="l_71cde71ce679" formatted="false">"完了（チャットで確認）"</string>
     <string name="l_722233dbba0c" formatted="false">"ファイルのチェックポイント"</string>
     <string name="l_7223a70dac7d" formatted="false">"目標達成"</string>
     <string name="l_72331f91c870" formatted="false">"Pulseはダッシュボードで動作中です。"</string>
     <string name="l_723d81c0918d" formatted="false">"通知中…"</string>
+    <string name="l_723eb883af1d" formatted="false">"新しいチャットを始めるか、/compress を送ってこのチャットを短くしてください。"</string>
     <string name="l_72af4a1bc705" formatted="false">"HermesがダッシュボードのTailscale Serveを設定します。"</string>
     <string name="l_72c0bb5a2c01" formatted="false">"期限切れ"</string>
     <string name="l_72cb02a7e792" formatted="false">"ヘッダの値に改行は使用できません。"</string>
@@ -1370,6 +1382,7 @@
     <string name="l_7b2c7f146aba" formatted="false">"承認"</string>
     <string name="l_7b36e6ce7aab" formatted="false">"%s はボットチャット内でタスクを最大 %s ステップまで進めます。それ以上かかるタスクはバックグラウンドで続きます。"</string>
     <string name="l_7b38cd40bd0e" formatted="false">"「%s」が完了しました。"</string>
+    <string name="l_7b67884853c1" formatted="false">"モデルサービスに接続できませんでした"</string>
     <string name="l_7b6aa4f83c07" formatted="false">"Hermesはページ、そのすべてのバージョン、保存された内容を削除します。"</string>
     <string name="l_7b6d8276984e" formatted="false">"Hermes は削除を開始しませんでした。"</string>
     <string name="l_7b70d6b295c4" formatted="false">"オーディオ"</string>
@@ -1541,6 +1554,7 @@
     <string name="l_89c8a2851d17" formatted="false">"メモリ"</string>
     <string name="l_89cbbc2a50a0" formatted="false">"新規予定ジョブ"</string>
     <string name="l_89f322c4c70b" formatted="false">"すべてのチャットで表示"</string>
+    <string name="l_8a379dd20c93" formatted="false">"このチャットはモデルには長すぎます"</string>
     <string name="l_8a3a16979622" formatted="false">"%s · あなたが解決"</string>
     <string name="l_8a8b956178c8" formatted="false">"再接続中…"</string>
     <string name="l_8a92d8aab6e6" formatted="false">"このサーバにはまだプロジェクトがありません。ボードはプロジェクトに限定されません（一時ワークスペース）。"</string>
@@ -1664,6 +1678,7 @@
     <string name="l_94ac9a58b609" formatted="false">"名前を変更…"</string>
     <string name="l_94b582c544b7" formatted="false">"働き（任意）"</string>
     <string name="l_94e9278d73e1" formatted="false">"音声を%sに送信しますか？"</string>
+    <string name="l_94ff9952e652" formatted="false">"モデルの予算を使い切りました"</string>
     <string name="l_952f375412e8" formatted="false">"開始"</string>
     <string name="l_956bfe263fad" formatted="false">"音声会話で Hermes が返答に使うモデルです。返答が早く始まるよう、推論は既定でオフです。入力したメッセージにはチャットのモデルが使われます。Hermes Desktop もこの設定を使います。"</string>
     <string name="l_9586ee780fc2" formatted="false">"Local Live を使うには、Hermes ホストの Conduit プラグインを更新してください。"</string>
@@ -1712,6 +1727,7 @@
     <string name="l_992039ae89c7" formatted="false">"Hermesからの不在着信"</string>
     <string name="l_9920ca2fa6ec" formatted="false">"遅すぎる"</string>
     <string name="l_992e46a66f1d" formatted="false">"誰が何を見つけられるか"</string>
+    <string name="l_995facefb1f7" formatted="false">"モデルサービスがこのリクエストを拒否しました"</string>
     <string name="l_99613c74ce01" formatted="false">"ブロック中"</string>
     <string name="l_9967b30c0dde" formatted="false">"チャット名"</string>
     <string name="l_99720da5ba4d" formatted="false">"夕方以降に対応しています"</string>
@@ -1867,6 +1883,7 @@
     <string name="l_a615f3415335" formatted="false">"プランに含まれています"</string>
     <string name="l_a628cc9a8fe4" formatted="false">"%s が前提にしていること"</string>
     <string name="l_a62da9010119" formatted="false">"ライブプレビュー"</string>
+    <string name="l_a656c1f2ed1d" formatted="false">"この返信を再試行しますか？"</string>
     <string name="l_a6863cd951d1" formatted="false">"このボットの作業から応答がありません。届いたかどうかはチャットで確認できます。"</string>
     <string name="l_a689a999a5e6" formatted="false">"期限切れ"</string>
     <string name="l_a68ba60896fb" formatted="false">"外出先からアクセスする必要があり、リモートアクセスの環境がまだない場合は、Tailscaleを選んでください。最も簡単で安全な方法です。"</string>
@@ -1991,6 +2008,7 @@
     <string name="l_afea59a3523b" formatted="false">"バックグラウンドプロセスが完了しました"</string>
     <string name="l_b013d0796330_other" formatted="false">"エージェント%s件が実行中"</string>
     <string name="l_b0180962e790" formatted="false">"Hermes Conduitは独立したクライアントであり、Nous Researchとは提携しておらず、承認も受けていません。© 2026 Hermes Conduit."</string>
+    <string name="l_b018c8039cb2" formatted="false">"この返信ではステップが実行されました。再試行するともう一度実行されます。"</string>
     <string name="l_b0555bc229ec" formatted="false">"ローカルネットワーク経由でConduitを接続するには、次のものが必要です："</string>
     <string name="l_b06792894d44" formatted="false">"サーバーアドレス"</string>
     <string name="l_b09bc0a0243c" formatted="false">"オートメーションがHermesのために記録した内容"</string>

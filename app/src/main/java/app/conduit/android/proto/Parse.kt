@@ -307,6 +307,11 @@ object Parse {
             if (baseRole == Role.Assistant && kind == null) {
                 rawContent = SilenceMarkers.shown(rawContent)
             }
+            // The line Hermes closes a failed turn with: the card says it instead.
+            val failure = TurnFailure(TurnFailure.Kind.Generic).takeIf {
+                baseRole == Role.Assistant && rawContent.trim() in FAILED_TURN_NOTICES
+            }
+            if (failure != null) rawContent = ""
             val modelChange = if (isRefusedRow) null else modelChangeActivity(rawContent)
             val systemNotice = if (isRefusedRow) null else systemNoticeText(rawContent)
             val role = if (modelChange != null || systemNotice != null || kind != null) Role.System else baseRole
@@ -370,6 +375,7 @@ object Parse {
                     else if (isRefusedRow && role == Role.User) CONTENT_REFUSED_KIND
                     else null,
                 submissionId = submissionId,
+                failure = failure,
             )
 
             // Hermes stores a turn's steps as several assistant rows with the
@@ -378,7 +384,7 @@ object Parse {
             // `HermesClient.swift:6890-6902`). Fold them into the reply they
             // belong to.
             if (role == Role.Assistant && incoming.text.isBlank() &&
-                incoming.reasoning.isNullOrBlank() && incoming.tools.isEmpty()
+                incoming.reasoning.isNullOrBlank() && incoming.tools.isEmpty() && failure == null
             ) {
                 return@forEachIndexed
             }
@@ -402,6 +408,12 @@ object Parse {
     private val DISPLAY_KINDS = setOf(
         "hidden", "model_switch", "personality_switch", "auto_continue",
         "async_delegation_complete", "process_complete", "internal_notification",
+    )
+
+    /** Hermes' `FAILED_TURN_NOTICE` and `PARTIAL_FAILED_TURN_NOTICE` (agent/turn_failure_copy.py). */
+    private val FAILED_TURN_NOTICES = setOf(
+        "Your request was not processed. Send it again if you still want me to carry it out.",
+        "This turn did not complete. Some actions may already have run; verify their effects before resending.",
     )
 
     /** A delivered steer stays the user's row, tagged (iOS `ChatMessage.steerDisplayKind`). */
@@ -705,6 +717,7 @@ object Parse {
             timestamp = later.timestamp ?: earlier.timestamp,
             rowId = later.rowId ?: earlier.rowId,
             reactions = later.reactions.ifEmpty { earlier.reactions },
+            failure = later.failure ?: earlier.failure,
         )
 
     /** Two segments' words, a paragraph apart; one side empty keeps the other as it is. */
@@ -778,11 +791,17 @@ object Parse {
                     ?: nonBlank(stringOf((payload["message"] as? JsonObject)?.get("id")))
                     ?: nonBlank(stringOf(obj["message_id"]))
                     ?: nonBlank(stringOf(obj["id"])),
-                // payload.text first, then content
-                content = stringOf(payload["text"])
-                    ?: stringOf(payload["content"])
-                    ?: stringOf(payload["rendered"]),
+                // payload.text first, then content. A failed turn's text is the raw error,
+                // unless Hermes says it is the part of the answer it got.
+                content = if (stringOf(payload["status"]) == "error" && boolOf(payload["partial"]) != true) {
+                    null
+                } else {
+                    stringOf(payload["text"])
+                        ?: stringOf(payload["content"])
+                        ?: stringOf(payload["rendered"])
+                },
                 status = stringOf(payload["status"]),
+                failure = TurnFailure.parse(payload),
             )
 
             "tool.start", "tool_call" -> StreamEvent.ToolStart(

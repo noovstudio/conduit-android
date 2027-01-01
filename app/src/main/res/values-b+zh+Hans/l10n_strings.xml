@@ -553,6 +553,7 @@
     <string name="l_266171450699" formatted="false">"保留照片"</string>
     <string name="l_268964d84e34" formatted="false">"请输入请求头名称。"</string>
     <string name="l_26af1ef2bbec" formatted="false">"无结果"</string>
+    <string name="l_26eae19e3c0f" formatted="false">"模型服务繁忙"</string>
     <string name="l_26fe8bc31423" formatted="false">"正在轮换密钥…"</string>
     <string name="l_2700cc152567" formatted="false">"温和"</string>
     <string name="l_270e514ee9a8" formatted="false">"Hermes 会自动将任务移到这里"</string>
@@ -562,6 +563,7 @@
     <string name="l_2745debaa64a" formatted="false">"区域"</string>
     <string name="l_27550c4e6dac" formatted="false">"暂停目标"</string>
     <string name="l_27a01d477203" formatted="false">"琥珀色"</string>
+    <string name="l_27a65e79bf72" formatted="false">"此模型不可用"</string>
     <string name="l_27a74c8318b6" formatted="false">"技能中心更新"</string>
     <string name="l_27b03160d8db" formatted="false">"已保存，留空即可保留"</string>
     <string name="l_27b42150e42a" formatted="false">"选择 Conduit 界面使用的语言。语音、转录与提供方语言设置不受影响。"</string>
@@ -1054,6 +1056,7 @@
     <string name="l_4946792d2016" formatted="false">"停止等待"</string>
     <string name="l_495557c50439" formatted="false">"允许全屏来电通知和不受限制的后台传送，让 Hermes 能可靠地响铃。"</string>
     <string name="l_4965587ae567" formatted="false">"快捷指令收件箱"</string>
+    <string name="l_498a0e2f50be" formatted="false">"模型服务出现问题"</string>
     <string name="l_49976162c77e" formatted="false">"「变更连接」会退出这个控制台，让你输入不同的地址。"</string>
     <string name="l_49a5ef12fd4e" formatted="false">"%s 会在机器人聊天里做完所有事，只有在你要求或明显耗时很久时才放到后台。它工作时聊天会被占用。"</string>
     <string name="l_49ea3bc96399" formatted="false">"显示输入"</string>
@@ -1156,6 +1159,7 @@
     <string name="l_50213704433e" formatted="false">"正在运行代码"</string>
     <string name="l_502b0d6570a8" formatted="false">"搜索技能…"</string>
     <string name="l_504c14f93148" formatted="false">"启动屏幕"</string>
+    <string name="l_504fde1e3506" formatted="false">"切换模型"</string>
     <string name="l_5064ab725bb6" formatted="false">"添加词语或名称"</string>
     <string name="l_5073a5bb6726" formatted="false">"已跳过"</string>
     <string name="l_50771b6b6b7c" formatted="false">"来电会在这里响起"</string>
@@ -1228,6 +1232,7 @@
     <string name="l_54b50c708cc3" formatted="false">"Conduit 对每个服务商只询问一次。你可以在「设置」&gt;「语音」中撤回。"</string>
     <string name="l_54c45c033f5e" formatted="false">"阻塞"</string>
     <string name="l_54d8631f5b94" formatted="false">"Android 通话传送"</string>
+    <string name="l_54d8c1b99672" formatted="false">"未能获得回复"</string>
     <string name="l_54ec03f5849c" formatted="false">"没有与“%s”匹配的设置"</string>
     <string name="l_54eebea3536f" formatted="false">"搜索实时页面"</string>
     <string name="l_5500eef9fdb1" formatted="false">"下一步"</string>
@@ -1287,12 +1292,14 @@
     <string name="l_58f9d2025c9c" formatted="false">"每次调用等待压缩模型的秒数。本地模型较慢时请调高。"</string>
     <string name="l_59368de46d4a" formatted="false">"连接 Hermes 才能向这个群聊发送文件。"</string>
     <string name="l_596ab555f333" formatted="false">"发送 JSON，包含标题，以及可选的 Markdown 正文、严重程度（info、warning 或 critical）和链接，并将令牌作为 Bearer 令牌。"</string>
+    <string name="l_598cb5467ccd" formatted="false">"需要管理员检查与模型提供商的连接。"</string>
     <string name="l_59953fcbbe8d" formatted="false">"API 调用"</string>
     <string name="l_59acfe5899da" formatted="false">"铃声"</string>
     <string name="l_59c6a6426f30" formatted="false">"隐藏令牌"</string>
     <string name="l_59f1266a71d7" formatted="false">"支持推理"</string>
     <string name="l_59f631020922" formatted="false">"女性 · 美国"</string>
     <string name="l_5a000ad7bd1b" formatted="false">"已跳过"</string>
+    <string name="l_5a05f6226ca7" formatted="false">"已达到使用上限"</string>
     <string name="l_5a0830412c80" formatted="false">"Hermes 目前正忙，请在 %s 秒后重试。"</string>
     <string name="l_5a1f80e9fdac" formatted="false">"路过时（Pulse 地点）"</string>
     <string name="l_5a20763adfb0" formatted="false">"下周"</string>
@@ -1417,7 +1424,9 @@
     <string name="l_630d148b2d76" formatted="false">"登录成功之前不会保存任何内容。"</string>
     <string name="l_6311d20ab69f" formatted="false">"Tailscale 主机名 / 地址"</string>
     <string name="l_6313c5a7a5ba" formatted="false">"如果你已通过自己管理的 HTTPS 主机名访问 Hermes，请使用此选项。"</string>
+    <string name="l_63187a386053" formatted="false">"预算周期重新开始时会恢复。管理员可以提高预算。"</string>
     <string name="l_633018f5a717" formatted="false">"重命名项目"</string>
+    <string name="l_6352ade209aa" formatted="false">"请几分钟后重试，或切换到其他模型。"</string>
     <string name="l_635bf2cb801f" formatted="false">"返回通话"</string>
     <string name="l_636dcca964fb" formatted="false">"依据"</string>
     <string name="l_6395d82a9c63" formatted="false">"自动提高 Codex 压缩阈值"</string>
@@ -1499,6 +1508,7 @@
     <string name="l_6990f01ad9d2" formatted="false">"使用中"</string>
     <string name="l_699f6800d4fa" formatted="false">"编辑凭据"</string>
     <string name="l_69bbb6aa2742" formatted="false">"Conduit 无法打开快捷指令指定的档案，截图已放在当前档案中。"</string>
+    <string name="l_69ef7e133da7" formatted="false">"切换到其他模型以继续。"</string>
     <string name="l_6a0e66a55b9c" formatted="false">"主机会立即拨打电话来电要响的那部手机，不开聊天室、不用模型，并会说明拨打结果。"</string>
     <string name="l_6a1cb9bc67a5" formatted="false">"快捷指令因出错而停止：%s"</string>
     <string name="l_6a598ceaaabf" formatted="false">"上限 %s"</string>
@@ -1619,6 +1629,7 @@
     <string name="l_71799504e623" formatted="false">"90 天"</string>
     <string name="l_71835fd7fdc4" formatted="false">"直接连接已启用，无需配对中继网关。若要与推送中继器配对，请展开下方的“高级”。"</string>
     <string name="l_719ea396ad92" formatted="false">"清晰"</string>
+    <string name="l_71b0dc1acea5" formatted="false">"以同样方式重试很可能仍会失败。请切换模型或开始新的聊天。"</string>
     <string name="l_71cde71ce679" formatted="false">"已完成，在聊天中看到"</string>
     <string name="l_71fdf30f9d6c" formatted="false">"已下载 APK 的版本号低于当前已安装的应用。"</string>
     <string name="l_72013f18bffc" formatted="false">"连接在发送数据包前已关闭"</string>
@@ -1627,6 +1638,7 @@
     <string name="l_7223a70dac7d" formatted="false">"目标已达成"</string>
     <string name="l_72331f91c870" formatted="false">"Pulse 正在仪表板上运行。"</string>
     <string name="l_723d81c0918d" formatted="false">"正在通知…"</string>
+    <string name="l_723eb883af1d" formatted="false">"开始新的聊天，或发送 /compress 来缩短此聊天。"</string>
     <string name="l_726de5b882d4" formatted="false">"为今天拟定计划"</string>
     <string name="l_72af4a1bc705" formatted="false">"Hermes 会为仪表盘配置 Tailscale Serve。"</string>
     <string name="l_72c0bb5a2c01" formatted="false">"已过期"</string>
@@ -1739,6 +1751,7 @@
     <string name="l_7b2c7f146aba" formatted="false">"批准"</string>
     <string name="l_7b36e6ce7aab" formatted="false">"%s 会在机器人聊天中完成一项任务的最多 %s 个步骤。需要更多步骤的任务会在后台继续。"</string>
     <string name="l_7b38cd40bd0e" formatted="false">"“%s”已完成。"</string>
+    <string name="l_7b67884853c1" formatted="false">"无法连接到模型服务"</string>
     <string name="l_7b6aa4f83c07" formatted="false">"Hermes 会删除该页面、它的所有版本以及它保存的内容。"</string>
     <string name="l_7b6d8276984e" formatted="false">"Hermes 没有开始移除。"</string>
     <string name="l_7b70d6b295c4" formatted="false">"音频"</string>
@@ -1951,6 +1964,7 @@
     <string name="l_89cbbc2a50a0" formatted="false">"新建定时任务"</string>
     <string name="l_89e5cb0f91a4" formatted="false">"%s 天前"</string>
     <string name="l_89f322c4c70b" formatted="false">"在每个聊天中显示"</string>
+    <string name="l_8a379dd20c93" formatted="false">"此聊天对模型来说太长"</string>
     <string name="l_8a3a16979622" formatted="false">"%s · 由你解决"</string>
     <string name="l_8a4d4e6eb9a3" formatted="false">"编辑任务"</string>
     <string name="l_8a8b956178c8" formatted="false">"正在重新连接…"</string>
@@ -2092,6 +2106,7 @@
     <string name="l_94ac9a58b609" formatted="false">"重命名…"</string>
     <string name="l_94b582c544b7" formatted="false">"作用（可选）"</string>
     <string name="l_94e9278d73e1" formatted="false">"将你的语音发送给 %s？"</string>
+    <string name="l_94ff9952e652" formatted="false">"模型预算已用完"</string>
     <string name="l_952f375412e8" formatted="false">"开始"</string>
     <string name="l_95403628d5a5" formatted="false">"Firebase API 密钥"</string>
     <string name="l_954a37b644eb" formatted="false">"展开 %s"</string>
@@ -2153,6 +2168,7 @@
     <string name="l_992039ae89c7" formatted="false">"Hermes 的未接来电"</string>
     <string name="l_9920ca2fa6ec" formatted="false">"太晚了"</string>
     <string name="l_992e46a66f1d" formatted="false">"谁能找到什么"</string>
+    <string name="l_995facefb1f7" formatted="false">"模型服务拒绝了此请求"</string>
     <string name="l_99613c74ce01" formatted="false">"已阻塞"</string>
     <string name="l_9967b30c0dde" formatted="false">"聊天名称"</string>
     <string name="l_99720da5ba4d" formatted="false">"你会在傍晚处理"</string>
@@ -2361,6 +2377,7 @@
     <string name="l_a628cc9a8fe4" formatted="false">"%s 依赖"</string>
     <string name="l_a62da9010119" formatted="false">"实时预览"</string>
     <string name="l_a633dea5670c" formatted="false">"在你的电脑上运行 `hermes dashboard`（端口 9119），或 `hermes webapp`（端口 9120）。若两台设备都已安装 Tailscale，请使用电脑的 100.x 地址或其 .ts.net 名称。在同一 Wi-Fi 上，请使用其局域网地址。在其他任何地方，请使用反向代理后面的 https:// 地址。"</string>
+    <string name="l_a656c1f2ed1d" formatted="false">"要重试这条回复吗？"</string>
     <string name="l_a65be6445587" formatted="false">"与 %s 开始对话，或切换上方的配置文件。"</string>
     <string name="l_a67a8cc9bc50" formatted="false">"无法建立安全的 Hermes 请求（工具集名称无效）。"</string>
     <string name="l_a6863cd951d1" formatted="false">"此机器人的工作没有回应。可在它的聊天中查看是否已送达。"</string>
@@ -2520,6 +2537,7 @@
     <string name="l_afea59a3523b" formatted="false">"后台进程已完成"</string>
     <string name="l_b013d0796330_other" formatted="false">"%s 个代理正在运行"</string>
     <string name="l_b0180962e790" formatted="false">"Hermes Conduit 为独立客户端，与 Nous Research 无关联，亦未获其认可。© 2026 Hermes Conduit。"</string>
+    <string name="l_b018c8039cb2" formatted="false">"这条回复运行过步骤，重试会再次运行它们。"</string>
     <string name="l_b0555bc229ec" formatted="false">"在本地网络中连接 Conduit 所需的内容如下："</string>
     <string name="l_b06792894d44" formatted="false">"服务器地址"</string>
     <string name="l_b09bc0a0243c" formatted="false">"你的自动化为 Hermes 记录的内容"</string>

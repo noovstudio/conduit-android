@@ -149,6 +149,8 @@ data class ChatMessage(
     val detail: String? = null,
     /** Gateway submission identity (`submission_id` / `submissionId`) echoed on resumed user rows when supported. */
     val submissionId: String? = null,
+    /** Why this reply failed; its [text] is then only what was written before that. */
+    val failure: TurnFailure? = null,
 )
 
 /** Where a reaction is addressed: a durable row, else the newest row of a role. */

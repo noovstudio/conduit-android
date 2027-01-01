@@ -508,11 +508,12 @@ class AssistantActivity : FragmentActivity() {
         if (!working && speech?.isHeld != true && (waiting || reading)) {
             val result = speech?.result.takeIf { reading }
             val last = chat.messages.lastOrNull {
-                it.role == Role.User || it.role == Role.Assistant && (it.text.isNotBlank() || it.attachments.isNotEmpty())
+                it.role == Role.User || it.role == Role.Assistant && (it.text.isNotBlank() || it.attachments.isNotEmpty() || it.failure != null)
             }
             notice = when {
                 notice == BubbleLook.Error -> notice
                 stoppedByPerson || result == AssistantSpeech.Result.Stopped || result == AssistantSpeech.Result.Heard -> BubbleLook.Ready
+                last?.failure != null -> BubbleLook.Error
                 last?.role == Role.Assistant -> BubbleLook.AnswerReady
                 result == AssistantSpeech.Result.Failed -> BubbleLook.Error
                 else -> BubbleLook.Ready
