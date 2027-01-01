@@ -85,7 +85,7 @@ class ChatTitleTest {
                         if ("profile=atlas" in path) """{"results":[{"session_id":"atlas-1","title":"${titles["atlas-1"]}","snippet":"the >>>ferry<<< leaves"}]}"""
                         else """{"results":[]}"""
                     path.substringBefore('?').removePrefix("/api/sessions/") in titles && "profile=atlas" in path ->
-                        row(path.substringBefore('?').removePrefix("/api/sessions/"), "0")
+                        row(path.substringBefore('?').removePrefix("/api/sessions/"), "0").replace(Regex(""""preview":"[^"]*","""), "")  // As Hermes 0.23 does.
                     "/capabilities" in path -> """{"ok":true,"version":"0.300.0","capabilities":[]}"""
                     else -> """{"ok":true}"""
                 }
@@ -124,7 +124,9 @@ class ChatTitleTest {
     private fun close() { screen.pause().stop().destroy() }
 
     private fun pass(millis: Long = 50) {
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(millis)); rule.waitForIdle(); Thread.sleep(10)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(millis))
+        rule.mainClock.advanceTimeBy(millis)  // The search waits on this clock for the typing to rest.
+        rule.waitForIdle(); Thread.sleep(10)
     }
 
     private fun await(what: SemanticsMatcher) {

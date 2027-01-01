@@ -1023,7 +1023,10 @@ class Connection(
     /** One chat of [profile], whichever profile this connection runs as. Null when it has none, or a hidden one. */
     suspend fun chatRow(sessionId: String, profile: String): SessionSummary? = try {
         val encoded = java.net.URLEncoder.encode(sessionId, "UTF-8").replace("+", "%20")
-        Parse.dashboardSession(restClient().json("GET", "/api/sessions/$encoded", listOf("profile" to profile)), profile)
+        val row = Parse.dashboardSession(restClient().json("GET", "/api/sessions/$encoded", listOf("profile" to profile)), profile)
+        // Hermes 0.23 leaves out of this row how the chat began, all an untitled one goes by. Its list has it.
+        if (row == null || row.title.isNotBlank() || row.preview != null) row
+        else row.copy(preview = profileChats(profile, SESSION_LIST_PAGE_SIZE).firstOrNull { row.id in it.pinIds }?.preview)
     } catch (e: DashboardHttpException) {
         if (e.status != 404) throw e
         null
