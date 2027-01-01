@@ -2,16 +2,20 @@
 """Joins a reply while the bot writes it: opening the chat, tapping its notification, coming
 back from the background and losing the connection; then a workstream beside its bot's chat on
 a tablet-wide screen, opened halfway and losing the connection. The screen must show the reply
-from its first word, go on growing and end as Hermes saved it. Sample data only.
+from its first word, go on growing and end as Hermes saved it. Then replies that fail, refused by
+the model and cut off halfway: the screen must say why, and Retry must send once. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
 import asyncio, html, json, re, subprocess, sys, threading, time
 from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
-WAYS = ["open", "notification", "background", "offline", *PANEL]
+FAILS = ["refused", "cut"]
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
+MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
+STUB = Path("iphone/scripts/app-store/llm_stub.py")
 
 
 def title(way):
@@ -25,8 +29,27 @@ if sys.argv[1] == "script":
         {"match": f"hello {way}", "steps": [{"content": "Ready."}]},
         {"match": f"count {way}", "steps": [
             {"delay": 1, "content": " ".join(WORDS[:12]), "tool_calls": [{"name": "terminal", "arguments": {"command": "ls"}}]},
-            {"delay": 3, "content": " ".join(WORDS[12:])}]}]} for way in WAYS)
+            {"delay": 3, "content": " ".join(WORDS[12:])}]}]} for way in WAYS if way not in FAILS)
+    script["replies"].extend({"title": title(way), "turns": [
+        {"match": f"hello {way}", "steps": [{"content": "Ready."}]},
+        {"match": f"count {way}", "steps": [{"content": " ".join(WORDS[:20])}]}]} for way in FAILS)
     path.write_text(json.dumps(script))
+    stub = STUB.read_text()
+    for before, after in {
+        '        calls = tool_calls_of(step)\n': f'''        asked = "" if os.path.exists("{MODEL_WORKS}") else json.dumps(body.get("messages", []))
+        if "count refused" in asked:
+            self.send_json(503, {{"error": {{"message": "http://10.9.8.7:1234 refused key sk-abc123456789"}}}})
+            return
+        cut = "count cut" in asked
+        if cut:
+            step = {{"content": "{' '.join(WORDS[:8])} "}}
+        calls = tool_calls_of(step)
+''',
+        '        final = chunk({}, finish)\n': '        if cut:\n            return\n        final = chunk({}, finish)\n',
+    }.items():
+        assert stub.count(before) == 1, before
+        stub = stub.replace(before, after)
+    STUB.write_text(stub)
     sys.exit()
 
 import httpx, uiautomator2
@@ -198,6 +221,59 @@ def join(way, gateway):
     return not problems
 
 
+def fail(way, gateway):
+    made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop"}))
+    live, stored = made["session_id"], made.get("stored_session_id") or made["session_id"]
+    wait_for(gateway.run_turns(live, [{"match": f"hello {way}"}]))
+    MODEL_WORKS.unlink(missing_ok=True)
+    problems, begun = [], WORDS[:8] if way == "cut" else []
+
+    def check_card(when):
+        find("why the reply failed", lambda name, kind, top: name == "The model service is having trouble", 90)
+        find("Retry", lambda name, kind, top: name == "Retry")
+        time.sleep(2)
+        photograph(f"{way}-{when}")
+        screen = " ".join(text + " " + label for text, label, *_ in nodes())
+        raw = [word for word in ("10.9.8.7", "refused key", "503", "Provider said", "truncated", "not processed") if word in screen]
+        if raw:
+            problems.append(f"{when}, it showed the raw error: {raw}")
+        if shown() != begun:
+            problems.append(f"{when}, it showed {shown()} of the answer, not {begun}")
+
+    open_chat(way)
+    tap("the message field", lambda name, kind, top: kind == "android.widget.EditText")
+    time.sleep(1)
+    phone.send_keys(f"count {way}")
+    tap("Send", lambda name, kind, top: name == "Send")
+    check_card("failed")
+    open_chat(way)
+    check_card("opened-again")
+    sh("svc wifi disable; svc data disable")
+    time.sleep(15)
+    tap("Retry", lambda name, kind, top: name == "Retry")
+    time.sleep(3)
+    photograph(f"{way}-retry-offline")
+    sh("svc wifi enable; svc data enable")
+    time.sleep(25)
+    MODEL_WORKS.touch()
+    # A retry whose answer got lost leaves the words in the message field instead.
+    x, y = find("Retry or Send", lambda name, kind, top: name in ("Retry", "Send"))
+    sh(f"input tap {x} {y} & input tap {x} {y} & wait")
+    end = time.time() + 60
+    while time.time() < end and shown() != WORDS[:20]:
+        time.sleep(1)
+    time.sleep(5)
+    photograph(f"{way}-retried")
+    if shown() != WORDS[:20]:
+        problems.append(f"retried, it showed {shown()}")
+    rows = dashboard("GET", f"/api/sessions/{stored}/messages")["messages"]
+    sent = [row for row in rows if row["role"] == "user" and f"count {way}" in str(row.get("content"))]
+    if len(sent) != 1 or not any("hello" in str(row.get("content")) for row in rows):
+        problems.append(f"Hermes has the message {len(sent)} times: {[(r['role'], str(r.get('content'))[:30]) for r in rows]}")
+    print("MIDREPLY", way, "; ".join(problems) or "ok: it said why, and Retry sent the message once", flush=True)
+    return not problems
+
+
 async def sign_in():
     return await Gateway(url, user, password).__aenter__()
 
@@ -207,7 +283,7 @@ print(sh(f"dumpsys package {package} | grep -m1 versionName").strip(), flush=Tru
 gateway, failed = wait_for(sign_in()), dialog.faults
 for way in sys.argv[6:] or WAYS:
     try:
-        ok = join(way, gateway)
+        ok = (fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)

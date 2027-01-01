@@ -135,6 +135,9 @@ jobs:
           python3 tools/noov/midreply.py script "$DEMO_SCRIPT"
           bash iphone/scripts/app-store/start-demo-hermes.sh
           HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set approvals.mode manual >/dev/null
+          # A failed reply ends at once instead of after minutes of Hermes' own retries.
+          HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set agent.api_max_retries 1 >/dev/null
+          HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set agent.auto_recovery_cycles 0 >/dev/null
           nohup "$DEMO_WORK/src/.venv/bin/python" iphone/scripts/parity/live.py "$DEMO_SCRIPT" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" > "$DEMO_WORK/live.log" 2>&1 &
       # Saved here, so a failed walk doesn't cost the next run its downloads.
       - name: Save the emulator
@@ -204,6 +207,7 @@ jobs:
             2/*) WAYS=(open notification) ;;
             3/*) WAYS=(background offline) ;;
             4/*) WAYS=(panel lostpanel) ;;
+            5/*) WAYS=(refused cut) ;;
             *) exit 0 ;;
           esac
           tools/noov/phone.sh again python3 tools/noov/midreply.py shots/midreply "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" "${WAYS[@]}"
