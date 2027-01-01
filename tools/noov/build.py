@@ -48,7 +48,7 @@ def failures(folder):
 
 def old(ref, names):
     files = [path for name in names for path in TESTS.rglob(f"{name}.kt")]
-    if len(files) != len(names):
+    if not names or len(files) != len(names):
         sys.exit(f"::error::Not every test file was found: {names}")
     new = {path: path.read_bytes() for path in files}
     subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", ref], check=True)
