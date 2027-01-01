@@ -204,7 +204,7 @@ jobs:
           # Shared by the phones that don't also test updating, so none of them holds up the run.
           case "$PART" in
             */1) WAYS=() ;;
-            2/*) WAYS=(open notification) ;;
+            2/*) WAYS=(open notification dots) ;;
             3/*) WAYS=(background offline) ;;
             4/*) WAYS=(panel lostpanel) ;;
             5/*) WAYS=(refused cut) ;;

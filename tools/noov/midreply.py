@@ -3,15 +3,16 @@
 back from the background and losing the connection; then a workstream beside its bot's chat on
 a tablet-wide screen, opened halfway and losing the connection. The screen must show the reply
 from its first word, go on growing and end as Hermes saved it. Then replies that fail, refused by
-the model and cut off halfway: the screen must say why, and Retry must send once. Sample data only.
+the model and cut off halfway: the screen must say why, and Retry must send once. Then the unread dots
+on Bots, and a muted unread chat under All. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
-import asyncio, html, json, re, subprocess, sys, threading, time
+import asyncio, html, json, os, re, subprocess, sys, threading, time, uuid
 from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS]
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots"]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
@@ -91,9 +92,9 @@ def find(what, test, seconds=30):
     raise RuntimeError(f"the test could not find {what}")
 
 
-def tap(what, test):
+def tap(what, test, hold=False):
     x, y = find(what, test)
-    sh(f"input tap {x} {y}")
+    sh(f"input swipe {x} {y} {x} {y} 1200" if hold else f"input tap {x} {y}")
 
 
 def numbers(text):
@@ -135,7 +136,7 @@ def open_work_panel(way, chat):
     sh(f"am force-stop {package}; wm density 216")  # 800 dp wide: a phone has no room beside a chat.
     time.sleep(3)
     start_app()
-    tap("the Bots tab", lambda name, kind, top: name == "Bots" and top > 2100)
+    tap("the Bots tab", lambda name, kind, top: name.startswith("Bots") and top > 2100)
     tap("the bot", lambda name, kind, top: name.lower() in (BOT, f"open {BOT}"))
     find("the bot's chat", lambda name, kind, top: kind == "android.widget.EditText")  # A bot's card can say "1 working" too.
     tap("the work line", lambda name, kind, top: re.match(r"Work$|\d+ (working|ready|needs)", name) and top < 400)
@@ -274,6 +275,96 @@ def fail(way, gateway):
     return not problems
 
 
+def dots(way, gateway):
+    """A reply in the bot's own chat puts a dot on its face and the tab, until it is read here or elsewhere."""
+    chat = json.loads(Path(os.environ["DEMO_WORK"], "bot-chats.json").read_text())[BOT]
+    problems = []
+
+    def bot(name, kind, top):
+        return name.lower() in (BOT, f"open {BOT}") and top < 2100
+
+    def reply():
+        live = wait_for(gateway.resume_bot_chat(BOT, chat))
+        wait_for(gateway.run_turns(live, [{"match": f"hello {way}"}]))
+
+    def tab_dot():
+        """None while the tab bar is not on screen. A tab with a dot still holds the plain word too."""
+        names = [label or text for text, label, _, box in nodes() if box[1] > 2100]
+        return "Bots, New" in names if any(name.startswith("Bots") for name in names) else None
+
+    def expect(dot, when):
+        end = time.time() + 75
+        while tab_dot() is not dot and time.time() < end:
+            time.sleep(0.5)
+        time.sleep(6)  # Hermes was asked again meanwhile: a dot that only this phone hid is back.
+        photograph(f"{way}-{when}")
+        if tab_dot() is not dot:
+            problems.append(f"{when}, the Bots tab had {'no' if dot else 'a'} dot")
+
+    def read_here():
+        tap("the bot", bot)
+        find("its chat", lambda name, kind, top: kind == "android.widget.EditText")
+        time.sleep(4)
+        sh("input keyevent BACK")
+
+    def mark_read_elsewhere():
+        where = {"params": {"profile": BOT}}
+        now = dashboard("GET", f"/api/sessions/{chat}/mutation-snapshot", **where)
+        dashboard("PATCH", f"/api/sessions/{chat}", json={
+            "unread": False, "profile": BOT, "request_id": str(uuid.uuid4()),
+            "expected_revision": now["runtime_revision"], "expected_generation": now["runtime_generation"]})
+
+    def mute(session, profile):
+        dashboard("PUT", "/api/plugins/conduit_push/notifications/muted-chats", params={"conduit_profile": profile},
+                  json={"session_ids": [session], "mute_s": None})
+
+    sh(f"am force-stop {package}")
+    start_app()
+    tap("the Bots tab", lambda name, kind, top: name.startswith("Bots") and top > 2100)
+    read_here()
+    expect(False, "1-all-read")
+    reply()
+    expect(True, "2-new-reply")
+    read_here()
+    expect(False, "3-read-here")
+    reply()
+    expect(True, "4-another-reply")
+    mark_read_elsewhere()
+    expect(False, "5-read-elsewhere")
+    if not problems:  # An app without dots has no such item either.
+        tap("the bot", bot, hold=True)
+        tap("Mark as Unread", lambda name, kind, top: name == "Mark as Unread")
+        expect(True, "6-marked-unread")
+        mute(chat, BOT)
+        read_here()
+        expect(False, "7-muted-read")
+        reply()
+        expect(True, "8-muted-new-reply")
+
+    # Chats > All: an unread dot and a muted bell on one row.
+    made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop"}))
+    wait_for(gateway.run_turns(made["session_id"], [{"match": f"hello {way}"}]))
+    mute(made.get("stored_session_id") or made["session_id"], "default")
+    sh(f"am force-stop {package}")
+    start_app()
+    tap("the Chats tab", lambda name, kind, top: name.startswith("Chats") and top > 2100)
+    tap("All", lambda name, kind, top: name == "All" and top < 300)
+    row = lambda name, kind, top: name.startswith(title(way)) and 300 < top < 2100
+    time.sleep(4)
+    tap("the chat", row, hold=True)
+    tap("Mark as Unread", lambda name, kind, top: name == "Mark as Unread")
+    try:
+        find("the bell", lambda name, kind, top: name == "Muted" or name.endswith(", Muted"), 20)
+    except RuntimeError as error:
+        print("MIDREPLY", way, "look at the bell in the picture:", error, flush=True)
+    time.sleep(2)
+    photograph(f"{way}-9-all-chats")
+    tap("the chat", row, hold=True)
+    find("Mark as Read", lambda name, kind, top: name == "Mark as Read")
+    print("MIDREPLY", way, "; ".join(problems) or "ok: the dots came and went", flush=True)
+    return not problems
+
+
 async def sign_in():
     return await Gateway(url, user, password).__aenter__()
 
@@ -283,7 +374,7 @@ print(sh(f"dumpsys package {package} | grep -m1 versionName").strip(), flush=Tru
 gateway, failed = wait_for(sign_in()), dialog.faults
 for way in sys.argv[6:] or WAYS:
     try:
-        ok = (fail if way in FAILS else join)(way, gateway)
+        ok = (dots if way == "dots" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)
