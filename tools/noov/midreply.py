@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Joins a reply while the bot writes it, four ways: opening the chat, tapping its
-notification, coming back from the background and losing the connection. The screen must
-show the reply from its first word, go on growing and end as Hermes saved it. Sample data only.
-  midreply.py script DEMO.json                    adds the replies to the demo script
-  midreply.py OUT_DIR PACKAGE URL USER PASSWORD   tests the app that is installed and signed in"""
+"""Joins a reply while the bot writes it: opening the chat, tapping its notification, coming
+back from the background and losing the connection; then a workstream beside its bot's chat on
+a tablet-wide screen, opened halfway and losing the connection. The screen must show the reply
+from its first word, go on growing and end as Hermes saved it. Sample data only.
+  midreply.py script DEMO.json                             adds the replies to the demo script
+  midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
 import asyncio, html, json, re, subprocess, sys, threading, time
 from pathlib import Path
 
-WAYS = ["open", "notification", "background", "offline"]
+PANEL = ["panel", "lostpanel"]
+WAYS = ["open", "notification", "background", "offline", *PANEL]
+BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 
 
@@ -53,14 +56,19 @@ def nodes():
         yield n.get("text", ""), n.get("content-desc", ""), n.get("class", ""), list(map(int, re.findall(r"\d+", n["bounds"])))
 
 
-def tap(what, test, seconds=30):
+def find(what, test, seconds=30):
     end = time.time() + seconds
     while time.time() < end:
         for text, label, kind, (left, top, right, bottom) in nodes():
             if test(label or text, kind, top):
-                return sh(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+                return (left + right) // 2, (top + bottom) // 2
         time.sleep(0.5)
     raise RuntimeError(f"the test could not find {what}")
+
+
+def tap(what, test):
+    x, y = find(what, test)
+    sh(f"input tap {x} {y}")
 
 
 def numbers(text):
@@ -86,18 +94,55 @@ def open_chat(way):
     tap(title(way), lambda name, kind, top: name.startswith(title(way)) and top < 2100)
 
 
-def saved(chat):
+def dashboard(method, path, **more):
     with httpx.Client(base_url=url, timeout=30, trust_env=False) as http:
         http.post("/auth/password-login", json={"provider": "basic", "username": user, "password": password}).raise_for_status()
-        rows = http.get(f"/api/sessions/{chat}/messages").raise_for_status().json()["messages"]
+        answer = http.request(method, path, **more)
+    if answer.is_error:
+        raise RuntimeError(f"{path} answered {answer.status_code}: {answer.text[:200]}")
+    return answer.json()
+
+
+def open_work_panel(way, chat):
+    """Files the chat as the bot's workstream and lists it beside the bot's own chat."""
+    dashboard("POST", "/api/plugins/conduit_push/workstreams/adopt", params={"conduit_profile": BOT},
+              json={"session_id": chat, "title": title(way), "via": "phone"})
+    sh(f"am force-stop {package}; wm density 216")  # 800 dp wide: a phone has no room beside a chat.
+    time.sleep(3)
+    start_app()
+    tap("the Bots tab", lambda name, kind, top: name == "Bots" and top > 2100)
+    tap("the bot", lambda name, kind, top: name.lower() in (BOT, f"open {BOT}"))
+    find("the bot's chat", lambda name, kind, top: kind == "android.widget.EditText")  # A bot's card can say "1 working" too.
+    tap("the work line", lambda name, kind, top: re.match(r"Work$|\d+ (working|ready|needs)", name) and top < 400)
+
+
+def saved(chat, **where):
+    rows = dashboard("GET", f"/api/sessions/{chat}/messages", params=where)["messages"]
     return numbers(" ".join(str(row.get("content")) for row in rows if row["role"] == "assistant"))
 
 
 def join(way, gateway):
-    made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop"}))
+    bot = {"profile": BOT} if way in PANEL else {}
+    made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop", **bot}))
     live, stored = made["session_id"], made.get("stored_session_id") or made["session_id"]
     wait_for(gateway.run_turns(live, [{"match": f"hello {way}"}]))
-    if way in ("open", "notification"):
+    if way in PANEL:
+        def row():
+            tap(title(way), lambda name, kind, top: name == title(way))
+
+        open_work_panel(way, stored)
+        if way == "lostpanel":
+            row()
+            time.sleep(5)
+        wait_for(gateway.run_turns(live, [{"match": f"count {way}"}], wait=False))
+        time.sleep(14)
+        if way == "panel":
+            row()
+        else:
+            sh("svc wifi disable; svc data disable")
+            time.sleep(10)
+            sh("svc wifi enable; svc data enable")
+    elif way in ("open", "notification"):
         wait_for(gateway.run_turns(live, [{"match": f"count {way}"}], wait=False))
         time.sleep(14)  # Into the answer, past the saved step.
         if way == "open":
@@ -132,11 +177,17 @@ def join(way, gateway):
         if words[-1:] == WORDS[-1:]:
             break
         time.sleep(1)
-    time.sleep(5)  # The turn settles.
+    # The work list is read every five seconds, so its Stop can outlast the reply a little.
+    end = time.time() + 40
+    while working := [name for text, label, *_ in nodes() if re.match(r"Stop$|\d+ working", name := label or text)]:
+        if time.time() > end:
+            problems.append(f"finished, it still showed {working}")
+            break
+        time.sleep(1)
     photograph(f"{way}-finished")
     if not problems and (not sizes or sizes[-1] == sizes[0]):
         problems.append(f"the test never saw it grow: {sizes}")
-    words, kept = shown(), saved(stored)
+    words, kept = shown(), saved(stored, **bot)
     if kept != WORDS:
         problems.append(f"Hermes itself saved {len(kept)} words")
     if words != kept:
@@ -152,7 +203,7 @@ async def sign_in():
 sh(f"settings put system font_scale 0.9; cmd locale set-app-locales {package} --user 0 --locales en")
 print(sh(f"dumpsys package {package} | grep -m1 versionName").strip(), flush=True)
 gateway, failed = wait_for(sign_in()), []
-for way in WAYS:
+for way in sys.argv[6:] or WAYS:
     try:
         ok = join(way, gateway)
     except Exception as error:
@@ -161,4 +212,5 @@ for way in WAYS:
         ok = False
     if not ok:
         failed.append(way)
+sh("wm density reset")
 sys.exit("wrong: " + ", ".join(failed) if failed else 0)
