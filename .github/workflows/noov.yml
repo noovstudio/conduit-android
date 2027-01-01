@@ -4,7 +4,8 @@ name: NOOV release
 # it as the release the in-app updater reads, all side by side. tools/noov/plan.py
 # decides between the full tests and the fast lane, which covers only the screens
 # that changed since the last commit that passed the full tests. Nothing is published
-# when a job fails, so the previous version stays the latest one.
+# when a job fails, so the previous version stays the latest one. Code or tests that
+# don't compile cancel the whole run at once (tools/noov/build.py).
 
 on:
   workflow_dispatch:
@@ -19,6 +20,12 @@ on:
         default: false
       trial:
         description: "Try the test tools on these shots only, e.g. 60 (publishes nothing)"
+        default: ""
+      tests:
+        description: "Test files for a trial, e.g. ChatsPickIsKeptTest (space-separated)"
+        default: ""
+      old:
+        description: "Commit whose app code must fail an assertion in those test files"
         default: ""
 
 permissions:
@@ -45,12 +52,14 @@ jobs:
         run: |
           python3 tools/ci/check_repo.py
           python3 tools/noov/plan.py check
+          python3 tools/noov/build.py check
       - name: Pick the lane
         id: plan
         env:
           GH_TOKEN: ${{ github.token }}
           FULL: ${{ inputs.full }}
           TRIAL: ${{ inputs.trial }}
+          TESTS: ${{ inputs.tests }}
         run: |
           BASE=""
           if [ "$FULL" != true ]; then
@@ -61,7 +70,7 @@ jobs:
             STATUS=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE...$GITHUB_SHA" --jq .status || true)
             if [ "$STATUS" = ahead ]; then git fetch -q --depth 1 origin "$BASE"; else BASE=""; fi
           fi
-          python3 tools/noov/plan.py lane "$BASE" "$TRIAL"
+          python3 tools/noov/plan.py lane "$BASE" "$TRIAL" $TESTS
 
   units:
     needs: plan
@@ -71,6 +80,10 @@ jobs:
         part: ${{ fromJSON(needs.plan.outputs.units) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    # Write: the compile step cancels the run.
+    permissions:
+      contents: read
+      actions: write
     env:
       GRADLE_OPTS: "-Xmx3g"
       GRADLE_FLAGS: "--console=plain --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g"
@@ -88,6 +101,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
         with:
           cache-read-only: ${{ github.ref_name != 'noov' || matrix.part != '1/3' }}
+      # The APK and the phones get ready meanwhile; the tests below reuse what this compiles.
+      - name: Compile the app and its tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/noov/build.py compile
       # The jars ci.yml keeps: Maven Central answers 429 when many tests fetch them at once.
       - name: Restore Robolectric SDK jars
         id: robolectric
@@ -103,8 +121,7 @@ jobs:
         # A test that never ends must not hold the run for an hour.
         timeout-minutes: 25
         # A few upstream tests race a background read, and Maven Central can refuse the test jars
-        # of several classes. Those classes get one more go; a real break fails again. No results
-        # at all means it didn't compile.
+        # of several classes. Those classes get one more go; a real break fails again.
         run: |
           TESTS="${CHOSEN:-$(python3 tools/noov/plan.py shard "$PART")}"
           test -n "$TESTS"
@@ -115,6 +132,12 @@ jobs:
           test "$(echo "$FAILED" | wc -l)" -le 15
           echo "::warning::Ran again: $FAILED"
           ./gradlew :app:testDebugUnitTest $(printf -- '--tests %s ' $FAILED) $GRADLE_FLAGS
+      - name: Old code must fail an assertion
+        if: inputs.old != '' && startsWith(matrix.part, '1/')
+        env:
+          OLD: ${{ inputs.old }}
+          TESTS: ${{ inputs.tests }}
+        run: python3 tools/noov/build.py old "$OLD" $TESTS
       # Kept after a failed test too, or a refused download would leave every later run without them.
       - name: List Robolectric SDK jars
         id: jars

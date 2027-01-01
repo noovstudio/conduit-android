@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Picks how much of the app a release has to test.
-  plan.py lane BASE [SHOTS] with SHOTS: a trial of the tools on those shots and one test class. Else compare the checkout with BASE, write lane/tests/shots/units/phones to GITHUB_OUTPUT
+  plan.py lane BASE [SHOTS [TEST...]] with SHOTS: a trial of the tools on those shots and test files. Else compare the checkout with BASE, write lane/tests/shots/units/phones to GITHUB_OUTPUT
   plan.py shard 2/3        Gradle filters for one of three even parts of the unit tests
   plan.py check            self-test
 Fast: a small change inside the screens listed below; only their tests and shots run.
@@ -131,11 +131,13 @@ if __name__ == "__main__":
         part, of = map(int, sys.argv[2].split("/"))
         print(" ".join(f"--tests {c}" for c in test_classes(TESTS.rglob("*.kt"))[part - 1::of]))
     else:
-        base, trial = (sys.argv[2:] + ["", ""])[:2]
+        base, trial, *names = sys.argv[2:] + [""] * (4 - len(sys.argv))
         if trial:
-            lane, why, tests, shots = "trial", "nothing will be published", [TESTS / "app/conduit/android/data/SessionSubtitleTest.kt"], trial
+            lane, why, tests, shots = "trial", "nothing will be published", [p for n in names or ["SessionSubtitleTest"] for p in TESTS.rglob(f"{n}.kt")], trial
         else:
             lane, why, tests, shots = choose(read_changes(base), tests_naming) if base else ("full", "no earlier full pass to compare with", [], "")
+        if trial and not tests:
+            sys.exit(f"::error::No test file is called {names}")
         print(f"::notice::{lane} tests: {why}")
         # Ten runners at most: half of what the account may use at once, so other repositories don't queue.
         full = lane == "full"
