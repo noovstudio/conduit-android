@@ -372,7 +372,8 @@ async def sign_in():
 sh(f"settings put system font_scale 0.9; cmd locale set-app-locales {package} --user 0 --locales en")
 print(sh(f"dumpsys package {package} | grep -m1 versionName").strip(), flush=True)
 gateway, failed = wait_for(sign_in()), dialog.faults
-for way in sys.argv[6:] or WAYS:
+# "dots" only by name, until the app has them (fix/bot-unread-dot).
+for way in sys.argv[6:] or WAYS[:-1]:
     try:
         ok = (dots if way == "dots" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:

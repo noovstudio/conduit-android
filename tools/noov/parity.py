@@ -12,6 +12,26 @@ from pathlib import Path
 from urllib.parse import quote
 
 
+ESPRESSO = "Espresso machine shortlist"
+ROW_MENU = [["scrollto", ESPRESSO], ["hold", ESPRESSO]]
+CHAT_MENU = [["scrollto", ESPRESSO], ["tap", ESPRESSO], ["sleep", 3], ["tap", "Conversation options"]]
+# Menus with large text and in the light theme. Only here: the iPhone run has no time to spare.
+# 90 leaves the app light for the ones after it, so these stay last.
+MORE = [
+    {"name": "73-row-menu-large", "steps": ROW_MENU, "text": "large"},
+    {"name": "74-chat-menu-large", "steps": CHAT_MENU, "text": "large"},
+    {"name": "90-light", "steps": [["tap", "Settings"], ["scrollto", "Appearance"], ["tap", "Appearance"], ["sleep", 2], ["scrollto", "Light"], ["tap", "Light"]]},
+    {"name": "91-filter-menu-light", "steps": [["tap", "Filter chats"]]},
+    {"name": "92-row-menu-light", "steps": ROW_MENU},
+    {"name": "93-chat-menu-light", "steps": CHAT_MENU},
+    {"name": "94-bot-menu-light", "steps": [["tap", "Bots"], ["hold", "Chef"]]},
+]
+
+
+def read(path):
+    return json.loads(Path(path).read_text()) + MORE
+
+
 def steps(shot):
     return shot.get("android", shot.get("steps", []))
 
@@ -27,7 +47,7 @@ def split(shots, parts):
 
 
 if sys.argv[1] == "split":
-    for group in split(json.loads(Path(sys.argv[2]).read_text()), int(sys.argv[3])):
+    for group in split(read(sys.argv[2]), int(sys.argv[3])):
         print(len(group), *(shot["name"] for shot in group))
     sys.exit()
 
@@ -39,7 +59,7 @@ shots, out, package, url, user, password = sys.argv[1:7]
 only, part = (sys.argv[7:9] + ["", ""])[:2]
 only = tuple(p for p in only.split(",") if p)
 part, parts = map(int, (part or "1/1").split("/"))
-shots = [shot for shot in json.loads(Path(shots).read_text()) if not only or shot["name"].startswith(only)]
+shots = [shot for shot in read(shots) if not only or shot["name"].startswith(only)]
 shots = split(shots, parts)[part - 1] if shots else sys.exit(f"no shot starts with {only}")
 out = Path(out)
 out.mkdir(parents=True, exist_ok=True)
