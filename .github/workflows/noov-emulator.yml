@@ -20,6 +20,9 @@ on:
       update_from:
         description: "Release to sign in on before updating to the tested one"
         default: ""
+      demo_ref:
+        description: "Branch of hermes-conduit with the shot list"
+        default: noov
   workflow_call:
     inputs:
       artifact:
@@ -69,7 +72,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: noovstudio/hermes-conduit
-          ref: noov
+          ref: ${{ inputs.demo_ref || 'noov' }}
           path: iphone
           persist-credentials: false
       - name: APK from a release
@@ -135,6 +138,7 @@ jobs:
           python3 tools/noov/midreply.py script "$DEMO_SCRIPT"
           bash iphone/scripts/app-store/start-demo-hermes.sh
           HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set approvals.mode manual >/dev/null
+          HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set approvals.timeout 7200 >/dev/null
           # A failed reply ends at once instead of after minutes of Hermes' own retries.
           HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set agent.api_max_retries 1 >/dev/null
           HERMES_HOME="$DEMO_WORK/home" "$DEMO_WORK/src/.venv/bin/hermes" config set agent.auto_recovery_cycles 0 >/dev/null

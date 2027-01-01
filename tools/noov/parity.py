@@ -39,11 +39,7 @@ MORE = [
 
 
 def read(path):
-    shots = json.loads(Path(path).read_text()) + MORE
-    for shot in shots:  # The button has an Indonesian name here; the shared list still has the English one.
-        if shot["name"] == "81-filter-id":
-            shot["android"] = [["tap", "Saring obrolan"]]
-    return shots
+    return json.loads(Path(path).read_text()) + MORE
 
 
 def steps(shot):
