@@ -55,9 +55,24 @@ def sh(command):
 phone = uiautomator2.connect()
 
 
+def screen():
+    """What is on screen. A slow runner can make Android's own System UI hang, and its dialog then
+    hides the app, so that one is waited out. A dialog about the app itself stays: that is a fault."""
+    for _ in range(5):
+        seen = phone.dump_hierarchy()
+        wait = re.search(r'text="Wait"[^>]*? bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', seen)
+        if "System UI isn't responding" not in html.unescape(seen) or not wait:
+            break
+        left, top, right, bottom = map(int, wait.groups())
+        print("waited out: System UI isn't responding", flush=True)
+        sh(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+        time.sleep(3)
+    return seen
+
+
 def nodes():
     found = []
-    for tag in re.findall(r"<node [^>]*>", phone.dump_hierarchy()):
+    for tag in re.findall(r"<node [^>]*>", screen()):
         n = {k: html.unescape(v) for k, v in re.findall(r'([\w-]+)="([^"]*)"', tag)}
         n["name"] = n.get("content-desc") or n.get("text") or ""
         n["box"] = list(map(int, re.findall(r"-?\d+", n.get("bounds", "")))) or [0] * 4
@@ -163,6 +178,7 @@ sh(f"pm grant {package} android.permission.POST_NOTIFICATIONS")
 link = f"conduit://connect?url={quote(url, safe='')}&username={user}&password={password}"
 sh(f"am start -a android.intent.action.VIEW -d '{link}' {package}")
 time.sleep(4)
+screen()
 photograph("00-sign-in")
 press(find(lambda n: n["name"].startswith("Sign in") and n.get("clickable") == "true", 30) or find(named("Sign in"), 1))
 if not find(named("Chats"), 60):
