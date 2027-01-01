@@ -131,6 +131,8 @@ class CombinedChatsViewModel(
     private val onCleared: (member: CombinedDashboard, chat: CombinedChat, gone: Boolean) -> Unit = { _, _, _ -> },
     /** A chat was deleted for good; an archived one keeps its category. */
     private val onDeleted: (CombinedChat) -> Unit = {},
+    /** The lists this phone saved of a dashboard's profiles, shown until it answers. */
+    private val savedOf: suspend (CombinedDashboard) -> Map<String, List<SessionSummary>> = { emptyMap() },
 ) : ViewModel() {
     private val _state = MutableStateFlow(CombinedChatsState())
     val state: StateFlow<CombinedChatsState> = _state.asStateFlow()
@@ -162,6 +164,7 @@ class CombinedChatsViewModel(
                 publish()
                 coroutineScope {
                     for (member in members) {
+                        launch { showSaved(member) }
                         launch { read(member) }
                         launch { member.link.reconnected.collect { read(member) } }
                         launch {
@@ -188,6 +191,20 @@ class CombinedChatsViewModel(
                 _state.update { it.copy(refreshing = false) }
             }
         }
+    }
+
+    private suspend fun showSaved(member: CombinedDashboard) {
+        if (answers[member.id] != null) return
+        val saved = savedOf(member).filterValues { it.isNotEmpty() }
+        val known = answers.getOrPut(member.id, ::Answers)
+        // Answered meanwhile: what it lists is newer, and a profile it left out is gone.
+        if (saved.isEmpty() || known.finished > 0) return
+        for ((profile, rows) in saved) {
+            known.chats.getOrPut(profile) {
+                rows.filterNot(SessionManagement::isCron).sortedByDescending { it.updatedAt ?: 0.0 }.take(CHATS_PER_PROFILE)
+            }
+        }
+        publish()
     }
 
     fun clearError() = _state.update { it.copy(error = null) }

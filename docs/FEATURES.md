@@ -1920,9 +1920,13 @@ pins.
 ### Every profile's chats: All
 
 With two or more profiles, **All** at the start of the profile strip lists the
-50 newest chats of each in one list, newest first. Picking a profile, or the
-Scheduled filter, goes back to one profile's list. With Combine Dashboards on,
-All covers every combined dashboard (see there).
+50 newest chats of each in one list, newest first. Picking a profile goes back
+to one profile's list; the Scheduled filter does too, until it is cleared. With
+Combine Dashboards on, All covers every combined dashboard (see there).
+
+The phone keeps the pick for each dashboard, so Chats opens as it was left, All
+or one profile. Opening a chat from the list or a notification doesn't change
+it. Until Hermes answers, All shows the lists the phone saved.
 
 ### Pinned chat order
 
