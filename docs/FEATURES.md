@@ -178,6 +178,10 @@ again.* or *Sign In required*.
 - **Bots Home** lists every combined dashboard's bots in one order, each with
   its dashboard's letter and color. That order is kept on this phone; the
   order each Hermes keeps for its own bots doesn't change.
+  A bot whose Bot Chat has a reply you haven't read wears a dot, and so does the
+  Bots tab. It follows Hermes' own read mark, as the dots in Chats do, so reading
+  the chat on any device clears it. Hold the bot for **Mark as Unread**. A muted
+  Bot Chat still gets its dot.
 - **Chats > All** lists the 50 newest chats of every profile on every combined
   dashboard. Pinning, Done, renaming, archiving and deleting go to the chat's
   own dashboard and profile. Picking a profile, or the Scheduled filter, goes
