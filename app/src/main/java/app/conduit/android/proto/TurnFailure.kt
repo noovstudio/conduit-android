@@ -1,5 +1,6 @@
 package app.conduit.android.proto
 
+import app.conduit.android.data.AttachmentText
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
@@ -38,7 +39,7 @@ data class TurnFailure(val kind: Kind, val retryable: Boolean = true) {
         fun shownIn(messages: List<ChatMessage>, inflight: JsonObject): List<ChatMessage> {
             val failure = parse(inflight) ?: return messages
             val prompt = messages.indexOfLast { it.role == Role.User && it.displayKind != "steer" }
-            if (prompt < 0 || messages[prompt].text.trim() != inflight.text("user")?.trim()) return messages
+            if (prompt < 0 || messages[prompt].text.trim() != AttachmentText.visibleUserText(inflight.text("user").orEmpty()).trim()) return messages
             val reply = messages.indexOfLast { it.role == Role.Assistant }
             val written = inflight.text("assistant").orEmpty().trim()
             if (reply < prompt) return messages + ChatMessage("failed-turn", Role.Assistant, written, failure = failure)

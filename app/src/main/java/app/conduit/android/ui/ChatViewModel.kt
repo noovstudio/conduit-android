@@ -887,6 +887,13 @@ class ChatViewModel(
             resumesInFlight--
             if (resumesInFlight == 0) drainResumeEdges()
         }
+        if (resumesInFlight > 0) return
+        retryAfterResume?.let { (id, words) ->
+            retryAfterResume = null
+            // The same reply can have another id once read from Hermes. One with a newer message below it stays.
+            val last = _source.value.messages.lastOrNull { it.role == Role.User || it.role == Role.Assistant && it.clarify == null }
+            if (last?.role == Role.Assistant && (last.id == id || last.text.trim() == words.trim())) retry(last.id)
+        }
     }
 
     private fun drainResumeEdges() {
@@ -1909,6 +1916,7 @@ class ChatViewModel(
         restoreOnFailure: Boolean = true,
         deleteOnFailure: Boolean = false,
         onDelivered: ((Boolean) -> Unit)? = null,
+        replacesRow: Long? = null,
     ) {
         if (!bypassRunningGuard && guardRunningInboxSession(mode) {
                 val retryPending = if (pendingScreenshot != null) {
@@ -1922,6 +1930,7 @@ class ChatViewModel(
                     restoreOnFailure = restoreOnFailure,
                     deleteOnFailure = deleteOnFailure,
                     onDelivered = onDelivered,
+                    replacesRow = replacesRow,
                 )
             }
         ) {
@@ -1972,7 +1981,12 @@ class ChatViewModel(
                 val staged = withContext(ioDispatcher) { stageUploads(target, allAttachments) }
                 stagedImages = staged.imagePaths
                 continueOpenConnection()
-                deliver(target, mode, AttachmentText.promptText(outbound, staged.fileReferences), staged.imagePaths, voiceTurn = voiceTurn, spoken = spoken)
+                val words = AttachmentText.promptText(outbound, staged.fileReferences)
+                if (replacesRow == null) {
+                    deliver(target, mode, words, staged.imagePaths, voiceTurn = voiceTurn, spoken = spoken)
+                } else {
+                    submitTurn(target, words, staged.imagePaths, replacesRow = replacesRow)
+                }
                 report(true)
             } catch (t: Throwable) {
                 val failedDetaches = if (target.isNotBlank()) detachOrRemember(target, stagedImages) else emptyList()
@@ -2218,9 +2232,10 @@ class ChatViewModel(
         }
     }
 
-    private suspend fun submitTurn(target: String, text: String, images: List<String> = emptyList(), submissionId: String? = null, voiceTurn: Boolean = false, spoken: Boolean = voiceTurn) {
+    private suspend fun submitTurn(target: String, text: String, images: List<String> = emptyList(), submissionId: String? = null, voiceTurn: Boolean = false, spoken: Boolean = voiceTurn, replacesRow: Long? = null) {
         onNotificationEvent(ChatNotificationEvent.TurnSubmitting(trackedSessionIds(target)))
-        connection.send(target, text, images, submissionId, voiceTurn = voiceTurn, spoken = spoken)
+        if (replacesRow != null) connection.resend(target, text, images, replacesRow)
+        else connection.send(target, text, images, submissionId, voiceTurn = voiceTurn, spoken = spoken)
         val linkId = ids.stored.trim().takeIf { it.isNotEmpty() } ?: target
         val chatTitle = _title.value?.trim()?.takeIf { it.isNotEmpty() } ?: tr("Chat")
         onNotificationEvent(
@@ -2629,23 +2644,36 @@ class ChatViewModel(
     /** A retry's answer was lost, so this phone can't tell which turn is last until the chat is resumed. */
     private var retryInDoubt = false
 
+    /** What such a retry put in the composer, so the next one takes it back out instead of leaving it to be sent twice. */
+    private var retryDraft: String? = null
+
+    /** The reply whose Retry was tapped while the app was reconnecting or reading the chat again: id and words. */
+    private var retryAfterResume: Pair<String, String>? = null
+
+    /** The socket is down but on its way back, so no banner says Hermes is out of reach. */
+    private val reconnecting: Boolean
+        get() = connection.state.value != SocketState.Open && connection.status.value.recovering
+
     /**
      * Retry the last reply: `session.undo {intent:"retry"}` rewinds the user
      * turn that produced it, the transcript drops those rows, and the same
-     * words go out again through the ordinary send path. A turn still running,
-     * a message that carried files, or an older reply does nothing.
+     * words go out again through the ordinary send path. One with files is
+     * replaced in the same step as it is sent ([ConduitConnection.resend]). A second
+     * tap, a turn still running or an older reply does nothing.
      */
     fun retry(messageId: String) {
-        if (retrying || resumesInFlight > 0) return
+        if (retrying) return
+        if (resumesInFlight > 0 || reconnecting && !retryInDoubt) {
+            // Which turn is last is only known once the chat is read: the tap waits for that.
+            if (!retryInDoubt) _source.value.messages.firstOrNull { it.id == messageId }?.let { retryAfterResume = it.id to it.text }
+            return
+        }
         if (retryInDoubt) {
             refresh()
             applyImmediate { it.copy(error = tr(DashboardHttpException.NETWORK_MESSAGE)) }
             return
         }
-        if (_source.value.busy) {
-            applyImmediate { it.copy(error = tr("Wait for the reply to finish")) }
-            return
-        }
+        if (_source.value.busy) return
         val messages = _source.value.messages
         val replyIndex = messages.indexOfFirst { it.id == messageId }
         if (replyIndex < 0) return
@@ -2659,33 +2687,88 @@ class ChatViewModel(
         }
         val userIndex = (replyIndex - 1 downTo 0).firstOrNull { messages[it].role == Role.User } ?: return
         val userMessage = messages[userIndex]
-        if (userMessage.attachments.isNotEmpty()) {
-            applyImmediate { it.copy(error = tr("Retry can't resend attached files.")) }
-            return
-        }
         val text = userMessage.text
-        if (text.isBlank()) return
+        if (text.isBlank() && userMessage.attachments.isEmpty()) return
         val target = ids.live ?: ids.stored.takeIf { it.isNotBlank() } ?: return
         retrying = true
+        retryAfterResume = null
+        val waiting = messageId to messages[replyIndex].text
         viewModelScope.launch {
             try {
+                // First: a message whose files are gone must stay where it is.
+                val files = userMessage.attachments.map { attachment ->
+                    withContext(ioDispatcher) { onThisPhone(attachment) } ?: run {
+                        val why = if (mustHold) tr(DashboardHttpException.NETWORK_MESSAGE)
+                        else trf("Can't retry: %s wasn't found on this phone or in Hermes. Attach it again and send the message.", attachment.displayName)
+                        applyImmediate { it.copy(error = why) }
+                        return@launch
+                    }
+                }
+                // The chat may have moved on while the files were fetched.
+                if (_source.value.busy || _source.value.messages.map { it.role to it.text } != messages.map { it.role to it.text }) return@launch
+                if (files.isNotEmpty()) {
+                    val row = connection.newestPromptRow(target, text)
+                    if (row == null) {
+                        applyImmediate { it.copy(error = tr("Can't retry: this message changed in Hermes. Open the chat again.")) }
+                        return@launch
+                    }
+                    val before = _source.value.messages
+                    applyImmediate { s -> s.copy(messages = before.take(userIndex), error = null) }
+                    // Not sent, the old message is still in Hermes: it comes back here too, with its Retry.
+                    sendWithAttachments(text, text, HeldSendMode.Send, reference = null, attachments = files, restoreOnFailure = false,
+                        onDelivered = { ok -> if (!ok) applyImmediate { it.copy(messages = before) } }, replacesRow = row)
+                    return@launch
+                }
                 connection.retry(target)
                 applyImmediate { s -> s.copy(messages = s.messages.take(userIndex), error = null) }
+                val typed = _composer.value.takeIf { it != retryDraft }.orEmpty()
+                retryDraft = null
                 sendOrHold(text, text, HeldSendMode.Send, reference = null)
+                // Sending empties the composer; what was being typed there is not part of this message.
+                if (_composer.value.isBlank() && typed.isNotBlank()) {
+                    _composer.value = typed
+                    refreshSuggestions(typed)
+                }
             } catch (t: Throwable) {
                 if (t is CancellationException && t !is TimeoutCancellationException) throw t
+                if (certainlyNotSent(t) && reconnecting) {
+                    retryAfterResume = waiting
+                    return@launch
+                }
                 val lost = t is TimeoutCancellationException || isSocketDown(t)
                 applyImmediate { it.copy(error = if (lost) tr(DashboardHttpException.NETWORK_MESSAGE) else dashboardErrorMessage(t)) }
-                if (lost && !certainlyNotSent(t)) {
+                if (lost && !certainlyNotSent(t) && userMessage.attachments.isEmpty()) {
                     // Hermes may have undone the turn: keep its words, send nothing by itself.
                     retryInDoubt = true
-                    if (_composer.value.isBlank()) _composer.value = text
+                    if (_composer.value.isBlank()) {
+                        _composer.value = text
+                        retryDraft = text
+                    }
                     refresh()
                 }
             } finally {
                 retrying = false
             }
         }
+    }
+
+    /**
+     * [attachment] as a file on this phone: the copy it was sent from, else the one Hermes keeps, fetched
+     * (a chat opened again names its files by their place there). Null when neither has it.
+     */
+    private suspend fun onThisPhone(attachment: Attachment): Attachment? {
+        if (AttachmentStaging.fileOf(attachment)?.isFile == true) return attachment
+        val path = attachment.uri.trim()
+        if (path.isEmpty() || path.startsWith("file:", ignoreCase = true)) return null
+        val onHost = if (path.startsWith("/")) path else listOfNotNull(_folder.value?.trimEnd('/'), path).joinToString("/")
+        // Android's temporary folder is the app's cache, so this sits with the staged files and is swept like them.
+        val copy = java.io.File(System.getProperty("java.io.tmpdir"), "attachments/${UUID.randomUUID()}/${path.substringAfterLast('/')}")
+        copy.parentFile?.mkdirs()
+        if (!connection.downloadGatewayFile(onHost, copy, activeProfile) || !copy.isFile) {
+            copy.parentFile?.deleteRecursively()
+            return null
+        }
+        return attachment.copy(uri = copy.toURI().toString(), byteCount = copy.length())
     }
 
     /**
@@ -3702,6 +3785,7 @@ class ChatViewModel(
                 else -> Unit
             }
             if (released is StreamEvent.MessageComplete) {
+                if (next.error == tr("Wait for the reply to finish")) next = next.copy(error = null)
                 val tail = next.messages.lastOrNull()
                 completedReply = when {
                     source !is ChatSource.Stored || ids.stored.isBlank() || tail?.role != Role.Assistant ||

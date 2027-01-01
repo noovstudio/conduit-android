@@ -50,6 +50,12 @@ class TurnFailureTest {
     }
 
     @Test
+    fun `a message with a file says why its reply failed too`() {
+        val withFile = json("""{"user":"@file:home/attachments/ferry.txt\n\ncount","assistant":"","status":"error","error_surface":{"code":"overloaded"}}""")
+        assertEquals(Kind.Outage, TurnFailure.shownIn(listOf(user), withFile).last().failure?.kind)
+    }
+
+    @Test
     fun `a failed turn that was undone does not come back`() {
         val rows = listOf(ChatMessage("u0", Role.User, "hi"), ChatMessage("a0", Role.Assistant, "Hello."))
         assertEquals(rows, TurnFailure.shownIn(rows, inflight))

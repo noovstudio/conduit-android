@@ -186,6 +186,12 @@ interface ConduitConnection {
         spoken: Boolean = voiceTurn,
     )
 
+    /** The saved row of the chat's newest message, when its words are still [text]; what [resend] replaces. */
+    suspend fun newestPromptRow(id: String, text: String): Long? = null
+
+    /** [send] in place of the message saved as [row] and everything after it, in one step: refused, the old one stays. */
+    suspend fun resend(id: String, text: String, images: List<String>, row: Long): Unit = throw UnsupportedOperationException()
+
     /** `prompt.submit {session_id, text, queued: true}`: the next turn, after the running one. */
     suspend fun sendQueued(
         id: String,
@@ -638,6 +644,8 @@ class ConnectionAdapter(val inner: Connection) : ConduitConnection {
         voiceTurn: Boolean,
         spoken: Boolean,
     ) = inner.send(id, text, images, submissionId, expectedGeneration, profile, voiceTurn, spoken)
+    override suspend fun newestPromptRow(id: String, text: String): Long? = inner.newestPromptRow(id, text)
+    override suspend fun resend(id: String, text: String, images: List<String>, row: Long) = inner.resend(id, text, images, row)
     override suspend fun sendQueued(
         id: String,
         text: String,

@@ -3,19 +3,23 @@
 back from the background and losing the connection; then a workstream beside its bot's chat on
 a tablet-wide screen, opened halfway and losing the connection. The screen must show the reply
 from its first word, go on growing and end as Hermes saved it. Then replies that fail, refused by
-the model and cut off halfway: the screen must say why, and Retry must send once. Then the unread dots
+the model (in Indonesian) and cut off halfway: the screen must say why, and Retry must send once. Then a
+failed message with a picture and a file: Retry must send both again, on the model picked there. Then the unread dots
 on Bots, and a muted unread chat under All. Then the name on top of another bot's chat. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
-import asyncio, functools, html, json, os, re, subprocess, sys, threading, time, uuid
+import asyncio, base64, functools, hashlib, html, json, os, re, struct, subprocess, sys, threading, time, uuid, zlib
 from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
-FAILS = ["refused", "cut"]
+FAILS = ["refused", "cut", "files"]
 WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles"]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
+MODEL_ASKED = Path("/tmp/model-asked.jsonl")  # What reached the model with the message of "files".
+OTHER_MODEL = "hermes-4-70b"
+NOTE = "The ferry leaves from pier nine."
 STUB = Path("iphone/scripts/app-store/llm_stub.py")
 
 
@@ -38,7 +42,10 @@ if sys.argv[1] == "script":
     stub = STUB.read_text()
     for before, after in {
         '        calls = tool_calls_of(step)\n': f'''        asked = "" if os.path.exists("{MODEL_WORKS}") else json.dumps(body.get("messages", []))
-        if "count refused" in asked:
+        if "count files" in json.dumps(body.get("messages", [])) and body.get("tools"):
+            with open("{MODEL_ASKED}", "a") as f:
+                f.write(json.dumps(body) + "\\n")
+        if "count refused" in asked or "count files" in asked:
             self.send_json(503, {{"error": {{"message": "http://10.9.8.7:1234 refused key sk-abc123456789"}}}})
             return
         cut = "count cut" in asked
@@ -47,6 +54,7 @@ if sys.argv[1] == "script":
         calls = tool_calls_of(step)
 ''',
         '        final = chunk({}, finish)\n': '        if cut:\n            return\n        final = chunk({}, finish)\n',
+        '"context_length": 131072}\n': f'"context_length": 131072}},\n                {{"id": "{OTHER_MODEL}", "object": "model", "owned_by": "conduit-demo", "context_length": 131072}}\n',
     }.items():
         assert stub.count(before) == 1, before
         stub = stub.replace(before, after)
@@ -66,6 +74,22 @@ out.mkdir(parents=True, exist_ok=True)
 phone = uiautomator2.connect()
 loop = asyncio.new_event_loop()
 threading.Thread(target=loop.run_forever, daemon=True).start()
+
+
+LANG = "en"
+INDONESIAN = {name: text for file in Path("app/src/main/res/values-in").glob("l10n_*.xml")
+              for name, text in re.findall(r'name="(\w+)"[^>]*>"(.*)"</string>', file.read_text())}
+
+
+def say(english):
+    """What the app writes for this in the language it runs in."""
+    return INDONESIAN["l_" + hashlib.sha1(english.encode()).hexdigest()[:12]] if LANG == "in" else english
+
+
+def speak(language):
+    global LANG
+    LANG = language
+    sh(f"cmd locale set-app-locales {package} --user 0 --locales {'id' if language == 'in' else language}")
 
 
 def wait_for(work):
@@ -116,7 +140,7 @@ def start_app():
 def open_chat(way):
     sh(f"am force-stop {package}")
     start_app()
-    tap("the Chats tab", lambda name, kind, top: name.startswith("Chats") and top > 2100)
+    tap("the Chats tab", lambda name, kind, top: name.startswith(say("Chats")) and top > 2100)
     tap(title(way), lambda name, kind, top: name.startswith(title(way)) and top < 2100)
 
 
@@ -236,8 +260,9 @@ def fail(way, gateway):
     problems, begun = [], WORDS[:8] if way == "cut" else []
 
     def check_card(when):
-        find("why the reply failed", lambda name, kind, top: name == "The model service is having trouble", 90)
-        find("Retry", lambda name, kind, top: name == "Retry")
+        find("why the reply failed", lambda name, kind, top: name == say("The model service is having trouble"), 90)
+        for words in ("Try again in a few minutes, or switch to another model.", "Retry", "Switch model"):
+            find(words, lambda name, kind, top: name == say(words))
         time.sleep(2)
         photograph(f"{way}-{when}")
         screen = " ".join(text + " " + label for text, label, *_ in nodes())
@@ -247,33 +272,44 @@ def fail(way, gateway):
         if shown() != begun:
             problems.append(f"{when}, it showed {shown()} of the answer, not {begun}")
 
+    # One of them in the language of the phone this ships to.
+    speak("in" if way == "refused" else "en")
     open_chat(way)
     tap("the message field", lambda name, kind, top: kind == "android.widget.EditText")
     time.sleep(1)
     phone.send_keys(f"count {way}")
-    tap("Send", lambda name, kind, top: name == "Send")
+    tap("Send", lambda name, kind, top: name == say("Send"))
     check_card("failed")
     open_chat(way)
     check_card("opened-again")
+    if LANG == "in":
+        sh("settings put system font_scale 1.3")
+        open_chat(way)
+        check_card("large-text")
+        sh("settings put system font_scale 0.9")
+        open_chat(way)
+        check_card("normal-text-again")
     sh("svc wifi disable; svc data disable")
     time.sleep(15)
-    tap("Retry", lambda name, kind, top: name == "Retry")
+    tap("Retry", lambda name, kind, top: name == say("Retry"))
     time.sleep(3)
     photograph(f"{way}-retry-offline")
     sh("svc wifi enable; svc data enable")
     back = time.time()
-    time.sleep(25)
+    MODEL_WORKS.touch()
+    if way == "refused":
+        time.sleep(25)
     # While Hermes is still out of reach the banner has a Retry of its own, above the card's: it only reconnects.
-    print(f"   {way}: {sum(text == 'Retry' for text, *_ in nodes())} Retry on screen 25 s after the network came back", flush=True)
-    while any("saved copy" in text for text, *_ in nodes()):
+    print(f"   {way}: {sum(text == say('Retry') for text, *_ in nodes())} Retry on screen {time.time() - back:.0f} s after the network came back", flush=True)
+    while any(text == say("Showing a saved copy") for text, *_ in nodes()):
         if time.time() > back + 90:
             raise RuntimeError("the chat was still offline 90 s after the network came back")
         time.sleep(1)
     print(f"   {way}: back online within {time.time() - back:.0f} s", flush=True)
-    time.sleep(5)
-    MODEL_WORKS.touch()
+    if way == "refused":
+        time.sleep(5)  # The other one is tapped at once, while the chat is still being read again.
     # A retry whose answer got lost leaves the words in the message field instead.
-    x, y = find("Retry or Send", lambda name, kind, top: name in ("Retry", "Send"))
+    x, y = find("Retry or Send", lambda name, kind, top: name in (say("Retry"), say("Send")))
     sh(f"input tap {x} {y} & input tap {x} {y} & wait")
     end = time.time() + 60
     while time.time() < end and shown() != WORDS[:20]:
@@ -282,11 +318,104 @@ def fail(way, gateway):
     photograph(f"{way}-retried")
     if shown() != WORDS[:20]:
         problems.append(f"retried, it showed {shown()}")
+    if any(text == say("Wait for the reply to finish") for text, *_ in nodes()):
+        problems.append("retried, it still asked to wait for the reply")
     rows = dashboard("GET", f"/api/sessions/{stored}/messages")["messages"]
     sent = [row for row in rows if row["role"] == "user" and f"count {way}" in str(row.get("content"))]
     if len(sent) != 1 or not any("hello" in str(row.get("content")) for row in rows):
         problems.append(f"Hermes has the message {len(sent)} times: {[(r['role'], str(r.get('content'))[:30]) for r in rows]}")
     print("MIDREPLY", way, "; ".join(problems) or "ok: it said why, and Retry sent the message once", flush=True)
+    return not problems
+
+
+def picture():
+    """A small red PNG."""
+    part = lambda kind, data: struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    return (b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", 200, 200, 8, 2, 0, 0, 0))
+            + part(b"IDAT", zlib.compress((b"\0" + b"\xd0\x30\x30" * 200) * 200)) + part(b"IEND", b""))
+
+
+def files(way, gateway):
+    """A failed message with a picture and a file, sent from another device, so this phone has neither at first."""
+    home, problems, image = Path(os.environ["DEMO_WORK"]), [], picture()
+    subprocess.run([home / "src/.venv/bin/hermes", "config", "set", "model.supports_vision", "true"],
+                   env={**os.environ, "HERMES_HOME": str(home / "home")}, check=True, capture_output=True, timeout=90)
+    MODEL_WORKS.unlink(missing_ok=True)
+    MODEL_ASKED.unlink(missing_ok=True)
+    speak("en")
+    made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop"}))
+    live, stored = made["session_id"], made.get("stored_session_id") or made["session_id"]
+    wait_for(gateway.run_turns(live, [{"match": f"hello {way}"}]))
+    wait_for(gateway.rpc("image.attach_bytes", {"session_id": live, "content_base64": base64.b64encode(image).decode(), "filename": "pier.png"}))
+    note = wait_for(gateway.rpc("file.attach", {"session_id": live, "path": "", "name": "ferry.txt",
+                                                "data_url": "data:text/plain;base64," + base64.b64encode(NOTE.encode()).decode()}))
+    print("   the file's place:", note["ref_text"], flush=True)
+    wait_for(gateway.run_turns(live, [{"match": f"{note['ref_text']}\n\ncount {way}"}]))
+
+    def asked():
+        """(model, has the picture, has the file) of everything the model was asked with this message."""
+        seen = []
+        for line in MODEL_ASKED.read_text().splitlines() if MODEL_ASKED.exists() else []:
+            body = json.loads(line)
+            pictures = [base64.b64decode(data) for data in re.findall(r"data:image/png;base64,([A-Za-z0-9+/=]+)", json.dumps(body["messages"]))]
+            seen.append((body["model"], image in pictures, NOTE in json.dumps(body["messages"])))
+        return seen
+
+    def card(when):
+        find("why the reply failed", lambda name, kind, top: name == "The model service is having trouble", 90)
+        time.sleep(3)
+        photograph(f"{way}-{when}")
+
+    def retry():
+        tap("Retry", lambda name, kind, top: name == "Retry")
+
+    def expect_asked(model, when):
+        end = time.time() + 60
+        while len(asked()) <= before and time.time() < end:
+            time.sleep(1)
+        new = asked()[before:]
+        print(f"   {when}: the model was asked {new}", flush=True)
+        if not new or any(one != (model, True, True) for one in new):
+            problems.append(f"{when}, the model was asked {new}")
+
+    before = 0
+    expect_asked("hermes-4-405b", "1 sent")
+    open_chat(way)
+    card("1-failed")
+    kept, away, before = Path(note["path"]), Path(note["path"] + ".away"), len(asked())
+    kept.rename(away)
+    retry()
+    find("why it can't be retried", lambda name, kind, top: "wasn't found on this phone or in Hermes" in name)
+    card("2-file-gone")
+    away.rename(kept)
+    if len(asked()) != before:
+        problems.append("without its file, the message was sent all the same")
+    retry()  # Both come from Hermes now.
+    expect_asked("hermes-4-405b", "3 retried with the files of Hermes")
+    card("3-failed-again")
+    before = len(asked())
+    tap("Switch model", lambda name, kind, top: name == "Switch model")
+    find("the other model", lambda name, kind, top: OTHER_MODEL in name)
+    time.sleep(2)
+    photograph(f"{way}-4-models")
+    tap("the other model", lambda name, kind, top: OTHER_MODEL in name)
+    time.sleep(3)
+    card("5-model-picked")
+    MODEL_WORKS.touch()
+    retry()  # And now from this phone.
+    expect_asked(OTHER_MODEL, "6 retried on the other model")
+    end = time.time() + 60
+    while time.time() < end and shown() != WORDS[:20]:
+        time.sleep(1)
+    time.sleep(5)
+    photograph(f"{way}-6-retried")
+    if shown() != WORDS[:20]:
+        problems.append(f"retried, it showed {shown()}")
+    rows = dashboard("GET", f"/api/sessions/{stored}/messages")["messages"]
+    sent = [row for row in rows if row["role"] == "user" and f"count {way}" in str(row.get("content"))]
+    if len(sent) != 1:
+        problems.append(f"Hermes has the message {len(sent)} times: {[(r['role'], str(r.get('content'))[:60]) for r in rows]}")
+    print("MIDREPLY", way, "; ".join(problems) or "ok: Retry sent the picture and the file again, on the model picked there", flush=True)
     return not problems
 
 
@@ -490,7 +619,8 @@ async def sign_in():
     return await Gateway(url, user, password).__aenter__()
 
 
-sh(f"settings put system font_scale 0.9; cmd locale set-app-locales {package} --user 0 --locales en")
+sh("settings put system font_scale 0.9")
+speak("en")
 print(sh(f"dumpsys package {package} | grep -m1 versionName").strip(), flush=True)
 gateway, failed = wait_for(sign_in()), dialog.faults
 ways = sys.argv[6:] or WAYS
@@ -499,9 +629,12 @@ if "notification" in ways and "dots" not in ways:
     ways.append("dots")
 if "background" in ways and "titles" not in ways:
     ways.append("titles")
+if "cut" in ways and "files" not in ways:
+    ways.append("files")
 for way in ways:
+    speak("en")
     try:
-        ok = (dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
+        ok = (files if way == "files" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)

@@ -241,6 +241,7 @@
     <string name="l_4c8b0de5a390" formatted="false">"Couldn't start the timer in the Clock app."</string>
     <string name="l_4c9acf8f1da1" formatted="false">"from %s to %s"</string>
     <string name="l_4cee22753c20" formatted="false">"Allow Conduit to show full-screen alerts in Settings, then try again."</string>
+    <string name="l_4e003518ca15" formatted="false">"Can't retry: %s wasn't found on this phone or in Hermes. Attach it again and send the message."</string>
     <string name="l_4ed5f7d973ac" formatted="false">"Speech playback was interrupted."</string>
     <string name="l_4f223b15effe" formatted="false">"Open this dashboard to change its Pulse settings."</string>
     <string name="l_4f29f974e1b9" formatted="false">"Open Health Connect"</string>
@@ -440,6 +441,7 @@
     <string name="l_874f1d697cf7" formatted="false">"%s chats"</string>
     <string name="l_875ba794155d" formatted="false">"Do Not Disturb"</string>
     <string name="l_8797d05f315c" formatted="false">"This app now opens only inside Conduit"</string>
+    <string name="l_87decea2397a" formatted="false">"Can't retry: this message changed in Hermes. Open the chat again."</string>
     <string name="l_87f5d5ed6c4b" formatted="false">"Some health totals updated."</string>
     <string name="l_88201c14d59b" formatted="false">"Only the first 20 blocks are shown"</string>
     <string name="l_882afe6d4fb2" formatted="false">"Not connected."</string>

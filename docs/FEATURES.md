@@ -1434,8 +1434,11 @@ A reply that fails says why in plain words, under whatever part of it was alread
 written: the model service is busy or having trouble, a usage limit, a model that
 isn't available, and so on. **Retry** takes back the failed turn and sends the same
 message once, however often you tap it, and asks first when the reply had already run
-steps. If the connection drops during a retry, the message returns to the message field
-and nothing is sent by itself. The raw error is never shown, since it can name a server
+steps. Pictures and files go along, from this phone or else from Hermes; if one is gone,
+the message stays and the app names the missing file. A tap while the app is reconnecting
+goes out once the chat has been read again. If the connection drops during a retry, the
+words return to the message field and nothing is sent by itself; a message with files
+stays in the chat with its Retry. The raw error is never shown, since it can name a server
 address. The assistant panel shows the same card without the buttons.
 
 `/new`, `/reset`, and `/clear` start a new chat with the same profile. A Bot

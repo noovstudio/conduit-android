@@ -1148,6 +1148,20 @@ class ConnectionTest {
         assertNull(params[1]["voice_turn"])
     }
 
+    @Test
+    fun `resend names the saved row it replaces`() = runBlocking {
+        val listener = FakeServer(respond = autoRespond())
+        enqueueWs(listener)
+        val conn = connection()
+        conn.signIn(tokenCreds())
+
+        conn.resend("e7d5f071", "again", emptyList(), 42)
+
+        val params = listener.jsonFrames.first { it["method"]?.jsonPrimitive?.contentOrNull == "prompt.submit" }["params"]!!.jsonObject
+        assertEquals("42", params["truncate_before_row_id"]?.jsonPrimitive?.contentOrNull)
+        assertEquals(true, params["confirm_truncate"]?.jsonPrimitive?.booleanOrNull)
+    }
+
     /** A signed-in connection to a plugin with [capabilities]; [plugin] answers its `turn-surface` routes. */
     private suspend fun turnSurfaceConnection(
         listener: FakeServer,

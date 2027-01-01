@@ -1,7 +1,5 @@
 package app.conduit.android.ui
 
-import app.conduit.android.data.Attachment
-import app.conduit.android.data.AttachmentKind
 import app.conduit.android.data.ChatIds
 import app.conduit.android.data.PinnedRepliesLogic
 import app.conduit.android.proto.ChatMessage
@@ -17,6 +15,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -64,7 +63,7 @@ class RetryBranchPinTest {
     }
 
     @Test
-    fun `retry refuses while a reply is running`() = runTest {
+    fun `retry does nothing while a reply is running`() = runTest {
         val conn = FakeConnection()
         val vm = ChatViewModel(conn, ids, transcript(), initialBusy = true)
         advanceUntilIdle()
@@ -72,38 +71,7 @@ class RetryBranchPinTest {
         vm.retry("a2")
         advanceUntilIdle()
 
-        assertEquals("Wait for the reply to finish", vm.state.value.error)
-        assertTrue(conn.retryCalls.isEmpty())
-        assertTrue(conn.sendCalls.isEmpty())
-    }
-
-    @Test
-    fun `retry refuses a message that carried files`() = runTest {
-        val conn = FakeConnection()
-        val withFile = listOf(
-            ChatMessage(
-                id = "u1",
-                role = Role.User,
-                text = "look",
-                attachments = listOf(
-                    Attachment(
-                        id = "att-1",
-                        name = "photo.png",
-                        uri = "file:///tmp/photo.png",
-                        mimeType = "image/png",
-                        kind = AttachmentKind.Image,
-                    ),
-                ),
-            ),
-            ChatMessage(id = "a1", role = Role.Assistant, text = "saw it"),
-        )
-        val vm = ChatViewModel(conn, ids, withFile)
-        advanceUntilIdle()
-
-        vm.retry("a1")
-        advanceUntilIdle()
-
-        assertEquals("Retry can't resend attached files.", vm.state.value.error)
+        assertNull(vm.state.value.error)
         assertTrue(conn.retryCalls.isEmpty())
         assertTrue(conn.sendCalls.isEmpty())
     }

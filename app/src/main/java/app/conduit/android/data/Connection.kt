@@ -1932,6 +1932,27 @@ class Connection(
         )
     }
 
+    /** The saved row of the chat's newest message, when its words are still [text]; what [resend] replaces. */
+    suspend fun newestPromptRow(id: String, text: String): Long? {
+        val (stored, profile) = resumeTarget(id, null)
+        val page = sessionMessages(
+            stored, profile ?: profileName(),
+            listOf("limit" to "500", "order" to "latest", "inline_images" to "false", "omit_tool_outputs" to "true"),
+        )
+        val newest = (page["messages"] as? JsonArray).orEmpty().filterIsInstance<JsonObject>()
+            .filter { stringOf(it["role"]) == "user" && stringOf(it["display_kind"]).isNullOrBlank() }
+            .maxByOrNull { stringOf(it["id"])?.toLongOrNull() ?: 0L } ?: return null
+        return stringOf(newest["id"])?.toLongOrNull()?.takeIf { AttachmentText.visibleUserText(stringOf(newest["content"]).orEmpty()).trim() == text.trim() }
+    }
+
+    /**
+     * [send] in place of the message saved as [row] and everything after it. `session.undo` can't take back
+     * a message with a picture: Hermes compares what the model got with what it saved, and those differ.
+     */
+    suspend fun resend(id: String, text: String, images: List<String>, row: Long) = reportingTurnSurface(id, text, spoken = false) {
+        promptSubmit(id, text, queued = false, images = images, replacesRow = row)
+    }
+
     /**
      * `prompt.submit {session_id, text, profile?}` -> its gateway result object
      * (`status`, `admission_id`, `forwarded`, ...), for Send to Hermes.
@@ -2026,6 +2047,7 @@ class Connection(
         submissionId: String? = null,
         expectedGeneration: Int? = null,
         voiceTurn: Boolean = false,
+        replacesRow: Long? = null,
     ): JsonElement {
         val live = liveIdFor(id)
         val (stored, recordedProfile) = resumeTarget(id, profile)
@@ -2039,6 +2061,11 @@ class Connection(
             val named = profile?.trim()
             if (!named.isNullOrEmpty()) put("profile", named)
             put("submission_id", submitId)
+            if (replacesRow != null) {
+                put("truncate_before_row_id", replacesRow)
+                put("confirm_truncate", true)
+                put("confirm_empty_truncate", true) // It may be the chat's first message.
+            }
             val staged = images.mapNotNull { path -> imageMimeOf(path)?.let { path to it } }
             if (staged.isNotEmpty()) {
                 putJsonArray(ATTACHMENTS) {
