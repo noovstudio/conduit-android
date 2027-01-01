@@ -92,8 +92,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -663,6 +666,13 @@ class ChatViewModel(
         restoreHeldRows()
         // The title, pin and Done mark come from the list's row for this chat.
         viewModelScope.launch { loadSessionRow() }
+        // Renamed elsewhere while open, or while this phone was away.
+        viewModelScope.launch {
+            merge(connection.events.filterIsInstance<StreamEvent.SessionsChanged>(), connection.reconnected).conflate().collect {
+                delay(ROW_CHANGE_DELAY_MS)
+                refreshSessionRow()
+            }
+        }
         // Show reply speed: each reply's tokens per second, read when a turn ends.
         viewModelScope.launch { readReplySpeeds() }
         // A compression outlives the screen that started it.
@@ -3355,19 +3365,17 @@ class ChatViewModel(
      * `GET /api/profiles/sessions`, the gateway's `session.list` on an older
      * host): its title, whether it is pinned, and the plugin's Done marks. A
      * failed read leaves what is known (iOS reads the same row from the
-     * list's catalog).
+     * list's catalog). That listing holds one bot's chats, so a chat of
+     * another bot, or one it no longer lists, is asked for by its id.
      */
     private suspend fun loadSessionRow() {
         val stored = ids.stored.takeIf { it.isNotBlank() } ?: return
         try {
-            val rows = connection.sessions()
+            val rows = if (activeProfile.equals(profile, ignoreCase = true)) connection.sessions() else emptyList()
             // A chat compacted since it was opened is listed under a newer id.
             val row = rows.firstOrNull { it.id == stored || it.id == ids.live } ?: rows.firstOrNull { stored in it.pinIds }
-            if (row != null) {
-                _listRow.value = row
-                _title.value = row.title
-                _pinned.value = row.pinned
-            }
+                ?: connection.chatRow(stored, activeProfile)
+            row?.let(::showRow)
         } catch (_: Throwable) {
             // The menu keeps its defaults; the chat still opens.
         }
@@ -3377,6 +3385,26 @@ class ChatViewModel(
         } catch (_: Throwable) {
             // A host without the plugin: the mark stays as this screen has it.
         }
+    }
+
+    private suspend fun refreshSessionRow() {
+        // The listed id: a compacted chat's older ids keep their older titles.
+        val id = _listRow.value?.id ?: ids.stored.takeIf { it.isNotBlank() } ?: return
+        try {
+            val row = connection.chatRow(id, activeProfile) ?: return
+            // The rest stays: only the list knows a compacted chat's other ids, and a pin can be this phone's alone.
+            showRow(_listRow.value?.copy(title = row.title, preview = row.preview, pinned = _pinned.value) ?: row)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Throwable) {
+            // What is known stays; the next change asks again.
+        }
+    }
+
+    private fun showRow(row: SessionSummary) {
+        _listRow.value = row
+        if (row.title.isNotBlank()) _title.value = row.title
+        _pinned.value = row.pinned
     }
 
     /** The ids a Done mark answers to: the chat's stored and live id. */
@@ -3395,7 +3423,7 @@ class ChatViewModel(
         val target = ids.live ?: ids.stored
         viewModelScope.launch {
             try {
-                _title.value = connection.renameSession(target, normalized)
+                _title.value = connection.renameProfileChat(target, normalized, activeProfile)
             } catch (t: Throwable) {
                 applyImmediate { it.copy(error = trf("Could not rename this conversation: %s", reason(t))) }
             }
@@ -4114,6 +4142,9 @@ class ChatViewModel(
 
         /** Pause after the last change before the offline copy is written. */
         const val CACHE_WRITE_DELAY_MS = 500L
+
+        /** Hermes announces changes in bursts: one read answers them all. */
+        private const val ROW_CHANGE_DELAY_MS = 500L
 
         /** Bounds waiting for an answered call's chat resume so a stall cannot pin the call slot forever. */
         const val CALL_DESTINATION_TIMEOUT_MS = 30_000L

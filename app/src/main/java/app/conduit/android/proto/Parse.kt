@@ -120,6 +120,18 @@ object Parse {
         }
     }
 
+    /**
+     * One chat's own row (`GET /api/sessions/{id}`), or null when the Chats list wouldn't show it.
+     * Hermes writes this row's flags as 0 and 1.
+     */
+    fun dashboardSession(row: JsonObject, profile: String): SessionSummary? {
+        val flags = listOf("pinned", "archived", "hidden", "unread")
+            .mapNotNull { key -> numberOf(row[key])?.let { key to JsonPrimitive(it != 0.0) } }
+        val chat = JsonObject(row + flags)
+        if (boolOf(chat["hidden"]) == true) return null
+        return dashboardSessions(JsonObject(mapOf("sessions" to JsonArray(listOf(chat)))), profile).firstOrNull()
+    }
+
     private fun lineageIds(row: JsonObject): List<String> =
         (row["_lineage_ids"] as? JsonArray).orEmpty().mapNotNull { nonBlank(stringOf(it)) }
 

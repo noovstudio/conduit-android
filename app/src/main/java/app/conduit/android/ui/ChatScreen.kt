@@ -685,10 +685,11 @@ fun ChatScreen(
     }
     val workstreamsEnabled = servesBotWorkstreams && botWorkStore != null
     val botSnapshot = workState?.snapshot(profileName)
-    val shownTitle = remember(chatTitle, title, agentName, activeWorkstream, isBotChat) {
+    val shownTitle = remember(chatTitle, listRow, title, agentName, activeWorkstream, isBotChat) {
         ChatWorkstreamsLogic.resolveShownTitle(
             chatTitle = chatTitle,
-            fallbackTitle = title,
+            // An untitled chat goes by how it began, as on iOS.
+            fallbackTitle = listRow?.preview ?: title,
             agentName = agentName,
             isBotChat = isBotChat,
             activeWorkstream = activeWorkstream,

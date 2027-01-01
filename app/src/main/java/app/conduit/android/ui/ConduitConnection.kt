@@ -131,6 +131,9 @@ interface ConduitConnection {
     /** The newest [limit] chats of any profile here (Chats > All). */
     suspend fun profileChats(profile: String, limit: Int): List<SessionSummary> = emptyList()
 
+    /** One chat of any profile here, or null when the Chats list wouldn't show it. */
+    suspend fun chatRow(sessionId: String, profile: String): SessionSummary? = null
+
     /** Chats of any profile here whose messages hold [words]. */
     suspend fun searchMessages(words: String, profile: String): List<MessageHit> = emptyList()
 
@@ -609,6 +612,7 @@ class ConnectionAdapter(val inner: Connection) : ConduitConnection {
     override fun forgetWholeChatList() = inner.forgetWholeChatList()
     override suspend fun profiles(): List<String> = inner.profiles()
     override suspend fun profileChats(profile: String, limit: Int): List<SessionSummary> = inner.profileChats(profile, limit)
+    override suspend fun chatRow(sessionId: String, profile: String): SessionSummary? = inner.chatRow(sessionId, profile)
     override suspend fun searchMessages(words: String, profile: String): List<MessageHit> = inner.searchMessages(words, profile)
     override suspend fun renameProfileChat(sessionId: String, title: String, profile: String): String =
         inner.renameSession(sessionId, title, profile)

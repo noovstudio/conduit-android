@@ -56,6 +56,21 @@ class DashboardSessionsParseTest {
     }
 
     @Test
+    fun `a chat's own row reads flags written as numbers, and a hidden chat is none`() {
+        fun row(hidden: Int) = Parse.dashboardSession(
+            json.parseToJsonElement(
+                """{"id":"c","title":"Ferries","profile":"work","message_count":3,"pinned":1,"archived":0,"hidden":$hidden}""",
+            ).jsonObject,
+            "work",
+        )
+
+        assertEquals("Ferries", row(hidden = 0)?.title)
+        assertEquals(true, row(hidden = 0)?.pinned)
+        assertEquals(false, row(hidden = 0)?.archived)
+        assertNull(row(hidden = 1))
+    }
+
+    @Test
     fun `a profile listing row reads the fields the chat list draws`() {
         val row = Parse.dashboardSessions(
             json.parseToJsonElement("""{"sessions":[$workRow],"total":1,"limit":200,"offset":0,"errors":[]}""")
