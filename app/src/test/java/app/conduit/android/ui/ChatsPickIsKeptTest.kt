@@ -8,12 +8,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import app.conduit.android.ConduitApp
 import app.conduit.android.FakeAesSpi
 import app.conduit.android.FakeKeyStoreSpi
@@ -26,6 +29,7 @@ import app.conduit.android.ui.orbs.OrbClock
 import java.security.Provider
 import java.security.Security
 import java.time.Duration
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.job
@@ -39,6 +43,7 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.AfterClass
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.BeforeClass
 import org.junit.Rule
@@ -67,6 +72,7 @@ class ChatsPickIsKeptTest {
     private lateinit var screen: ActivityController<MainActivity>
 
     @Before fun setUp() {
+        created.clear()
         LiquidOrbFramePolicy.isHeldStillForTests = true; OrbClock.isHeldStillForTests = true
         Settings.Global.putFloat(app.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
         host.dispatcher = object : Dispatcher() {
@@ -221,7 +227,71 @@ class ChatsPickIsKeptTest {
         assertPicked("All")
     }
 
-    /** Hermes with the bots Laras (the default profile) and Atlas. */
+    private val goldPlus = hasTestTag("mainActionButton")
+    private val barPlus = hasContentDescription("New chat") and !goldPlus
+    private val whichBot = hasText("New chat in")
+    private fun choice(name: String) = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button) and hasText(name)
+    private fun isShown(what: SemanticsMatcher) = rule.onAllNodes(what).fetchSemanticsNodes().isNotEmpty()
+
+    /** The bots the list offers, from the top. */
+    private fun choices() = listOf("Laras", "Atlas", "Chef")
+        .flatMap { name -> rule.onAllNodes(choice(name)).fetchSemanticsNodes().map { name to it.boundsInRoot.top } }
+        .sortedBy { it.second }.map { it.first }
+
+    private fun askWhichBot(plus: SemanticsMatcher) { tap(plus); await(whichBot); repeat(10) { pass() } }
+
+    private fun assertCreated(vararg profiles: String) {
+        val end = System.nanoTime() + 15_000_000_000
+        while (created.size < profiles.size && System.nanoTime() < end) pass()
+        repeat(10) { pass() }
+        assertEquals(profiles.toList(), created.toList())
+    }
+
+    @Test fun `a new chat under All asks which bot, and All stays picked`() {
+        pick("All")
+        for (plus in listOf(goldPlus, barPlus)) {
+            askWhichBot(plus)
+            assertCreated()
+            tap(choice("Atlas")); awaitChat()
+            assertCreated("atlas")
+            back(); assertPicked("All")
+            created.clear()
+        }
+        close(); open(); showChats()
+        assertPicked("All")
+    }
+
+    @Test fun `the bot in use comes first, and the list can be searched`() {
+        pick("Atlas"); pick("All")
+        askWhichBot(goldPlus)
+        assertEquals(listOf("Atlas", "Laras", "Chef"), choices())
+        rule.onNode(hasSetTextAction()).performTextInput("che"); repeat(5) { pass() }
+        assertEquals(listOf("Chef"), choices())
+        rule.onNode(hasSetTextAction()).performTextInput("zz"); repeat(5) { pass() }
+        assertEquals(emptyList<String>(), choices())
+        await(hasText("No bots match"))
+    }
+
+    @Test fun `closing the list of bots starts no chat`() {
+        pick("All")
+        askWhichBot(goldPlus)
+        tap(hasContentDescription("Close New chat in")); repeat(10) { pass() }
+        check(!isShown(whichBot)) { "the list is still open; on screen: ${shown()}" }
+        assertCreated()
+        assertPicked("All")
+    }
+
+    @Test fun `with one bot picked a new chat opens at once`() {
+        pick("Atlas")
+        for (plus in listOf(goldPlus, barPlus)) {
+            tap(plus); awaitChat()
+            check(!isShown(whichBot)) { "it asked which bot; on screen: ${shown()}" }
+            back(); assertPicked("Atlas")
+        }
+        assertEquals(2, created.size)
+    }
+
+    /** Hermes with the bots Laras (the default profile), Atlas and Chef. */
     private class Gateway : WebSocketListener() {
         override fun onOpen(webSocket: WebSocket, response: Response) {
             webSocket.send("""{"jsonrpc":"2.0","method":"event","params":{"type":"gateway.ready"}}""")
@@ -229,7 +299,14 @@ class ChatsPickIsKeptTest {
 
         override fun onMessage(webSocket: WebSocket, text: String) {
             val id = Regex("\"id\":(\\d+|\"[^\"]*\")").find(text)?.groupValues?.get(1) ?: return
-            val result = if ("\"profiles.list\"" in text) BOTS else "{}"
+            val result = when {
+                "\"profiles.list\"" in text -> BOTS
+                "\"session.create\"" in text -> {
+                    created += Regex("\"profile\":\"([^\"]*)\"").find(text)?.groupValues?.get(1).orEmpty()
+                    """{"session_id":"live-$id","stored_session_id":"new-$id"}"""
+                }
+                else -> "{}"
+            }
             webSocket.send("""{"jsonrpc":"2.0","id":$id,"result":$result}""")
         }
 
@@ -237,8 +314,10 @@ class ChatsPickIsKeptTest {
     }
 
     companion object {
+        /** The bot each new chat was asked for; empty for the one the dashboard runs as. */
+        private val created = CopyOnWriteArrayList<String>()
         private const val BOTS =
-            """{"profiles":[{"name":"default","display_name":"Laras","is_default":true},{"name":"atlas","display_name":"Atlas"}]}"""
+            """{"profiles":[{"name":"default","display_name":"Laras","is_default":true},{"name":"atlas","display_name":"Atlas"},{"name":"chef","display_name":"Chef"}]}"""
         private val CHATS = (System.currentTimeMillis() / 1000).let { now ->
             """{"sessions":[{"id":"laras-1","title":"Laras note","profile":"default","message_count":2,"last_active":$now},""" +
                 """{"id":"atlas-1","title":"Atlas note","profile":"atlas","message_count":2,"last_active":$now}]}"""

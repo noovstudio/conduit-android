@@ -1228,6 +1228,7 @@ fun AppNav(
                 },
                 // "chat/new": VM factory calls createSession()
                 onNewChat = { nav.navigate(ROUTE_CHAT_NEW) },
+                onNewChatWith = { nav.navigate(chatNewRoute(it)) },
                 onSignOut = {
                     vm.signOut()
                     nav.navigate(ROUTE_SIGNIN) { popUpTo(0) }

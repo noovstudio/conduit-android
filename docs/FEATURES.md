@@ -189,6 +189,8 @@ again.* or *Sign In required*.
   dashboard's chats, and each chat follows **Show in Chats** as set on this
   phone for its own dashboard and profile.
   While it is picked, **All** is named beside its faces, like a picked bot.
+  **New chat** then asks which bot, the one in use first; closing the list
+  starts nothing, and **All** stays picked.
   The filter button under it always names the whole choice: the icons beside
   it move closer together, and a longer choice gets a row of its own.
 - **Needs you** adds the other dashboards' waits, **Artifacts** lists every

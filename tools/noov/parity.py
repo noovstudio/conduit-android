@@ -25,6 +25,10 @@ MORE = [
     {"name": "92-row-menu-light", "steps": ROW_MENU},
     {"name": "93-chat-menu-light", "steps": CHAT_MENU},
     {"name": "94-bot-menu-light", "steps": [["tap", "Bots"], ["hold", "Chef"]]},
+    # New chat under All asks which bot; 11 is the same list in the dark theme, from the plus in the bar.
+    {"name": "95-new-chat-light", "steps": [["tapall"], ["taplow", "New chat"], ["sleep", 2]]},
+    {"name": "96-new-chat-search", "steps": [["tapall"], ["taplow", "New chat"], ["field"], ["type", "che"], ["sleep", 2]]},
+    {"name": "98-new-chat-id", "steps": [["tapchip", "semua"], ["taplow", "Chat baru"], ["see", "Obrolan baru di"], ["sleep", 2]], "lang": "id"},
 ]
 
 
@@ -135,6 +139,8 @@ def run(step):
         time.sleep(target)
     elif kind in ("tap", "hold"):
         return press(find(named(target)) or find(starts(target), 1), kind == "hold")
+    elif kind == "taplow":  # The gold button, not the one of the same name in the bar above the list.
+        return press(find(lambda n: named(target)(n) and n["box"][1] > 2100))
     elif kind == "tapstart":
         return press(find(starts(target)))
     elif kind in ("taptext", "holdtext"):

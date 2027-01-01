@@ -3463,6 +3463,7 @@
     <string name="l_f264604373df" formatted="false">"在背景"</string>
     <string name="l_f277fd295763" formatted="false">"推播中繼器要求註冊驗證，但 Conduit 無法完成。請先關閉通知再重新開啟，然後再試一次。"</string>
     <string name="l_f27a59a10c21" formatted="false">"無法選出由誰回答，所以所有人都會回答。"</string>
+    <string name="l_f288d699a3bb" formatted="false">"新聊天位於"</string>
     <string name="l_f2aab6bb5bb7" formatted="false">"你的語音伺服器無法朗讀回覆。"</string>
     <string name="l_f2c488582957" formatted="false">"貼上「%s」"</string>
     <string name="l_f2cca83ab2a4" formatted="false">"影像無法使用"</string>

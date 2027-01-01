@@ -2742,6 +2742,7 @@
     <string name="l_f25178a76077" formatted="false">"一時停止中：カレンダーとiPhoneの状態を共有するには、このホストのConduitプラグインをアップデートしてください。"</string>
     <string name="l_f264604373df" formatted="false">"バックグラウンドで"</string>
     <string name="l_f27a59a10c21" formatted="false">"回答者を選べなかったため、全員が回答します。"</string>
+    <string name="l_f288d699a3bb" formatted="false">"新規チャットの作成先"</string>
     <string name="l_f2aab6bb5bb7" formatted="false">"音声サーバーが返答を読み上げられませんでした。"</string>
     <string name="l_f2c488582957" formatted="false">"“%s”をペースト"</string>
     <string name="l_f2cca83ab2a4" formatted="false">"画像を利用できません"</string>

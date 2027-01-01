@@ -315,6 +315,8 @@ fun SessionsScreen(
     connection: ConduitConnection,
     onOpenChat: (storedId: String, profile: String?) -> Unit,
     onNewChat: () -> Unit,
+    /** A new chat with this bot, whichever one the dashboard runs as. */
+    onNewChatWith: (profile: String) -> Unit,
     onSignOut: () -> Unit,
     onProjects: () -> Unit = {},
     onPulse: () -> Unit = {},
@@ -765,6 +767,9 @@ fun SessionsScreen(
     } else {
         null
     }
+    // New chat under All asks which bot (iOS `newChatInProfileMenu`); with one bot picked it is that one's.
+    var newChatInOpen by rememberSaveable { mutableStateOf(false) }
+    val startNewChat: () -> Unit = { if (allChatsVm != null && stripProfiles.size > 1) newChatInOpen = true else onNewChat() }
     var renameFarTarget by remember { mutableStateOf<CombinedChat?>(null) }
     var deleteFarTarget by remember { mutableStateOf<CombinedChat?>(null) }
 
@@ -1234,7 +1239,7 @@ fun SessionsScreen(
                                 onSelect = { tab -> selectedTabToken = tab.token },
                                 onAction = {
                                     when (actionMode) {
-                                        BottomActionMode.NEW_CHAT -> onNewChat()
+                                        BottomActionMode.NEW_CHAT -> startNewChat()
                                         BottomActionMode.VOICE,
                                         BottomActionMode.RESUME_CALL,
                                         -> {
@@ -1422,7 +1427,7 @@ fun SessionsScreen(
                                             },
                                             onOpenInbox = onOpenInbox,
                                             onOpenGroups = { openGroups = true },
-                                            onNewChat = onNewChat,
+                                            onNewChat = startNewChat,
                                             onPulse = onPulse,
                                             onProjects = onProjects,
                                             onOpenCapabilities = { openInfoPage = "skills" },
@@ -1680,6 +1685,31 @@ fun SessionsScreen(
                     }
                 }
             }
+        }
+
+        if (newChatInOpen) {
+            NewChatInSheet(
+                profiles = stripProfiles.sortedByDescending { it == state.currentProfile },
+                nameOf = { profileDisplayName(it, botsByName) },
+                face = { profile ->
+                    val bot = resolveBotProfile(profile, botsByName)
+                    ProfileAvatarContent(
+                        profile = profile,
+                        bot = bot,
+                        picture = botsState.pictures[profile] ?: bot?.let { botsState.pictures[it.name] },
+                        pictures = profilePictures,
+                        size = 36.dp,
+                    )
+                },
+                onPick = { profile ->
+                    // A second tap before the sheet is gone must not start a second chat.
+                    if (newChatInOpen) {
+                        newChatInOpen = false
+                        onNewChatWith(profile)
+                    }
+                },
+                onDismiss = { newChatInOpen = false },
+            )
         }
 
         // Needs You modal bottom sheet (from Chats header NotificationsActive control)

@@ -2829,6 +2829,7 @@
     <string name="l_f25178a76077" formatted="false">"En pausa: actualiza el plugin de Conduit en este host para compartir tu calendario y el estado del iPhone."</string>
     <string name="l_f264604373df" formatted="false">"En segundo plano"</string>
     <string name="l_f27a59a10c21" formatted="false">"No se pudo elegir quién responde, así que responderán todos."</string>
+    <string name="l_f288d699a3bb" formatted="false">"Nuevo chat en"</string>
     <string name="l_f2aab6bb5bb7" formatted="false">"Tu servidor de voz no pudo leer la respuesta."</string>
     <string name="l_f2c488582957" formatted="false">"Pegar «%s»"</string>
     <string name="l_f2cca83ab2a4" formatted="false">"Imagen no disponible"</string>

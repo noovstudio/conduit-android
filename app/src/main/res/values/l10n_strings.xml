@@ -3594,6 +3594,7 @@
     <string name="l_f264604373df" formatted="false">"In the background"</string>
     <string name="l_f277fd295763" formatted="false">"The push relay wants registration proof Conduit couldn't complete. Turn notifications off and on again, then try again."</string>
     <string name="l_f27a59a10c21" formatted="false">"Couldn't choose who answers, so everyone will."</string>
+    <string name="l_f288d699a3bb" formatted="false">"New chat in"</string>
     <string name="l_f2aab6bb5bb7" formatted="false">"Your speech server couldn't speak the reply."</string>
     <string name="l_f2c488582957" formatted="false">"Paste %s"</string>
     <string name="l_f2cca83ab2a4" formatted="false">"Image unavailable"</string>
