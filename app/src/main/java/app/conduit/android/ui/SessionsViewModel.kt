@@ -704,6 +704,29 @@ class SessionsViewModel(
         }
     }
 
+    /** Mark as Read / Unread: shown at once, then on Hermes, so Desktop and other phones follow. */
+    fun setUnread(session: SessionSummary, unread: Boolean) {
+        fun show(now: Boolean?) {
+            fun List<SessionSummary>.marked() = map { if (it.id == session.id) it.copy(unread = now, hasUnreadActivity = now == true) else it }
+            rows = rows.marked()
+            cronRows = cronRows.marked()
+            publish()
+        }
+        val profile = _state.value.currentProfile
+        profileSnapshots.remove(profile)
+        show(unread)
+        viewModelScope.launch {
+            try {
+                connection.setUnread(session.id, unread, profile)
+            } catch (t: CancellationException) {
+                throw t
+            } catch (t: Throwable) {
+                if (_state.value.currentProfile == profile) show(session.unread)
+                fail(reason(t))
+            }
+        }
+    }
+
     // --- mutes ---
 
     /**

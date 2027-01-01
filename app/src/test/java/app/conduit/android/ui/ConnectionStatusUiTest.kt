@@ -54,6 +54,14 @@ class ConnectionStatusUiTest {
     }
 
     @Test
+    fun `the offline banner waits for the quick retries to be over`() {
+        assertTrue(showsOfflineBanner(ConnectionStatus()))
+        assertFalse(showsOfflineBanner(ConnectionStatus(connected = true)))
+        assertFalse(showsOfflineBanner(ConnectionStatus(recovering = true)))
+        assertFalse(showsOfflineBanner(ConnectionStatus(hidesBriefReconnect = true)))
+    }
+
+    @Test
     fun `a gateway that is down is a red dot`() {
         assertEquals(red, connectionDotColor(ConnectionStatus()))
     }

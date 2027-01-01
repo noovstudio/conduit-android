@@ -51,6 +51,8 @@ import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.MarkChatRead
+import androidx.compose.material.icons.rounded.MarkChatUnread
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.CollectionsBookmark
@@ -752,6 +754,8 @@ fun SessionsScreen(
             SessionAction.ReorderPinned -> reorderOpen = true
             SessionAction.MarkDone -> viewModel.setDone(session, done = true)
             SessionAction.MarkNotDone -> viewModel.setDone(session, done = false)
+            SessionAction.MarkRead -> viewModel.setUnread(session, unread = false)
+            SessionAction.MarkUnread -> viewModel.setUnread(session, unread = true)
             SessionAction.Unmute -> viewModel.setChatMute(listOf(session), null)
             SessionAction.MuteFifteenMinutes -> viewModel.setChatMute(listOf(session), ChatMutes.Duration.FIFTEEN_MINUTES)
             SessionAction.MuteOneHour -> viewModel.setChatMute(listOf(session), ChatMutes.Duration.ONE_HOUR)
@@ -2095,6 +2099,8 @@ private fun AllChatsContent(
                         SessionAction.Unpin -> all.viewModel.setPinned(chat, false)
                         SessionAction.MarkDone -> all.viewModel.setDone(chat, true)
                         SessionAction.MarkNotDone -> all.viewModel.setDone(chat, false)
+                        SessionAction.MarkRead -> all.viewModel.setUnread(chat, false)
+                        SessionAction.MarkUnread -> all.viewModel.setUnread(chat, true)
                         SessionAction.Rename -> all.onRename(chat)
                         SessionAction.Archive -> all.viewModel.archive(chat)
                         SessionAction.Delete -> all.onDelete(chat)
@@ -3466,6 +3472,22 @@ private fun SessionRowWithMenu(
                 onClick = {
                     menuOpen = false
                     onAction(if (done) SessionAction.MarkNotDone else SessionAction.MarkDone)
+                },
+            )
+            val unread = session.unread == true
+            DropdownMenuItem(
+                text = { Text(if (unread) tr("Mark as Read") else tr("Mark as Unread")) },
+                leadingIcon = {
+                    Icon(
+                        imageVector = if (unread) Icons.Rounded.MarkChatRead else Icons.Rounded.MarkChatUnread,
+                        contentDescription = null,
+                        tint = ConduitColors.TextSecondary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                },
+                onClick = {
+                    menuOpen = false
+                    onAction(if (unread) SessionAction.MarkRead else SessionAction.MarkUnread)
                 },
             )
             if (managesList && SessionManagement.canFile(session)) {

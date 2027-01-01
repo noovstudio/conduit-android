@@ -334,6 +334,9 @@ class CombinedChatsViewModel(
             setPinnedFromChat(chat.session.id, pinned, chat.profile)
         }
 
+    fun setUnread(chat: CombinedChat, unread: Boolean) =
+        change(chat, { it.copy(session = it.session.copy(unread = unread)) }) { setUnread(chat.session.id, unread, chat.profile) }
+
     fun setDone(chat: CombinedChat, done: Boolean) =
         change(chat, { it.copy(done = done) }, clears = done) { setDone(listOf(chat.session.id), done, chat.profile) }
 

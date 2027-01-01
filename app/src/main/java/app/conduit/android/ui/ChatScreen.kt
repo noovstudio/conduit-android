@@ -193,6 +193,7 @@ import app.conduit.android.ui.theme.ConduitControlCapsule
 import app.conduit.android.ui.theme.ConduitDropdownMenu
 import app.conduit.android.ui.theme.ConduitGlassControl
 import app.conduit.android.ui.theme.ConduitGlassSurface
+import app.conduit.android.ui.theme.OfflineChatBanner
 import app.conduit.android.ui.theme.ConduitHairlineDivider
 import app.conduit.android.ui.theme.ConduitMotion
 import app.conduit.android.ui.theme.ConduitRadius
@@ -1338,9 +1339,7 @@ fun ChatScreen(
                                                 onClick = {
                                                     menuOpen = false
                                                     Haptics.tap(view)
-                                                    connection.endQuietReturn()
-                                                    connection.savedCredentials()?.let { connection.resumeSaved(it) }
-                                                    (connection as? ConnectionAdapter)?.inner?.foregrounded()
+                                                    reconnect(connection)
                                                 },
                                             )
                                         } else {
@@ -1526,6 +1525,18 @@ fun ChatScreen(
                                 PinnedReplies.toggle(context, chatKey, activePinned.id)
                             }
                             if (pinnedCycleIndex >= pinnedMessages.size - 1) pinnedCycleIndex = 0
+                        },
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                    )
+                }
+
+                // Hermes can't be reached and no quick retry is on: say so over the saved chat (iOS `OfflineChatBanner`).
+                if (showsOfflineBanner(connectionStatus) && connection.savedCredentials() != null) {
+                    OfflineChatBanner(
+                        showsCopy = displayMessages.isNotEmpty(),
+                        onRetry = {
+                            Haptics.tap(view)
+                            reconnect(connection)
                         },
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                     )
@@ -2469,6 +2480,15 @@ internal fun chatMenuAttentionDotColor(status: ConnectionStatus): Color? =
     } else {
         null
     }
+
+internal fun showsOfflineBanner(status: ConnectionStatus): Boolean =
+    !status.connected && !status.recovering && !status.hidesBriefReconnect
+
+private fun reconnect(connection: ConduitConnection) {
+    connection.endQuietReturn()
+    connection.savedCredentials()?.let { connection.resumeSaved(it) }
+    (connection as? ConnectionAdapter)?.inner?.foregrounded()
+}
 
 /** The menu's connection status word (`ConnectionStatusUiTest`). */
 internal fun connectionStatusWord(status: ConnectionStatus): String = when {

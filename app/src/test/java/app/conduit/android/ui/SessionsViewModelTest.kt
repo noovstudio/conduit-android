@@ -479,6 +479,28 @@ class SessionsViewModelTest {
         assertFalse(vm.state.value.doneIds.contains(rows[0].id))
     }
 
+    // --- mark unread ---
+
+    @Test
+    fun `mark unread shows at once and a refused one is put back`() = runTest {
+        val rows = fixtureSessions()
+        val conn = connection(rows)
+        val vm = SessionsViewModel(conn, store)
+        advanceUntilIdle()
+        val chat = vm.state.value.sessions.first()
+        fun unread() = vm.state.value.sessions.first { it.id == chat.id }.unread
+
+        vm.setUnread(chat, unread = true)
+        advanceUntilIdle()
+        assertEquals(true, unread())
+        assertEquals(FakeConnection.UnreadCall(chat.id, true, "default"), conn.unreadCalls.single())
+
+        conn.unreadError = java.io.IOException("refused")
+        vm.setUnread(vm.state.value.sessions.first { it.id == chat.id }, unread = false)
+        advanceUntilIdle()
+        assertEquals(true, unread())
+    }
+
     // --- rename ---
 
     @Test
