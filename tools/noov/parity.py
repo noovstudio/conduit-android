@@ -20,7 +20,7 @@ CHAT_MENU = [["scrollto", ESPRESSO], ["tap", ESPRESSO], ["sleep", 3], ["tap", "C
 MORE = [
     {"name": "73-row-menu-large", "steps": ROW_MENU, "text": "large"},
     {"name": "74-chat-menu-large", "steps": CHAT_MENU, "text": "large"},
-    {"name": "90-light", "steps": [["tap", "Settings"], ["scrollto", "Appearance"], ["tap", "Appearance"], ["sleep", 2], ["scrollto", "Light"], ["tap", "Light"]]},
+    {"name": "90-light", "steps": [["tap", "Settings"], ["sleep", 1], *[["swipe", "up"]] * 3, ["scrollto", "Appearance"], ["tap", "Appearance"], ["sleep", 2], ["scrollto", "Light"], ["tap", "Light"]]},
     {"name": "91-filter-menu-light", "steps": [["tap", "Filter chats"]]},
     {"name": "92-row-menu-light", "steps": ROW_MENU},
     {"name": "93-chat-menu-light", "steps": CHAT_MENU},
