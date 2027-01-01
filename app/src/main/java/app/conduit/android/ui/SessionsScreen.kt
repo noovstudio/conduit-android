@@ -163,6 +163,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import app.conduit.android.ConduitApp
 import app.conduit.android.computer.DesktopOffer
+import app.conduit.android.data.AllChatsPick
 import app.conduit.android.data.AppLanguages
 import app.conduit.android.data.BotCategoryOps
 import app.conduit.android.data.BotOrderSync
@@ -699,8 +700,15 @@ fun SessionsScreen(
     }
 
     // Chats > All: every profile here, and on the combined dashboards. Picking a profile goes back to its own list.
-    var allChatsPicked by rememberSaveable { mutableStateOf(false) }
-    val allChatsVm: CombinedChatsViewModel? = if (allChatsPicked && combined != null && chatsGroup.isNotEmpty()) {
+    // Kept on this phone, so the list opens as it was left. Scheduled runs are listed for one profile: All waits behind them.
+    val pickDashboard = viewModel.activeDashboardId()
+    var allChatsPicked by remember(pickDashboard) { mutableStateOf(AllChatsPick.load(prefsContext, pickDashboard)) }
+    fun pickAllChats(all: Boolean) {
+        allChatsPicked = all
+        AllChatsPick.save(prefsContext, pickDashboard, all)
+    }
+    val showsAllChats = allChatsPicked && state.filter != SessionsFilter.Scheduled
+    val allChatsVm: CombinedChatsViewModel? = if (showsAllChats && combined != null && chatsGroup.isNotEmpty()) {
         viewModel(
             key = "combined-chats",
             factory = viewModelFactory {
@@ -715,6 +723,15 @@ fun SessionsScreen(
                         },
                         onDeleted = { chat ->
                             appInstance?.chatCategories?.forgetChat(chat.session.pinIds, chat.profile, chat.mark.dashboardId)
+                        },
+                        savedOf = { member ->
+                            withContext(Dispatchers.IO) {
+                                val dashboard = member.link.savedCredentials()?.baseUrl
+                                val cache = appInstance?.chatCache
+                                if (dashboard == null || cache == null) emptyMap()
+                                else cache.loadBots(dashboard)?.bots.orEmpty()
+                                    .associate { it.name to cache.loadList(dashboard, it.name)?.sessions.orEmpty() }
+                            }
                         },
                     )
                 }
@@ -1338,13 +1355,14 @@ fun SessionsScreen(
                                                     profileSheetOpen = true
                                                 } else {
                                                     if (state.filter == SessionsFilter.Scheduled) viewModel.setFilter(SessionsFilter.All)
-                                                    allChatsPicked = true
+                                                    pickAllChats(true)
                                                 }
                                             },
                                             combinesDashboards = group.isNotEmpty(),
                                             onPickProfile = { profile ->
-                                                if (allChatsVm != null) {
-                                                    allChatsPicked = false
+                                                val leavesAll = allChatsVm != null
+                                                pickAllChats(false)
+                                                if (leavesAll) {
                                                     if (profile != state.currentProfile) viewModel.switchProfile(profile)
                                                 } else if (profile == state.currentProfile) {
                                                     profileSheetOpen = true
@@ -1355,8 +1373,6 @@ fun SessionsScreen(
                                             onOpenProfiles = { profileSheetOpen = true },
                                             onOpenDashboards = { openInfoPage = "dashboards" },
                                             onSelectFilter = { filter, local ->
-                                                // Scheduled runs are listed for one profile, not for All.
-                                                if (filter == SessionsFilter.Scheduled) allChatsPicked = false
                                                 viewModel.setFilter(filter)
                                                 localFilterName = local.name
                                                 // All clears the rest.
@@ -1585,7 +1601,7 @@ fun SessionsScreen(
                                         .fillMaxWidth()
                                         .clickable {
                                             profileSheetOpen = false
-                                            allChatsPicked = false
+                                            pickAllChats(false)
                                             viewModel.switchProfile(profile)
                                         }
                                         .padding(horizontal = 14.dp, vertical = 12.dp),

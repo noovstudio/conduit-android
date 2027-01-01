@@ -120,6 +120,20 @@ class CombinedScreensTest {
         assertEquals(listOf("w1"), work.map { it.session.id })
     }
 
+    @Test fun `the saved lists show until the dashboard answers`() = runTest(dispatcher) {
+        homeLink.profilesResult = listOf("default")
+        homeLink.profileChatsResult = mapOf("default" to listOf(chat("new", 50.0)))
+        homeLink.state.value = SocketState.Closed
+        val saved = mapOf("default" to listOf(chat("old", 10.0)), "gone" to listOf(chat("g1", 20.0)))
+        val vm = CombinedChatsViewModel(MutableStateFlow(listOf(home)), savedOf = { saved })
+        advanceUntilIdle()
+        assertEquals(listOf("g1", "old"), vm.ids())
+        homeLink.state.value = SocketState.Open
+        vm.refresh()
+        advanceUntilIdle()
+        assertEquals(listOf("new"), vm.ids())
+    }
+
     @Test fun `a search finds what was said in any profile's chats, whichever fails`() = runTest(dispatcher) {
         val vm = chats()
         advanceUntilIdle()
