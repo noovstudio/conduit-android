@@ -95,7 +95,7 @@ class ChatsBarFitsTest {
                         onSelectFilter = { _, _ -> },
                         onSelectSources = {},
                         onHideSources = {},
-                        onToggleSearch = { tapped += "Search chats" },
+                        onToggleSearch = { tapped += "Search" },
                         onSearchChange = {},
                         onOpenNeedsYou = { tapped += "Needs you" },
                         onOpenInbox = { tapped += "Inbox" },
@@ -196,9 +196,9 @@ class ChatsBarFitsTest {
 
     @Test fun `every icon still works beside the longest filter`() {
         state = state.copy(filter = SessionsFilter.InProgress)
-        for (icon in ICONS - "More options") compose.onNodeWithContentDescription(tr(icon)).performClick()
-        assertEquals(ICONS - "More options", tapped)
-        compose.onNodeWithContentDescription(tr("More options")).performClick()
+        for (icon in ICONS - "More") compose.onNodeWithContentDescription(tr(icon)).performClick()
+        assertEquals(ICONS - "More", tapped)
+        compose.onNodeWithContentDescription(tr("More")).performClick()
         compose.onNode(hasText(tr("Scheduled Jobs"))).assertExists()
     }
 
@@ -222,7 +222,7 @@ class ChatsBarFitsTest {
 
     private companion object {
         val BOTS = listOf("laras", "arka", "rakit", "cipta", "pandu", "jajal", "rewang", "framey", "warta")
-        val ICONS = listOf("Search chats", "Needs you", "Inbox", "Group Chats", "New chat", "More options")
+        val ICONS = listOf("Search", "Needs you", "Inbox", "Group Chats", "New chat", "More")
         /** Ndan's own size, the usual one, and larger ones; the bar stops growing at 1.35. */
         val SCALES = listOf(0.9f, 1f, 1.3f, 2f)
     }

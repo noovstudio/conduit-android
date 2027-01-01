@@ -2010,12 +2010,18 @@ internal class AllChats(
 private fun AllChatsContent(
     all: AllChats,
     choice: SessionsUiState,
+    needsYouItems: List<NeedsYouItem>,
     localFilter: LocalChatFilter,
     query: String,
     showPreview: Boolean,
     bottomPadding: Dp,
 ) {
     val state by all.viewModel.state.collectAsStateWithLifecycle()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    // Again once the first chats are in: until then there is no profile to ask about.
+    LaunchedEffect(all.viewModel, state.loaded) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { all.viewModel.watchLive() }
+    }
     var pickedId by rememberSaveable { mutableStateOf<String?>(null) }
     val dashboardId = pickedId?.takeIf { id -> all.marks.any { it.dashboardId == id } }
     // One dashboard alone needs no telling apart.
@@ -2067,13 +2073,19 @@ private fun AllChatsContent(
             foundRow = { (chat, hit) -> MessageHitRow(hit, onOpen = { all.onOpen(chat) }, leading = { face(chat) }) },
             onRefresh = all.viewModel::refresh,
         ) { chat ->
+            val live = state.liveStatusOf(chat)
             SessionRowWithMenu(
                 session = chat.session,
                 pinned = chat.session.pinned,
                 done = chat.done,
-                muted = false,
-                isRunning = false,
-                needsApproval = false,
+                // Mutes are read per profile as its own list opens; one not opened yet shows none.
+                muted = choice.mutes.dashboardId == chat.mark.dashboardId &&
+                    choice.mutes.muteFor(chat.session.pinIds, chat.profile, System.currentTimeMillis()) != null,
+                isRunning = live == "working",
+                needsApproval = live == "waiting" || needsYouItems.any {
+                    it.roomId == null && it.profile.equals(chat.profile, ignoreCase = true) &&
+                        it.sessionIds.any(chat.session.pinIds::contains)
+                },
                 subtitle = SessionSubtitle.derive(chat.session, cachedSnippet = null, showPreview = showPreview),
                 showSubtitle = showPreview,
                 onOpen = { all.onOpen(chat) },
@@ -2173,7 +2185,11 @@ internal fun V2ChatsTab(
     val menuState = if (combinedChats == null) state
     else state.copy(listedSources = combinedChats.listedSources, hiddenSources = emptySet())
     val currentStatus = botStatuses[state.currentProfile]
-    val profileHasUnread = remember(state.sessions) { state.sessions.any { it.unread == true } }
+    // All lists every profile's chats, so it can say which others have something new; one profile's list can't.
+    val unreadProfiles = remember(state.sessions, state.currentProfile, combinedChats) {
+        combinedChats?.let { allChats?.viewModel?.unreadProfilesHere(it.chats) }
+            ?: if (state.sessions.any { it.unread == true }) setOf(state.currentProfile) else emptySet()
+    }
     // Settings > Appearance > Show chat preview in session list (issue #150):
     // a Compose-state pick, so flipping it redraws the rows at once.
     val showChatPreview = AppearanceSettings.showChatPreview
@@ -2194,7 +2210,7 @@ internal fun V2ChatsTab(
             needsYouItems = needsYouItems,
             botPictures = botPictures,
             profilePictures = profilePictures,
-            activeProfileHasUnread = profileHasUnread,
+            unreadProfiles = unreadProfiles,
             state = menuState,
             localFilter = localFilter,
             activeFilterLabel = activeFilterLabel,
@@ -2290,7 +2306,7 @@ internal fun V2ChatsTab(
 
         if (allChats != null) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                AllChatsContent(allChats, state, localFilter, searchQuery, showChatPreview, bottomPadding)
+                AllChatsContent(allChats, state, needsYouItems, localFilter, searchQuery, showChatPreview, bottomPadding)
             }
             return@Column
         }
@@ -2658,7 +2674,7 @@ private fun V2ChatsTopBar(
     needsYouItems: List<NeedsYouItem>,
     botPictures: Map<String, ImageBitmap>,
     profilePictures: BotPictureCache,
-    activeProfileHasUnread: Boolean,
+    unreadProfiles: Set<String>,
     state: SessionsUiState,
     localFilter: LocalChatFilter,
     activeFilterLabel: String,
@@ -2710,7 +2726,7 @@ private fun V2ChatsTopBar(
                 needsYouItems = needsYouItems,
                 botPictures = botPictures,
                 profilePictures = profilePictures,
-                activeProfileHasUnread = activeProfileHasUnread,
+                unreadProfiles = unreadProfiles,
                 onPickProfile = onPickProfile,
                 onOpenAllProfiles = onOpenAll,
                 onLongPressActive = onOpenDashboards,
@@ -2813,7 +2829,7 @@ private fun V2ChatsTopBar(
                         ConduitCapsuleIconButton(
                             modifier = Modifier.weight(1f),
                             icon = Icons.Rounded.Search,
-                            contentDescription = tr("Search chats"),
+                            contentDescription = tr("Search"),
                             tint = if (searchExpanded || searchQuery.isNotEmpty()) ConduitColors.Accent else ConduitColors.TextPrimary,
                             onClick = onToggleSearch,
                         )
@@ -2849,7 +2865,7 @@ private fun V2ChatsTopBar(
                         ConduitCapsuleIconButton(
                             modifier = Modifier.weight(1f),
                             icon = Icons.Rounded.MoreHoriz,
-                            contentDescription = tr("More options"),
+                            contentDescription = tr("More"),
                             onClick = { overflowMenuOpen = true },
                         )
                     }
@@ -2869,7 +2885,7 @@ private fun V2ChatsTopBar(
                             onClick = { overflowMenuOpen = false; onProjects() },
                         )
                         DropdownMenuItem(
-                            text = { Text(tr("Capabilities")) },
+                            text = { Text(tr("Skills & tools")) },
                             leadingIcon = { Icon(Icons.Rounded.Hub, contentDescription = null, modifier = Modifier.size(18.dp)) },
                             onClick = { overflowMenuOpen = false; onOpenCapabilities() },
                         )
@@ -2889,7 +2905,7 @@ private fun V2ChatsTopBar(
                             onClick = { overflowMenuOpen = false; onOpenScheduledJobs() },
                         )
                         DropdownMenuItem(
-                            text = { Text(tr("Saved dashboards")) },
+                            text = { Text(tr("Saved Dashboards")) },
                             leadingIcon = { Icon(Icons.Rounded.Dns, contentDescription = null, modifier = Modifier.size(18.dp)) },
                             onClick = { overflowMenuOpen = false; onOpenDashboards() },
                         )
@@ -2949,7 +2965,7 @@ private fun V2ProfileStripRow(
     needsYouItems: List<NeedsYouItem>,
     botPictures: Map<String, ImageBitmap>,
     profilePictures: BotPictureCache,
-    activeProfileHasUnread: Boolean,
+    unreadProfiles: Set<String>,
     onPickProfile: (String) -> Unit,
     onOpenAllProfiles: () -> Unit,
     onLongPressActive: () -> Unit,
@@ -3035,7 +3051,7 @@ private fun V2ProfileStripRow(
                     botStatuses = botStatuses,
                     needsYouItems = needsYouItems,
                 )
-                val hasUnread = isActive && activeProfileHasUnread
+                val hasUnread = profile in unreadProfiles
                 val displayName = profileDisplayName(profile, botsByName)
                 val chipDescription = buildString {
                     append(displayName)
@@ -3438,7 +3454,7 @@ private fun SessionRowWithMenu(
                 )
             }
             DropdownMenuItem(
-                text = { Text(if (done) tr("Mark active") else tr("Mark done")) },
+                text = { Text(if (done) tr("Mark as Not Done") else tr("Mark as Done")) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Rounded.CheckCircle,
@@ -3693,7 +3709,7 @@ internal fun SessionRow(
                 // With the preview setting off the line goes entirely, unless
                 // a status word still has to show (issue #150).
                 if (showPreviewLine || needsApproval || isRunning || category != null) {
-                    val workingState = if (!needsApproval && isRunning && showPreviewLine) tr("Working") else null
+                    val workingState = if (!needsApproval && isRunning && showPreviewLine) tr("Running") else null
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -3757,7 +3773,7 @@ internal fun SessionRow(
                                 maxLines = 1,
                             )
                             isRunning -> Text(
-                                text = tr("Working"),
+                                text = tr("Running"),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = ConduitColors.WorkingOrb,

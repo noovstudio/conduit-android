@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.conduit.android.data.BotLiveStatus
 import app.conduit.android.data.BotWorkStore
 import app.conduit.android.data.CombinedDashboard
 import app.conduit.android.data.DashboardMark
@@ -37,6 +38,7 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -64,6 +66,8 @@ data class CombinedChat(
     val key: String get() = "${mark.dashboardId}|$profile|${session.id}"
 }
 
+internal fun liveKey(dashboardId: String, profile: String) = "$dashboardId|$profile"
+
 /** A chat in All found by what was said in it. */
 data class CombinedHit(val chat: CombinedChat, val hit: MessageHit)
 
@@ -75,7 +79,16 @@ data class CombinedChatsState(
     /** False until one dashboard has answered. */
     val loaded: Boolean = false,
     val error: String? = null,
+    /** What each dashboard's profiles run and wait on now, by [liveKey]. */
+    val live: Map<String, List<BotLiveStatus.Row>> = emptyMap(),
 ) {
+    /** "working", "waiting" or null for a chat at rest. */
+    internal fun liveStatusOf(chat: CombinedChat): String? =
+        live[liveKey(chat.mark.dashboardId, chat.profile)]
+            ?.filter { row -> row.ids.any(chat.session.pinIds::contains) }
+            ?.map { it.status }
+            ?.let { found -> listOf("waiting", "working").firstOrNull(found::contains) }
+
     /** The sources the filter menu offers in All. */
     val listedSources: Set<SessionSource> get() = chats.mapTo(HashSet()) { it.session.chatSource }
 
@@ -182,6 +195,12 @@ class CombinedChatsViewModel(
         }
     }
 
+    /** The profiles of the dashboard on screen with a listed chat not read yet (iOS `profilesWithUnread`). */
+    internal fun unreadProfilesHere(chats: List<CombinedChat>): Set<String> {
+        val here = group.value.firstOrNull { it.kept == null }?.id
+        return chats.filter { it.mark.dashboardId == here && it.session.unread == true }.mapTo(HashSet()) { it.profile }
+    }
+
     fun refresh() {
         viewModelScope.launch {
             _state.update { it.copy(refreshing = true) }
@@ -190,6 +209,26 @@ class CombinedChatsViewModel(
             } finally {
                 _state.update { it.copy(refreshing = false) }
             }
+        }
+    }
+
+    /** Keeps what runs and waits up to date for as long as the list shows (iOS `runChatListPolling`). */
+    suspend fun watchLive() {
+        while (true) {
+            val last = _state.value.live
+            val live = coroutineScope {
+                group.value.filter { it.link.state.value == SocketState.Open }.flatMap { member ->
+                    answers[member.id]?.chats?.keys.orEmpty().toList().map { profile ->
+                        async {
+                            val key = liveKey(member.id, profile)
+                            // One that fails keeps what it last said.
+                            key to (attempt { member.link.activeSessions(profile) }?.let(BotLiveStatus::rows) ?: last[key].orEmpty())
+                        }
+                    }
+                }.map { it.await() }.toMap()
+            }
+            _state.update { it.copy(live = live) }
+            delay(LIVE_EVERY_MS)
         }
     }
 
@@ -369,6 +408,7 @@ class CombinedChatsViewModel(
         /** iOS reads the 50 newest of every profile (#2637). */
         const val CHATS_PER_PROFILE = 50
         const val CHANGE_DEBOUNCE_MS = 2_000L
+        const val LIVE_EVERY_MS = 10_000L
         /** A full-text search costs the host more than a listing. */
         const val SEARCHES_AT_ONCE = 4
         /** The shared client waits without end for an answer; this list doesn't. */

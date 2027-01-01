@@ -336,6 +336,39 @@ class ChatCategoriesUiTest {
         compose.onNodeWithText("Category").assertDoesNotExist()
     }
 
+    @Test fun `All marks the chats that run and the ones that wait, and leaves the rest alone`() {
+        connection.profilesResult = listOf("default")
+        connection.profileChatsResult = mapOf("default" to listOf(chat("run", 0), chat("wait", 1), chat("rest", 2)))
+        connection.activeSessionsResult = kotlinx.serialization.json.Json.parseToJsonElement(
+            """{"sessions":[
+                {"id":"rt1","session_key":"run","status":"working","source":"cli"},
+                {"id":"rt2","session_key":"wait","status":"waiting","source":"cli"},
+                {"id":"rt3","session_key":"rest","status":"idle","source":"cli"}]}""",
+        )
+        val home = DashboardMark("home", "Home", "H", 0)
+        val list = CombinedChatsViewModel(MutableStateFlow(listOf(CombinedDashboard(home, connection))))
+        show(all = AllChats(list, listOf(home), faceOf = { null }, onOpen = {}, onRename = {}, onDelete = {}))
+        compose.waitForIdle()
+        compose.onAllNodesWithText("Running", useUnmergedTree = true).assertCountEquals(1)
+        compose.onAllNodesWithText("Approve", useUnmergedTree = true).assertCountEquals(1)
+        val shown = list.state.value
+        assertEquals(
+            mapOf("run" to "working", "wait" to "waiting", "rest" to null),
+            shown.chats.associate { it.session.id to shown.liveStatusOf(it) },
+        )
+    }
+
+    @Test fun `All puts a dot on a bot with an unread chat`() {
+        connection.profilesResult = listOf("default")
+        connection.profileChatsResult = mapOf("default" to listOf(chat("new", 0, unread = true)))
+        val home = DashboardMark("home", "Home", "H", 0)
+        val list = CombinedChatsViewModel(MutableStateFlow(listOf(CombinedDashboard(home, connection))))
+        show(all = AllChats(list, listOf(home), faceOf = { null }, onOpen = {}, onRename = {}, onDelete = {}))
+        compose.waitForIdle()
+        assertEquals(setOf("default"), list.unreadProfilesHere(list.state.value.chats))
+        compose.onNodeWithContentDescription(", Unread", substring = true).assertExists()
+    }
+
     @Test fun `All names the dashboards only when it lists more than one`() {
         connection.profilesResult = listOf("default")
         connection.profileChatsResult = mapOf("default" to listOf(chat("c1", 0)))
