@@ -291,13 +291,14 @@ internal fun SettingsHomeTab(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SettingsHomeFooter() {
     Column(Modifier.fillMaxWidth().padding(top = 2.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(tr("Hermes settings follow the active profile. Appearance, notifications, and privacy controls stay on this device."), style = MaterialTheme.typography.bodySmall, color = ConduitColors.TextSecondary, modifier = Modifier.padding(horizontal = 4.dp))
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            Text(tr("Hermes Conduit for Android"), style = MaterialTheme.typography.labelMedium, color = ConduitColors.TextTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-            Spacer(Modifier.width(8.dp))
+        // Wraps: longer languages don't fit on one line.
+        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 4.dp), Arrangement.SpaceBetween, Arrangement.spacedBy(4.dp)) {
+            Text(tr("Hermes Conduit for Android"), style = MaterialTheme.typography.labelMedium, color = ConduitColors.TextTertiary, modifier = Modifier.padding(end = 8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 for ((icon, label) in listOf(Icons.Rounded.VerifiedUser to tr("Keystore E2EE"), Icons.Rounded.Lock to tr("Write-only secrets"))) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {

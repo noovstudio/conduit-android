@@ -12,6 +12,7 @@
     <string name="l_00a8d74fc442" formatted="false">"Firebase Cloud Messaging dan relay push Anda siap."</string>
     <string name="l_00f03b1d11e1" formatted="false">"Templat URI"</string>
     <string name="l_0123c280af26" formatted="false">"hari ini pukul %s"</string>
+    <string name="l_012a444bc795" formatted="false">"Tidak dapat menghapus gambar yang gagal dari server. Pesan berikutnya dijeda sampai gambar itu terhapus."</string>
     <string name="l_01add43e9fc2" formatted="false">"Perbarui hanya lewat Wi-Fi"</string>
     <string name="l_01b2b7827b9c" formatted="false">"Agen tidak menjawab tepat waktu"</string>
     <string name="l_01c4b3d2d125" formatted="false">"Conduit berhenti mengirim kalender, pengingat, status, Fokus, alarm, orang, dan pintasan Anda. Hapus juga yang sudah ada di host?"</string>
@@ -194,6 +195,7 @@
     <string name="l_2018785dc084" formatted="false">"Pekerjaan cron"</string>
     <string name="l_201c76e9e55e" formatted="false">"Tambahkan pengingat"</string>
     <string name="l_2043e8158da8" formatted="false">"Tidak ada yang menunggu persetujuan atau balasan Anda saat ini."</string>
+    <string name="l_2045736d9858" formatted="false">"Tidak dapat menyimpan pengaturan obrolan grup ini:"</string>
     <string name="l_20a32bc870bf" formatted="false">"Saturasi"</string>
     <string name="l_20d475fb8017" formatted="false">"Foto tidak dapat dikirim, jadi pertanyaannya juga tidak. Coba lagi."</string>
     <string name="l_20f35b806000" formatted="false">"Gelembung mengambang"</string>
@@ -570,6 +572,7 @@
     <string name="l_5fe35c3a8418" formatted="false">"Server tidak mengirim rantai sertifikat lengkap, jadi Conduit tidak dapat menyimpan root-nya. Atur server agar mengirim rantai lengkap. Jika Anda membuat otoritasnya sendiri, pasang juga sertifikat root dari tempat Anda membuatnya."</string>
     <string name="l_5ff083834fb7" formatted="false">"%s dari %s bot dipasangkan. Gagal: %s"</string>
     <string name="l_605d9d0bd77f" formatted="false">"Firebase Cloud Messaging tidak dikonfigurasi di build ini. Ganti ke Otomatis, Koneksi Langsung, atau UnifiedPush."</string>
+    <string name="l_608f9919f17e" formatted="false">"%s aktif"</string>
     <string name="l_60c821098bdb" formatted="false">"Menjaga Koneksi Langsung ke Hermes di latar belakang untuk pemberitahuan dan panggilan instan."</string>
     <string name="l_611af0cb9c84" formatted="false">"Perempuan · Korea"</string>
     <string name="l_614b99a33bd7" formatted="false">"Pulse senyap hari ini, sesuai hari senyap yang Anda jadwalkan."</string>
@@ -913,6 +916,7 @@
     <string name="l_9771f73ae8bf" formatted="false">"Masuk lewat Cloudflare"</string>
     <string name="l_978afcb7a6f0" formatted="false">"%s m"</string>
     <string name="l_980f65d59363" formatted="false">"Setelan Aplikasi asisten digital di Android menentukan asisten yang dibuka dengan tombol daya, tekan lama tombol Beranda, atau gestur. Di sebagian ponsel letaknya di Setelan &gt; Aplikasi &gt; Aplikasi default."</string>
+    <string name="l_984d30e2aa52" formatted="false">"ada kartu Pulse baru"</string>
     <string name="l_98514f483b70" formatted="false">"Ini pemberitahuan uji lokal dari Conduit."</string>
     <string name="l_9881e22b1d2e" formatted="false">"Baterai, pengisian daya, Hemat Daya, keluaran audio, jaringan, dan mode mobil."</string>
     <string name="l_98b6ac4a3f54" formatted="false">"Kecilkan asisten"</string>
@@ -1468,6 +1472,7 @@
     <string name="l_f43099920c8a" formatted="false">"Pengaturan Pulse"</string>
     <string name="l_f4935aba7919" formatted="false">"Terima laporan di host ini?"</string>
     <string name="l_f4d8cfb5cd94" formatted="false">"Tanya tentang layar sudah ditambahkan ke Setelan Cepat."</string>
+    <string name="l_f4dc184c6e07" formatted="false">"ada laporan belum dibaca"</string>
     <string name="l_f4fb534baf61" formatted="false">"Minta %s mengatur tugas, memeriksa file, atau menjalankan alat."</string>
     <string name="l_f508e099438d" formatted="false">"Membaca %s dari Health Connect di ponsel ini. Widget tidak pernah mengirim total ini ke mana pun."</string>
     <string name="l_f5414db6d634" formatted="false">"Tidak dapat menyimpan suara bicara. Suara sebelumnya masih dipakai."</string>

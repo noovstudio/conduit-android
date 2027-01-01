@@ -51,6 +51,12 @@ class IndonesianWordsTest {
     }
 
     @Test
+    fun wordsInsideALongerTextAreTranslated() {
+        assertEquals("ada kartu Pulse baru", tr("New Pulse cards"))
+        assertEquals("ada laporan belum dibaca", tr("unread reports"))
+    }
+
+    @Test
     fun timesAndErrorsAreTranslated() {
         val now = Instant.parse("2027-01-02T03:00:00Z")
         assertEquals("5 menit lagi", CronScheduleText.runTimeText(now.plusSeconds(300), now))

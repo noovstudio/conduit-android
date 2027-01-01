@@ -1094,7 +1094,7 @@
     <string name="l_600584c2d5cc" formatted="false">"Halaman"</string>
     <string name="l_601dcc1c87c3" formatted="false">"Hanya baca"</string>
     <string name="l_603508d5bc4f" formatted="false">"Bukan file teks"</string>
-    <string name="l_6038b4424882" formatted="false">"Mode suara, siapa yang mendengar dan berbicara, Bacakan, panggilan"</string>
+    <string name="l_6038b4424882" formatted="false">"Mode suara, mesin suara, Bacakan, panggilan"</string>
     <string name="l_6054acb94d06" formatted="false">"Tidak ada yang perlu dipadatkan."</string>
     <string name="l_60758e89811f" formatted="false">"Koneksi ini siap digunakan."</string>
     <string name="l_6085227ed009" formatted="false">"Yang disisihkan Pulse"</string>
@@ -1434,7 +1434,7 @@
     <string name="l_802c4ae3355f" formatted="false">"Anda bilang terlambat"</string>
     <string name="l_8031a0d2159c" formatted="false">"Sama dengan %s"</string>
     <string name="l_80349ffc2382" formatted="false">"⚠️ Pemadatan gagal: %s"</string>
-    <string name="l_80761b5c800c" formatted="false">"Informasi app dan penanganan data"</string>
+    <string name="l_80761b5c800c" formatted="false">"Informasi aplikasi dan penanganan data"</string>
     <string name="l_807baa9fd814" formatted="false">"Instal hanya jika sidik jari ini cocok dengan yang dilaporkan server Anda untuk sertifikat ini. Siapa pun di antara Anda dan server dapat menyajikan sertifikat lain."</string>
     <string name="l_807d46226067" formatted="false">"Hubungkan untuk Hermes"</string>
     <string name="l_8085887292c8" formatted="false">"Ditambahkan oleh Hermes"</string>

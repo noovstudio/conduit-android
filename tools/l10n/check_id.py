@@ -36,6 +36,9 @@ def joined(src):
 
 
 def interface_texts(src):
+    for lit in ktlex.lex(src):  # text inside a blank: "${tab.title}, ${tr("New")}"
+        for kind, code in lit.parts:
+            if kind == 'e' and '"' in code: yield from ((t, lit.start) for t, _ in interface_texts(code))
     for text, start in joined(src):
         before = src[max(0, start - 160):start]
         line = before.rsplit('\n', 1)[-1]
@@ -88,8 +91,8 @@ def missing():
 
 def test():
     src = '''val a = tr("Save"); val b = trf("Hello %s", x); val c = "Tap here " + "to start."; Log.w(T, "Not for people.")
-        Text("Home"); val id = "chat_id"; tr(if (on) "Pause" else "Play"); require(x) { "x" }; enum("Blue")'''
-    assert [t for t, _ in interface_texts(src)] == ['Save', 'Hello %s', 'Tap here to start.', 'Home', 'Pause', 'Play'], list(interface_texts(src))
+        Text("Home"); val id = "chat_id"; tr(if (on) "Pause" else "Play"); require(x) { "x" }; enum("Blue"); val d = "${tab.title}, ${tr("new cards")}"'''
+    assert [t for t, _ in interface_texts(src)] == ['new cards', 'Save', 'Hello %s', 'Tap here to start.', 'Home', 'Pause', 'Play'], list(interface_texts(src))
     print('test: ok')
 
 

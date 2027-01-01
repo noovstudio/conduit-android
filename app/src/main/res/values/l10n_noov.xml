@@ -6,6 +6,7 @@
     <string name="l_0099fe461eb8" formatted="false">"Notifications need Firebase in this build, and it doesn't have a google-services.json. Install a build that does."</string>
     <string name="l_00f03b1d11e1" formatted="false">"URI template"</string>
     <string name="l_0123c280af26" formatted="false">"today at %s"</string>
+    <string name="l_012a444bc795" formatted="false">"Couldn't clear the failed image from the server. Later messages are paused until it clears."</string>
     <string name="l_01b2b7827b9c" formatted="false">"The agent didn't answer in time"</string>
     <string name="l_01c4b3d2d125" formatted="false">"Conduit stops sending your calendar, reminders, status, Focus, alarms, people, and shortcuts. Delete what the host already has too?"</string>
     <string name="l_01cfd22302c0" formatted="false">"%s hour"</string>
@@ -102,6 +103,7 @@
     <string name="l_1f4698382842" formatted="false">"Both"</string>
     <string name="l_1f6efbc306d1" formatted="false">"Listen while locked"</string>
     <string name="l_201c76e9e55e" formatted="false">"Add reminder"</string>
+    <string name="l_2045736d9858" formatted="false">"Could not save this group chat's settings:"</string>
     <string name="l_20d475fb8017" formatted="false">"The photo couldn't be sent, so the question wasn't either. Try again."</string>
     <string name="l_20f35b806000" formatted="false">"Floating bubble"</string>
     <string name="l_20f7c2db2689" formatted="false">"If your dashboard uses its own certificate authority or a self-signed certificate, Conduit can save it as a file for you to install in Android’s Settings."</string>
@@ -289,6 +291,7 @@
     <string name="l_5fcc9a679f32" formatted="false">"Open Conduit and unlock it, then try again"</string>
     <string name="l_5fcd5f2b152c" formatted="false">"Uses Firebase when configured with a push relay, otherwise UnifiedPush, or Direct Connection to your Hermes host."</string>
     <string name="l_5fe35c3a8418" formatted="false">"The server doesn’t send its full certificate chain, so Conduit can’t save the root. Set the server to send the full chain. If you made the authority yourself, also install its root certificate from wherever you made it."</string>
+    <string name="l_608f9919f17e" formatted="false">"%s active"</string>
     <string name="l_60c821098bdb" formatted="false">"Keeps a quiet Direct Connection to Hermes for instant notifications and calls."</string>
     <string name="l_61833d22294f" formatted="false">"Leave a chat and a small bubble with the bot's picture stays on top of other apps. Tap it to talk and tap again to stop, hold it to open the chat, or drag it to the bottom to close it. Some screens, such as Android's permission pages and some banking apps, hide it."</string>
     <string name="l_619c010a490e" formatted="false">"Tailscale"</string>
@@ -489,6 +492,7 @@
     <string name="l_96a0dc481b16" formatted="false">"Shopping"</string>
     <string name="l_96a3be6204df" formatted="false">"Removed. If you installed it, uninstall it from your home screen too."</string>
     <string name="l_980f65d59363" formatted="false">"Android's Digital assistant app setting controls which assistant opens from the power button, Home long press, or gesture. On some phones it is under Settings &gt; Apps &gt; Default apps."</string>
+    <string name="l_984d30e2aa52" formatted="false">"New Pulse cards"</string>
     <string name="l_9881e22b1d2e" formatted="false">"Battery, charging, Power Save, audio route, network, and car mode."</string>
     <string name="l_98b6ac4a3f54" formatted="false">"Minimize assistant"</string>
     <string name="l_98e891bee2fe" formatted="false">"Session token required"</string>
@@ -769,6 +773,7 @@
     <string name="l_f3d22910ac77" formatted="false">"Tool steps between skill reviews"</string>
     <string name="l_f4935aba7919" formatted="false">"Take reports on this host?"</string>
     <string name="l_f4d8cfb5cd94" formatted="false">"Added Ask about screen to Quick Settings."</string>
+    <string name="l_f4dc184c6e07" formatted="false">"unread reports"</string>
     <string name="l_f508e099438d" formatted="false">"Reads %s from Health Connect on this phone. The widget never sends these totals anywhere."</string>
     <string name="l_f5e80dd9bb68" formatted="false">"Start voice call"</string>
     <string name="l_f5f97b769cb1" formatted="false">"Set %d alarms"</string>
