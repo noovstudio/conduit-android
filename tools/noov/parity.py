@@ -122,7 +122,8 @@ def photograph(name, note=""):
 def launch():
     sh(f"am force-stop {package}")
     sh(f"monkey -p {package} -c android.intent.category.LAUNCHER 1")
-    find(lambda n: named("Chats")(n) or named("Obrolan")(n), 25)
+    # The phone opens on Bots, the iPhone on Chats: every shot starts from Chats.
+    press(find(lambda n: n["box"][1] > 2100 and (named("Chats")(n) or named("Obrolan")(n)), 25))
     time.sleep(3)
 
 
