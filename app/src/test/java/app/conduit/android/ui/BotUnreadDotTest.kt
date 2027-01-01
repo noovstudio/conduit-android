@@ -66,8 +66,11 @@ class BotUnreadDotTest {
     private val host = MockWebServer()
     private lateinit var screen: ActivityController<MainActivity>
 
-    /** When each Bot Chat was last read, as Hermes keeps it: null never, 0 marked unread. Its last reply came at 1000. */
+    /** When each Bot Chat was last read, as Hermes keeps it: null never, 0 marked unread. */
     private val readAt = ConcurrentHashMap(mapOf("laras-main" to "2000", "atlas-main" to "500"))
+
+    /** When each Bot Chat got its last reply. Hermes' own `last_active` stays at 1000: it is written once a minute at most. */
+    private val repliedAt = ConcurrentHashMap(mapOf("laras-main" to 1000, "atlas-main" to 1000))
     private val sockets = CopyOnWriteArrayList<WebSocket>()
 
     @Before fun setUp() {
@@ -82,7 +85,9 @@ class BotUnreadDotTest {
                     mark(chat, if ("\"unread\":true" in request.body.readUtf8()) "0" else "2000")
                 }
                 val body = when {
-                    chat != null -> """{"id":"$chat","last_active":1000,"last_read_at":${readAt[chat]}}"""
+                    chat != null -> """{"id":"$chat","last_activity_at":1000,"last_read_at":${readAt[chat]}}"""
+                    path.substringBefore('?').endsWith("/sessions/last-visible") ->
+                        """{"ok":true,"sessions":{${repliedAt.entries.joinToString { "\"${it.key}\":${it.value}" }}}}"""
                     path.startsWith("/api/profiles/sessions") -> """{"sessions":[]}"""
                     "/muted-chats" in path -> """{"ok":true,"chats":[{"session_ids":["atlas-main"],"remaining_s":null}]}"""
                     "/capabilities" in path -> """{"ok":true,"version":"0.300.0","capabilities":["chat-mute"]}"""
@@ -119,6 +124,15 @@ class BotUnreadDotTest {
     /** Hermes keeps the mark and tells every app that a chat changed. */
     private fun mark(chat: String, at: String) {
         readAt[chat] = at
+        changed()
+    }
+
+    private fun reply(chat: String, at: Int) {
+        repliedAt[chat] = at
+        changed()
+    }
+
+    private fun changed() {
         sockets.forEach { it.send("""{"jsonrpc":"2.0","method":"event","params":{"type":"sessions.changed","payload":{}}}""") }
     }
 
@@ -153,6 +167,16 @@ class BotUnreadDotTest {
         assertTrue("Laras was read", !shows(unread("Laras")))
         mark("atlas-main", "2000")
         await(unread("Atlas"), shown = false); await(tabDot, shown = false)
+    }
+
+    @Test fun `every reply within a minute brings the dot back after the one before was read`() {
+        await(unread("Atlas")); await(tabDot)
+        for (at in listOf(1020, 1040)) {
+            mark("atlas-main", "${at - 10}")
+            await(unread("Atlas"), shown = false); await(tabDot, shown = false)
+            reply("atlas-main", at)
+            await(unread("Atlas")); await(tabDot)
+        }
     }
 
     @Test fun `Mark as Unread and Mark as Read reach Hermes`() {

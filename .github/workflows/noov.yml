@@ -267,7 +267,7 @@ jobs:
       artifact: conduit-noov
       only: ${{ needs.plan.outputs.shots }}
       parts: ${{ needs.plan.outputs.phones }}
-      update_from: latest
+      update_from: ""
 
   # The next fast lane compares with the newest commit that has this mark.
   passed:

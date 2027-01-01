@@ -1086,7 +1086,9 @@ class Connection(
             id = chat.resolvedId?.trim()?.ifEmpty { null } ?: chat.id, title = "", preview = null, updatedAt = active,
             profile = bot.name, archived = false, unread = active > read, lastReadAt = read,
         )
-        return withVisibleUnread(listOf(listed), bot.name, generation, ofActiveProfile = false).single().unread == true
+        return (withVisibleUnread(listOf(listed), bot.name, generation, ofActiveProfile = false).single().unread == true).also {
+            android.util.Log.i("DOTS", "${bot.name} roster=${chat.lastActive} detail=${row["last_active"]} read=$read asked=${active > read} unread=$it")
+        }
     }
 
     /** One page of `/api/profiles/sessions`; [total] is how many chats the host counts in the whole list. */

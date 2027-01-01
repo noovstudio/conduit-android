@@ -286,6 +286,23 @@ def dots(way, gateway):
     def reply():
         live = wait_for(gateway.resume_bot_chat(BOT, chat))
         wait_for(gateway.run_turns(live, [{"match": f"hello {way}"}]))
+        note("just replied")
+
+    def note(when):
+        """What Hermes and the app know at this point, to tell them apart when a dot is wrong."""
+        where = {"params": {"profile": BOT}}
+        rows = dashboard("GET", f"/api/sessions/{chat}/messages", **where)["messages"]
+        kept = dashboard("GET", f"/api/sessions/{chat}", **where)
+        bots = wait_for(gateway.rpc("profiles.list"))["profiles"]
+        listed = next(b for b in bots if b["name"] == BOT).get("canonical_session") or {}
+        shown_at = dashboard("POST", "/api/plugins/conduit_push/sessions/last-visible",
+                             params={"profile": BOT, "conduit_profile": BOT}, json={"ids": [chat]})
+        print("NOTE", when, f"now={time.time():.1f} rows={len(rows)} newest={[(r['role'], r.get('timestamp')) for r in rows[-2:]]}",
+              f"roster={listed.get('last_active')} id={listed.get('id')} resolved={listed.get('resolved_id')} chat={chat}",
+              f"detail={kept.get('last_active')} activity={kept.get('last_activity_at')} read={kept.get('last_read_at')}",
+              f"last-visible={shown_at.get('sessions')}", flush=True)
+        for line in sh("logcat -d -v time -s DOTS | grep -E 'event|%s' | tail -6" % BOT).splitlines():
+            print("   app", line, flush=True)
 
     def tab_dot():
         """None while the tab bar is not on screen. A tab with a dot still holds the plain word too."""
@@ -298,6 +315,7 @@ def dots(way, gateway):
             time.sleep(0.5)
         time.sleep(6)  # Hermes was asked again meanwhile: a dot that only this phone hid is back.
         photograph(f"{way}-{when}")
+        note(when)
         if tab_dot() is not dot:
             problems.append(f"{when}, the Bots tab had {'no' if dot else 'a'} dot")
 
@@ -329,6 +347,10 @@ def dots(way, gateway):
     expect(False, "3-read-here")
     reply()
     expect(True, "4-another-reply")
+    read_here()
+    expect(False, "4b-read-here-again")
+    reply()
+    expect(True, "4c-third-reply")
     mark_read_elsewhere()
     expect(False, "5-read-elsewhere")
     if not problems:  # An app without dots has no such item either.
