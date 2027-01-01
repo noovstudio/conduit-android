@@ -72,6 +72,8 @@ import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Inbox
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.MarkChatRead
+import androidx.compose.material.icons.rounded.MarkChatUnread
 import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
@@ -212,6 +214,7 @@ import app.conduit.android.ui.theme.ConduitReadableWidth
 import app.conduit.android.ui.theme.ConduitSectionHeader
 import app.conduit.android.ui.theme.ConduitSettingsCard
 import app.conduit.android.ui.theme.ConduitSpacing
+import app.conduit.android.ui.theme.ConduitUnreadDot
 import app.conduit.android.ui.theme.ConfirmationDialog
 import app.conduit.android.ui.theme.LocalShellBottomChrome
 import app.conduit.android.ui.theme.NeedsYouCountBadge
@@ -676,6 +679,8 @@ fun BotsScreen(
         onOpenWork = { bot -> overviewBot = bot },
         onEdit = { bot -> onEditBot?.invoke(bot) },
         onTogglePin = { bot -> viewModel.setPinned(bot, !bot.isPinned) },
+        isUnread = state::isUnread,
+        onSetUnread = viewModel::setUnread,
         onCategory = { bot -> categoryFor = bot },
         onScreen = onScreen,
         onDirectory = onDirectory,
@@ -1364,6 +1369,8 @@ private class BotContextMenuCallbacks(
     val onOpenWork: (BotProfile) -> Unit,
     val onEdit: (BotProfile) -> Unit,
     val onTogglePin: (BotProfile) -> Unit,
+    val isUnread: (BotProfile) -> Boolean,
+    val onSetUnread: (BotProfile, Boolean) -> Unit,
     val onCategory: (BotProfile) -> Unit,
     val onScreen: ((BotProfile) -> Unit)?,
     val onDirectory: ((BotProfile) -> Unit)?,
@@ -3408,6 +3415,7 @@ private fun BotPortraitCell(
     val status = state.statusOf(bot)
     val activeStatus = status?.takeIf { it != BotPortraitStatus.Idle }
     val pillStatus = activeStatus?.takeIf { showsNeedsYou || it !is BotPortraitStatus.NeedsYou }
+    val unread = state.isUnread(bot)
     val isDropTarget = allowDrag && actions.drag?.targetKey == BotDrop.botKey(state.orderKey(bot))
     val botColor = remember(bot.shownColor, bot.starterFace, ConduitColors.Accent) {
         botColorOf(bot.shownColor)
@@ -3502,6 +3510,7 @@ private fun BotPortraitCell(
             )
             .semantics(mergeDescendants = true) {
                 contentDescription = trf("Open %s", botName)
+                if (unread) stateDescription = tr("Unread")
             },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -3767,6 +3776,11 @@ private fun BotPortraitCell(
                 }
             }
 
+            // Only where nothing else takes the corner (iOS `V2BotsHome.swift:1750`).
+            if (unread && finishedAtMs == null && activeStatus !is BotPortraitStatus.NeedsYou) {
+                ConduitUnreadDot(Modifier.align(Alignment.TopEnd).offset(x = (-2).dp, y = 2.dp), size = 14.dp)
+            }
+
             if (pillStatus is BotPortraitStatus.NeedsYou) {
                 Box(
                     modifier = Modifier
@@ -3901,6 +3915,19 @@ private fun BotContextDropdownMenu(
                 callbacks.onTogglePin(bot)
             },
         )
+        if (bot.canonicalSession != null && !bot.isHiddenByMeta) {
+            val unread = callbacks.isUnread(bot)
+            DropdownMenuItem(
+                text = { Text(if (unread) tr("Mark as Read") else tr("Mark as Unread")) },
+                leadingIcon = {
+                    Icon(if (unread) Icons.Rounded.MarkChatRead else Icons.Rounded.MarkChatUnread, contentDescription = null)
+                },
+                onClick = {
+                    onDismiss()
+                    callbacks.onSetUnread(bot, !unread)
+                },
+            )
+        }
         DropdownMenuItem(
             text = { Text(tr("Category")) },
             leadingIcon = { Icon(Icons.Rounded.FolderOpen, contentDescription = null) },
@@ -4208,6 +4235,7 @@ private fun BotRow(
     val botName = botDisplayName(bot)
     val opening = state.isOpening(bot)
     val activeStatus = state.statusOf(bot)?.takeIf { it != BotPortraitStatus.Idle }
+    val unread = state.isUnread(bot)
     val botColor = remember(bot.shownColor, bot.starterFace, ConduitColors.Accent) {
         botColorOf(bot.shownColor)
             ?: bot.faceLook?.let { toColor(it.rgb) }
@@ -4241,6 +4269,7 @@ private fun BotRow(
                         menuExpanded = true
                     },
                 )
+                .semantics { if (unread) stateDescription = tr("Unread") }
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -4291,6 +4320,8 @@ private fun BotRow(
                     ) {
                         NeedsYouCountBadge(count = activeStatus.count)
                     }
+                } else if (unread) {
+                    ConduitUnreadDot(Modifier.align(Alignment.TopEnd), size = 12.dp)
                 }
             }
             Spacer(Modifier.width(12.dp))

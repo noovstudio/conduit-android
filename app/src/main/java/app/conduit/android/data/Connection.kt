@@ -24,6 +24,7 @@ import app.conduit.android.proto.ApprovalRespondOutcome
 import app.conduit.android.proto.BotChatLookupParse
 import app.conduit.android.proto.BotChatLookupRow
 import app.conduit.android.proto.BotMode
+import app.conduit.android.proto.BotProfile
 import app.conduit.android.proto.BotRosterParse
 import app.conduit.android.proto.BotRosterSnapshot
 import app.conduit.android.proto.ReplySpeeds
@@ -1068,6 +1069,24 @@ class Connection(
             val at = (value as? JsonPrimitive)?.takeUnless { it.isString }?.doubleOrNull
             if (value == JsonNull || (at != null && at > 0 && at <= read)) row.copy(unread = false) else row
         }
+    }
+
+    /**
+     * Whether [bot]'s Bot Chat, which is hidden from every chat list, got a reply since it was last
+     * read on any device: the same read mark the lists' dots follow. Never read counts as read, as there.
+     */
+    suspend fun botChatUnread(bot: BotProfile): Boolean {
+        val chat = bot.canonicalSession ?: return false
+        val generation = synchronized(lifecycleLock) { lifecycleGen }
+        // The first segment keeps its mark when a compacted chat goes on under a newer id.
+        val row = restClient().json("GET", sessionPath(chat.id), profileQuery(bot.name))
+        val read = (row["last_read_at"] as? JsonPrimitive)?.doubleOrNull ?: return false
+        val active = maxOf(chat.lastActive ?: 0.0, (row["last_active"] as? JsonPrimitive)?.doubleOrNull ?: 0.0)
+        val listed = SessionSummary(
+            id = chat.resolvedId?.trim()?.ifEmpty { null } ?: chat.id, title = "", preview = null, updatedAt = active,
+            profile = bot.name, archived = false, unread = active > read, lastReadAt = read,
+        )
+        return withVisibleUnread(listOf(listed), bot.name, generation, ofActiveProfile = false).single().unread == true
     }
 
     /** One page of `/api/profiles/sessions`; [total] is how many chats the host counts in the whole list. */

@@ -225,6 +225,7 @@ fun V2CapsuleTabBar(
     onAction: () -> Unit,
     modifier: Modifier = Modifier,
     pulseHasUnseen: Boolean = false,
+    botsHaveUnread: Boolean = false,
     inboxHasUnread: Boolean = false,
     inboxHasCritical: Boolean = false,
     settingsHasUpdate: Boolean = false,
@@ -290,10 +291,12 @@ fun V2CapsuleTabBar(
                             val inbox = tab == V2Tab.INBOX || (tab == V2Tab.PLACES && V2Tab.INBOX !in tabs)
                             val pulse = tab == V2Tab.PULSE || (tab == V2Tab.PLACES && V2Tab.PULSE !in tabs)
                             val newPulse = pulse && pulseHasUnseen
+                            val newReply = tab == V2Tab.BOTS && botsHaveUnread
                             // Colour is never the only signal: the Inbox's dot is spoken too.
                             val spoken = when {
                                 inbox && inboxHasCritical -> "${tab.title}, ${tr("critical report unread")}"
                                 inbox && inboxHasUnread -> "${tab.title}, ${tr("unread reports")}"
+                                newReply -> "${tab.title}, ${tr("New")}"
                                 newPulse -> "${tab.title}, ${tr("New Pulse cards")}"
                                 else -> null
                             }
@@ -327,7 +330,7 @@ fun V2CapsuleTabBar(
                                             tint = tint,
                                             modifier = Modifier.size(20.dp),
                                         )
-                                        if (newPulse || (inbox && (inboxHasUnread || inboxHasCritical))) {
+                                        if (newReply || newPulse || (inbox && (inboxHasUnread || inboxHasCritical))) {
                                             Box(
                                                 modifier = Modifier
                                                     .align(Alignment.TopEnd)

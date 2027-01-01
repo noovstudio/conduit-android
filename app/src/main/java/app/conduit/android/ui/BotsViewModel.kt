@@ -74,6 +74,7 @@ data class CombinedBots(
     val opening: String? = null,
     val asked: AskedChat? = null,
     val lastReplies: Map<String, BotLastReply> = emptyMap(),
+    val unread: Set<String> = emptySet(),
     val error: String? = null,
     val notice: String? = null,
     /** Kept on this phone by dashboard and bot; each Hermes keeps its own order for its own bots. */
@@ -124,6 +125,8 @@ data class BotsUiState(
     val waitingChatTitles: Map<String, String> = emptyMap(),
     /** What a bot last said in its Bot Chat, by that chat's id. */
     val lastReplies: Map<String, BotLastReply> = emptyMap(),
+    /** The bots whose Bot Chat has a reply nobody read yet, by profile name. A muted one counts too (iOS `isBotChatUnread`). */
+    val unread: Set<String> = emptySet(),
     /** A sentence about the last management action (Made a copy, Could not update...). */
     val notice: String? = null,
     /** The order of the category headings the person set (synced as `bots.categories`). */
@@ -152,6 +155,10 @@ data class BotsUiState(
     fun lastReplyOf(bot: BotProfile): BotLastReply? = bot.canonicalSession?.id?.let { chat ->
         if (bot.dashboardId == null) lastReplies[chat] else combined?.lastReplies?.get("${bot.dashboardId}\u001F$chat")
     }
+
+    /** A hidden bot wears no dot. */
+    fun isUnread(bot: BotProfile): Boolean =
+        !bot.isHiddenByMeta && if (bot.dashboardId == null) bot.name in unread else combined?.unread?.contains(bot.key) == true
 
     /** Whether some bot's chat is being opened, on any dashboard. */
     val opensChat: Boolean get() = opening != null || combined?.opening != null
@@ -284,6 +291,7 @@ class BotsViewModel(
                         moving = keyed(BotsUiState::moving),
                         asked = byId.firstNotNullOfOrNull { (id, bots) -> bots.asked?.copy(dashboardId = id) },
                         lastReplies = keyed(BotsUiState::lastReplies),
+                        unread = byId.flatMap { (id, bots) -> bots.unread.map { name -> "$id\u001F$name" } }.toSet(),
                         opening = byId.firstNotNullOfOrNull { (id, bots) -> bots.opening?.let { name -> "$id\u001F$name" } },
                         error = states.firstNotNullOfOrNull(BotsUiState::error),
                         notice = states.firstNotNullOfOrNull(BotsUiState::notice),
@@ -555,6 +563,7 @@ class BotsViewModel(
                 val before = shownNames(_state.value.roster)
                 _state.update { it.copy(roster = snapshot.bots, loading = false, loadFailed = false) }
                 loadPictures(snapshot.bots)
+                readUnread(snapshot.bots)
                 if (readsStatusesWithRoster && shownNames(snapshot.bots) != before) refreshStatuses()
             }
         }
@@ -607,6 +616,45 @@ class BotsViewModel(
         }
     }
 
+    private var unreadJob: kotlinx.coroutines.Job? = null
+
+    /** One bot after another: this comes with every roster, and must stay light on the host. */
+    private fun readUnread(bots: List<BotProfile>) {
+        if (unreadJob?.isActive == true) return // Starting over each time could leave the last bots unread for good.
+        unreadJob = viewModelScope.launch {
+            for (bot in bots) {
+                if (bot.isHiddenByMeta || bot.canonicalSession == null) continue
+                try {
+                    showUnread(bot, connection.botChatUnread(bot))
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    // What shows stays.
+                }
+            }
+        }
+    }
+
+    private fun showUnread(bot: BotProfile, unread: Boolean) =
+        _state.update { it.copy(unread = if (unread) it.unread + bot.name else it.unread - bot.name) }
+
+    /** Marks [bot]'s Bot Chat read or unread for every device. */
+    fun setUnread(bot: BotProfile, unread: Boolean) {
+        if (actedElsewhere(bot) { setUnread(it, unread) }) return
+        val chat = bot.canonicalSession ?: return
+        unreadJob?.cancel() // An answer from before this would undo it.
+        viewModelScope.launch {
+            try {
+                connection.setUnread(chat.resolvedId?.trim()?.ifEmpty { null } ?: chat.id, unread, bot.name)
+                showUnread(bot, unread)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _state.update { it.copy(error = dashboardErrorMessage(e)) }
+            }
+        }
+    }
+
     fun reload(everyPicture: Boolean = false) {
         if (connection.state.value != SocketState.Open) {
             // Say it is loading until the socket opens; `reconnected` loads then.
@@ -654,6 +702,9 @@ class BotsViewModel(
     fun openChat(bot: BotProfile, onOpen: (String, String?) -> Unit) {
         if (actedElsewhere(bot) { openChat(it, onOpen) }) return
         if (_state.value.opening != null) return
+        // The chat marks itself read as it opens.
+        unreadJob?.cancel()
+        showUnread(bot, false)
         // Not connected yet: open the chat the roster names straight away, so a
         // message typed there waits and goes out once connected.
         val known = bot.canonicalSession?.let { it.resolvedId?.trim()?.ifEmpty { null } ?: it.id.trim().ifEmpty { null } }
