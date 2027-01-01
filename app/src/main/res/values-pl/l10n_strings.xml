@@ -1128,6 +1128,7 @@
     <string name="l_5e080b23571b" formatted="false">"%s potrzebuje Twojej odpowiedzi, żeby kontynuować."</string>
     <string name="l_5e29a6ad1ad5" formatted="false">"Hermes poprosił o zmianę tych ustawień. Nic się nie zmieni, dopóki ich nie zastosujesz."</string>
     <string name="l_5e5bbf1923ff" formatted="false">"Logowanie nie zostało ukończone. Możesz wrócić do Conduit."</string>
+    <string name="l_5e6f6a0e4d3f" formatted="false">"Przesuń czat lub przytrzymaj go, aby oznaczyć go jako ukończony."</string>
     <string name="l_5e70ebefb3ad" formatted="false">"Pozwól Hermesowi ustawiać alarmy i minutniki"</string>
     <string name="l_5eb007611152" formatted="false">"Nie udało się zduplikować bota: %s"</string>
     <string name="l_5edc9ea7d3f7" formatted="false">"Ktoś zaprosił Cię do pokoju %s"</string>
@@ -1539,6 +1540,7 @@
     <string name="l_838decec9174" formatted="false">"Twoje boty rejestrują to, co mają, aktualizują lub mogą zdobyć, żeby inne wiedziały, kogo zapytać. Katalog zawiera tytuły, krótkie opisy i miejsca, nigdy zawartość, a znalezienie wpisu nic botowi nie daje: nadal musi poprosić bota, który to ma. Bot może uczynić swój wpis bardziej prywatnym; otworzyć go możesz tylko Ty, tutaj lub w tym, co posiada bot."</string>
     <string name="l_83a829e03200" formatted="false">"Pewny siebie"</string>
     <string name="l_83e86e926459" formatted="false">"Hermes nie uruchamia /%s w czatach Conduit."</string>
+    <string name="l_8426f0f06334" formatted="false">"Brak czatów w toku"</string>
     <string name="l_843e315bb42f" formatted="false">"Uporządkuj"</string>
     <string name="l_84658f6793c5" formatted="false">"Wzrost z %s"</string>
     <string name="l_846b7091c9a3" formatted="false">"Wraca później dzisiaj"</string>
@@ -1565,6 +1567,7 @@
     <string name="l_85574785d4e8" formatted="false">"%s używa ekranu"</string>
     <string name="l_8577140d6bca" formatted="false">"Hermes przestanie wracać do tego czatu, gdy jest bezczynny."</string>
     <string name="l_857ea555c1a3" formatted="false">"Przypnij %s"</string>
+    <string name="l_8581da510097" formatted="false">"Brak ukończonych czatów"</string>
     <string name="l_85a7de6e2705" formatted="false">"Oznacz gwiazdką"</string>
     <string name="l_85e1094606d6" formatted="false">"Nowa tablica…"</string>
     <string name="l_85f7196e2af1" formatted="false">"Jednocześnie"</string>
@@ -2591,6 +2594,7 @@
     <string name="l_dbd02580d357" formatted="false">"Bez wieści o „%s”"</string>
     <string name="l_dbd727e75a44" formatted="false">"Ten rodzaj jest wyłączony"</string>
     <string name="l_dbf90e3cb4a6" formatted="false">"Witryna (opcjonalnie)"</string>
+    <string name="l_dc317edb6ca7" formatted="false">"Każdy czat tutaj jest oznaczony jako ukończony."</string>
     <string name="l_dc3431be059f" formatted="false">"Kopiuj ścieżkę"</string>
     <string name="l_dc353487021a" formatted="false">"Słucha"</string>
     <string name="l_dc3decbb9384" formatted="false">"Szczegóły"</string>

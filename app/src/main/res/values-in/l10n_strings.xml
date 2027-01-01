@@ -1068,6 +1068,7 @@
     <string name="l_5e080b23571b" formatted="false">"%s memerlukan jawaban Anda sebelum dapat melanjutkan."</string>
     <string name="l_5e29a6ad1ad5" formatted="false">"Hermes meminta untuk mengubah pengaturan ini. Tidak ada yang berubah sampai Anda menerapkannya."</string>
     <string name="l_5e5bbf1923ff" formatted="false">"Proses masuk tidak selesai. Anda dapat kembali ke Conduit."</string>
+    <string name="l_5e6f6a0e4d3f" formatted="false">"Geser chat atau sentuh dan tahan untuk menandainya selesai."</string>
     <string name="l_5e70ebefb3ad" formatted="false">"Izinkan Hermes memasang alarm dan timer"</string>
     <string name="l_5eb007611152" formatted="false">"Tidak dapat menduplikasi bot: %s"</string>
     <string name="l_5edc9ea7d3f7" formatted="false">"Seseorang mengundang Anda ke %s"</string>
@@ -1470,6 +1471,7 @@
     <string name="l_838decec9174" formatted="false">"Bot kamu mendaftarkan yang mereka miliki, kelola, atau bisa dapatkan, agar yang lain tahu harus bertanya ke siapa. Direktori menyimpan judul, deskripsi singkat, dan lokasi, tidak pernah isinya, dan menemukan entri tidak memberi bot apa pun: ia tetap harus meminta ke bot yang memilikinya. Bot bisa membuat entrinya lebih privat; hanya kamu yang bisa membukanya, di sini atau di daftar milik bot."</string>
     <string name="l_83a829e03200" formatted="false">"Percaya diri"</string>
     <string name="l_83e86e926459" formatted="false">"Hermes tidak menjalankan /%s untuk obrolan Conduit."</string>
+    <string name="l_8426f0f06334" formatted="false">"Tidak ada chat yang berjalan"</string>
     <string name="l_843e315bb42f" formatted="false">"Rapikan"</string>
     <string name="l_84658f6793c5" formatted="false">"Naik dari %s"</string>
     <string name="l_846b7091c9a3" formatted="false">"Kembali nanti hari ini"</string>
@@ -1493,6 +1495,7 @@
     <string name="l_85574785d4e8" formatted="false">"%s sedang memakai layar"</string>
     <string name="l_8577140d6bca" formatted="false">"Hermes berhenti kembali ke chat ini saat tidak aktif."</string>
     <string name="l_857ea555c1a3" formatted="false">"Sematkan %s"</string>
+    <string name="l_8581da510097" formatted="false">"Tidak ada chat yang selesai"</string>
     <string name="l_85a7de6e2705" formatted="false">"Bintangi"</string>
     <string name="l_85e1094606d6" formatted="false">"Papan Baru…"</string>
     <string name="l_85f7196e2af1" formatted="false">"Berjalan Bersamaan"</string>
@@ -2471,6 +2474,7 @@
     <string name="l_dbd02580d357" formatted="false">"Tidak ada kabar tentang “%s”"</string>
     <string name="l_dbd727e75a44" formatted="false">"Anda menonaktifkan jenis ini"</string>
     <string name="l_dbf90e3cb4a6" formatted="false">"Situs (opsional)"</string>
+    <string name="l_dc317edb6ca7" formatted="false">"Semua chat di sini sudah ditandai selesai."</string>
     <string name="l_dc3431be059f" formatted="false">"Salin Jalur"</string>
     <string name="l_dc353487021a" formatted="false">"Mendengarkan"</string>
     <string name="l_dc3decbb9384" formatted="false">"Detail"</string>

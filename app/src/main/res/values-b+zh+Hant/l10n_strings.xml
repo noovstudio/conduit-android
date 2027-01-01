@@ -1350,6 +1350,7 @@
     <string name="l_5e29a6ad1ad5" formatted="false">"Hermes 請求變更這些設定。在你套用之前，不會有任何變更。"</string>
     <string name="l_5e404b1d46f2" formatted="false">"該 google-services.json 沒有符合此應用程式的 Android 應用程式。請下載 Conduit 的 google-services.json 後再貼上。"</string>
     <string name="l_5e5bbf1923ff" formatted="false">"登入未完成。你可以返回 Conduit。"</string>
+    <string name="l_5e6f6a0e4d3f" formatted="false">"滑動聊天或按住它，即可標示為已完成。"</string>
     <string name="l_5e70ebefb3ad" formatted="false">"允許 Hermes 設定鬧鐘與計時器"</string>
     <string name="l_5eb007611152" formatted="false">"無法複製機器人：%s"</string>
     <string name="l_5edc9ea7d3f7" formatted="false">"有人邀請你加入 %s"</string>
@@ -1863,6 +1864,7 @@
     <string name="l_83b9391a2a69" formatted="false">"閘道器沒有回傳工作階段"</string>
     <string name="l_83e86e926459" formatted="false">"Hermes 不會在 Conduit 聊天中執行 /%s。"</string>
     <string name="l_84069fb314d6" formatted="false">"你未接聽的 Hermes 來電。"</string>
+    <string name="l_8426f0f06334" formatted="false">"沒有進行中的聊天"</string>
     <string name="l_843e315bb42f" formatted="false">"整理一下"</string>
     <string name="l_8445ece2fda9" formatted="false">"%s 個聊天室"</string>
     <string name="l_84658f6793c5" formatted="false">"從 %s 上升"</string>
@@ -1891,6 +1893,7 @@
     <string name="l_8577140d6bca" formatted="false">"Hermes 將不再於閒置時回到此聊天。"</string>
     <string name="l_8577cafbeb48" formatted="false">"加入附件"</string>
     <string name="l_857ea555c1a3" formatted="false">"釘選 %s"</string>
+    <string name="l_8581da510097" formatted="false">"沒有已完成的聊天"</string>
     <string name="l_85a7de6e2705" formatted="false">"星號"</string>
     <string name="l_85e1094606d6" formatted="false">"新增看板…"</string>
     <string name="l_85efce01b3b3" formatted="false">"沒有幫助"</string>
@@ -3128,6 +3131,7 @@
     <string name="l_dbdcc4eaff57" formatted="false">"你的語音伺服器上次在此要求字詞：%s。它已指向這裡。"</string>
     <string name="l_dbf90e3cb4a6" formatted="false">"網站（選填）"</string>
     <string name="l_dc0c8295b855" formatted="false">"總結我的工作區"</string>
+    <string name="l_dc317edb6ca7" formatted="false">"這裡的聊天都已標示為已完成。"</string>
     <string name="l_dc3431be059f" formatted="false">"拷貝路徑"</string>
     <string name="l_dc353487021a" formatted="false">"正在聆聽"</string>
     <string name="l_dc3decbb9384" formatted="false">"詳細資訊"</string>

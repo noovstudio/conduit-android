@@ -1068,6 +1068,7 @@
     <string name="l_5e080b23571b" formatted="false">"%sが続行するには、あなたの回答が必要です。"</string>
     <string name="l_5e29a6ad1ad5" formatted="false">"Hermesがこれらの設定の変更を求めています。適用するまで何も変わりません。"</string>
     <string name="l_5e5bbf1923ff" formatted="false">"サインインは完了しませんでした。Conduitに戻ってください。"</string>
+    <string name="l_5e6f6a0e4d3f" formatted="false">"チャットをスワイプするか長押しして完了にします。"</string>
     <string name="l_5e70ebefb3ad" formatted="false">"Hermesにアラームとタイマーの設定を許可"</string>
     <string name="l_5eb007611152" formatted="false">"ボットを複製できませんでした: %s"</string>
     <string name="l_5edc9ea7d3f7" formatted="false">"「%s」に招待されました"</string>
@@ -1470,6 +1471,7 @@
     <string name="l_838decec9174" formatted="false">"ボットは、持っている・管理している・入手できるものを登録し、ほかのボットが誰に頼めばよいかわかるようにします。ディレクトリにはタイトル・短い説明・場所だけが入り、中身は入りません。項目を見つけてもボットは何も得られず、持っているボットに依頼する必要があります。ボットは自分の項目をより非公開にできますが、公開範囲を広げられるのはあなただけです(ここ、またはボットの保有一覧で)。"</string>
     <string name="l_83a829e03200" formatted="false">"自信のある"</string>
     <string name="l_83e86e926459" formatted="false">"Hermes は Conduit のチャットでは /%s を実行しません。"</string>
+    <string name="l_8426f0f06334" formatted="false">"進行中のチャットはありません"</string>
     <string name="l_843e315bb42f" formatted="false">"整理する"</string>
     <string name="l_84658f6793c5" formatted="false">"%sから上昇"</string>
     <string name="l_846b7091c9a3" formatted="false">"今日の後ほど戻ります"</string>
@@ -1493,6 +1495,7 @@
     <string name="l_85574785d4e8" formatted="false">"%sが画面を使用中"</string>
     <string name="l_8577140d6bca" formatted="false">"アイドル時にHermesがこのチャットへ戻らなくなります。"</string>
     <string name="l_857ea555c1a3" formatted="false">"%sをピンで固定"</string>
+    <string name="l_8581da510097" formatted="false">"完了したチャットはありません"</string>
     <string name="l_85a7de6e2705" formatted="false">"スター"</string>
     <string name="l_85e1094606d6" formatted="false">"新規ボード…"</string>
     <string name="l_85f7196e2af1" formatted="false">"同時に実行"</string>
@@ -2471,6 +2474,7 @@
     <string name="l_dbd02580d357" formatted="false">"「%s」についての知らせはなし"</string>
     <string name="l_dbd727e75a44" formatted="false">"この種類はオフにされています"</string>
     <string name="l_dbf90e3cb4a6" formatted="false">"サイト（任意）"</string>
+    <string name="l_dc317edb6ca7" formatted="false">"ここのチャットはすべて完了になっています。"</string>
     <string name="l_dc3431be059f" formatted="false">"パスをコピー"</string>
     <string name="l_dc353487021a" formatted="false">"聞き取り中"</string>
     <string name="l_dc3decbb9384" formatted="false">"詳細"</string>
