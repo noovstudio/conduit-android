@@ -133,7 +133,7 @@ jobs:
         run: |
           TESTS="${CHOSEN:-$(python3 tools/noov/plan.py shard "$PART")}"
           test -n "$TESTS"
-          ./gradlew :app:testDebugUnitTest $TESTS $GRADLE_FLAGS && exit 0
+          python3 tools/noov/build.py test $TESTS && exit 0
           FAILED=$(grep -lE '<(failure|error)[ >]' app/build/test-results/testDebugUnitTest/*.xml \
             | sed 's|.*/TEST-\(.*\)\.xml|\1|')
           test -n "$FAILED"
