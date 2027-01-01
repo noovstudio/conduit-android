@@ -14,6 +14,12 @@ on:
       only:
         description: "Shot name prefixes, comma-separated (empty: all)"
         default: ""
+      parts:
+        description: "Phones that share the shots"
+        default: '["1/5","2/5","3/5","4/5","5/5"]'
+      update_from:
+        description: "Release to sign in on before updating to the tested one"
+        default: ""
   workflow_call:
     inputs:
       artifact:
@@ -22,14 +28,25 @@ on:
       only:
         type: string
         default: ""
+      parts:
+        type: string
+        required: true
+      update_from:
+        type: string
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   emulator:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     env:
       PACKAGE: app.conduit.android.noov
       IMAGE: system-images;android-36;google_apis;x86_64
@@ -55,18 +72,21 @@ jobs:
           ref: noov
           path: iphone
           persist-credentials: false
-      - name: APK from this run
-        if: inputs.artifact != ''
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ inputs.artifact }}
-          path: apk
       - name: APK from a release
         if: inputs.artifact == ''
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
-        run: gh release download $TAG -R "$GITHUB_REPOSITORY" -p '*.apk' -D apk
+        run: |
+          gh release download $TAG -R "$GITHUB_REPOSITORY" -p 'conduit-*.apk' -D apk
+          gh release download $TAG -R "$GITHUB_REPOSITORY" -p 'back-to-*.apk' -D apk/rollback || true
+      # Only the first phone updates from an older version; the others start clean.
+      - name: Older release to update from
+        if: inputs.update_from != '' && strategy.job-index == 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.update_from }}
+        run: gh release download ${TAG#latest} -R "$GITHUB_REPOSITORY" -p 'conduit-*.apk' -D older
       - name: Let the emulator use KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
@@ -132,26 +152,51 @@ jobs:
             demo-hermes/src
             ~/.local/share/uv
           key: ${{ steps.demo.outputs.cache-primary-key }}
+      # The phone and the dashboard got ready while the APK was being built.
+      - name: Wait for the APK of this run
+        if: inputs.artifact != ''
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          until [ "$(gh api "$RUN/artifacts?name=${{ inputs.artifact }}" --jq .total_count)" -gt 0 ]; do
+            case "$(gh api "$RUN/jobs?per_page=100" --jq '.jobs[] | select(.name == "apk") | .conclusion')" in
+              failure|cancelled|skipped|timed_out) echo "::error::there is no APK to test"; exit 1 ;;
+            esac
+            sleep 10
+          done
+      - name: APK from this run
+        if: inputs.artifact != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          path: apk
       - name: Install the app
         timeout-minutes: 10
         run: |
           timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
           adb shell 'cmd overlay enable com.android.internal.systemui.navbar.gestural; settings put secure show_ime_with_hard_keyboard 1; wm size; wm density'
           sha256sum apk/*.apk
-          adb install -r apk/*.apk
+          if [ -d older ]; then adb install -r older/*.apk; else adb install -r apk/*.apk; fi
           adb shell dumpsys package "$PACKAGE" | grep -m1 versionName
           pip install -q uiautomator2
       - name: Walk the screens
         timeout-minutes: 40
         env:
           ONLY: ${{ inputs.only }}
+          PART: ${{ matrix.part }}
         run: |
           cat "$DEMO_WORK/live.log"
-          python3 tools/noov/parity.py iphone/scripts/parity/shots.json shots "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" "$ONLY"
+          NEXT=()
+          # Update, go back, update again: the sign-in has to survive all three.
+          if [ -d older ]; then NEXT=(apk/*.apk); fi
+          if [ -d older ] && [ -d apk/rollback ]; then NEXT+=(apk/rollback/*.apk apk/*.apk); fi
+          python3 tools/noov/parity.py iphone/scripts/parity/shots.json shots "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" "$ONLY" "$PART" "${NEXT[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: android
+          name: android-${{ strategy.job-index }}
           path: |
             shots
             emulator.log

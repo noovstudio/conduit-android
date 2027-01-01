@@ -1,8 +1,10 @@
 name: NOOV release
 
-# Tests this branch, builds the signed APK, walks it on an emulator and publishes
-# it as the release the in-app updater reads. Nothing is published when a step
-# fails, so the previous version stays the latest one.
+# Tests this branch, builds the signed APK, walks it on emulators and publishes
+# it as the release the in-app updater reads, all side by side. tools/noov/plan.py
+# decides between the full tests and the fast lane, which covers only the screens
+# that changed since the last commit that passed the full tests. Nothing is published
+# when a job fails, so the previous version stays the latest one.
 
 on:
   workflow_dispatch:
@@ -11,28 +13,69 @@ on:
         description: "Publish the release"
         type: boolean
         default: true
+      full:
+        description: "Run the full tests whatever changed"
+        type: boolean
+        default: false
+      trial:
+        description: "Try the test tools on these shots only, e.g. 60 (publishes nothing)"
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: noov-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  noov:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 5
     outputs:
-      version: ${{ steps.check.outputs.version }}
+      lane: ${{ steps.plan.outputs.lane }}
+      tests: ${{ steps.plan.outputs.tests }}
+      shots: ${{ steps.plan.outputs.shots }}
+      units: ${{ steps.plan.outputs.units }}
+      phones: ${{ steps.plan.outputs.phones }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Repository checks
+        run: |
+          python3 tools/ci/check_repo.py
+          python3 tools/noov/plan.py check
+      - name: Pick the lane
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FULL: ${{ inputs.full }}
+          TRIAL: ${{ inputs.trial }}
+        run: |
+          BASE=""
+          if [ "$FULL" != true ]; then
+            BASE=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=full-tests-passed&per_page=1" \
+              --jq '.artifacts[] | select(.expired | not) | .workflow_run.head_sha')
+          fi
+          if [ -n "$BASE" ]; then
+            STATUS=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE...$GITHUB_SHA" --jq .status || true)
+            if [ "$STATUS" = ahead ]; then git fetch -q --depth 1 origin "$BASE"; else BASE=""; fi
+          fi
+          python3 tools/noov/plan.py lane "$BASE" "$TRIAL"
+
+  units:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.units) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
     env:
       GRADLE_OPTS: "-Xmx3g"
       GRADLE_FLAGS: "--console=plain --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g"
-      CERT_SHA256: 4440667871b4788ef20090169815aaf2801def06b099a6581594c77c3513a1c8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 50
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
@@ -44,7 +87,70 @@ jobs:
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
         with:
-          cache-read-only: false
+          cache-read-only: ${{ github.ref_name != 'noov' || matrix.part != '1/3' }}
+      # The jars ci.yml keeps: Maven Central answers 429 when many tests fetch them at once.
+      - name: Restore Robolectric SDK jars
+        id: robolectric
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-newest
+          restore-keys: robolectric-${{ runner.os }}-
+      - name: Unit tests
+        env:
+          PART: ${{ matrix.part }}
+          CHOSEN: ${{ needs.plan.outputs.tests }}
+        # A test that never ends must not hold the run for an hour.
+        timeout-minutes: 25
+        # A few upstream tests race a background read, and Maven Central can refuse the test jars
+        # of several classes. Those classes get one more go; a real break fails again. No results
+        # at all means it didn't compile.
+        run: |
+          TESTS="${CHOSEN:-$(python3 tools/noov/plan.py shard "$PART")}"
+          test -n "$TESTS"
+          ./gradlew :app:testDebugUnitTest $TESTS $GRADLE_FLAGS && exit 0
+          FAILED=$(grep -lE '<(failure|error)[ >]' app/build/test-results/testDebugUnitTest/*.xml \
+            | sed 's|.*/TEST-\(.*\)\.xml|\1|')
+          test -n "$FAILED"
+          test "$(echo "$FAILED" | wc -l)" -le 15
+          echo "::warning::Ran again: $FAILED"
+          ./gradlew :app:testDebugUnitTest $(printf -- '--tests %s ' $FAILED) $GRADLE_FLAGS
+      # Kept after a failed test too, or a refused download would leave every later run without them.
+      - name: List Robolectric SDK jars
+        id: jars
+        if: always() && matrix.part == '1/3'
+        run: echo "key=robolectric-${{ runner.os }}-$(ls ~/.m2/repository/org/robolectric/android-all-instrumented | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - name: Save Robolectric SDK jars
+        if: always() && steps.jars.outputs.key != '' && steps.jars.outputs.key != steps.robolectric.outputs.cache-matched-key
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: ${{ steps.jars.outputs.key }}
+
+  apk:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    env:
+      GRADLE_OPTS: "-Xmx3g"
+      GRADLE_FLAGS: "--console=plain --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g"
+      CERT_SHA256: 4440667871b4788ef20090169815aaf2801def06b099a6581594c77c3513a1c8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        with:
+          cache-read-only: ${{ github.ref_name != 'noov' }}
       - name: Pick the next revision on this upstream version
         env:
           GH_TOKEN: ${{ github.token }}
@@ -56,41 +162,6 @@ jobs:
             | sed -n "s/^v${BASE%.*}\.\([0-9]*\)$/\1/p" \
             | awk -v f="$FIRST" '$1 > f && $1 < f + 100' | sort -n | tail -1)
           echo "REV=$(( ${LAST:-$FIRST} - FIRST + 1 ))" | tee -a "$GITHUB_ENV"
-      - name: Repository checks
-        run: python3 tools/ci/check_repo.py
-      # The jars ci.yml keeps: Maven Central answers 429 when many tests fetch them at once.
-      - name: Restore Robolectric SDK jars
-        id: robolectric
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: ~/.m2/repository/org/robolectric
-          key: robolectric-${{ runner.os }}-newest
-          restore-keys: robolectric-${{ runner.os }}-
-      - name: Unit tests
-        # Takes about 10 minutes; a test that never ends must not hold the run for an hour.
-        timeout-minutes: 25
-        # A few upstream tests race a background read, and Maven Central can refuse the test jars
-        # of several classes. Those classes get one more go; a real break fails again. No results
-        # at all means it didn't compile.
-        run: |
-          ./gradlew :app:testDebugUnitTest $GRADLE_FLAGS && exit 0
-          FAILED=$(grep -lE '<(failure|error)[ >]' app/build/test-results/testDebugUnitTest/*.xml \
-            | sed 's|.*/TEST-\(.*\)\.xml|\1|')
-          test -n "$FAILED"
-          test "$(echo "$FAILED" | wc -l)" -le 15
-          echo "::warning::Ran again: $FAILED"
-          ./gradlew :app:testDebugUnitTest $(printf -- '--tests %s ' $FAILED) $GRADLE_FLAGS
-      # Kept after a failed test too, or a refused download would leave every later run without them.
-      - name: List Robolectric SDK jars
-        id: jars
-        if: always()
-        run: echo "key=robolectric-${{ runner.os }}-$(ls ~/.m2/repository/org/robolectric/android-all-instrumented | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
-      - name: Save Robolectric SDK jars
-        if: always() && steps.jars.outputs.key != '' && steps.jars.outputs.key != steps.robolectric.outputs.cache-matched-key
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: ~/.m2/repository/org/robolectric
-          key: ${{ steps.jars.outputs.key }}
       - name: Restore signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -118,40 +189,84 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           cp "$APK" "conduit-noov-v$VERSION.apk"
           sha256sum "conduit-noov-v$VERSION.apk" | tee checksums-sha256.txt
+      # A phone refuses a lower version code. So the released app travels along with the code of
+      # this one: installing it brings the old app back with its data, and the next update still fits.
+      - name: Package the way back to the released version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          field() { "$BT/aapt2" dump badging "$1" | sed -n "1s/.*$2='\([^']*\)'.*/\1/p"; }
+          gh release download -R "$GITHUB_REPOSITORY" -p 'conduit-*.apk' -D before
+          OLD=$(ls before/*.apk)
+          CODE=$(field "conduit-noov-v$VERSION.apk" versionCode)
+          BACK="rollback/back-to-$(field "$OLD" versionName).apk"
+          mkdir rollback
+          python3 tools/noov/rollback.py "$OLD" "$(field "$OLD" versionCode)" "$CODE" unaligned.apk
+          "$BT/zipalign" -P 16 4 unaligned.apk "$BACK"
+          "$BT/apksigner" sign --ks conduit-noov.p12 --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD "$BACK"
+          rm -f "$BACK.idsig"
+          "$BT/apksigner" verify --print-certs "$BACK" | grep -i "SHA-256 digest: $CERT_SHA256"
+          test "$(field "$BACK" versionCode)" = "$CODE"
+          (cd rollback && sha256sum *.apk > sha256.txt)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: conduit-noov-v${{ env.VERSION }}
+          name: conduit-noov
           path: |
+            rollback
             conduit-noov-*.apk
             checksums-sha256.txt
           retention-days: 7
 
+  # Gets its phones ready while the APK is being built, then waits for it.
   emulator:
-    needs: noov
+    needs: plan
     uses: ./.github/workflows/noov-emulator.yml
     with:
-      artifact: conduit-noov-v${{ needs.noov.outputs.version }}
+      artifact: conduit-noov
+      only: ${{ needs.plan.outputs.shots }}
+      parts: ${{ needs.plan.outputs.phones }}
+      update_from: latest
+
+  # The next fast lane compares with the newest commit that has this mark.
+  passed:
+    needs: [plan, units, apk, emulator]
+    if: needs.plan.outputs.lane == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "$GITHUB_SHA" > full-tests-passed.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: full-tests-passed
+          path: full-tests-passed.txt
+          retention-days: 90
 
   publish:
-    needs: [noov, emulator]
+    needs: [plan, units, apk, emulator]
     # test/... is a rehearsal on unreleased community code.
-    if: inputs.publish && !startsWith(github.ref_name, 'test/')
+    if: inputs.publish && needs.plan.outputs.lane != 'trial' && !startsWith(github.ref_name, 'test/')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
-      VERSION: ${{ needs.noov.outputs.version }}
+      VERSION: ${{ needs.apk.outputs.version }}
+      LANE: ${{ needs.plan.outputs.lane }}
+      SHOTS: ${{ needs.plan.outputs.shots }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 50
       - uses: actions/download-artifact@v4
         with:
-          name: conduit-noov-v${{ needs.noov.outputs.version }}
+          name: conduit-noov
       - name: Publish release
         run: |
           git log --format='- %s' -30 --grep='^NOOV: ' > notes.md
           # The installer on the Mac refuses a release without this file.
-          cp checksums-sha256.txt emulator-passed.txt
-          gh release create "v$VERSION" "conduit-noov-v$VERSION.apk" checksums-sha256.txt emulator-passed.txt \
+          { cat checksums-sha256.txt rollback/sha256.txt; echo "lane: $LANE $SHOTS"; } > emulator-passed.txt
+          gh release create "v$VERSION" "conduit-noov-v$VERSION.apk" checksums-sha256.txt emulator-passed.txt rollback/*.apk \
             -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest -t "Conduit NOOV $VERSION" -F notes.md

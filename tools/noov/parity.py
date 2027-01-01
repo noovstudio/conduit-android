@@ -2,16 +2,43 @@
 """Signs the installed app in to the demo dashboard and takes the shots named in
 scripts/parity/shots.json of noovstudio/hermes-conduit, each from a fresh launch.
 The iPhone simulator takes the same ones. Sample data only.
-Usage: parity.py SHOTS.json OUT_DIR PACKAGE URL USER PASSWORD [PREFIXES]
+Usage: parity.py SHOTS.json OUT_DIR PACKAGE URL USER PASSWORD [PREFIXES [PART [APK...]]]
+PART 2/5 takes the second of five even parts. Each APK is installed over the app in
+turn after signing in, and the app must stay signed in.
+       parity.py split SHOTS.json 5   prints the parts, needs no phone
 Exits 1 when a step found nothing to act on or the app crashed."""
 import html, json, re, subprocess, sys, time
 from pathlib import Path
 from urllib.parse import quote
 
+
+def steps(shot):
+    return shot.get("android", shot.get("steps", []))
+
+
+def split(shots, parts):
+    """Neighbours stay together, because a shot can leave a bot picked for the next one."""
+    cost = [14 + sum(s[1] if s[0] == "sleep" else 15 if s[0] == "type" else 7 for s in steps(shot)) for shot in shots]
+    groups, spent = [[] for _ in range(parts)], 0
+    for shot, seconds in zip(shots, cost):
+        groups[min(parts - 1, int((spent + seconds / 2) * parts / sum(cost)))].append(shot)
+        spent += seconds
+    return groups
+
+
+if sys.argv[1] == "split":
+    for group in split(json.loads(Path(sys.argv[2]).read_text()), int(sys.argv[3])):
+        print(len(group), *(shot["name"] for shot in group))
+    sys.exit()
+
 import uiautomator2
 
 shots, out, package, url, user, password = sys.argv[1:7]
-only = [p for p in (sys.argv[7] if len(sys.argv) > 7 else "").split(",") if p]
+only, part = (sys.argv[7:9] + ["", ""])[:2]
+only = tuple(p for p in only.split(",") if p)
+part, parts = map(int, (part or "1/1").split("/"))
+shots = [shot for shot in json.loads(Path(shots).read_text()) if not only or shot["name"].startswith(only)]
+shots = split(shots, parts)[part - 1] if shots else sys.exit(f"no shot starts with {only}")
 out = Path(out)
 out.mkdir(parents=True, exist_ok=True)
 FONT = "0.9"  # Same as the phone this stands in for.
@@ -143,17 +170,29 @@ if not find(named("Chats"), 60):
 time.sleep(5)
 photograph("00-signed-in")
 
+for turn, apk in enumerate(sys.argv[9:], 1):
+    version = lambda: sh(f"dumpsys package {package} | grep -m1 versionName").strip()
+    before = version()
+    answer = subprocess.run(["adb", "install", "-r", apk], capture_output=True, text=True, timeout=180)
+    if "Success" not in answer.stdout:
+        sys.exit(f"{apk} does not install over {before}: " + (answer.stdout + answer.stderr)[-300:])
+    sh(f"monkey -p {package} -c android.intent.category.LAUNCHER 1")
+    kept = find(named("Chats"), 60)
+    time.sleep(4)
+    photograph(f"00-replaced-{turn}" + ("" if kept else "-MISSED"))
+    print("REPLACED", before, "->", version(), "still signed in" if kept else "signed out", flush=True)
+    if not kept:
+        sys.exit("signed out by the new version")
+
 missed = []
-for shot in json.loads(Path(shots).read_text()):
+for shot in shots:
     name = shot["name"]
-    if only and not name.startswith(tuple(only)):
-        continue
     sh(f"settings put system font_scale {'1.35' if shot.get('text') == 'large' else FONT}")
     sh(f"cmd locale set-app-locales {package} --user 0 --locales {shot.get('lang', 'en')}")
     failed = ""
     try:
         launch()
-        for step in shot.get("android", shot.get("steps", [])):
+        for step in steps(shot):
             if not run(step):
                 failed = " ".join(map(str, step))
                 break
