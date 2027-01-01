@@ -179,13 +179,7 @@ class FoundationThemeTest {
     }
 
     @Test
-    fun `dropdownGlassFill provides high-contrast frosted glass in dark and light modes`() {
-        val darkFill = dropdownGlassFill(isDark = true)
-        val lightFill = dropdownGlassFill(isDark = false)
-
-        assertTrue("Dark glass fill should be high-opacity for crisp readability", darkFill.alpha in 0.90f..0.98f)
-        assertTrue("Light glass fill should be high-opacity for crisp readability", lightFill.alpha in 0.93f..0.99f)
-        assertEquals(Color(0xEE161A25), darkFill)
-        assertEquals(Color(0xF6FFFFFF), lightFill)
+    fun `dropdownGlassFill hides the words behind a menu that has no blur`() {
+        for (isDark in listOf(true, false)) assertTrue("dark: $isDark", dropdownGlassFill(isDark).alpha >= 0.98f)
     }
 }

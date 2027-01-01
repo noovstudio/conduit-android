@@ -1,5 +1,10 @@
 package app.conduit.android.ui.theme
 
+import android.graphics.Bitmap
+import android.os.Handler
+import android.os.Looper
+import android.view.PixelCopy
+import android.view.Window
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -45,14 +50,26 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -61,13 +78,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.round
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.window.PopupProperties
 import app.conduit.android.data.tr
 import app.conduit.android.ui.LocalAnchoredByScaffold
 import app.conduit.android.ui.SettingsLandingScrollEffect
+import app.conduit.android.ui.findActivity
 import app.conduit.android.ui.settingsSearchAnchor
+import kotlin.coroutines.resume
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 /** Standardized bottom inset so scrollable Settings screens clear the floating V2 tab bar. */
 val SettingsBottomClearance: Dp = 104.dp
@@ -352,8 +375,44 @@ fun ConduitAddButton(
     }
 }
 
+/** What a menu shows until, or without, a blurred picture of the screen behind it: dense enough to hide words. */
 internal fun dropdownGlassFill(isDark: Boolean): Color =
-    if (isDark) Color(0xEE161A25) else Color(0xF6FFFFFF)
+    if (isDark) Color(0xFA161A25) else Color(0xFCFFFFFF)
+
+/** The blurred window behind a menu, and where that window is on the screen. */
+private class MenuBackdrop(val image: ImageBitmap, val origin: Offset, val size: IntSize)
+
+/**
+ * Photographs [window] at one pixel per 3 dp and averages that over 24 dp, about what iOS menus do:
+ * colours stay, words don't. Null when the window can't be read.
+ * ponytail: one still picture per opening; content that moves behind an open menu doesn't move in it.
+ */
+private suspend fun photographBehind(window: Window): MenuBackdrop? {
+    val decor = window.decorView
+    val cell = 3f * decor.resources.displayMetrics.density
+    val width = (decor.width / cell / 8).toInt() * 8 // Halved three times below.
+    val height = (decor.height / cell / 8).toInt() * 8
+    if (width == 0 || height == 0) return null
+    val photo = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+    val taken = suspendCancellableCoroutine<Boolean> { done ->
+        try {
+            PixelCopy.request(window, photo, { done.resume(it == PixelCopy.SUCCESS) }, Handler(Looper.getMainLooper()))
+        } catch (_: IllegalArgumentException) { // The window has no surface yet, or no longer.
+            done.resume(false)
+        }
+    }
+    if (!taken) return null
+    val sizes = (0..3).map { IntSize(width shr it, height shr it) }
+    val blurred = (sizes.drop(1) + sizes.reversed().drop(1)).fold(photo) { from, to ->
+        Bitmap.createScaledBitmap(from, to.width, to.height, true)
+    }
+    val origin = IntArray(2).also(decor::getLocationOnScreen)
+    return MenuBackdrop(
+        image = blurred.asImageBitmap(),
+        origin = Offset(origin[0].toFloat(), origin[1].toFloat()),
+        size = IntSize(decor.width, decor.height),
+    )
+}
 
 private fun dropdownGlassSheenBrush(isDark: Boolean): Brush = if (isDark) {
     Brush.verticalGradient(
@@ -375,10 +434,9 @@ private fun dropdownGlassSheenBrush(isDark: Boolean): Brush = if (isDark) {
  * a subtle top specular sheen, `1.dp` vertical specular rim, zero Material 3 tonal wash, and soft
  * floating shadow.
  *
- * Uses standard Material 3 [DropdownMenu] tonal frosted glass instead of cross-window
- * SurfaceFlinger blur (`Window.setBackgroundBlurRadius`), which requires a translucent dialog
- * window theme unsupported by Compose `Dialog` and produces banding/line artifacts on many OEM
- * GPUs.
+ * The glass is a blurred still of the window behind ([photographBehind]), as Compose popups have no
+ * blur of their own: `Window.setBackgroundBlurRadius` needs a translucent dialog window and leaves
+ * banding/line artifacts on many OEM GPUs. Without the still, the fill is nearly opaque.
  */
 @Composable
 fun ConduitDropdownMenu(
@@ -395,10 +453,27 @@ fun ConduitDropdownMenu(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val isDark = AppearanceSettings.isDark
+    val view = LocalView.current
+    var backdrop by remember { mutableStateOf<MenuBackdrop?>(null) }
+    var menuAt by remember { mutableStateOf(Offset.Zero) }
+    LaunchedEffect(expanded) {
+        if (!expanded) return@LaunchedEffect // Kept while the menu fades out.
+        backdrop = null
+        val window = (view.parent as? DialogWindowProvider)?.window ?: view.context.findActivity()?.window
+        backdrop = window?.let { photographBehind(it) }
+    }
     DropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
         modifier = Modifier
+            // The popup's own corner: the menu inside it grows while opening.
+            .onGloballyPositioned { menuAt = it.findRootCoordinates().positionOnScreen() }
+            .drawBehind {
+                backdrop?.let {
+                    drawImage(it.image, dstOffset = (it.origin - menuAt).round(), dstSize = it.size)
+                    drawRect(ConduitColors.GlassFill)
+                }
+            }
             .background(dropdownGlassSheenBrush(isDark))
             .then(modifier),
         offset = offset,
