@@ -115,6 +115,24 @@ class ChatViewModelTest {
     }
 
     @Test
+    fun `leaving a chat right after it opened still marks it read`() = runTest {
+        val conn = FakeConnection()
+        val answer = CompletableDeferred<Unit>()
+        val slow = object : ConduitConnection by conn {
+            override suspend fun setUnread(sessionId: String, unread: Boolean, profile: String) {
+                answer.await()
+                conn.setUnread(sessionId, unread, profile)
+            }
+        }
+        val vm = ChatViewModel.forStored(slow, stored, profile = "mira")
+        advanceUntilIdle()
+        vm.viewModelScope.cancel()
+        answer.complete(Unit)
+        advanceUntilIdle()
+        assertEquals(listOf(FakeConnection.UnreadCall(stored, unread = false, profile = "mira")), conn.unreadCalls)
+    }
+
+    @Test
     fun `a repeated completion keeps the streamed reply eligible only in its original profile`() = runTest {
         val conn = FakeConnection().apply {
             saved = Credentials(baseUrl = "https://dash.example", mode = AuthMode.Token("t"), profile = "default")

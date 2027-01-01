@@ -854,7 +854,13 @@ class ChatViewModel(
             // the chat mid-run threw the whole summary away
             // (revision_conflict). The mark goes out once the run is over.
             Compressions.running.first { key !in it }
-            runCatching { connection.setUnread(stored, unread = false, profile = profile) }
+            // Leaving the chat right after reading it must not take the mark back.
+            val opened = coroutineContext[kotlinx.coroutines.Job]
+            println("DOTS mark out $stored")
+            withContext(NonCancellable) {
+                val sent = runCatching { connection.setUnread(stored, unread = false, profile = profile) }
+                println("DOTS mark answered $stored left=${opened?.isActive == false} error=${sent.exceptionOrNull()}")
+            }
         }
     }
 

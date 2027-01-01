@@ -289,7 +289,11 @@ def dots(way, gateway):
     def bot(name, kind, top):
         return name.lower() in (BOT, f"open {BOT}") and top < 2100
 
+    replies = 0
+
     def reply():
+        nonlocal replies
+        replies += 1
         live = wait_for(gateway.resume_bot_chat(BOT, chat))
         wait_for(gateway.run_turns(live, [{"match": f"hello {way}"}]))
         note("just replied")
@@ -308,6 +312,7 @@ def dots(way, gateway):
               f"detail={kept.get('last_active')} activity={kept.get('last_activity_at')} read={kept.get('last_read_at')}",
               f"last-visible={shown_at.get('sessions')}", flush=True)
         print("   the app's dot:", tab_dot(), flush=True)
+        print(sh("logcat -d -v epoch | grep 'DOTS mark' | tail -6"), flush=True)
 
     def tab_dot():
         """None while the tab bar is not on screen. A tab with a dot still holds the plain word too."""
@@ -328,6 +333,12 @@ def dots(way, gateway):
         tap("the bot", bot)
         find("its chat", lambda name, kind, top: kind == "android.widget.EditText")
         time.sleep(4)
+        end = time.time() + 60  # Until the newest reply shows: what nobody saw stays unread.
+        while (seen := " ".join(text for text, *_ in nodes()).count("Ready.")) < replies:
+            if time.time() > end:
+                raise RuntimeError(f"the chat showed {seen} of {replies} replies")
+            time.sleep(0.5)
+        print(f"   the chat showed its {replies} replies {time.time() - end + 64:.0f} s after it opened", flush=True)
         sh("input keyevent BACK")
 
     def mark_read_elsewhere():
