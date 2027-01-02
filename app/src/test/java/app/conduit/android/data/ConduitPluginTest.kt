@@ -19,7 +19,7 @@ import org.junit.Test
 class ConduitPluginTest {
     private fun json(text: String) = Json.parseToJsonElement(text) as JsonObject
     private fun report(disk: String, runs: String = disk, boot: String = "a", more: String = "") = json(
-        """{"version":"$disk","loaded_version":"$runs","boot_id":"$boot","restart_needed":${disk != runs},
+        """{"ok":true,"version":"$disk","loaded_version":"$runs","boot_id":"$boot","restart_needed":${disk != runs},
            "capabilities":[${(PluginStatus.USED_CAPABILITIES + setOf("self-update", "self-restart", "gateway-work")).joinToString { "\"$it\"" }}]$more}""",
     )
     private fun status(disk: String, runs: String = disk, more: String = "", channel: PluginNoticeChannel = PluginNoticeChannel.StableOnly) =

@@ -17,7 +17,7 @@ import org.robolectric.annotation.Config
 
 /** Settings has a page for the Conduit plugin, where the files screen sends people to update it. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], application = Application::class, qualifiers = "w390dp-h3000dp")
+@Config(sdk = [35], application = Application::class, qualifiers = "w390dp-h844dp")
 class SettingsPluginRowTest {
     @get:Rule val composeRule = createComposeRule()
 
@@ -54,8 +54,8 @@ class SettingsPluginRowTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Connection Setup").assertIsDisplayed()
-        composeRule.onNodeWithText("Conduit plugin").assertIsDisplayed().performClick()
+        composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Connection Setup"))
+        composeRule.onNodeWithText("Conduit plugin").performScrollTo().assertIsDisplayed().performClick()
         assertEquals("CONDUIT_PLUGIN", opened)
     }
 }
