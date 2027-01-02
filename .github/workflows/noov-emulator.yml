@@ -12,11 +12,8 @@ on:
         description: "Release to test (empty: the latest)"
         default: ""
       only:
-        description: "Shot name prefixes, comma-separated (empty: all)"
+        description: "Steps to run, e.g. 40,lanes: shot prefixes and ways (tools/noov/steps.py), or all"
         default: ""
-      parts:
-        description: "Phones that share the shots"
-        default: '["1/5","2/5","3/5","4/5","5/5"]'
       update_from:
         description: "Release to sign in on before updating to the tested one"
         default: ""
@@ -30,9 +27,6 @@ on:
         default: ""
       only:
         type: string
-        default: ""
-      parts:
-        type: string
         required: true
       update_from:
         type: string
@@ -42,12 +36,34 @@ permissions:
   contents: read
   actions: read
 
+env:
+  DEMO_REF: ${{ inputs.demo_ref || 'noov' }}
+
 jobs:
+  # Gives every step to a phone, by how long it took last time. No steps named: refused here, within seconds.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      phones: ${{ steps.plan.outputs.phones }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Share the steps over the phones
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ONLY: ${{ inputs.only }}
+        run: python3 tools/noov/steps.py plan "$ONLY"
+
   emulator:
+    needs: plan
+    name: emulator (${{ matrix.phone.part }})
     strategy:
       fail-fast: false
       matrix:
-        part: ${{ fromJSON(inputs.parts) }}
+        phone: ${{ fromJSON(needs.plan.outputs.phones) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -72,7 +88,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: noovstudio/hermes-conduit
-          ref: ${{ inputs.demo_ref || 'noov' }}
+          ref: ${{ env.DEMO_REF }}
           path: iphone
           persist-credentials: false
       - name: APK from a release
@@ -190,31 +206,26 @@ jobs:
       - name: Walk the screens
         timeout-minutes: 40
         env:
-          ONLY: ${{ inputs.only }}
-          PART: ${{ matrix.part }}
+          SHOTS: ${{ matrix.phone.shots }}
         run: |
           cat "$DEMO_WORK/live.log"
           NEXT=()
           # Update, go back, update again: the sign-in has to survive all three.
           if [ -d older ]; then NEXT=(apk/*.apk); fi
           if [ -d older ] && [ -d apk/rollback ]; then NEXT+=(apk/rollback/*.apk apk/*.apk); fi
-          tools/noov/phone.sh walk python3 tools/noov/parity.py iphone/scripts/parity/shots.json shots "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" "$ONLY" "$PART" "${NEXT[@]}"
+          tools/noov/phone.sh walk python3 tools/noov/parity.py iphone/scripts/parity/shots.json shots "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" "$SHOTS" "${NEXT[@]}"
       - name: Join replies while they are written
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.phone.ways != '' }}
         timeout-minutes: 25
         env:
-          PART: ${{ matrix.part }}
-        run: |
-          # Shared by the phones that don't also test updating, so none of them holds up the run.
-          case "$PART" in
-            */1) WAYS=() ;;
-            2/*) WAYS=(open notification) ;;  # Add "dots" together with fix/bot-unread-dot: without it this fails.
-            3/*) WAYS=(background offline) ;;
-            4/*) WAYS=(panel lostpanel) ;;
-            5/*) WAYS=(refused cut) ;;
-            *) exit 0 ;;
-          esac
-          tools/noov/phone.sh again python3 tools/noov/midreply.py shots/midreply "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" "${WAYS[@]}"
+          WAYS: ${{ matrix.phone.ways }}
+        run: tools/noov/phone.sh again python3 tools/noov/midreply.py shots/midreply "$PACKAGE" "http://$DEMO_HOST:$DEMO_PORT" "$DEMO_USER" "$DEMO_PASSWORD" $WAYS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: steps-${{ strategy.job-index }}
+          path: ran-*.json
+          retention-days: 7
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -223,4 +234,34 @@ jobs:
             shots
             emulator.log
             demo-hermes/*.log
+          retention-days: 7
+
+  # Part of the test: a step that no phone ran is a failure, however green the phones are.
+  report:
+    needs: [plan, emulator]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: steps-*
+          path: ran
+      - name: Every step ran exactly once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ONLY: ${{ inputs.only }}
+          PHONES: ${{ needs.plan.outputs.phones }}
+        run: |
+          BEGAN=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)
+          export BEGAN
+          python3 tools/noov/steps.py report "$ONLY" "$PHONES" ran
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: steps
+          path: ran/steps.json
           retention-days: 7

@@ -2,10 +2,10 @@
 """Signs the installed app in to the demo dashboard and takes the shots named in
 scripts/parity/shots.json of noovstudio/hermes-conduit, each from a fresh launch.
 The iPhone simulator takes the same ones. Sample data only.
-Usage: parity.py SHOTS.json OUT_DIR PACKAGE URL USER PASSWORD [PREFIXES [PART [APK...]]]
-PART 2/5 takes the second of five even parts. Each APK is installed over the app in
-turn after signing in, and the app must stay signed in.
-       parity.py split SHOTS.json 5   prints the parts, needs no phone
+Usage: parity.py SHOTS.json OUT_DIR PACKAGE URL USER PASSWORD NAMES [APK...]
+NAMES are comma-separated; without any it only signs in. Each APK is installed over the
+app in turn after signing in, and the app must stay signed in.
+       parity.py list SHOTS.json   prints the names of all shots for steps.py, needs no phone
 Exits 1 when a step found nothing to act on or the app crashed, 75 when Android's own dialog stayed."""
 import html, json, re, subprocess, sys, time
 from pathlib import Path
@@ -55,35 +55,21 @@ def steps(shot):
     return shot.get("android", shot.get("steps", []))
 
 
-def split(shots, parts):
-    """Neighbours stay together, because a shot can leave a bot picked for the next one."""
-    cost = [14 + sum(s[1] if s[0] == "sleep" else 15 if s[0] == "type" else 7 for s in steps(shot)) for shot in shots]
-    groups, spent = [[] for _ in range(parts)], 0
-    for shot, seconds in zip(shots, cost):
-        groups[min(parts - 1, int((spent + seconds / 2) * parts / sum(cost)))].append(shot)
-        spent += seconds
-    return groups
-
-
-if sys.argv[1] == "split":
-    for group in split(read(sys.argv[2]), int(sys.argv[3])):
-        print(len(group), *(shot["name"] for shot in group))
+if sys.argv[1] == "list":
+    print(*(shot["name"] for shot in read(sys.argv[2])))
     sys.exit()
 
 import uiautomator2
 
 import dialog
+from steps import Lap
 
-shots, out, package, url, user, password = sys.argv[1:7]
-only, part = (sys.argv[7:9] + ["", ""])[:2]
-only = tuple(p for p in only.split(",") if p)
-part, parts = map(int, (part or "1/1").split("/"))
-shots = [shot for shot in read(shots) if not only or shot["name"].startswith(only)]
-shots = split(shots, parts)[part - 1] if shots else sys.exit(f"no shot starts with {only}")
-if shots and shots[0]["name"] > "90-light":  # Another phone took 90, so this one is still dark.
-    shots = [shot for shot in MORE if shot["name"] == "90-light"] + shots
+shots, out, package, url, user, password, only = sys.argv[1:8]
+only = only.split(",")
+shots = [shot for shot in read(shots) if shot["name"] in only]
 out = Path(out)
 out.mkdir(parents=True, exist_ok=True)
+lap = Lap("walk")
 FONT = "0.9"  # Same as the phone this stands in for.
 
 
@@ -227,7 +213,7 @@ if not find(named("Chats"), 60):
 time.sleep(5)
 photograph("00-signed-in")
 
-for turn, apk in enumerate(sys.argv[9:], 1):
+for turn, apk in enumerate(sys.argv[8:], 1):
     version = lambda: sh(f"dumpsys package {package} | grep -m1 versionName").strip()
     before = version()
     answer = subprocess.run(["adb", "install", "-r", apk], capture_output=True, text=True, timeout=180)
@@ -242,6 +228,7 @@ for turn, apk in enumerate(sys.argv[9:], 1):
         sys.exit("signed out by the new version")
 
 missed = dialog.faults
+lap.done("start")
 for shot in shots:
     name = shot["name"]
     sh(f"settings put system font_scale {'1.35' if shot.get('text') == 'large' else FONT}")
@@ -258,6 +245,7 @@ for shot in shots:
     except Exception as error:  # One odd screen must not cost the others.
         failed = repr(error)[:300]
     print("PARITY", name, "missed: " + failed if failed else "ok", flush=True)
+    lap.done(name)
     if failed:
         missed.append(name)
 

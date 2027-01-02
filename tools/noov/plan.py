@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Picks how much of the app a release has to test.
-  plan.py lane BASE [SHOTS [TEST...]] with SHOTS: a trial of the tools on those shots and test files. Else compare the checkout with BASE, write lane/tests/proof/shots/units/phones to GITHUB_OUTPUT.
-                           TEST without SHOTS: these also run on a machine of their own beside the rest, as the proof of a fix
-  plan.py shard 2/3        Gradle filters for one of three even parts of the unit tests
+  plan.py lane BASE [STEPS [TEST...]] with STEPS: a trial of those steps (steps.py) and test files. Else compare the checkout with BASE, write lane/tests/proof/steps/units to GITHUB_OUTPUT.
+                           TEST without STEPS: these also run on a machine of their own beside the rest, as the proof of a fix
+  plan.py shard 2/2        Gradle filters for one of the even parts of the unit tests
   plan.py check            self-test
 Fast: a small change inside the screens listed below; only their tests and shots run.
 Full: everything else. A file this script doesn't know always means full."""
 import os, re, subprocess, sys
 from pathlib import Path
+
+import steps
 
 UI = "app/src/main/java/app/conduit/android/ui/"
 TESTS = Path("app/src/test/java")
@@ -120,9 +122,10 @@ def check():
         assert tests_naming(UI + name + ".kt"), f"{name} has no tests"
     every = test_classes(TESTS.rglob("*.kt"))
     assert len(every) == len(set(every)) and len(every) > 400
-    assert sorted(c for i in range(3) for c in every[i::3]) == sorted(every)
+    assert sorted(c for i in range(2) for c in every[i::2]) == sorted(every)
     print("check: ok,", len(every), "test classes")
     # Here and not in noov.yml: a release may not move a branch whose workflow files changed.
+    steps.check()
     for mode in (["test"], []):
         subprocess.run([sys.executable, "tools/l10n/check_id.py", *mode], check=True)
 
@@ -136,18 +139,22 @@ if __name__ == "__main__":
         print(" ".join(f"--tests {c}" for c in test_classes(TESTS.rglob("*.kt"))[part - 1::of]))
     else:
         base, trial, *names = sys.argv[2:] + [""] * (4 - len(sys.argv))
+        if os.environ.get("GITHUB_REF_NAME", "").startswith("test/") and not trial and os.environ.get("FULL") != "true":
+            sys.exit("::error::A test/ branch is never published: name the steps to try, e.g. trial=40,lanes, or ask for all of them with full=true")
         names = [n for n in names if n] or (["SessionSubtitleTest"] if trial else [])
         named = [p for n in names for p in TESTS.rglob(f"{n}.kt")]
         if len(named) != len(names):
             sys.exit(f"::error::Not every test file was found: {names}")
         if trial:
+            steps.trial(trial)
             lane, why, tests, shots = "trial", "nothing will be published", named, trial
         else:
             lane, why, tests, shots = choose(read_changes(base), tests_naming) if base else ("full", "no earlier full pass to compare with", [], "")
         print(f"::notice::{lane} tests: {why}")
-        # Ten runners at most: half of what the account may use at once, so other repositories don't queue.
+        # Ten runners at most, the phones of steps.py included: half of what the account may use at once, so other repositories don't queue.
         full = lane == "full"
         proof = [] if trial else named
-        units = parts(3 if full else 1)
-        outputs(lane=lane, shots=shots, units=units[:-1] + ',"proof"]' if proof else units, phones=parts(5 if full else 1),
+        units = parts(2 if full else 1)
+        # The fast lane leaves out shots only: the ways walk through several screens each.
+        outputs(lane=lane, steps="all" if full else shots if trial else f"{shots},ways", units=units[:-1] + ',"proof"]' if proof else units,
                 tests=" ".join(f"--tests {c}" for c in test_classes(tests)), proof=" ".join(f"--tests {c}" for c in test_classes(proof)))

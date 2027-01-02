@@ -12,13 +12,15 @@ phone that never picked what notifications show: each line says its own words. T
 stands beside Copy. Then the past runs of a bot's scheduled jobs: a tap opens the chat, or says why not. Then
 another Kanban board, picked with the lane chips scrolled away: they start over and follow the lanes. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
+  midreply.py list                                         prints the ways for steps.py, needs no phone
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
 import asyncio, base64, functools, hashlib, html, json, os, re, sqlite3, struct, subprocess, sys, threading, time, uuid, zlib
 from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut", "files"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "sections", "notices", "quotes", "runs", "lanes"]
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "quotes", "runs", "lanes",
+        "sections", "notices"]  # Add new ones before these two: closed sections and notifications can hide what another way looks for.
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
@@ -36,6 +38,10 @@ STUB = Path("iphone/scripts/app-store/llm_stub.py")
 def title(way):
     return f"Numbers {way}"
 
+
+if sys.argv[1] == "list":
+    print(*WAYS)
+    sys.exit()
 
 if sys.argv[1] == "script":
     path = Path(sys.argv[2])
@@ -81,6 +87,7 @@ if sys.argv[1] == "script":
 import httpx, uiautomator2
 
 import dialog
+from steps import Lap
 
 sys.path.insert(0, "iphone/scripts/app-store")
 from seed_demo import Gateway
@@ -1144,28 +1151,9 @@ speak("en")
 print(sh(f"dumpsys package {package} | grep -m1 versionName").strip(), flush=True)
 gateway, failed = wait_for(sign_in()), dialog.faults
 ways = sys.argv[6:] or WAYS
-# The dots share that phone. Named here, not in the workflow: a fix that edits a workflow can't publish itself.
-if "notification" in ways and "dots" not in ways:
-    ways.append("dots")
-if "open" in ways and "projects" not in ways:
-    ways.append("projects")
-if "background" in ways and "titles" not in ways:
-    ways.append("titles")
-if "background" in ways and "sections" not in ways:
-    ways.append("sections")
-if "lostpanel" in ways and "waits" not in ways:  # Not beside "cut": that phone allowed rm for good.
-    ways.append("waits")
-if "lostpanel" in ways and "quotes" not in ways:
-    ways.append("quotes")
-if "lostpanel" in ways and "runs" not in ways:
-    ways.append("runs")
-if "lostpanel" in ways and "lanes" not in ways:
-    ways.append("lanes")
-if "cut" in ways and "files" not in ways:
-    ways.append("files")
-if "refused" in ways and "notices" not in ways:  # Last: what it turns on can cover the other screens.
-    ways.append("notices")
+lap = Lap("ways")
 for way in ways:
+    sh("wm density reset")  # The panels leave a wide screen behind.
     speak("en")
     try:
         ok = (files if way == "files" else notices if way == "notices" else quotes if way == "quotes" else runs if way == "runs" else lanes if way == "lanes" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
@@ -1173,6 +1161,7 @@ for way in ways:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)
         ok = False
+    lap.done(way)
     if not ok:
         failed.append(way)
 sh("wm density reset")

@@ -23,7 +23,7 @@ on:
         type: boolean
         default: false
       trial:
-        description: "Try the test tools on these shots only, e.g. 60 (publishes nothing)"
+        description: "Try only these steps, e.g. 40,lanes: shot prefixes and ways (tools/noov/steps.py). Publishes nothing"
         default: ""
       tests:
         description: "Test files of the fix, e.g. ChatsPickIsKeptTest (space-separated)"
@@ -48,17 +48,11 @@ jobs:
       lane: ${{ steps.plan.outputs.lane }}
       tests: ${{ steps.plan.outputs.tests }}
       proof: ${{ steps.plan.outputs.proof }}
-      shots: ${{ steps.plan.outputs.shots }}
+      steps: ${{ steps.plan.outputs.steps }}
       units: ${{ steps.plan.outputs.units }}
-      phones: ${{ steps.plan.outputs.phones }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Repository checks
-        run: |
-          python3 tools/ci/check_repo.py
-          python3 tools/noov/plan.py check
-          python3 tools/noov/build.py check
-          python3 tools/noov/dialog.py check
+      # First, so a trial that names no steps is refused within seconds.
       - name: Pick the lane
         id: plan
         env:
@@ -79,6 +73,12 @@ jobs:
             if [ "$STATUS" = ahead ]; then git fetch -q --depth 1 origin "$BASE"; else BASE=""; fi
           fi
           python3 tools/noov/plan.py lane "$BASE" "$TRIAL" $TESTS
+      - name: Repository checks
+        run: |
+          python3 tools/ci/check_repo.py
+          python3 tools/noov/plan.py check
+          python3 tools/noov/build.py check
+          python3 tools/noov/dialog.py check
 
   units:
     needs: plan
@@ -156,7 +156,7 @@ jobs:
       # Kept after a failed test too, or a refused download would leave every later run without them.
       - name: List Robolectric SDK jars
         id: jars
-        if: always() && matrix.part == '1/3'
+        if: always() && matrix.part == '1/2'
         run: echo "key=robolectric-${{ runner.os }}-$(ls ~/.m2/repository/org/robolectric/android-all-instrumented | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
       - name: Save Robolectric SDK jars
         if: always() && steps.jars.outputs.key != '' && steps.jars.outputs.key != steps.robolectric.outputs.cache-matched-key
@@ -265,8 +265,7 @@ jobs:
     uses: ./.github/workflows/noov-emulator.yml
     with:
       artifact: conduit-noov
-      only: ${{ needs.plan.outputs.shots }}
-      parts: ${{ needs.plan.outputs.phones }}
+      only: ${{ needs.plan.outputs.steps }}
       update_from: latest
 
   # The next fast lane compares with the newest commit that has this mark.
@@ -276,11 +275,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # How long each step took: the next run shares them over the phones by it.
+      - uses: actions/download-artifact@v4
+        with:
+          name: steps
       - run: echo "$GITHUB_SHA" > full-tests-passed.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: full-tests-passed
-          path: full-tests-passed.txt
+          path: |
+            full-tests-passed.txt
+            steps.json
           retention-days: 90
 
   publish:
@@ -293,7 +298,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ needs.apk.outputs.version }}
       LANE: ${{ needs.plan.outputs.lane }}
-      SHOTS: ${{ needs.plan.outputs.shots }}
+      STEPS: ${{ needs.plan.outputs.steps }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -307,6 +312,6 @@ jobs:
           case "$GITHUB_REF_NAME" in fix/*) git push origin "$GITHUB_SHA:refs/heads/noov" ;; esac
           git log --format='- %s' -30 --grep='^NOOV: ' > notes.md
           # The installer on the Mac refuses a release without this file.
-          { cat checksums-sha256.txt rollback/sha256.txt; echo "lane: $LANE $SHOTS"; } > emulator-passed.txt
+          { cat checksums-sha256.txt rollback/sha256.txt; echo "lane: $LANE $STEPS"; } > emulator-passed.txt
           gh release create "v$VERSION" "conduit-noov-v$VERSION.apk" checksums-sha256.txt emulator-passed.txt rollback/*.apk \
             -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest -t "Conduit NOOV $VERSION" -F notes.md
