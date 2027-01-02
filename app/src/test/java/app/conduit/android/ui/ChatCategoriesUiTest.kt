@@ -49,6 +49,7 @@ import app.conduit.android.data.InMemoryCredentialStore
 import app.conduit.android.data.NeedsYouItem
 import app.conduit.android.data.NeedsYouKind
 import app.conduit.android.data.SessionSource
+import app.conduit.android.data.SessionsFilter
 import app.conduit.android.data.chatSource
 import app.conduit.android.net.AuthMode
 import app.conduit.android.proto.SessionSummary
@@ -121,14 +122,18 @@ class ChatCategoriesUiTest {
 
     private fun file(name: String, vararg ids: String) = ids.forEach { store.file(setOf(it), it, "default", name) }
 
+    /** What the search field holds. */
+    private var query by mutableStateOf("")
+
     private fun show(
-        vararg rows: SessionSummary, search: String = "", sources: Set<SessionSource> = emptySet(), all: AllChats? = null,
+        vararg rows: SessionSummary, search: String = "", filter: SessionsFilter = SessionsFilter.All, sources: Set<SessionSource> = emptySet(), all: AllChats? = null,
         waits: List<NeedsYouItem> = emptyList(), local: LocalChatFilter = LocalChatFilter.None,
         closed: Set<String> = emptySet(), onOpen: (String) -> Unit = {},
     ) {
         connection.sessionsResult = rows.toList()
         connection.saved = credentials.load()
-        val viewModel = SessionsViewModel(connection, credentials, categoryStore = store).apply { setSources(sources) }
+        query = search
+        val viewModel = SessionsViewModel(connection, credentials, categoryStore = store).apply { setSources(sources); setFilter(filter) }
         compose.setContent {
             MaterialTheme {
                 val state by viewModel.state.collectAsState()
@@ -143,7 +148,7 @@ class ChatCategoriesUiTest {
                     botPictures = emptyMap(),
                     profilePictures = rememberBotPictures({ null }),
                     projects = emptyList(),
-                    searchQuery = search,
+                    searchQuery = query,
                     searchExpanded = false,
                     localFilter = local,
                     needsYouCount = 0,
@@ -460,6 +465,56 @@ class ChatCategoriesUiTest {
         assertGone("Chat old")
         text("Older").performClick(); compose.waitForIdle()
         text("Chat old").assertExists()
+    }
+
+    private val everySection = setOf("pinned", "today", "yesterday", "lastSevenDays", "older")
+    private fun oneOfEach() = arrayOf(
+        chat("pin", 3, pinned = true, unread = true), chat("now", 0, unread = true), chat("before", 1, unread = true),
+        chat("week", 4, unread = true), chat("old", 30, unread = true),
+    )
+    private fun assertChats(vararg shown: String) = assertEquals(
+        shown.toList(),
+        listOf("pin", "now", "before", "week", "old", "filed").filter {
+            compose.onAllNodesWithText("Chat $it", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        },
+    )
+
+    @Test fun `a search in one bot opens every closed section and category, and they close again after it`() {
+        file("Work", "filed")
+        store.toggleFold("Work")
+        show(*oneOfEach(), chat("filed", 2), closed = everySection)
+        assertChats()
+        compose.runOnIdle { query = "chat" }
+        assertChats("pin", "now", "before", "week", "old", "filed")
+        // A tap on a heading can't hide what was found.
+        for (title in listOf("Pinned", "Older")) { text(title).performClick(); compose.waitForIdle() }
+        assertChats("pin", "now", "before", "week", "old", "filed")
+        compose.runOnIdle { query = "" }
+        assertChats()
+        for (title in listOf("Pinned", "Today", "Yesterday", "Last 7 days", "Older", "Work")) text(title).assertExists()
+        assertEquals(setOf("work"), store.folded.value)
+    }
+
+    @Test fun `a status filter in one bot shows pinned chats while Pinned is closed`() {
+        show(*oneOfEach(), local = LocalChatFilter.Unread, closed = everySection)
+        assertChats("pin", "now", "before", "week", "old")
+    }
+
+    @Test fun `the Pinned filter in one bot shows them while Pinned is closed`() {
+        show(*oneOfEach(), local = LocalChatFilter.Pinned, closed = everySection)
+        assertChats("pin")
+    }
+
+    @Test fun `the Scheduled filter in one bot opens every day`() {
+        show(chat("before", 1, source = "cron"), chat("old", 30, source = "cron"), filter = SessionsFilter.Scheduled, closed = everySection)
+        assertChats("before", "old")
+    }
+
+    @Test fun `a source in one bot only narrows the list, so its sections still close`() {
+        show(*oneOfEach(), sources = setOf(chat("any", 0).chatSource), closed = setOf("pinned", "older"))
+        assertChats("now", "before", "week")
+        text("Older").performClick(); compose.waitForIdle()
+        assertChats("now", "before", "week", "old")
     }
 
     @Test fun `only folders indent filed chats and Show more`() {

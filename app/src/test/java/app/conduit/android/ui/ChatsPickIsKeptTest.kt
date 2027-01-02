@@ -260,6 +260,19 @@ class ChatsPickIsKeptTest {
         await(today); assertListed()
     }
 
+    @Test fun `a search in one bot finds a chat in a closed section, which is closed again afterwards`() {
+        pick("Atlas")
+        tap(today); assertListed()
+        tap(hasContentDescription("Search"))
+        rule.onNode(hasSetTextAction()).performTextInput("atlas")
+        await(hasText("Atlas note"))
+        check(!isShown(today)) { "a search can't close a section; on screen: ${shown()}" }
+        tap(hasContentDescription("Search"))
+        await(today); assertListed()
+        close(); open(); showChats()
+        await(picked("Atlas")); await(today); assertListed()
+    }
+
     private val goldPlus = hasTestTag("mainActionButton")
     private val barPlus = hasContentDescription("New chat") and !goldPlus
     private val whichBot = hasText("New chat in")
