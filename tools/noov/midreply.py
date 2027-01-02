@@ -805,7 +805,7 @@ sh("settings put system font_scale 0.9")
 speak("en")
 print(sh(f"dumpsys package {package} | grep -m1 versionName").strip(), flush=True)
 gateway, failed = wait_for(sign_in()), dialog.faults
-ways = sys.argv[6:] or WAYS
+ways = ["sections"]  # This rehearsal branch only.
 # The dots share that phone. Named here, not in the workflow: a fix that edits a workflow can't publish itself.
 if "notification" in ways and "dots" not in ways:
     ways.append("dots")
