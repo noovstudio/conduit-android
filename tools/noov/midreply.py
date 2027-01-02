@@ -645,7 +645,7 @@ def sections(way, gateway):
         change(chat, title=name, pinned=pinned, unread=pinned)
         chats[name] = chat
         if name == "Soup spoons":  # Filed the way another device does.
-            dashboard("PUT", "/api/plugins/conduit_push/conduit-prefs", params={"profile": BOT, "conduit_profile": BOT}, json={
+            dashboard("PUT", "/api/plugins/conduit_push/conduit-prefs", json={  # The main profile's copy: the one the app reads for every bot.
                 "installation_id": str(uuid.uuid4()), "device": "Tablet",
                 "changes": {"chats.categories": {"order": ["Cutlery"], "chats": {BOT: {chat: "Cutlery"}}}}})
         time.sleep(2)
