@@ -243,7 +243,7 @@ def join(way, gateway):
         else:  # What a tapped notification hands to the app.
             sh(f"am force-stop {package}")
             extra = "--es app.conduit.android.push."
-            sh(f"am start -n {package}/app.conduit.android.MainActivity {extra}session_id {stored} {extra}type response.ready")
+            sh(f"am start -n {package}/app.conduit.android.MainActivity {extra}session_id {stored} {extra}profile default {extra}type response.ready")
     else:
         open_chat(way)
         tap("the message field", lambda name, kind, top: kind == "android.widget.EditText")
@@ -922,7 +922,7 @@ def quotes(way, gateway):
     made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop"}))
     wait_for(gateway.run_turns(made["session_id"], [{"match": "weather at the harbour"}]))
     chat = made.get("stored_session_id") or made["session_id"]
-    opens = f"am start -n {package}/app.conduit.android.MainActivity --es app.conduit.android.push.session_id {chat} --es app.conduit.android.push.type response.ready"
+    opens = f"am start -n {package}/app.conduit.android.MainActivity --es app.conduit.android.push.session_id {chat} --es app.conduit.android.push.profile default --es app.conduit.android.push.type response.ready"
     sh(f"am force-stop {package}; {opens}")
 
     def box(words):
