@@ -2046,6 +2046,8 @@ private fun AllChatsContent(
     query: String,
     showPreview: Boolean,
     bottomPadding: Dp,
+    collapsedSections: Set<String>,
+    onToggleSection: (String) -> Unit,
 ) {
     val state by all.viewModel.state.collectAsStateWithLifecycle()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -2103,6 +2105,11 @@ private fun AllChatsContent(
             found = found,
             foundRow = { (chat, hit) -> MessageHitRow(hit, onOpen = { all.onOpen(chat) }, leading = { face(chat) }) },
             onRefresh = all.viewModel::refresh,
+            // A source alone only narrows the list, so its sections still close, as on iOS.
+            collapsed = collapsedSections.takeIf {
+                query.isBlank() && choice.filter == SessionsFilter.All && localFilter == LocalChatFilter.None
+            },
+            onToggleSection = onToggleSection,
         ) { chat ->
             val live = state.liveStatusOf(chat)
             SessionRowWithMenu(
@@ -2339,7 +2346,10 @@ internal fun V2ChatsTab(
 
         if (allChats != null) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                AllChatsContent(allChats, state, needsYouItems, localFilter, searchQuery, showChatPreview, bottomPadding)
+                AllChatsContent(
+                    allChats, state, needsYouItems, localFilter, searchQuery, showChatPreview, bottomPadding,
+                    collapsedSections, onToggleSection,
+                )
             }
             return@Column
         }

@@ -6,15 +6,16 @@ from its first word, go on growing and end as Hermes saved it. Then replies that
 the model (in Indonesian) and cut off halfway: the screen must say why, and Retry must send once. Then a
 failed message with a picture and a file: Retry must send both again, on the model picked there. Then the unread dots
 on Bots, and a muted unread chat under All. Then the name on top of another bot's chat. Then the list of what two
-bots wait for, until both are answered. Then the projects of two bots under All. Sample data only.
+bots wait for, until both are answered. Then the projects of two bots under All. Then the sections of
+All, closed and opened. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
-import asyncio, base64, functools, hashlib, html, json, os, re, struct, subprocess, sys, threading, time, uuid, zlib
+import asyncio, base64, functools, hashlib, html, json, os, re, sqlite3, struct, subprocess, sys, threading, time, uuid, zlib
 from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut", "files"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects"]
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "sections"]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
@@ -622,6 +623,73 @@ def projects(way, gateway):
     return not problems
 
 
+def sections(way, gateway):
+    """Under All a tap closes and opens a section, a relaunch keeps it, and a search looks inside closed ones."""
+    problems, store = [], Path(os.environ["DEMO_WORK"], "home/profiles", BOT, "state.db")
+    for name, days, pinned in (("Sourdough starter", 0, True), ("Lemon tart", 1, False), ("Soup stock", 3, False), ("Pickled onions", 20, False)):
+        made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop", "profile": BOT}))
+        chat = made.get("stored_session_id") or made["session_id"]
+        wait_for(gateway.run_turns(made["session_id"], [{"match": f"hello {way}"}]))
+        change(chat, title=name, pinned=pinned)
+        time.sleep(2)
+        db = sqlite3.connect(store, timeout=30)  # Hermes has no way to make a chat of last week.
+        with db:
+            db.execute("UPDATE sessions SET started_at = started_at - :ago, last_activity_at = last_activity_at - :ago WHERE id = :chat", {"ago": days * 86400, "chat": chat})
+            db.execute("UPDATE messages SET timestamp = timestamp - :ago WHERE session_id = :chat", {"ago": days * 86400, "chat": chat})
+        db.close()
+
+    def list_of(chip):
+        sh(f"am force-stop {package}")
+        start_app()
+        tap("the Chats tab", lambda n, kind, top: n.startswith(say("Chats")) and top > 2100)
+        tap(chip, lambda n, kind, top: n.lower().startswith(say(chip).lower()) and top < 300)
+        time.sleep(8)
+
+    def toggle(*titles):
+        for title in titles:
+            tap(title, lambda n, kind, top: n == say(title) and top > 420)
+            time.sleep(1)
+
+    def expect(when, here=(), gone=(), closed=()):
+        time.sleep(2)
+        photograph(f"{way}-{when}")
+        words = [text for text, *_ in nodes() if text]
+        print(f"   {when}: {words}", flush=True)
+        wrong = [f"no {name!r}" for name in here if name not in words] + [f"{name!r} still there" for name in gone if name in words]
+        for title in map(say, closed):
+            if title not in words or not words[words.index(title) + 1].isdigit():
+                wrong.append(f"no count beside {title!r}")
+        if wrong:
+            problems.append(f"{when}: {', '.join(wrong)}")
+
+    days = ["Pinned", "Today", "Yesterday", "Last 7 days", "Older"]
+    list_of("All")
+    expect("1-open", ["Sourdough starter"])
+    toggle("Today")
+    expect("2-today-closed", ["Sourdough starter", "Lemon tart"], ["Soup stock", "Pickled onions"], days)
+    toggle("Pinned", "Yesterday", "Older")
+    expect("3-only-older-open", ["Pickled onions"], ["Sourdough starter", "Lemon tart", "Soup stock"], days)
+    list_of("All")
+    expect("4-after-a-relaunch", ["Pickled onions"], ["Sourdough starter", "Lemon tart", "Soup stock"], days)
+    speak("in")
+    list_of("All")
+    expect("5-indonesian", ["Pickled onions"], ["Sourdough starter", "Lemon tart", "Soup stock"], days)
+    speak("en")
+    list_of(BOT)
+    expect("6-one-bot", ["Pickled onions"], ["Sourdough starter", "Lemon tart", "Soup stock"], [day for day in days if day != "Today"])  # Its only chat of today is pinned.
+    list_of("All")
+    tap("Search", lambda n, kind, top: n == "Search")
+    tap("the search field", lambda n, kind, top: kind == "android.widget.EditText")
+    time.sleep(1)
+    phone.send_keys("Soup")
+    expect("7-search", ["Soup stock"])
+    list_of("All")
+    toggle("Older", "Yesterday", "Today", "Pinned")
+    expect("8-open-again", ["Sourdough starter"])
+    print("MIDREPLY", way, "; ".join(problems) or "ok: the sections closed, stayed closed, opened, and a search looked inside", flush=True)
+    return not problems
+
+
 def dots(way, gateway):
     """A reply in the bot's own chat puts a dot on its face and the tab, until it is read here or elsewhere."""
     chat = json.loads(Path(os.environ["DEMO_WORK"], "bot-chats.json").read_text())[BOT]
@@ -755,6 +823,8 @@ if "open" in ways and "projects" not in ways:
     ways.append("projects")
 if "background" in ways and "titles" not in ways:
     ways.append("titles")
+if "background" in ways and "sections" not in ways:
+    ways.append("sections")
 if "lostpanel" in ways and "waits" not in ways:  # Not beside "cut": that phone allowed rm for good.
     ways.append("waits")
 if "cut" in ways and "files" not in ways:
@@ -762,7 +832,7 @@ if "cut" in ways and "files" not in ways:
 for way in ways:
     speak("en")
     try:
-        ok = (files if way == "files" else waits if way == "waits" else projects if way == "projects" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
+        ok = (files if way == "files" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)
