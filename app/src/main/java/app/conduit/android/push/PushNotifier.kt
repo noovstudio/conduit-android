@@ -100,6 +100,15 @@ internal fun PushTap?.sessionIds(vararg extra: String?): List<String> = (
     ) + this?.alternateSessionIds.orEmpty()
     ).cleanSet().toList()
 
+/** Whether this tap opens the chat [profile] has under any of [ids]. */
+internal fun PushTap.opens(ids: Set<String>, profile: String): Boolean =
+    sessionIds().any(ids::contains) && (this.profile.isNullOrBlank() || this.profile.trim().equals(profile, ignoreCase = true))
+
+/** The tap whose chat was opened, until the Chats list has opened the section holding it (iOS `pendingSectionReveal`). */
+internal object TapSectionReveal {
+    val pending = MutableStateFlow<PushTap?>(null)
+}
+
 /** The tap a launched or foregrounded MainActivity handed over, until AppNav routes it. */
 object PushTapBus {
     private val _pending = MutableStateFlow<PushTap?>(null)

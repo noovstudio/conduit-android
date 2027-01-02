@@ -125,6 +125,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
@@ -166,10 +167,12 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.lifecycle.withResumed
 import app.conduit.android.ConduitApp
 import app.conduit.android.computer.DesktopOffer
 import app.conduit.android.data.AllChatsPick
 import app.conduit.android.data.AppLanguages
+import app.conduit.android.data.BotCategories
 import app.conduit.android.data.BotCategoryOps
 import app.conduit.android.data.BotOrderSync
 import app.conduit.android.data.BotPortraitStatus
@@ -214,6 +217,9 @@ import app.conduit.android.proto.ProjectSummary
 import app.conduit.android.proto.SessionSummary
 import app.conduit.android.proto.StreamEvent
 import app.conduit.android.push.PushPairingClient
+import app.conduit.android.push.PushTap
+import app.conduit.android.push.TapSectionReveal
+import app.conduit.android.push.opens
 import app.conduit.android.ui.orbs.ConduitOrb
 import app.conduit.android.ui.orbs.OrbState
 import app.conduit.android.ui.theme.AccentChoice
@@ -2044,6 +2050,24 @@ internal class AllChats(
     val hiddenOf: (CombinedChat) -> Set<SessionSource> = { emptySet() },
 )
 
+/**
+ * Once the list shows again after a notification opened a chat, [open] opens the section holding it and returns true,
+ * or false while the chat isn't listed (iOS `revealActiveSection`). A list still being read may have the chat under
+ * the day before its new reply, so it waits. Closed again, the section stays closed.
+ */
+@Composable
+private fun RevealTappedChat(reading: Boolean, rows: Any, open: (PushTap) -> Boolean) {
+    val tap by TapSectionReveal.pending.collectAsStateWithLifecycle()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val latestOpen by rememberUpdatedState(open)
+    LaunchedEffect(tap, reading, rows) {
+        val tapped = tap ?: return@LaunchedEffect
+        if (reading) return@LaunchedEffect
+        lifecycle.withResumed {}
+        if (latestOpen(tapped)) TapSectionReveal.pending.value = null
+    }
+}
+
 @Composable
 private fun AllChatsContent(
     all: AllChats,
@@ -2105,6 +2129,17 @@ private fun AllChatsContent(
                 if (showsDashboards) DashboardBadge(chat.mark, Modifier.align(Alignment.BottomEnd))
             }
         }
+        // A source alone only narrows the list, so its sections still close, as on iOS.
+        val closedSections = collapsedSections.takeIf {
+            query.isBlank() && choice.filter == SessionsFilter.All && localFilter == LocalChatFilter.None
+        }
+        RevealTappedChat(state.reading > 0, chats to closedSections) { tap ->
+            val chat = chats.firstOrNull { tap.opens(it.session.pinIds, it.profile) }
+            if (chat == null || closedSections == null) return@RevealTappedChat false
+            val key = if (chat.session.pinned) "pinned" else daySectionKey(chat.session.updatedAt ?: 0.0, System.currentTimeMillis())
+            if (key in closedSections) onToggleSection(key)
+            true
+        }
         CombinedChatList(
             chats = chats,
             state = state,
@@ -2112,10 +2147,7 @@ private fun AllChatsContent(
             found = found,
             foundRow = { (chat, hit) -> MessageHitRow(hit, onOpen = { all.onOpen(chat) }, leading = { face(chat) }) },
             onRefresh = all.viewModel::refresh,
-            // A source alone only narrows the list, so its sections still close, as on iOS.
-            collapsed = collapsedSections.takeIf {
-                query.isBlank() && choice.filter == SessionsFilter.All && localFilter == LocalChatFilter.None
-            },
+            collapsed = closedSections,
             onToggleSection = onToggleSection,
         ) { chat ->
             val live = state.liveStatusOf(chat)
@@ -2466,6 +2498,35 @@ internal fun V2ChatsTab(
                     })
                 }
             } else null
+
+            RevealTappedChat(state.loading || state.reading, listOf(pinnedRows, recentRows, closedSections)) { tap ->
+                fun tapped(rows: List<SessionSummary>) = rows.firstOrNull { tap.opens(it.pinIds, it.profile ?: state.currentProfile) }
+                fun openSection(key: String) { if (closedSections?.contains(key) == true) onToggleSection(key) }
+                if (closedSections == null) return@RevealTappedChat false
+                if (tapped(pinnedRows) != null) {
+                    openSection("pinned")
+                    return@RevealTappedChat true
+                }
+                val chat = tapped(recentRows) ?: return@RevealTappedChat false
+                val day = daySectionKey(chat.updatedAt ?: 0.0, System.currentTimeMillis())
+                // Only folders hold today's filed chats.
+                val category = state.categoryOf(chat).takeIf { folders || day != "today" }
+                if (category == null) {
+                    openSection(day)
+                    return@RevealTappedChat true
+                }
+                val heading = BotCategories.key(category)
+                if (folders) {
+                    openSection("folders")
+                    if (heading !in state.openFolders) categoryActions.onToggleFolder(category)
+                } else if (heading in state.foldedCategories) {
+                    categoryActions.onToggleFold(category)
+                }
+                // One past Show more would still be hidden.
+                val newer = recentRows.takeWhile { it !== chat }.count { BotCategories.same(state.categoryOf(it), category) }
+                if (newer >= CategorizedChats.PREVIEW_COUNT) categoriesShownInFull = categoriesShownInFull + heading
+                true
+            }
 
             LazyColumn(
                 modifier = Modifier

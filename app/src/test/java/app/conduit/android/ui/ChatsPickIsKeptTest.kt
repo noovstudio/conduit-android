@@ -171,7 +171,7 @@ class ChatsPickIsKeptTest {
         }
     }
 
-    private fun notification() = Intent().apply { putPushTapExtras(PushTap(sessionId = "laras-1", profile = "default")) }
+    private fun notification(chat: String = "laras-1") = Intent().apply { putPushTapExtras(PushTap(sessionId = chat, profile = "default")) }
 
     @Test fun `another tab and back`() {
         for (name in listOf("All", "Atlas")) {
@@ -234,7 +234,7 @@ class ChatsPickIsKeptTest {
 
     private fun assertListed(vararg chats: String) {
         repeat(20) { pass(100) }
-        assertEquals(chats.toList(), listOf("Laras note", "Atlas note").filter { isShown(hasText(it)) })
+        assertEquals(chats.toList(), listOf("Laras note", "Atlas note", "Laras recipe").filter { isShown(hasText(it)) })
     }
 
     @Test fun `a section closed under All stays closed after a relaunch, and in one bot's list`() {
@@ -247,6 +247,37 @@ class ChatsPickIsKeptTest {
         tap(chip("All")); await(picked("All")); assertListed("Laras note", "Atlas note")
         close(); open(); showChats()
         assertPicked("All")
+    }
+
+    @Test fun `a chat opened from its notification opens its closed section, which can be closed again`() {
+        for ((name, chats) in listOf("All" to arrayOf("Laras note", "Atlas note"), "Laras" to arrayOf("Laras note"))) {
+            pick(name)
+            tap(today); assertListed()
+            close(); open(notification()); awaitChat(); back(); showChats()
+            await(hasText("Laras note")); assertListed(*chats)
+            tap(today); assertListed()
+            tap(tab("Settings")); showChats()
+            await(today); assertListed()
+            screen.newIntent(notification()); awaitChat(); back()
+            await(hasText("Laras note")); assertListed(*chats)
+        }
+    }
+
+    @Test fun `a notification of an older chat opens its day, category or folder alone`() {
+        fun opened() {
+            screen.newIntent(notification("laras-2")); awaitChat(); back()
+            await(hasText("Laras recipe")); assertListed("Laras recipe")
+        }
+        pick("All")
+        tap(today); assertListed()
+        opened()
+        app.chatCategories.file(setOf("laras-2"), "laras-2", "default", "Dinner")
+        tap(chip("Laras")); await(picked("Laras"))
+        tap(hasText("Dinner") and hasClickAction()); assertListed()
+        opened()
+        app.chatCategories.setUseFolders(true)
+        tap(hasText("Folders") and hasClickAction()); assertListed()
+        opened()
     }
 
     @Test fun `a search under All finds a chat in a closed section, which is closed again afterwards`() {
@@ -366,7 +397,8 @@ class ChatsPickIsKeptTest {
             """{"profiles":[{"name":"default","display_name":"Laras","is_default":true},{"name":"atlas","display_name":"Atlas"},{"name":"chef","display_name":"Chef"}]}"""
         private val CHATS = (System.currentTimeMillis() / 1000).let { now ->
             """{"sessions":[{"id":"laras-1","title":"Laras note","profile":"default","message_count":2,"last_active":$now},""" +
-                """{"id":"atlas-1","title":"Atlas note","profile":"atlas","message_count":2,"last_active":$now}]}"""
+                """{"id":"atlas-1","title":"Atlas note","profile":"atlas","message_count":2,"last_active":$now},""" +
+                """{"id":"laras-2","title":"Laras recipe","profile":"default","message_count":2,"last_active":${now - 20 * 86_400}}]}"""
         }
 
         @JvmStatic @BeforeClass fun addKeystore() {

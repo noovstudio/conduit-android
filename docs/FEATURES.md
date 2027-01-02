@@ -193,7 +193,8 @@ again.* or *Sign In required*.
   starts nothing, and **All** stays picked.
   Tap **Pinned** or a day to close or open it. The choice is kept on this phone
   and shared with each bot's own list; in both, a search or a status filter
-  opens all until it is cleared.
+  opens all until it is cleared. Back from a chat that a notification opened,
+  the list opens the section, category or folder holding it, and no other.
   The filter button under it always names the whole choice: the icons beside
   it move closer together, and a longer choice gets a row of its own.
 - **Projects** lists every bot's projects while Chats shows **All**, with the

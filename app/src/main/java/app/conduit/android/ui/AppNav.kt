@@ -112,6 +112,7 @@ import app.conduit.android.push.ChatReplyHandoff
 import app.conduit.android.push.NotificationActions
 import app.conduit.android.push.PushTap
 import app.conduit.android.push.PushTapBus
+import app.conduit.android.push.TapSectionReveal
 import app.conduit.android.push.VisibleChat
 import app.conduit.android.push.WaitingApprovalHandoff
 import app.conduit.android.push.WaitingChatOpen
@@ -393,6 +394,7 @@ fun AppNav(
         } else {
             nav.navigate(ChatStoredRoute.build(tap.sessionId, tap.profile)) { launchSingleTop = true }
         }
+        TapSectionReveal.pending.value = tap
         PushTapBus.consume()
     }
     val profile = app.credentialStore.load()?.profile

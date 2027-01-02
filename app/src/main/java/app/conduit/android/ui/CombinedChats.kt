@@ -81,6 +81,8 @@ data class CombinedChatsState(
     val error: String? = null,
     /** What each dashboard's profiles run and wait on now, by [liveKey]. */
     val live: Map<String, List<BotLiveStatus.Row>> = emptyMap(),
+    /** How many dashboards are being read. */
+    val reading: Int = 0,
 ) {
     /** "working", "waiting" or null for a chat at rest. */
     internal fun liveStatusOf(chat: CombinedChat): String? =
@@ -251,6 +253,15 @@ class CombinedChatsViewModel(
     /** Returns once every profile's chats are in, or given up on. Their marks come when they come. */
     private suspend fun read(member: CombinedDashboard) {
         if (member.link.state.value != SocketState.Open) return
+        _state.update { it.copy(reading = it.reading + 1) }
+        try {
+            readOpen(member)
+        } finally {
+            _state.update { it.copy(reading = it.reading - 1) }
+        }
+    }
+
+    private suspend fun readOpen(member: CombinedDashboard) {
         val known = answers.getOrPut(member.id, ::Answers)
         val read = ++known.reads
         val changes = known.changes
