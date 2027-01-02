@@ -590,6 +590,35 @@ class NotificationAutoDismissTest {
         assertEquals(listOf("Mocks look good.", "Ship it!"), roomStyle.messages.map { it.text.toString() })
     }
 
+    /** NOOV: eight replies in one chat showed "Arka has finished responding." eight times. */
+    @Test
+    fun repliesInOneChatShowTheirWordsAndTheSameLineNeverPilesUp() {
+        val store = InMemoryPushStore().apply { notificationDetail = NotificationDetail.ChatNames }
+        val notifier = PushNotifier(context, store, MemorySeenStore(), dashboardIdProvider = { "dash-1" })
+        fun reply(n: Int, words: String) =
+            notifier.postAlert("response.ready", "r-$n", profile = "arka", sessionId = "sess-plan", title = "Plan", body = words, dashboardId = "dash-1")
+        fun lines() = messagingStyleFor().messages.map { it.text.toString() }
+
+        for (n in 1..7) reply(n, "Reply $n")
+        assertEquals(listOf("Arka has finished responding."), lines())
+
+        store.notificationDetail = NotificationDetail.Previews
+        for (n in 8..10) reply(n, "Reply $n")
+        assertEquals(listOf("Arka has finished responding.", "Reply 8", "Reply 9", "Reply 10"), lines())
+
+        // Two replies that happen to say the same are still two.
+        reply(8, "Reply 10")
+        assertEquals(listOf("Reply 10", "Reply 10"), lines().takeLast(2))
+
+        // The host had no words to give: one plain line, at the end, where the newest belongs.
+        reply(11, "")
+        reply(12, "")
+        assertEquals(listOf("Reply 8", "Reply 9", "Reply 10", "Reply 10", "Arka has finished responding."), lines())
+
+        reply(13, "**Done:** see [the plan](https://example.com/plan)")
+        assertEquals("Done: see the plan", lines().last())
+    }
+
     @Test
     fun groupedMessagingStyleRespectsGenericLockScreenPrivacy() {
         val store = InMemoryPushStore().apply { notificationDetail = NotificationDetail.Previews }

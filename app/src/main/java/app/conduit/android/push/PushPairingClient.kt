@@ -34,6 +34,11 @@ enum class NotificationDetail(private val titleEn: String, private val captionEn
     ),;
     val title: String get() = tr(titleEn)
     val caption: String get() = tr(captionEn)
+
+    companion object {
+        /** NOOV: what a phone shows until someone picks a level. iOS and the community build start at [ChatNames]. */
+        val forNewInstall = Previews
+    }
 }
 
 data class PairingStatus(val pairing: ProfilePairing, val devices: List<PairedDevice> = emptyList())
@@ -85,7 +90,7 @@ interface PushPairingClient {
 
     fun setRelayUrl(url: String)
 
-    /** What this phone's notifications show; [NotificationDetail.ChatNames] until registered. */
+    /** What this phone's notifications show; [NotificationDetail.forNewInstall] until someone picks. */
     val detail: StateFlow<NotificationDetail>
 
     /** Changes what notifications show, here at once and then on the relay. */

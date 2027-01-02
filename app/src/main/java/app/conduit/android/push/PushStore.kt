@@ -281,7 +281,7 @@ class InMemoryPushStore : PushStore {
     @Volatile override var directProfileNames: Map<String, String> = emptyMap()
     @Volatile override var directCanonicalBotChats: Map<String, String> = emptyMap()
     @Volatile override var directPulseHomeChats: Map<String, String> = emptyMap()
-    @Volatile override var notificationDetail: NotificationDetail = NotificationDetail.ChatNames
+    @Volatile override var notificationDetail: NotificationDetail = NotificationDetail.forNewInstall
     @Volatile override var notificationPreferences: NotificationPreferences = NotificationPreferences()
     @Volatile override var badgeMode: NotificationBadgeMode = NotificationBadgeMode.Chats
     @Volatile override var liveBackgroundEnabled: Boolean = true
@@ -509,7 +509,8 @@ class EncryptedPushStore(context: Context) : PushStore {
             if (stored != null) {
                 return NotificationDetail.entries.firstOrNull { it.name == stored } ?: NotificationDetail.ChatNames
             }
-            val regPrefs = registration?.preferences ?: return NotificationDetail.ChatNames
+            // Saved switches carry the level they were saved with: an install from before keeps it.
+            val regPrefs = registration?.preferences ?: savedPreferences() ?: return NotificationDetail.forNewInstall
             return when {
                 regPrefs.showPreviews -> NotificationDetail.Previews
                 regPrefs.showChatNames -> NotificationDetail.ChatNames
@@ -520,19 +521,21 @@ class EncryptedPushStore(context: Context) : PushStore {
             prefs.edit { putString(KEY_NOTIFICATION_DETAIL, value.name) }
         }
 
+    private fun savedPreferences(): NotificationPreferences? {
+        val stored = prefs.getString(KEY_NOTIFICATION_PREFS, null) ?: return null
+        val parsed = try {
+            Json.parseToJsonElement(stored) as? JsonObject
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+        return parsed?.let(NotificationPreferences::fromJson)
+    }
+
     @get:Synchronized
     @set:Synchronized
     override var notificationPreferences: NotificationPreferences
         get() {
-            val stored = prefs.getString(KEY_NOTIFICATION_PREFS, null)
-            if (stored != null) {
-                val parsed = try {
-                    Json.parseToJsonElement(stored) as? JsonObject
-                } catch (_: IllegalArgumentException) {
-                    null
-                }
-                if (parsed != null) return NotificationPreferences.fromJson(parsed)
-            }
+            savedPreferences()?.let { return it }
             val base = registration?.preferences ?: NotificationPreferences()
             return base.withDetail(notificationDetail)
         }
