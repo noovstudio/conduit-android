@@ -67,6 +67,7 @@ import coil3.ImageLoader
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 
@@ -154,8 +155,27 @@ internal class PlacesState {
 
     fun count(unseen: Int, asked: Int) { counted = unseen to asked }
 
-    /** Pulse is one feed for the whole dashboard, so its count outlives a profile change. */
-    fun keepCount(from: PlacesState) { counted = from.counted }
+    /** Whether Hermes last said Pulse is on; null until it has. A failed read leaves it, so no lost signal hides Pulse. */
+    private var pulseOn by mutableStateOf<Boolean?>(null)
+    val pulseOff: Boolean get() = pulseOn == false
+    /** The last read of Pulse got no answer, so nothing is known about new cards. */
+    var pulseFailed by mutableStateOf(false)
+    val pulseCaughtUp: Boolean get() = pulseOn == true && !pulseFailed && cards?.isEmpty() == true
+
+    /** Pulse is one feed for the whole dashboard, so its count and switch outlive a profile change. */
+    fun keepPulse(from: PlacesState) { counted = from.counted; pulseOn = from.pulseOn }
+
+    /** False when [read] failed; what was known stays. */
+    private suspend fun answered(read: suspend () -> Unit): Boolean = try {
+        read()
+        true
+    } catch (_: Exception) {
+        currentCoroutineContext().ensureActive()
+        false
+    }
+
+    suspend fun readPulseSwitch(connection: ConduitConnection): Boolean =
+        answered { connection.pulseApi()?.let { pulseOn = it.state().enabled } }
 
     suspend fun readPulse(read: suspend () -> PulseFeedPage) {
         val asked = PulseReads.count
@@ -175,15 +195,12 @@ internal class PlacesState {
         coroutineScope {
             // One failed request leaves its preview alone and lets the others finish.
             fun read(tab: V2Tab, block: suspend () -> Unit) {
-                if (tab in available) launch {
-                    try {
-                        block()
-                    } catch (_: Exception) {
-                        currentCoroutineContext().ensureActive()
-                    }
-                }
+                if (tab in available) launch { answered(block) }
             }
-            read(PULSE) { connection.pulseApi()?.let { readPulse { it.feed() } } }
+            read(PULSE) {
+                val switched = readPulseSwitch(connection)
+                pulseFailed = !answered { connection.pulseApi()?.let { readPulse { it.feed() } } } || !switched
+            }
             read(INBOX) { inbox?.refresh() }
             read(INBOX) { feeds?.refresh() }
             read(PAGES) {
@@ -224,6 +241,11 @@ internal fun PlacesScreen(
     LaunchedEffect(state, connected, available, refresh) {
         if (connected) state.reload(connection, profile, available, inboxStore, feedsStore)
         refreshing = false
+        if (!connected) {
+            // A short reconnect says nothing; after that, an old "All caught up" would be a guess.
+            delay(5_000)
+            state.pulseFailed = true
+        }
     }
     val context = LocalContext.current
     val loader = remember(state, context) { ArtifactFeed(connection, profile).imageLoader(context) }
@@ -279,7 +301,7 @@ internal fun PlacesContent(
         if (!state.pages.isNullOrEmpty()) add(PAGES)
     }
     val view = LocalView.current
-    val shown = AppearanceSettings.placeOrder.filter { it in available }
+    val shown = AppearanceSettings.placeOrder.filter { it in available && !(it == PULSE && state.pulseOff) }
     var reordering by rememberSaveable(shown.size > 1) { mutableStateOf(false) }
     if (reordering && shown.size > 1) {
         ReorderPlacesSheet(shown) { reordering = false }
@@ -309,7 +331,8 @@ internal fun PlacesContent(
                     }
                     val hint = when {
                         !compact || badge > 0 -> null
-                        place == PULSE && state.cards != null -> tr("All caught up")
+                        place == PULSE && state.pulseFailed -> tr("Couldn't read Pulse")
+                        place == PULSE && state.pulseCaughtUp -> tr("All caught up")
                         place == INBOX && inboxCaughtUp(inbox, feeds, noFeeds) -> tr("All caught up")
                         place == ARTIFACTS && state.artifacts != null -> tr("No Artifacts Yet")
                         place == PAGES && state.pages != null -> tr("No Live Pages Yet")

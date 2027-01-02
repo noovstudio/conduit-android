@@ -273,9 +273,12 @@ this device. A dashboard without Inbox or Live Pages leaves that tab out.
 most recently updated Live Pages across your bots. That's the starting
 order on Android and the fixed order on iPhone. Empty sections share a
 card with their empty neighbours.
-Sections your dashboard doesn't support stay out. Tap a heading for the
-whole list or an item to open it. Going back or closing the item returns to
-Places. Pull down to refresh. A failed read keeps the last preview for this dashboard and profile.
+Sections your dashboard doesn't support stay out, and so does Pulse while it
+is off. The Pulse shortcut on Bots goes with it, unless several dashboards are
+connected. Turn Pulse on in **Settings > Pulse**. Until Hermes says it is off,
+Pulse stays listed. If it can't be read, Places says “Couldn't read Pulse”
+instead of “All caught up”. Tap a heading for the whole list or an item to
+open it. Going back or closing the item returns to Places. Pull down to refresh. A failed read keeps the last preview for this dashboard and profile.
 Previews use the current dashboard. Opening a heading keeps the same
 dashboard choices as opening that page elsewhere.
 

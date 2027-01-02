@@ -185,7 +185,7 @@ class SessionsViewModel(
         if (placesScope != scope) {
             val sameDashboard = placesScope?.first == dashboard
             placesScope = scope
-            places = PlacesState().also { if (sameDashboard) it.keepCount(places) }
+            places = PlacesState().also { if (sameDashboard) it.keepPulse(places) }
         }
         return places
     }
