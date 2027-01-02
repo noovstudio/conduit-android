@@ -192,7 +192,8 @@ again.* or *Sign In required*.
   **New chat** then asks which bot, the one in use first; closing the list
   starts nothing, and **All** stays picked.
   Tap **Pinned** or a day to close or open it. The choice is kept on this phone
-  and shared with each bot's own list; a search or a status filter opens all.
+  and shared with each bot's own list; in both, a search or a status filter
+  opens all until it is cleared.
   The filter button under it always names the whole choice: the icons beside
   it move closer together, and a longer choice gets a row of its own.
 - **Projects** lists every bot's projects while Chats shows **All**, with the
@@ -2006,8 +2007,8 @@ under a name of your own, such as Work or Home. In the Chats filter menu or
   **Manage Categories…** lists every category, also those without a heading (of
   pinned, archived or another profile's chats).
 - Filing a pinned chat unpins it, and a notice says so. Scheduled runs can't be
-  filed. A search or a filter lists by day, without headings; a choice under
-  **Sources** alone keeps them.
+  filed. A search or a filter lists by day, without category headings and with
+  every section open; a choice under **Sources** alone changes neither.
 
 Choose **Folders** to keep today's filed chats with the older ones. Between
 Pinned and Today, tap **Folders** to fold the group or tap a folder to see its

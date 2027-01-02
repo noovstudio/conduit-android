@@ -2453,6 +2453,8 @@ internal fun V2ChatsTab(
 
             val grouped = state.filter == SessionsFilter.All && searchQuery.isBlank()
             val folders = grouped && state.useFolders && localFilter == LocalChatFilter.None
+            // Null while a search or status filter keeps every section open, as under All (iOS `sectionsCollapsible`).
+            val closedSections = collapsedSections.takeIf { grouped && localFilter == LocalChatFilter.None }
             val folderLists = if (folders) {
                 val days = groupByDay(recentRows)
                 remember(days, state.categories, state.currentProfile) {
@@ -2556,13 +2558,13 @@ internal fun V2ChatsTab(
                     }
                 } else {
                     if (pinnedRows.isNotEmpty()) {
-                        val pinnedCollapsed = "pinned" in collapsedSections
+                        val pinnedCollapsed = closedSections?.contains("pinned")
                         item(key = "header-pinned") {
                             ConduitSectionHeader(
                                 title = tr("Pinned"),
                                 count = pinnedRows.size,
                                 collapsed = pinnedCollapsed,
-                                onToggleCollapse = { onToggleSection("pinned") },
+                                onToggleCollapse = if (pinnedCollapsed == null) null else ({ onToggleSection("pinned") }),
                                 trailing = if (pinnedRows.size > 1) {
                                     {
                                         TextButton(onClick = onOpenReorderPinned) {
@@ -2578,7 +2580,7 @@ internal fun V2ChatsTab(
                                 },
                             )
                         }
-                        if (!pinnedCollapsed) {
+                        if (pinnedCollapsed != true) {
                             items(items = pinnedRows, key = { "pinned-${it.id}" }) { session ->
                                 chatRow(session, true, null, 0.dp)
                             }
@@ -2600,16 +2602,16 @@ internal fun V2ChatsTab(
                         )
                         fun days(sections: List<Pair<DaySection, List<SessionSummary>>>) =
                             sections.forEach { (section, sessions) ->
-                                val isCollapsed = section.key in collapsedSections
+                                val isCollapsed = closedSections?.contains(section.key)
                                 item(key = "header-${section.key}") {
                                     ConduitSectionHeader(
                                         title = section.title,
                                         count = sessions.size,
                                         collapsed = isCollapsed,
-                                        onToggleCollapse = { onToggleSection(section.key) },
+                                        onToggleCollapse = if (isCollapsed == null) null else ({ onToggleSection(section.key) }),
                                     )
                                 }
-                                if (!isCollapsed) {
+                                if (isCollapsed != true) {
                                     items(items = sessions, key = { "${section.key}-${it.id}" }) { session ->
                                         chatRow(session, false, state.categoryOf(session), 0.dp)
                                     }
