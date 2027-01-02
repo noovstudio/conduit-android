@@ -2,8 +2,10 @@ package app.conduit.android.voice
 
 import android.app.Activity
 import android.app.Application
+import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
+import android.media.AudioTrack
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -15,6 +17,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.AudioDeviceInfoBuilder
+import org.robolectric.shadows.ShadowAudioTrack
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = Application::class)
@@ -70,6 +73,28 @@ class ClassicAudioRouteTest {
         assertSame(speaker, audio.communicationDevice)
         assertNull(route.speakerOn)
         route.stop()
+    }
+
+    @Test fun `the app itself plays silent call audio until stop, or Android takes the speaker back`() {
+        val tracks = mutableListOf<AudioTrack>()
+        var silent = true
+        val listener = ShadowAudioTrack.OnAudioDataWrittenListener { track, data, _ ->
+            tracks += track
+            silent = silent && data.all { it == 0.toByte() }
+        }
+        ShadowAudioTrack.addAudioDataListener(listener)
+        try {
+            val route = ClassicAudioRoute(app)
+            route.start()
+            val track = tracks.single()
+            assertEquals(AudioAttributes.USAGE_VOICE_COMMUNICATION, track.audioAttributes.usage)
+            assertEquals(AudioTrack.PLAYSTATE_PLAYING, track.playState)
+            assertEquals(true, silent)
+            route.stop()
+            assertEquals(AudioTrack.STATE_UNINITIALIZED, track.state)
+        } finally {
+            ShadowAudioTrack.removeAudioDataListener(listener)
+        }
     }
 
     @Test fun `Speaker stays usable until a connected accessory is really selected`() {

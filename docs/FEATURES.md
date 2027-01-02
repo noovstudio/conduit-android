@@ -2340,7 +2340,9 @@ chat uses the same choice):
   disconnecting a headset updates the route during the call. On phones,
   **Speaker** opposite Close switches between speaker and earpiece when
   both are available, also while a connected accessory isn't offered for
-  calls. The choice lasts for this call. The volume keys adjust call
+  calls. The choice lasts for this call. Conduit plays silent call audio
+  meanwhile, or Android would move replies by the phone's own voice to the
+  earpiece after 6 seconds. The volume keys adjust call
   volume even between replies. Android handles routing for calls you
   answer from Hermes.
 - **Gemini Live, Qwen Live, Grok Live.** Real-time voice conversations
