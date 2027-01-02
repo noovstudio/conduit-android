@@ -1470,7 +1470,9 @@ The **Tasks** tab is split into **Kanban** and **Scheduled Jobs**.
 
 A row of chips over the board names every lane with its count, as on iOS. Lanes
 with no cards stay off the board and follow under **Empty**; tapping a chip
-brings its lane into view.
+brings its lane into view. The chip of the lane in view is marked and the row
+follows it; another board starts at its first lane, and a reload keeps the lane
+you were on.
 
 - **Kanban boards.** Boards show as lanes (including review and done) with
   quick-move between lanes, subtask progress, and meta pills. The task detail

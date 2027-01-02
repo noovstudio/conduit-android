@@ -87,7 +87,9 @@ import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -153,6 +155,7 @@ import app.conduit.android.ui.theme.conduitSoftEdgeFade
 import app.conduit.android.ui.theme.rememberReduceMotion
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /** What the Tasks board shows: its own reads and writes, one at a time (iOS `KanbanStore`, trimmed to the board). */
@@ -163,6 +166,8 @@ private class TasksController(
     var boards by mutableStateOf<List<KanbanBoardInfo>>(emptyList())
     var boardSlug by boardSlugState
     var board by mutableStateOf<KanbanBoard?>(null)
+    /** The board [board] was read from: [boardSlug] is already the next one while that loads. */
+    var shownSlug by mutableStateOf<String?>(null)
     var loading by mutableStateOf(false)
     var error by mutableStateOf<String?>(null)
     var busy by mutableStateOf(false)
@@ -176,7 +181,11 @@ private class TasksController(
                 boards = all.boards
                 if (boardSlug == null || all.boards.none { it.slug == boardSlug }) boardSlug = all.current
             }
-            board = api.board(boardSlug)
+            val slug = boardSlug
+            val read = api.board(slug)
+            if (slug != boardSlug) return // Another board was picked meanwhile; its own read fills the screen.
+            board = read
+            shownSlug = slug
             error = null
         } catch (e: CancellationException) {
             throw e
@@ -964,46 +973,62 @@ private fun KanbanWorkspaceBody(
                 )
             }
             else -> {
-                val lanes = rememberLazyListState()
-                // Empty lanes opened from their chip; they fold again with the screen or another board.
-                var opened by remember(controller.boardSlug) { mutableStateOf(emptySet<String>()) }
-                var target by remember(controller.boardSlug) { mutableStateOf<String?>(null) }
-                val shown = filteredColumns.filter { it.tasks.isNotEmpty() || it.name in opened }
-                LaunchedEffect(target, shown.size) {
-                    val index = shown.indexOfFirst { it.name == target }
-                    if (index >= 0) {
-                        lanes.animateScrollToItem(index)
-                        target = null
+                // No scroll position carries over: lanes are named alike on every board, and a lazy list follows names.
+                key(controller.shownSlug) {
+                    val lanes = rememberLazyListState()
+                    // Empty lanes opened from their chip; they fold again with the screen or another board.
+                    var opened by remember { mutableStateOf(emptySet<String>()) }
+                    var target by remember { mutableStateOf<String?>(null) }
+                    val shown = filteredColumns.filter { it.tasks.isNotEmpty() || it.name in opened }
+                    LaunchedEffect(target, shown.size) {
+                        val index = shown.indexOfFirst { it.name == target }
+                        if (index >= 0) {
+                            try {
+                                lanes.animateScrollToItem(index)
+                            } finally {
+                                // A finger that stops the scroll ends it, or the next reload would jump there.
+                                if (isActive) target = null
+                            }
+                        }
                     }
-                }
-                KanbanLaneChips(
-                    columns = filteredColumns,
-                    shown = shown.map { it.name },
-                    current = shown.getOrNull(lanes.firstVisibleItemIndex)?.name,
-                    onSelect = { name ->
-                        if (shown.none { it.name == name }) opened = opened + name
-                        target = name
-                    },
-                )
-                LazyRow(
-                    state = lanes,
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(
-                        start = ConduitSpacing.ScreenHorizontal,
-                        end = ConduitSpacing.ScreenHorizontal,
-                        top = 4.dp,
-                        bottom = if (bottomChrome > 0.dp) bottomChrome + 12.dp else 16.dp,
-                    ),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    items(shown, key = { it.name }) { column ->
-                        KanbanLaneCard(
-                            column = column,
-                            canMoveTasks = !controller.busy,
-                            onAddTask = { onAddTask(column.name) },
-                            onClickTask = onOpenTask,
-                            onQuickMoveTask = onQuickMoveTask,
-                        )
+                    // The lane most in view: the last one can't reach the leading edge.
+                    val current by remember {
+                        derivedStateOf {
+                            val info = lanes.layoutInfo
+                            info.visibleItemsInfo.maxByOrNull {
+                                minOf(it.offset + it.size, info.viewportEndOffset) - maxOf(it.offset, info.viewportStartOffset)
+                            }?.key
+                        }
+                    }
+                    KanbanLaneChips(
+                        columns = filteredColumns,
+                        shown = shown.map { it.name },
+                        current = (shown.firstOrNull { it.name == current } ?: shown.firstOrNull())?.name,
+                        onSelect = { name ->
+                            if (shown.none { it.name == name }) opened = opened + name
+                            target = name
+                        },
+                    )
+                    LazyRow(
+                        state = lanes,
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(
+                            start = ConduitSpacing.ScreenHorizontal,
+                            end = ConduitSpacing.ScreenHorizontal,
+                            top = 4.dp,
+                            bottom = if (bottomChrome > 0.dp) bottomChrome + 12.dp else 16.dp,
+                        ),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        items(shown, key = { it.name }) { column ->
+                            KanbanLaneCard(
+                                column = column,
+                                canMoveTasks = !controller.busy,
+                                onAddTask = { onAddTask(column.name) },
+                                onClickTask = onOpenTask,
+                                onQuickMoveTask = onQuickMoveTask,
+                            )
+                        }
                     }
                 }
             }
@@ -1014,6 +1039,7 @@ private fun KanbanWorkspaceBody(
 /**
  * Every lane as a chip with its count (iOS `columnJumpBar`): the lanes with cards first, the empty
  * ones, left off the board, under Empty. A tap brings the lane into view, opening an empty one.
+ * The row keeps the [current] lane's chip in view.
  */
 @Composable
 internal fun KanbanLaneChips(
@@ -1024,7 +1050,14 @@ internal fun KanbanLaneChips(
 ) {
     val view = LocalView.current
     val (open, folded) = columns.partition { it.name in shown }
+    val chips = rememberLazyListState()
+    val place = open.indexOfFirst { it.name == current }
+    LaunchedEffect(current, place) {
+        // About the middle; the row stops by itself at its two ends.
+        if (place >= 0) chips.animateScrollToItem(place, -chips.layoutInfo.viewportSize.width / 3)
+    }
     LazyRow(
+        state = chips,
         modifier = Modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = ConduitSpacing.ScreenHorizontal, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(7.dp),
@@ -1064,9 +1097,10 @@ internal fun KanbanLaneChips(
                 }
             }
         }
-        items(open, key = { it.name }) { chip(it) }
+        // No keys: the row would follow a chip that moves to the other end when its lane fills or empties.
+        items(open) { chip(it) }
         if (folded.isNotEmpty()) {
-            item(key = "empty_label") {
+            item {
                 Text(
                     text = tr("Empty"),
                     style = MaterialTheme.typography.labelSmall,
@@ -1074,7 +1108,7 @@ internal fun KanbanLaneChips(
                     modifier = Modifier.padding(start = 4.dp).semantics { heading() },
                 )
             }
-            items(folded, key = { it.name }) { chip(it) }
+            items(folded) { chip(it) }
         }
     }
 }
