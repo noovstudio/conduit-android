@@ -1021,11 +1021,10 @@ def runs(way, gateway):
         print(f"   {when}: {[text for text, *_ in nodes() if text]}", flush=True)
 
     def delete():
-        db = sqlite3.connect(home / "state.db", timeout=30)
-        with db:
-            db.execute("DELETE FROM messages WHERE session_id = ?", (ran["Tide check"]["id"],))
-            db.execute("DELETE FROM sessions WHERE id = ?", (ran["Tide check"]["id"],))
-        db.close()
+        path = f"/api/sessions/{ran['Tide check']['id']}"
+        now = dashboard("GET", f"{path}/mutation-snapshot", **where)
+        dashboard("DELETE", path, params={"profile": BOT, "request_id": str(uuid.uuid4()),
+                  "expected_revision": now["runtime_revision"], "expected_generation": now["runtime_generation"]})
 
     speak("in")
     tap_run("Tide check", "1-chat", TIDE, leaves=True)
