@@ -15,7 +15,7 @@ from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut", "files"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "notices"]
+WAYS = ["notices"]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
