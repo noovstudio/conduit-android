@@ -125,6 +125,16 @@ def tap(what, test, hold=False):
     sh(f"input swipe {x} {y} {x} {y} 1200" if hold else f"input tap {x} {y}")
 
 
+def type_in(text):
+    """Sets the text. send_keys pastes it and puts the old clipboard back after a second: a busy app then pastes nothing."""
+    phone(focused=True).set_text(text)
+    end = time.time() + 10
+    while not any(kind.endswith("EditText") and text in value for value, _, kind, _ in nodes()):
+        if time.time() > end:
+            raise RuntimeError(f"{text!r} never reached the field")
+        time.sleep(0.5)
+
+
 def numbers(text):
     return re.findall(r"\bw\d\d\b", text)
 
@@ -215,7 +225,7 @@ def join(way, gateway):
         open_chat(way)
         tap("the message field", lambda name, kind, top: kind == "android.widget.EditText")
         time.sleep(1)
-        phone.send_keys(f"count {way}")
+        type_in(f"count {way}")
         tap("Send", lambda name, kind, top: name == "Send")
         time.sleep(14)
         sh("input keyevent HOME" if way == "background" else "svc wifi disable; svc data disable")
@@ -281,7 +291,7 @@ def fail(way, gateway):
     open_chat(way)
     tap("the message field", lambda name, kind, top: kind == "android.widget.EditText")
     time.sleep(1)
-    phone.send_keys(f"count {way}")
+    type_in(f"count {way}")
     tap("Send", lambda name, kind, top: name == say("Send"))
     check_card("failed")
     open_chat(way)
@@ -481,7 +491,7 @@ def titles(way, gateway):
     tap("Search", lambda n, kind, top: n == "Search")
     tap("the search field", lambda n, kind, top: kind == "android.widget.EditText")
     time.sleep(1)
-    phone.send_keys(f"hello {way}")
+    type_in(f"hello {way}")
     time.sleep(3)
     tap_chat()
     expect(name, "3-from-search")
