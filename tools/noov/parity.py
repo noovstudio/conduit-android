@@ -80,6 +80,8 @@ only = tuple(p for p in only.split(",") if p)
 part, parts = map(int, (part or "1/1").split("/"))
 shots = [shot for shot in read(shots) if not only or shot["name"].startswith(only)]
 shots = split(shots, parts)[part - 1] if shots else sys.exit(f"no shot starts with {only}")
+if shots and shots[0]["name"] > "90-light":  # Another phone took 90, so this one is still dark.
+    shots = [shot for shot in MORE if shot["name"] == "90-light"] + shots
 out = Path(out)
 out.mkdir(parents=True, exist_ok=True)
 FONT = "0.9"  # Same as the phone this stands in for.
