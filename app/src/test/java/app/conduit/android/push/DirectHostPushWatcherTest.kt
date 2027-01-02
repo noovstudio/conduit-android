@@ -1532,6 +1532,54 @@ class DirectHostPushWatcherTest {
     }
 
     @Test
+    fun `each reply in the feed says its own words, also an older one and one that finished long after its text`() = runBlocking {
+        val store = InMemoryPushStore().apply { directReplyCursors = mapOf("wait:default" to 1000.0, "default" to 1000.0) }
+        var transcript: String? = """
+            {"messages":[
+              {"role":"user","content":"Bread?","timestamp":1001.0},
+              {"role":"assistant","content":"Bread is back.","timestamp":1010.0},
+              {"role":"user","content":"Fish?","timestamp":1020.0},
+              {"role":"assistant","content":"Let me look.","tool_calls":[{"id":"t"}],"timestamp":1021.0},
+              {"role":"tool","content":"","timestamp":1022.0},
+              {"role":"assistant","content":"Fish at\nnine.","timestamp":1030.0},
+              {"role":"user","content":"Table?","timestamp":1050.0},
+              {"role":"assistant","content":"Table four is booked.","timestamp":1060.0}
+            ]}
+        """.trimIndent()
+        var replies = listOf(1010.2, 1038.0, 1069.0)
+        val dashboard = DashboardRequest { _, path, _, _, _ ->
+            when (path) {
+                DirectHostPushWatcher.WAITING_PATH -> json(
+                    """{"waiting":[],"now":1070.0,"replies":[${replies.joinToString { """{"id":"c-$it","session_id":"c","at":$it}""" }}]}""",
+                )
+                DirectHostPushWatcher.LATEST_PREVIEW_PATH ->
+                    json("""{"sessions":{"c":{"role":"assistant","text":"Table four is booked.","at":1060.0}}}""")
+                "/api/sessions/c/messages" -> transcript?.let(::json) ?: throw IOException("no transcript")
+                else -> json("""{"rings":[],"cards":[],"sessions":[]}""")
+            }
+        }
+        val announced = mutableListOf<DirectAlert>()
+        val watcher = DirectHostPushWatcher(
+            dashboard = dashboard,
+            activeProfile = { "default" },
+            isSignedIn = { true },
+            memory = DirectPollMemory(store),
+            onAlert = { announced += it },
+            readReplyCursor = { store.directReplyCursors[it] },
+            writeReplyCursor = { k, v -> store.directReplyCursors = store.directReplyCursors + (k to v) },
+        )
+
+        assertEquals(3, watcher.pollOnce())
+        assertEquals(listOf("Bread is back.", "Fish at nine.", "Table four is booked."), announced.map { it.body })
+
+        // A chat that can't be read still announces its reply, without another reply's words.
+        transcript = null
+        replies = listOf(1069.5)
+        assertEquals(1, watcher.pollOnce())
+        assertNull(announced.last().body)
+    }
+
+    @Test
     fun `pollOnce polls all host profiles and surfaces room invites, room approvals, feed reports, link asks, and workstream finishes`() = runBlocking {
         val store = InMemoryPushStore()
         var workstreamsPayload = json(

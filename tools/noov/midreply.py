@@ -687,7 +687,7 @@ def sections(way, gateway):
     tap("Search", lambda n, kind, top: n == "Search")
     tap("the search field", lambda n, kind, top: kind == "android.widget.EditText")
     time.sleep(1)
-    phone.send_keys("Soup")
+    type_in("Soup")
     expect("7-search", ["Soup stock"])
     list_of("All")
     toggle("Older", "Yesterday", "Today", "Pinned")

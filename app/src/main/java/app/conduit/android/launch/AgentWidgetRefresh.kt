@@ -159,8 +159,16 @@ object AgentWidgetPrompt {
             listOf("limit" to "20", "order" to "latest", "include_compacted" to "true", "inline_images" to "false"),
             dashboardScope = dashboardScope,
         )
+        return finalReply(response, failureNotice)
+    }
+
+    /** [lastReply] in a transcript page already read; [until] asks for the chat as it stood at that time. */
+    internal fun finalReply(response: JsonObject, failureNotice: Boolean = false, until: Double? = null): String? {
         val rows = (response["messages"] ?: response["data"] ?: response["_array"]) as? JsonArray ?: return null
-        val last = rows.filterIsInstance<JsonObject>().lastOrNull { it.text("role") in TURN_ROLES && !isNote(it) } ?: return null
+        val last = rows.filterIsInstance<JsonObject>().lastOrNull { row ->
+            row.text("role") in TURN_ROLES && !isNote(row) &&
+                (until == null || row.text("timestamp")?.toDoubleOrNull()?.let { it <= until } == true)
+        } ?: return null
         if (last.text("role") != "assistant" || (last["tool_calls"] as? JsonArray).orEmpty().isNotEmpty()) return null
         // Hermes closes a turn that failed with a row of its own, which isn't the agent's answer.
         if (last.text("display_kind") == "failed_turn" && !failureNotice) return null

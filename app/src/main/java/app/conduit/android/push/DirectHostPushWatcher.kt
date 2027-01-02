@@ -7,6 +7,7 @@ import app.conduit.android.data.FeedsApi
 import app.conduit.android.data.NeedsYouWorkWait
 import app.conduit.android.data.tr
 import app.conduit.android.data.trf
+import app.conduit.android.launch.AgentWidgetPrompt
 import app.conduit.android.net.DashboardHttpException
 import app.conduit.android.proto.BotMode
 import app.conduit.android.proto.HermesCallsStatus
@@ -34,7 +35,6 @@ import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.put
 import java.util.concurrent.ConcurrentHashMap
-import kotlin.math.abs
 
 /**
  * One notification alert discovered directly from the authenticated Hermes
@@ -840,6 +840,7 @@ class DirectHostPushWatcher(
                 count += pulse?.dispatched ?: 0
                 val pulseHome = pulseHome()
 
+                val transcripts = mutableMapOf<String, JsonObject?>()
                 var safeCursor: Double? = null
                 var pendingTimestamp: Double? = null
                 var heldFrom: Double? = null
@@ -865,9 +866,18 @@ class DirectHostPushWatcher(
                     val preview = entry.alert.sessionId?.let { previews[it] }
                     val matchingPreview = preview?.takeIf { row ->
                         row.role == "assistant" &&
-                            (row.atSeconds == null || abs(row.atSeconds - ts) <= PREVIEW_MATCH_TOLERANCE_SECONDS)
+                            (row.atSeconds == null || ts - row.atSeconds in -REPLY_CLOCK_SLACK_SECONDS..PREVIEW_MATCH_TOLERANCE_SECONDS)
                     }
-                    val enrichedBody = entry.alert.body ?: matchingPreview?.text
+                    // The preview is the chat's newest message only, and a bot can finish well after it saved its
+                    // words: any other reply is looked up in the chat, as it stood when that reply finished.
+                    val enrichedBody = entry.alert.body ?: matchingPreview?.text ?: heldAlerts[entry.alert.id]?.alert?.body ?: entry.alert.sessionId?.let { id ->
+                        transcripts.getOrPut(id) { fetchTranscript(profile, id) }
+                            ?.let { AgentWidgetPrompt.finalReply(it, until = ts + REPLY_CLOCK_SLACK_SECONDS) }
+                            ?.replace(WHITESPACE, " ")?.take(REPLY_PREVIEW_CHARS)
+                    }
+                    if (replyCursorGeneration != startGeneration) {
+                        return PollOutcome.Ok(count, repliesFeedActive = feedCovered)
+                    }
                     if (isSilentBody(enrichedBody)) {
                         heldPulseReplies.remove(entry.alert.id)
                         continue
@@ -1561,6 +1571,10 @@ class DirectHostPushWatcher(
         }
     }
 
+    /** A chat's newest rows, or null when they can't be read: the reply is then announced without its words. */
+    private suspend fun fetchTranscript(profile: String, sessionId: String): JsonObject? =
+        (requestEndpoint(transcriptPath(sessionId), profile, TRANSCRIPT_QUERY) as? RequestResult.Ok)?.body
+
     /** The chats the host has muted; null when it couldn't be asked just now, so mute is unknown. */
     private suspend fun fetchMutedSessionIds(profile: String, nowMs: Long): Set<String>? =
         when (val res = requestEndpoint(MUTED_CHATS_PATH, profile)) {
@@ -1674,6 +1688,20 @@ class DirectHostPushWatcher(
         internal const val WAIT_CURSOR_PREFIX = "wait:"
         internal const val RING_CURSOR_PREFIX = "ring:"
         private const val PREVIEW_MATCH_TOLERANCE_SECONDS = 5.0
+        private const val REPLY_CLOCK_SLACK_SECONDS = 1.0
+        private const val REPLY_PREVIEW_CHARS = 300 // As long as the host's own previews.
+        private val WHITESPACE = Regex("\\s+")
+        private val TRANSCRIPT_QUERY = listOf(
+            "limit" to "200",
+            "order" to "latest",
+            "include_compacted" to "true",
+            "inline_images" to "false",
+            "omit_tool_outputs" to "true",
+        )
+
+        internal fun transcriptPath(sessionId: String): String =
+            "/api/sessions/${java.net.URLEncoder.encode(sessionId, "UTF-8").replace("+", "%20")}/messages"
+
         private const val SESSION_REPLIES_LIMIT = 50
         private val EXCLUDED_REPLY_SOURCES = setOf("cron", "kanban", "oneshot", "tool")
         private val SESSION_REPLIES_QUERY = listOf(
