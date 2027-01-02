@@ -86,6 +86,7 @@ class ClassicAudioRouteTest {
         try {
             val route = ClassicAudioRoute(app)
             route.start()
+            assertEquals(1, tracks.size)
             val track = tracks.single()
             assertEquals(AudioAttributes.USAGE_VOICE_COMMUNICATION, track.audioAttributes.usage)
             assertEquals(AudioTrack.PLAYSTATE_PLAYING, track.playState)
