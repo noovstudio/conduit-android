@@ -1185,9 +1185,12 @@ when you view or act on the specific thread they belong to:
   chats still notify. Closing or leaving the assistant, opening the chat or a live call in
   Conduit, turning the screen off, or a new assistant launch releases that hold,
   so background chats notify normally again.
-- **Approvals and questions:** answering an approval, finishing a clarify
-  prompt, or answering/dismissing an **Asked you** coordination question
-  dismisses that waiting notification (and any failed-answer retry notice).
+- **Approvals and questions:** **Always** asks again before it is sent, and
+  Cancel leaves the card waiting; Once, This session and Deny answer on the
+  first tap. Notifications and rooms offer only once or deny. Answering an
+  approval, finishing a clarify prompt, or answering/dismissing an
+  **Asked you** coordination question dismisses that waiting notification
+  (and any failed-answer retry notice).
   Server withdrawals (`approval.settled`, `request.cancel`, `clarify.expire`)
   and resuming a chat whose prompt already cleared also retire stale approval
   or clarify notifications without disturbing unrelated waits.
@@ -2619,8 +2622,9 @@ releases that hold.
   buttons, confirm or deny by voice (for example "yes", "start", "once", "no",
   or "not now" — the microphone wakes automatically even if Hermes is waiting
   mid-turn, unless you muted it), or type a confirmation/denial in the keyboard
-  composer. If a command approval does not offer `once`, say or type the
-  explicit choice (`this session` or `always`) rather than a generic "yes".
+  composer. If a command approval does not offer `once`, say or type
+  `this session` rather than a generic "yes". **Always** is given only by
+  tapping the card, which asks again first.
   When both a phone-change card and an approval card are showing at the same
   time, tap the card you mean rather than replying with bare "yes" or "no".
   Longer or unrelated prompts still go to Hermes as normal messages (queued as

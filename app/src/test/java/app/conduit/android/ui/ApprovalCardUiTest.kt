@@ -2,7 +2,11 @@ package app.conduit.android.ui
 
 import android.app.Application
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -78,4 +82,61 @@ class ApprovalCardUiTest {
             command = longLines("echo approval"),
             description = longLines("Deployment note"),
         )
+
+    private val question = "Always allow this command?"
+    private val sent = mutableListOf<String>()
+    private var shown by mutableStateOf(
+        Approval(sessionId = "sess-1", requestId = "req-1", command = "rm -rf build", description = "Clean the build."),
+    )
+
+    private fun showCard() = composeRule.setContent {
+        MaterialTheme(typography = ConduitTypography) { ApprovalCard(approval = shown, onChoice = { sent += it }) }
+    }
+
+    private fun tap(label: String) = composeRule.onNodeWithText(label).performClick()
+
+    @Test
+    fun `Always asks first, and Cancel sends nothing and leaves the card answerable`() {
+        showCard()
+        tap("Always")
+        assertEquals(emptyList<String>(), sent)
+        composeRule.onNodeWithText(question).assertIsDisplayed()
+        composeRule.onNodeWithText("Hermes will save this approval pattern for future commands.").assertIsDisplayed()
+
+        tap("Cancel")
+        composeRule.onNodeWithText(question).assertDoesNotExist()
+        assertEquals(emptyList<String>(), sent)
+        for (label in listOf("Once", "This session", "Always", "Deny")) composeRule.onNodeWithText(label).assertIsEnabled()
+        tap("Once")
+        assertEquals(listOf("once"), sent)
+    }
+
+    @Test
+    fun `agreeing to Always sends it once and closes the question`() {
+        showCard()
+        tap("Always")
+        tap("Always allow")
+        assertEquals(listOf("always"), sent)
+        composeRule.onNodeWithText(question).assertDoesNotExist()
+    }
+
+    @Test
+    fun `Once, This session and Deny answer on the first tap`() {
+        showCard()
+        for (label in listOf("Once", "This session", "Deny")) tap(label)
+        assertEquals(listOf("once", "session", "deny"), sent)
+        composeRule.onNodeWithText(question).assertDoesNotExist()
+    }
+
+    @Test
+    fun `the question goes when another command takes the card or it is answered elsewhere`() {
+        showCard()
+        for (next in listOf(shown.copy(requestId = "req-2", command = "rm -rf /"), shown.copy(status = ApprovalStatus.Expired))) {
+            tap("Always")
+            composeRule.onNodeWithText(question).assertIsDisplayed()
+            composeRule.runOnIdle { shown = next }
+            composeRule.onNodeWithText(question).assertDoesNotExist()
+        }
+        assertEquals(emptyList<String>(), sent)
+    }
 }

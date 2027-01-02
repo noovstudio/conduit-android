@@ -54,7 +54,10 @@ internal fun parsePhoneConfirmation(raw: String, change: PhoneChange, batchSize:
     return if (norm in NEGATIVE || norm == normalize(tr("Not now")) || (change.kind != PhoneChange.Kind.CANCEL_ALARM && norm in CANCEL)) false else null
 }
 
-/** Parses an unambiguous approval choice (`"once"`, `"session"`, `"always"`, `"deny"`) allowed by [approval]. */
+/**
+ * Parses an unambiguous approval choice (`"once"`, `"session"`, `"deny"`) allowed by [approval].
+ * Never `"always"`: that one is given only on the card, which asks again first.
+ */
 internal fun parseApprovalConfirmation(raw: String, approval: Approval): String? {
     val norm = normalize(raw)
     if (norm.isEmpty()) return null
@@ -65,7 +68,6 @@ internal fun parseApprovalConfirmation(raw: String, approval: Approval): String?
         "session", "this session", "for this session", "allow session", "allow this session",
         "allow for this session", normalize(tr("This session")),
         -> "session".takeIf(::allowed)
-        "always", "allow always", "always allow", normalize(tr("Always")) -> "always".takeIf(::allowed)
         normalize(tr("Deny")), in CANCEL, in NEGATIVE -> "deny".takeIf(::allowed)
         in AFFIRMATIVE -> "once".takeIf(::allowed)
         else -> null

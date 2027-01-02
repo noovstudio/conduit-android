@@ -60,12 +60,13 @@ class AssistantConfirmationTest {
         assertEquals(false, parsePhoneConfirmation("Not now", cancelAlarmChange))
     }
 
-    @Test fun `approval card parses once session always deny and respects offered choices`() {
+    @Test fun `approval card parses once session deny, never always, and respects offered choices`() {
         val full = approval()
         assertEquals("once", parseApprovalConfirmation("Yes.", full))
         assertEquals("once", parseApprovalConfirmation("Once", full))
         assertEquals("session", parseApprovalConfirmation("This session", full))
-        assertEquals("always", parseApprovalConfirmation("Always", full))
+        // Always is given only on the card, which asks again first.
+        for (phrase in listOf("Always", "Allow always", "Always allow.")) assertNull(phrase, parseApprovalConfirmation(phrase, full))
         assertEquals("deny", parseApprovalConfirmation("No", full))
         assertEquals("deny", parseApprovalConfirmation("Cancel", full))
 
@@ -78,7 +79,7 @@ class AssistantConfirmationTest {
         val persistentOnly = approval(choices = listOf("always", "deny"))
         assertNull(parseApprovalConfirmation("Yes", persistentOnly))
         assertNull(parseApprovalConfirmation("ok", persistentOnly))
-        assertEquals("always", parseApprovalConfirmation("Always", persistentOnly))
+        assertNull(parseApprovalConfirmation("Always", persistentOnly))
         assertEquals("deny", parseApprovalConfirmation("Deny", persistentOnly))
 
         val sessionOnly = approval(choices = listOf("session", "deny"))

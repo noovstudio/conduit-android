@@ -15,16 +15,23 @@ from urllib.parse import quote
 ESPRESSO = "Espresso machine shortlist"
 ROW_MENU = [["scrollto", ESPRESSO], ["hold", ESPRESSO]]
 CHAT_MENU = [["scrollto", ESPRESSO], ["tap", ESPRESSO], ["sleep", 3], ["tap", "Conversation options"]]
+MOCKUPS = "Clean up old mockups"
+ALWAYS = [["scrollto", MOCKUPS], ["tap", MOCKUPS], ["sleep", 3], ["tap", "Always"], ["see", "Always allow this command?"]]
 # Menus with large text and in the light theme. Only here: the iPhone run has no time to spare.
 # 90 leaves the app light for the ones after it, so these stay last.
 MORE = [
     {"name": "73-row-menu-large", "steps": ROW_MENU, "text": "large"},
     {"name": "74-chat-menu-large", "steps": CHAT_MENU, "text": "large"},
+    # Always asks again. Cancel has to leave the card as it was, so the next shot finds it still waiting.
+    {"name": "75-always-asks", "steps": ALWAYS},
+    {"name": "76-always-cancelled", "steps": [*ALWAYS, ["tap", "Cancel"], ["see", "This session"]]},
+    {"name": "77-always-asks-id", "steps": [*ALWAYS[:3], ["tap", "Selalu"], ["see", "Selalu izinkan perintah ini?"]], "lang": "id"},
     {"name": "90-light", "steps": [["tap", "Settings"], ["sleep", 1], *[["swipe", "up"]] * 3, ["scrollto", "Appearance"], ["tap", "Appearance"], ["sleep", 2], ["scrollto", "Light"], ["tap", "Light"]]},
     {"name": "91-filter-menu-light", "steps": [["tap", "Filter chats"]]},
     {"name": "92-row-menu-light", "steps": ROW_MENU},
     {"name": "93-chat-menu-light", "steps": CHAT_MENU},
     {"name": "94-bot-menu-light", "steps": [["tap", "Bots"], ["hold", "Chef"]]},
+    {"name": "94-always-asks-light", "steps": ALWAYS},
     # New chat under All asks which bot; 11 is the same list in the dark theme, from the plus in the bar.
     {"name": "95-new-chat-light", "steps": [["tapall"], ["taplow", "New chat"], ["sleep", 2]]},
     {"name": "96-new-chat-search", "steps": [["tapall"], ["taplow", "New chat"], ["field"], ["type", "che"], ["sleep", 2]]},
@@ -35,6 +42,8 @@ MORE = [
     {"name": "99-tasks-id", "steps": [["taplow", "Tugas"], ["sleep", 3]], "lang": "id"},
     {"name": "99-places-id-large", "steps": [["taplow", "Tempat"], ["sleep", 3]], "lang": "id", "text": "large"},
     {"name": "99-settings-id-large", "steps": [["taplow", "Pengaturan"], ["sleep", 2]], "lang": "id", "text": "large"},
+    # Last: it answers the approval the shots above need.
+    {"name": "99-always-agreed", "steps": [*ALWAYS, ["tap", "Always allow"], ["wait", "Done."]]},
 ]
 
 

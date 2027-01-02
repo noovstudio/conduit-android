@@ -174,6 +174,7 @@
     <string name="l_330ee73091bc" formatted="false">"Intent action"</string>
     <string name="l_3375b504337e" formatted="false">"Open Conduit to start a timer in the Clock app."</string>
     <string name="l_33d0ea58c2a6" formatted="false">"Hermes speech timed out."</string>
+    <string name="l_34385d2a457d" formatted="false">"Always allow this command?"</string>
     <string name="l_34c788194cdc" formatted="false">"Keeps its state on this phone"</string>
     <string name="l_34c808d0a63f" formatted="false">"News"</string>
     <string name="l_350b5499e018" formatted="false">"Allow Unrestricted battery use so Android doesn't pause background delivery"</string>
@@ -212,6 +213,7 @@
     <string name="l_401957a52dfd" formatted="false">"The dashboard returned an error (HTTP %s)."</string>
     <string name="l_401d8e67a365" formatted="false">"Put tabs in the order you want, and turn off the ones you don't use. Conduit opens on the first tab. Chats and Settings always stay in the bar, which holds up to five tabs."</string>
     <string name="l_40be377eb652" formatted="false">"Conduit needs notification access for this. You can allow it in Settings."</string>
+    <string name="l_41325daae407" formatted="false">"Always allow"</string>
     <string name="l_413930653306" formatted="false">"Message failed to send."</string>
     <string name="l_416e904bc508" formatted="false">"That notification name isn't allowed"</string>
     <string name="l_4241af2bd501" formatted="false">"The log keeps only explicit, redacted events."</string>
@@ -557,6 +559,7 @@
     <string name="l_b0b223288894" formatted="false">"This app already has %d reminders. Cancel one first."</string>
     <string name="l_b1130b2556a3" formatted="false">"This folder has too many items for Conduit to find the file in it."</string>
     <string name="l_b1453e0f8d2e" formatted="false">"Allow display over other apps"</string>
+    <string name="l_b1723bda6dba" formatted="false">"Hermes will save this approval pattern for future commands."</string>
     <string name="l_b18bfe398825" formatted="false">"The agent's reply didn't include a widget spec."</string>
     <string name="l_b18ce81df55c" formatted="false">"Asking…"</string>
     <string name="l_b2274271e5bb" formatted="false">"Allow Conduit to read notifications in Settings, then try again."</string>

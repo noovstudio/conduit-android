@@ -325,6 +325,7 @@
     <string name="l_338b88b45505" formatted="false">"cloudflared terpasang di komputer Hermes."</string>
     <string name="l_33d0ea58c2a6" formatted="false">"Waktu ucapan Hermes habis."</string>
     <string name="l_33d3a5fe0c08" formatted="false">"Gunakan nada dering yang sama dengan bot lain"</string>
+    <string name="l_34385d2a457d" formatted="false">"Selalu izinkan perintah ini?"</string>
     <string name="l_347aaa77ff82" formatted="false">"Tutup pesan kesalahan"</string>
     <string name="l_34c788194cdc" formatted="false">"Menyimpan statusnya di ponsel ini"</string>
     <string name="l_34c808d0a63f" formatted="false">"Berita"</string>
@@ -402,6 +403,7 @@
     <string name="l_4091db007453" formatted="false">"Pengaturan Firebase Anda sendiri"</string>
     <string name="l_40be377eb652" formatted="false">"Conduit memerlukan akses pemberitahuan untuk ini. Anda dapat mengizinkannya di Setelan."</string>
     <string name="l_411c1790761f" formatted="false">"Ganti dasbor"</string>
+    <string name="l_41325daae407" formatted="false">"Selalu izinkan"</string>
     <string name="l_413930653306" formatted="false">"Pesan gagal dikirim."</string>
     <string name="l_4155fd387d50" formatted="false">"Suara bicara profil default"</string>
     <string name="l_416e904bc508" formatted="false">"Nama pemberitahuan itu tidak diizinkan"</string>
@@ -1067,6 +1069,7 @@
     <string name="l_b0b223288894" formatted="false">"Aplikasi ini sudah punya %d pengingat. Batalkan salah satunya dulu."</string>
     <string name="l_b1130b2556a3" formatted="false">"Folder ini berisi terlalu banyak item sehingga Conduit tidak dapat menemukan filenya."</string>
     <string name="l_b1453e0f8d2e" formatted="false">"Izinkan tampil di atas aplikasi lain"</string>
+    <string name="l_b1723bda6dba" formatted="false">"Hermes akan menyimpan pola persetujuan ini untuk perintah selanjutnya."</string>
     <string name="l_b18bfe398825" formatted="false">"Balasan agen tidak menyertakan spesifikasi widget."</string>
     <string name="l_b18ce81df55c" formatted="false">"Bertanya…"</string>
     <string name="l_b1a20174b63e" formatted="false">"Anda sedang mengerjakan apa?"</string>

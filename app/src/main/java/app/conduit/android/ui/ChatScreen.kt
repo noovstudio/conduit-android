@@ -1821,7 +1821,7 @@ fun ChatScreen(
                         state.approval?.let { approval ->
                             ApprovalCard(
                                 approval = approval,
-                                onChoice = viewModel::answerApproval,
+                                onChoice = { viewModel.answerApproval(approval, it) },
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                             )
                         }

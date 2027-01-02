@@ -20,8 +20,13 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import app.conduit.android.ui.theme.ConduitColors
+import app.conduit.android.ui.theme.ConfirmationDialog
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Dp
@@ -48,6 +53,7 @@ sealed interface ApprovalChoice {
  * Pending command approval. Buttons:
  * Once / This session / Always / Deny → `"once"` / `"session"` / `"always"` / `"deny"`;
  * a session authority's prompt shows only the [Approval.choices] it accepts.
+ * Always asks again first, as on iOS (`ChatView.swift:6090`); the others answer at once.
  *
  * A card Hermes withdrew keeps its place but loses its buttons and says why,
  * as iOS' expired card does; one whose answer is on the wire takes no taps.
@@ -60,6 +66,8 @@ fun ApprovalCard(
     modifier: Modifier = Modifier,
     bodyMaxHeight: Dp = 160.dp,
 ) {
+    // Keyed on the approval: the question goes when the card is answered, withdrawn or replaced.
+    var confirmAlways by remember(approval) { mutableStateOf(false) }
     Card(
         modifier = modifier.fillMaxWidth().padding(vertical = 4.dp),
         shape = RoundedCornerShape(12.dp),
@@ -126,7 +134,7 @@ fun ApprovalCard(
                         FilledTonalButton(onClick = { onChoice("session") }, enabled = enabled) { Text(tr("This session")) }
                     }
                     if (shows("always")) {
-                        FilledTonalButton(onClick = { onChoice("always") }, enabled = enabled) { Text(tr("Always")) }
+                        FilledTonalButton(onClick = { confirmAlways = true }, enabled = enabled) { Text(tr("Always")) }
                     }
                     if (shows("deny")) {
                         Button(onClick = { onChoice("deny") }, enabled = enabled) { Text(tr("Deny")) }
@@ -134,5 +142,18 @@ fun ApprovalCard(
                 }
             }
         }
+    }
+    if (confirmAlways) {
+        ConfirmationDialog(
+            title = tr("Always allow this command?"),
+            message = tr("Hermes will save this approval pattern for future commands."),
+            confirmLabel = tr("Always allow"),
+            onConfirm = {
+                confirmAlways = false
+                onChoice("always")
+            },
+            onDismiss = { confirmAlways = false },
+            isDestructive = true,
+        )
     }
 }
