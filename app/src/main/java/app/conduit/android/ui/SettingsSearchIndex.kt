@@ -125,6 +125,11 @@ object SettingsSearchIndexRegistry {
             card(tr("Saved Dashboards"), tr("Add Dashboard"))
             card(tr("Combine Dashboards"))
         }
+        with(CONDUIT_PLUGIN) {
+            card(tr("Conduit plugin"), tr("Version"))
+            card(tr("Update notices"), tr("Ask to update for"))
+            card(tr("Do it manually"))
+        }
         with(HELP_PRIVACY) {
             card(tr("Hermes Conduit"), tr("Active profile"), tr("Version"))
             card(tr("Data handling"), tr("Delete Saved Chats"))

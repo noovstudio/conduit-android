@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -190,6 +191,7 @@ import app.conduit.android.data.FeedsState
 import app.conduit.android.data.HermesInboxState
 import app.conduit.android.data.HermesInboxStore
 import app.conduit.android.data.NotifierPluginCapabilities
+import app.conduit.android.data.PluginTarget
 import app.conduit.android.data.InstallationId
 import app.conduit.android.data.NeedsYouItem
 import app.conduit.android.data.NeedsYouKind
@@ -290,6 +292,7 @@ private val EMPTY_WAITS_FLOW = MutableStateFlow(emptyList<CombinedWait>())
 private val INFO_KEY_TO_DESTINATION: Map<String, SettingsDestination> = mapOf(
     "help" to SettingsDestination.HELP_PRIVACY, "diagnostics" to SettingsDestination.DIAGNOSTICS,
     "connection" to SettingsDestination.CONNECTION, "desktop" to SettingsDestination.CONDUIT_DESKTOP,
+    "plugin" to SettingsDestination.CONDUIT_PLUGIN,
     "calls" to SettingsDestination.CALLS, "health" to SettingsDestination.HEALTH,
     "phone" to SettingsDestination.PHONE, "location" to SettingsDestination.LOCATION,
     "shortcuts" to SettingsDestination.SHORTCUT_INBOX, "screen-question" to SettingsDestination.SCREEN_QUESTION,
@@ -463,6 +466,7 @@ fun SessionsScreen(
     }
     val inboxState by (effectiveInboxStore?.state ?: EMPTY_INBOX_STATE_FLOW).collectAsStateWithLifecycle()
     val pluginCaps by connection.pluginCapabilities.collectAsStateWithLifecycle()
+    val pluginTarget = remember(connection, dashboardUrl) { PluginTarget(appInstance?.dashboardRegistry?.activeId() ?: dashboardUrl, connection) }
     val feedsStore = remember(appInstance) { appInstance?.let { app -> runCatching { app.feedsStore }.getOrNull() } }
     val feedSnapshot by (feedsStore?.state ?: EMPTY_FEEDS_STATE_FLOW).collectAsStateWithLifecycle()
     val feedsState = feedSnapshot.forSignedInDashboard(feedsStore)
@@ -1076,6 +1080,16 @@ fun SessionsScreen(
                         onPairComputer = onPairComputer,
                     )
                 }
+                openInfoPage == "plugin" && appInstance != null -> {
+                    val group by appInstance.combinedDashboards.group.collectAsStateWithLifecycle()
+                    ConduitPluginScreen(
+                        controller = appInstance.conduitPlugin,
+                        target = pluginTarget,
+                        dashboardLabel = activeDashboardName.takeIf { viewModel.savedDashboards().size > 1 },
+                        others = group.filter { it.kept != null },
+                        onBack = { openInfoPage = null },
+                    )
+                }
                 openInfoPage == "desktop" -> ConduitDesktopScreen(
                     readDesktopSeen = { DesktopOffer.desktopSeen(connection.currentDashboardRequest()) },
                     connected = socketState == SocketState.Open,
@@ -1468,6 +1482,9 @@ fun SessionsScreen(
                                                 DesktopOffer(prefsContext).retire()
                                                 offersDesktop = false
                                             },
+                                            pluginNotice = appInstance?.conduitPlugin?.let { plugin ->
+                                                conduitPluginNotice(plugin, pluginTarget, socketState == SocketState.Open) { openInfoPage = "plugin" }
+                                            },
                                         )
                                         ChatListUpdatingPill(isUpdating = showsChatListUpdating(state, socketState))
                                     }
@@ -1590,6 +1607,7 @@ fun SessionsScreen(
                                         updateState = updateState,
                                         hasAvailableUpdate = hasAvailableUpdate,
                                         currentVersionName = appUpdater?.currentVersionName.orEmpty(),
+                                        pluginDetail = conduitPluginDetail(appInstance?.conduitPlugin, pluginTarget),
                                         onDownloadUpdate = { release -> appUpdater?.downloadUpdate(release) },
                                         onInstallUpdate = { appUpdater?.installReadyUpdate() },
                                         onCancelUpdateDownload = { appUpdater?.cancelDownload() },
@@ -2247,6 +2265,8 @@ internal fun V2ChatsTab(
     onClearError: () -> Unit,
     offersDesktop: Boolean,
     onRetireDesktopOffer: () -> Unit,
+    /** The Conduit plugin's update notice, while it has something to say. */
+    pluginNotice: (@Composable () -> Unit)? = null,
     searchMessages: (String) -> Flow<List<MessageHit>> = { emptyFlow() },
 ) {
     val bottomChrome = LocalShellBottomChrome.current
@@ -2528,12 +2548,20 @@ internal fun V2ChatsTab(
                 true
             }
 
+            val listState = rememberLazyListState()
+            val showsPluginNotice = pluginNotice != null && !isFilterActive && searchQuery.isBlank()
+            // A row put in above the first one would stay out of sight.
+            LaunchedEffect(showsPluginNotice) {
+                if (showsPluginNotice && listState.firstVisibleItemIndex <= 1) listState.scrollToItem(0)
+            }
             LazyColumn(
+                state = listState,
                 modifier = Modifier
                     .fillMaxSize()
                     .conduitSoftEdgeFade(top = 10.dp, bottom = 20.dp),
                 contentPadding = PaddingValues(top = 4.dp, bottom = bottomPadding),
             ) {
+                if (pluginNotice != null && showsPluginNotice) item(key = "plugin-notice") { pluginNotice() }
                 // Inline collapsible Projects shelf right above day-grouped sessions
                 if (showProjectsShelf) {
                     val projectsCollapsed = "projects_shelf" in collapsedSections

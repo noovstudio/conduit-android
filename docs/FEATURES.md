@@ -3051,8 +3051,8 @@ at the top:
 - **This app** — **Profiles**, **Appearance**, **Notifications**, plus
   Android-only **App Language**, **Biometric Lock**, and **Updates**.
 - **Server & help** — **Connection** (with live status dot), **Saved
-  Dashboards**, **Connection Setup**, **Help & privacy**, **Conduit for
-  desktop**, **Diagnostics**, and **Sign Out of This Dashboard**.
+  Dashboards**, **Connection Setup**, **Conduit plugin**, **Help & privacy**,
+  **Conduit for desktop**, **Diagnostics**, and **Sign Out of This Dashboard**.
 
 Typing in **Search settings** matches home rows, subpage cards and rows,
 picker options, and active `ProfileConfigSchema` fields (case-, accent-, and
@@ -3062,6 +3062,22 @@ opens the target page, scrolls to the matching card or row (including
 off-screen `LazyColumn` items and async-loaded profile settings), briefly
 highlights it with an accent border (honoring Reduce Motion), and moves
 accessibility focus to it.
+
+### Conduit plugin (**Settings > Server & help > Conduit plugin**)
+
+Shows the version of the Conduit plugin each dashboard runs, what a newer one
+brings, and **Update**, which asks first. The page names each step: the
+download, the restarts of the gateway and the dashboard, and the reconnect. A
+dashboard that doesn't answer while it restarts is waited for, not reported as
+a failure. While the gateway waits for running tasks, the page lists them and
+offers **Restart Now**. An update that is installed but not running yet reads
+as **Restart to finish updating**.
+
+**Update notices** picks which versions to ask about, on Chats too: every new
+version, stable versions only (the default), or never. The host's own nightly
+update follows once you pick here. Combined dashboards are listed below with
+their own updates, and **Do it manually** has the commands for a host that
+Conduit can't update.
 
 ## In-App Updates
 

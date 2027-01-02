@@ -172,6 +172,14 @@ class ConduitApp : Application() {
     lateinit var combinedDashboards: CombinedDashboards
         private set
 
+    /** Settings > Conduit plugin. It outlives the screens: an update goes on while the person reads a chat. */
+    val conduitPlugin by lazy {
+        app.conduit.android.data.ConduitPluginController(
+            prefs = getSharedPreferences("conduit_plugin", MODE_PRIVATE), http = httpClient, scope = appScope,
+            callActive = { app.conduit.android.ui.VoiceLaunch.active },
+        )
+    }
+
     /** What this phone's notifications know a chat's dashboard by: [far], or the one on screen for null. */
     fun pushIdOf(far: KeptDashboard?): String? =
         if (far != null) pushService.dashboardIdOf(far.baseUrl) else pushService.signedInDashboardId()

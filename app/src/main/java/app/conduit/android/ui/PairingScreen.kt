@@ -1615,7 +1615,7 @@ private fun FirebaseConfigField(
 }
 
 @Composable
-private fun SetupCommand(step: Int, title: String, command: String) {
+internal fun SetupCommand(step: Int, title: String, command: String) {
     val context = LocalContext.current
     var copied by remember(command) { mutableStateOf(false) }
     Column(

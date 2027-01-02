@@ -100,6 +100,8 @@ internal fun SettingsHomeTab(
     onOpenProfiles: () -> Unit,
     onSignOut: () -> Unit,
     onOpenDestination: (SettingsDestination, List<String>) -> Unit,
+    /** The Conduit plugin's version on this dashboard and whether it needs something. */
+    pluginDetail: String = "",
 ) {
     val bottomPadding = maxOf(SettingsBottomClearance, LocalShellBottomChrome.current + 20.dp)
     val focusManager = LocalFocusManager.current
@@ -198,6 +200,7 @@ internal fun SettingsHomeTab(
             row("connection", CONNECTION, tr("Connection"), connectionDetail, Icons.Rounded.CloudDone, statusColor, dot = statusColor)
             row("saved-dashboards", SAVED_DASHBOARDS, tr("Saved Dashboards"), savedDashboardsDetail, Icons.Rounded.Dns, ConduitColors.Accent)
             row("connection-setup", CONNECTION_SETUP, tr("Connection Setup"), tr("Test, troubleshoot, or change your connection"), Icons.Rounded.SettingsEthernet, ConduitColors.AuraText)
+            row("conduit-plugin", CONDUIT_PLUGIN, tr("Conduit plugin"), pluginDetail, Icons.Rounded.Extension, ConduitColors.AuraText)
             row("help-privacy", HELP_PRIVACY, tr("Help & privacy"), tr("App information and data handling"), Icons.Rounded.Info, ConduitColors.TextSecondary)
             row("conduit-desktop", CONDUIT_DESKTOP, tr("Conduit for desktop"), tr("Windows, Mac and Linux"), Icons.Rounded.Computer, ConduitColors.Accent)
             row("diagnostics", DIAGNOSTICS, tr("Diagnostics"), tr("Recent app events, for troubleshooting"), Icons.Rounded.BugReport, ConduitColors.TextSecondary)

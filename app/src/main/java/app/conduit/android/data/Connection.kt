@@ -2946,6 +2946,20 @@ class Connection(
         }
     }
 
+    /** Requests for the Conduit plugin's update on the dashboard signed in to now, null when there is none. */
+    fun pluginRequest(): PluginRequest? {
+        val scope = (credentials ?: store.load() ?: return null).baseUrl
+        return PluginRequest { method, path, query, body ->
+            val client = restClientFor(scope) ?: throw CancellationException("left the dashboard")
+            val timeout = when {
+                path.startsWith(PluginUpdater.AGENT_PLUGINS_PATH) -> 180_000L
+                "force" to "true" in query && path == GatewayWork.RESTART_NOW_PATH -> 40_000L
+                else -> 12_000L
+            }
+            client.json(method, path, query, body, callTimeoutMs = timeout, sendOnce = method != "GET")
+        }
+    }
+
     /**
      * Pins a plugin request handle to the active dashboard client; aborts if the sign-in changes, or
      * the profile when [expectedProfile] names one.

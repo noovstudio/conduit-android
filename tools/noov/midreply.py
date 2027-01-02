@@ -10,7 +10,9 @@ bots wait for, until both are answered. Then the projects of two bots under All.
 All and of one bot, closed and opened, and what a search finds in closed ones. Then three replies in one chat on a
 phone that never picked what notifications show: each line says its own words. Then words selected in a reply: Quote
 stands beside Copy. Then the past runs of a bot's scheduled jobs: a tap opens the chat, or says why not. Then
-another Kanban board, picked with the lane chips scrolled away: they start over and follow the lanes. Sample data only.
+another Kanban board, picked with the lane chips scrolled away: they start over and follow the lanes. Then the Conduit
+plugin, put back one version on the sample host and updated from Settings: every restart is named, none reads as a
+failure. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py list                                         prints the ways for steps.py, needs no phone
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
@@ -20,7 +22,8 @@ from pathlib import Path
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut", "files"]
 WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "quotes", "runs", "lanes",
-        "sections", "notices"]  # Add new ones before these two: closed sections and notifications can hide what another way looks for.
+        "sections", "notices", "plugin"]  # Add new ones before these three: closed sections and notifications can hide what another way looks for,
+# and "plugin" restarts Hermes.
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
@@ -1142,6 +1145,91 @@ def lanes(way, gateway):
     return not problems
 
 
+def plugin(way, gateway):
+    """Settings > Conduit plugin updates the sample host's plugin, in Indonesian, and says so through its restarts."""
+    home, problems, seen = Path(os.environ["DEMO_WORK"]) / "home/plugins/conduit_push", [], []
+
+    def git(*args):
+        return subprocess.run(["git", "-C", home, *args], check=True, capture_output=True, text=True, timeout=120).stdout
+
+    def runs():
+        try:
+            return dashboard("GET", "/api/plugins/conduit_push/capabilities")
+        except (httpx.HTTPError, RuntimeError):
+            return {}  # It restarts.
+
+    def wait_until(what, test, seconds):
+        end = time.time() + seconds
+        while not test():
+            if time.time() > end:
+                raise RuntimeError(f"{what} never came")
+            time.sleep(2)
+
+    def version(commit):
+        return re.search(r'^version:\s*"?([\d.]+)', git("show", f"{commit}:plugin.yaml"), re.M)[1]
+
+    git("fetch", "--depth", "40", "origin", "HEAD")
+    newest = version("FETCH_HEAD")
+    older = next(c for c in git("log", "--format=%H", "FETCH_HEAD").split() if version(c) != newest)
+    git("reset", "--hard", older)
+    for chat in wait_for(gateway.rpc("session.active_list"))["sessions"]:  # The demo holds one at an approval, and no dashboard restarts under it.
+        if chat["status"] != "idle":
+            wait_for(gateway.rpc("session.interrupt", {"session_id": chat["id"]}))
+    before = runs()["boot_id"]
+    dashboard("POST", "/api/plugins/conduit_push/self/restart")
+    wait_until("the older plugin", lambda: runs().get("boot_id", before) != before, 120)
+    old = runs()["loaded_version"]
+    print(f"   the sample host runs {old}, {newest} is out", flush=True)
+
+    speak("in")
+    sh(f"am force-stop {package}")
+    start_app()
+    tap("the Settings tab", lambda n, kind, top: n.startswith(say("Settings")) and top > 2100)
+    time.sleep(3)
+    for _ in range(8):
+        if any(text == say("Conduit plugin") and top < 1900 for text, _, _, (_, top, *_) in nodes()):
+            break
+        sh("input swipe 540 1700 540 900 400")
+        time.sleep(1)
+    photograph(f"{way}-1-settings")
+    tap("Conduit plugin", lambda n, kind, top: n.startswith(say("Conduit plugin")) and top < 2100)
+    update = say("Update to %s").replace("%s", "")
+    find("the update", lambda n, kind, top: n.startswith(update), 60)
+    time.sleep(3)
+    photograph(f"{way}-2-update")
+    if old not in [text for text, *_ in nodes()]:
+        problems.append(f"the page doesn't show the version that runs, {old}")
+    tap("the update", lambda n, kind, top: n.startswith(update))
+    time.sleep(1)
+    photograph(f"{way}-3-asks")
+    tap("the yes", lambda n, kind, top: n == say("Update and Restart Hermes"))
+
+    steps = [say(name) for name in ("Downloading the plugin…", "Restarting the gateway…", "Letting running tasks finish…",
+                                    "Restarting the dashboard…", "Reconnecting…")]
+    ready, failed = say("Conduit plugin %s is ready").replace("%s", newest), say("Couldn't update the Conduit plugin")
+    end, last = time.time() + 420, None
+    while time.time() < end and last not in (ready, failed):
+        last = next((text for text, *_ in nodes() if text in (*steps, ready, failed)), last)
+        if last and last not in seen:
+            seen.append(last)
+            photograph(f"{way}-4-{len(seen)}")
+        time.sleep(0.5)
+    print("   it said:", seen, flush=True)
+    photograph(f"{way}-5-end")
+    if last != ready:
+        problems.append(f"it ended with {last!r}: {[text for text, *_ in nodes()][:25]}")
+    if not set(seen) & set(steps[1:]):
+        problems.append("it never said that Hermes restarts")
+    if (now := runs().get("loaded_version")) != newest:
+        problems.append(f"the host runs {now}, not {newest}")
+    sh("input swipe 540 1900 540 500 500")
+    time.sleep(2)
+    photograph(f"{way}-6-below")
+    speak("en")
+    print("MIDREPLY", way, "; ".join(problems) or f"ok: {old} became {newest}, with every restart named", flush=True)
+    return not problems
+
+
 async def sign_in():
     return await Gateway(url, user, password).__aenter__()
 
@@ -1156,7 +1244,7 @@ for way in ways:
     sh("wm density reset")  # The panels leave a wide screen behind.
     speak("en")
     try:
-        ok = (files if way == "files" else notices if way == "notices" else quotes if way == "quotes" else runs if way == "runs" else lanes if way == "lanes" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
+        ok = (plugin if way == "plugin" else files if way == "files" else notices if way == "notices" else quotes if way == "quotes" else runs if way == "runs" else lanes if way == "lanes" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)

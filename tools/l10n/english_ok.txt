@@ -12,6 +12,9 @@ Vertex AI
 Alibaba Cloud
 Conduit
 
+# A file name
+CHANGELOG.md
+
 # Written for the model, not for people
 Conduit doesn't let Hermes change this setting to that value.
 The user turned off Hermes changing Conduit settings.

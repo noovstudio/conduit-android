@@ -18,6 +18,12 @@ data class NotifierPluginCapabilities(
     val bootId: String? = null,
     val hermesName: String? = null,
     val degraded: List<String> = emptyList(),
+    /** The plugin says which version the dashboard runs (0.24+). */
+    val reportsRuntime: Boolean = loadedVersion != null,
+    /** Who keeps the plugin up to date on a managed host ("" when it doesn't say), null when the person does. */
+    val managedBy: String? = null,
+    /** Which versions Hermes' own nightly update installs there; null when the plugin can't be told. */
+    val hostChannel: PluginHostChannel? = null,
 ) {
     sealed interface State {
         /** Not asked yet, or the host could not answer (transient error / offline). */
@@ -195,6 +201,13 @@ data class NotifierPluginCapabilities(
                 bootId = bootId,
                 hermesName = hermesName,
                 degraded = degraded,
+                reportsRuntime = "loaded_version" in response,
+                managedBy = if ((response["managed"] as? JsonPrimitive)?.booleanOrNull == true) {
+                    response.stringOrNull("managed_by").orEmpty().trim().filterNot(Char::isISOControl).take(80)
+                } else {
+                    null
+                },
+                hostChannel = PluginHostChannel.parse(response["update_channel"] as? JsonObject),
             )
         }
 
