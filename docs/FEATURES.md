@@ -191,6 +191,8 @@ again.* or *Sign In required*.
   While it is picked, **All** is named beside its faces, like a picked bot.
   **New chat** then asks which bot, the one in use first; closing the list
   starts nothing, and **All** stays picked.
+  Tap **Pinned** or a day to close or open it. The choice is kept on this phone
+  and shared with each bot's own list; a search or a status filter opens all.
   The filter button under it always names the whole choice: the icons beside
   it move closer together, and a longer choice gets a row of its own.
 - **Projects** lists every bot's projects while Chats shows **All**, with the

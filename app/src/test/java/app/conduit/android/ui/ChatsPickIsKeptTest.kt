@@ -7,6 +7,7 @@ import android.provider.Settings
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import app.conduit.android.ConduitApp
 import app.conduit.android.FakeAesSpi
@@ -225,6 +227,37 @@ class ChatsPickIsKeptTest {
         tap(hasText("Scheduled")); await(picked("Laras"))
         close(); open(); showChats()
         assertPicked("All")
+    }
+
+    /** The heading of today's chats, which opens and closes them. */
+    private val today = hasText("Today") and hasClickAction()
+
+    private fun assertListed(vararg chats: String) {
+        repeat(20) { pass(100) }
+        assertEquals(chats.toList(), listOf("Laras note", "Atlas note").filter { isShown(hasText(it)) })
+    }
+
+    @Test fun `a section closed under All stays closed after a relaunch, and in one bot's list`() {
+        pick("All")
+        tap(today); assertListed()
+        close(); open(); showChats()
+        await(picked("All")); await(today); assertListed()
+        tap(chip("Atlas")); await(picked("Atlas")); await(today); assertListed()
+        tap(today); assertListed("Atlas note")
+        tap(chip("All")); await(picked("All")); assertListed("Laras note", "Atlas note")
+        close(); open(); showChats()
+        assertPicked("All")
+    }
+
+    @Test fun `a search under All finds a chat in a closed section, which is closed again afterwards`() {
+        pick("All")
+        tap(today); assertListed()
+        tap(hasContentDescription("Search"))
+        rule.onNode(hasSetTextAction()).performTextInput("atlas")
+        await(hasText("Atlas note"))
+        check(!isShown(today)) { "a search can't close a section; on screen: ${shown()}" }
+        rule.onNode(hasSetTextAction()).performTextClearance()
+        await(today); assertListed()
     }
 
     private val goldPlus = hasTestTag("mainActionButton")
