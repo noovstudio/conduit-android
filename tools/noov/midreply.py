@@ -9,7 +9,8 @@ on Bots, and a muted unread chat under All. Then the name on top of another bot'
 bots wait for, until both are answered. Then the projects of two bots under All. Then the sections of
 All and of one bot, closed and opened, and what a search finds in closed ones. Then three replies in one chat on a
 phone that never picked what notifications show: each line says its own words. Then words selected in a reply: Quote
-stands beside Copy. Then the past runs of a bot's scheduled jobs: a tap opens the chat, or says why not. Sample data only.
+stands beside Copy. Then the past runs of a bot's scheduled jobs: a tap opens the chat, or says why not. Then
+another Kanban board, picked with the lane chips scrolled away: they start over and follow the lanes. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
 import asyncio, base64, functools, hashlib, html, json, os, re, sqlite3, struct, subprocess, sys, threading, time, uuid, zlib
@@ -17,7 +18,7 @@ from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut", "files"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "sections", "notices", "quotes", "runs"]
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "sections", "notices", "quotes", "runs", "lanes"]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
@@ -1034,6 +1035,65 @@ def runs(way, gateway):
     return not problems
 
 
+def lanes(way, gateway):
+    """Another board starts at its first lane with the chips at their left end, and the chips follow a swipe over the lanes."""
+    work, problems = Path(os.environ["DEMO_WORK"]), []
+
+    def kanban(*args):
+        return subprocess.run([work / "src/.venv/bin/hermes", "kanban", *args], env={**os.environ, "HERMES_HOME": str(work / "home")},
+                              check=True, capture_output=True, text=True, timeout=90).stdout
+
+    listed = dashboard("GET", "/api/plugins/kanban/boards")
+    full = next(b.get("name") or b["slug"] for b in listed["boards"] if b["slug"] == listed["current"])
+    kanban("boards", "create", "clients", "--name", "Clients")  # Only finished cards, beside the demo's board of five lanes.
+    for name in ("Menu for the harbour cafe", "Photos for the bakery"):
+        kanban("--board", "clients", "complete", json.loads(kanban("--board", "clients", "create", name, "--json"))["id"], "--summary", "Delivered")
+
+    def chips():
+        """The chips on the screen from the left: name, left, height. The lanes below repeat the names."""
+        names = [say(name) for name in ("Triage", "To Do", "Scheduled", "Ready", "Running", "Blocked", "Review", "Done")]
+        found = [(text, left, (top + bottom) // 2) for text, _, _, (left, top, _, bottom) in nodes() if text in names and top > 500]
+        return sorted((c for c in found if c[2] - min(f[2] for f in found) < 30), key=lambda c: c[1])
+
+    def swipe(y, times, millis):
+        for _ in range(times):
+            sh(f"input swipe 950 {y} 150 {y} {millis}")
+            time.sleep(1)
+
+    def pick(now, then):
+        tap(now, lambda n, kind, top: n == now and top > 400)
+        time.sleep(1)
+        x, y = [((l + r) // 2, (t + b) // 2) for text, _, _, (l, t, r, b) in nodes() if text == then][-1]
+        sh(f"input tap {x} {y}")
+        time.sleep(5)
+
+    def expect(when, name, first):
+        photograph(f"{way}-{when}")
+        row = chips()
+        print(f"   {when}: {row}", flush=True)
+        if not (row[0][0] == say(name) and row[0][1] < 200 if first else say(name) in [c[0] for c in row]):
+            problems.append(f"{when}: the chips show {[c[0] for c in row]}, not {say(name)!r}{' first' if first else ''}")
+
+    speak("in")
+    sh(f"am force-stop {package}")
+    start_app()
+    tap("the Tasks tab", lambda n, kind, top: n.startswith(say("Tasks")) and top > 2100)
+    time.sleep(6)
+    expect("1-full", "To Do", True)
+    swipe(chips()[0][2], 1, 1500)  # Slow, so the row stops halfway instead of at its end.
+    photograph(f"{way}-2-chips-scrolled")
+    pick(full, "Clients")
+    expect("3-only-done", "Done", True)
+    swipe(chips()[0][2], 1, 1500)
+    pick("Clients", full)
+    expect("4-full-again", "To Do", True)
+    swipe(1500, 6, 250)
+    expect("5-lanes-swiped", "Done", False)
+    speak("en")
+    print("MIDREPLY", way, "; ".join(problems) or "ok: another board started at its first lane, and the chips followed the lanes", flush=True)
+    return not problems
+
+
 async def sign_in():
     return await Gateway(url, user, password).__aenter__()
 
@@ -1058,6 +1118,8 @@ if "lostpanel" in ways and "quotes" not in ways:
     ways.append("quotes")
 if "lostpanel" in ways and "runs" not in ways:
     ways.append("runs")
+if "lostpanel" in ways and "lanes" not in ways:
+    ways.append("lanes")
 if "cut" in ways and "files" not in ways:
     ways.append("files")
 if "refused" in ways and "notices" not in ways:  # Last: what it turns on can cover the other screens.
@@ -1065,7 +1127,7 @@ if "refused" in ways and "notices" not in ways:  # Last: what it turns on can co
 for way in ways:
     speak("en")
     try:
-        ok = (files if way == "files" else notices if way == "notices" else quotes if way == "quotes" else runs if way == "runs" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
+        ok = (files if way == "files" else notices if way == "notices" else quotes if way == "quotes" else runs if way == "runs" else lanes if way == "lanes" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)
