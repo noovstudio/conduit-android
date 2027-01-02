@@ -41,6 +41,7 @@ import app.conduit.android.data.AppStrings
 import app.conduit.android.data.ChatCategoriesScope
 import app.conduit.android.data.ChatCategoriesStorage
 import app.conduit.android.data.ChatCategoriesStore
+import app.conduit.android.data.ChatListSections
 import app.conduit.android.data.CombinedDashboard
 import app.conduit.android.data.Credentials
 import app.conduit.android.data.DashboardMark
@@ -48,6 +49,7 @@ import app.conduit.android.data.InMemoryCredentialStore
 import app.conduit.android.data.NeedsYouItem
 import app.conduit.android.data.NeedsYouKind
 import app.conduit.android.data.SessionSource
+import app.conduit.android.data.chatSource
 import app.conduit.android.net.AuthMode
 import app.conduit.android.proto.SessionSummary
 import app.conduit.android.ui.theme.AccentChoice
@@ -122,7 +124,7 @@ class ChatCategoriesUiTest {
     private fun show(
         vararg rows: SessionSummary, search: String = "", sources: Set<SessionSource> = emptySet(), all: AllChats? = null,
         waits: List<NeedsYouItem> = emptyList(), local: LocalChatFilter = LocalChatFilter.None,
-        onOpen: (String) -> Unit = {},
+        closed: Set<String> = emptySet(), onOpen: (String) -> Unit = {},
     ) {
         connection.sessionsResult = rows.toList()
         connection.saved = credentials.load()
@@ -131,7 +133,7 @@ class ChatCategoriesUiTest {
             MaterialTheme {
                 val state by viewModel.state.collectAsState()
                 var prompt by remember { mutableStateOf<ChatCategoryPrompt?>(null) }
-                var collapsed by remember { mutableStateOf(emptySet<String>()) }
+                var collapsed by remember { mutableStateOf(closed) }
                 V2ChatsTab(
                     state = state,
                     stripProfiles = listOf("default"),
@@ -406,6 +408,58 @@ class ChatCategoriesUiTest {
         compose.onNodeWithContentDescription("Filter chats", useUnmergedTree = true).performClick()
         compose.onNodeWithText("Sources").assertExists()
         compose.onNodeWithText("Show in Chats").assertDoesNotExist()
+    }
+
+    private fun showAll(
+        search: String = "", sources: Set<SessionSource> = emptySet(), local: LocalChatFilter = LocalChatFilter.None,
+    ) {
+        connection.profilesResult = listOf("default")
+        connection.profileChatsResult = mapOf("default" to listOf(
+            chat("pin", 3, pinned = true, unread = true), chat("now", 0, unread = true), chat("before", 1, unread = true),
+            chat("week", 4, unread = true), chat("old", 30, unread = true),
+        ))
+        val home = DashboardMark("home", "Home", "H", 0)
+        val list = CombinedChatsViewModel(MutableStateFlow(listOf(CombinedDashboard(home, connection))))
+        show(
+            search = search, sources = sources, local = local, closed = ChatListSections.COLLAPSED_BY_DEFAULT,
+            all = AllChats(list, listOf(home), faceOf = { null }, onOpen = {}, onRename = {}, onDelete = {}),
+        )
+    }
+
+    @Test fun `every section of All closes and opens on its own and keeps its count`() {
+        showAll()
+        // As on a first launch of iOS: the older ones start closed.
+        assertGone("Chat week"); assertGone("Chat old")
+        for ((title, id) in listOf("Pinned" to "pin", "Today" to "now", "Yesterday" to "before")) {
+            text("Chat $id").assertExists()
+            text(title).performClick(); compose.waitForIdle()
+            assertGone("Chat $id")
+        }
+        // Closed, each still says how many it holds.
+        compose.onAllNodesWithText("1", useUnmergedTree = true).assertCountEquals(5)
+        for ((title, id) in listOf("Pinned" to "pin", "Today" to "now", "Yesterday" to "before", "Last 7 days" to "week", "Older" to "old")) {
+            text(title).performClick(); compose.waitForIdle()
+            text("Chat $id").assertExists()
+        }
+    }
+
+    @Test fun `a search under All lists what a closed section holds`() {
+        showAll(search = "old")
+        text("Chat old").assertExists()
+        text("Older").performClick(); compose.waitForIdle()
+        text("Chat old").assertExists()
+    }
+
+    @Test fun `a status filter under All opens every section`() {
+        showAll(local = LocalChatFilter.Unread)
+        for (id in listOf("pin", "now", "before", "week", "old")) text("Chat $id").assertExists()
+    }
+
+    @Test fun `a source under All only narrows the list, so its sections still close`() {
+        showAll(sources = setOf(chat("any", 0).chatSource))
+        assertGone("Chat old")
+        text("Older").performClick(); compose.waitForIdle()
+        text("Chat old").assertExists()
     }
 
     @Test fun `only folders indent filed chats and Show more`() {

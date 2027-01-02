@@ -427,6 +427,9 @@ internal fun CombinedChatList(
     state: CombinedChatsState,
     bottomPadding: Dp,
     onRefresh: () -> Unit,
+    /** The closed sections, or null while a search or status filter keeps every one open (iOS `sectionsCollapsible`). */
+    collapsed: Set<String>?,
+    onToggleSection: (String) -> Unit,
     found: MessagesFound<CombinedHit> = MessagesFound(),
     foundRow: @Composable (CombinedHit) -> Unit = {},
     row: @Composable (CombinedChat) -> Unit,
@@ -445,16 +448,22 @@ internal fun CombinedChatList(
                     )
                 }
             }
-            val (pinned, rest) = chats.partition { it.session.pinned }
-            if (pinned.isNotEmpty()) {
-                item(key = "pinned") { ConduitSectionHeader(title = tr("Pinned"), count = pinned.size) }
-                items(pinned, key = { it.key }) { row(it) }
-            }
-            rest.groupBy { chat -> daySectionKey(chat.session.updatedAt ?: 0.0, System.currentTimeMillis()) }
-                .forEach { (day, dayChats) ->
-                    item(key = "day-$day") { ConduitSectionHeader(title = daySectionTitle(day), count = dayChats.size) }
-                    items(dayChats, key = { it.key }) { row(it) }
+            fun section(key: String, title: String, rows: List<CombinedChat>) {
+                val closed = collapsed?.contains(key)
+                item(key = "section-$key") {
+                    ConduitSectionHeader(
+                        title = title,
+                        count = rows.size,
+                        collapsed = closed,
+                        onToggleCollapse = if (closed == null) null else ({ onToggleSection(key) }),
+                    )
                 }
+                if (closed != true) items(rows, key = { it.key }) { row(it) }
+            }
+            val (pinned, rest) = chats.partition { it.session.pinned }
+            if (pinned.isNotEmpty()) section("pinned", tr("Pinned"), pinned)
+            rest.groupBy { chat -> daySectionKey(chat.session.updatedAt ?: 0.0, System.currentTimeMillis()) }
+                .forEach { (day, dayChats) -> section(day, daySectionTitle(day), dayChats) }
             messagesFound(found.hits, found.searching, key = { it.chat.key }, row = foundRow)
         }
     }
