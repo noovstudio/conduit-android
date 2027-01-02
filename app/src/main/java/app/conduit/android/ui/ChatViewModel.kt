@@ -297,10 +297,10 @@ class ChatViewModel(
     /** The dashboard's address, for a reply picture's relative path. */
     private val baseUrl: String? = connection.savedCredentials()?.baseUrl
 
-    // the whole reply attached to the next message (the "Replying to…" chip)
+    // the quotes attached to the next message (the composer's chips)
     private val _replyReference = MutableStateFlow<ComposerReplyReference?>(null)
 
-    /** The reply waiting to travel with the next message, or null. */
+    /** The quotes waiting to travel with the next message, or null. */
     val replyReference: StateFlow<ComposerReplyReference?> = _replyReference.asStateFlow()
 
     // the profile's busy input mode (display.busy_input_mode), read from the gateway
@@ -451,9 +451,11 @@ class ChatViewModel(
     internal val onOriginalDashboard get() = cacheDashboard != null && cacheDashboard == connection.savedCredentials()?.baseUrl &&
         bubbleDrafts === connection.bubbleDrafts
 
-    /** When the bubble closes after Back, only the unsent composer needs to stay. */
+    /** When the chat is left, or its bubble closes after Back, only the unsent composer needs to stay. */
     internal fun saveBubbleDraft() {
-        if (closed.value || !onOriginalDashboard) return
+        if (closed.value || !onOriginalDashboard || ids.stored.isBlank()) return
+        // The outbox puts a failed message's own words back by itself.
+        if (attachments.value.isEmpty() && holdsRestoredDraft()) return
         if (composer.value.isEmpty() && attachments.value.isEmpty() && replyReference.value == null) return
         bubbleDrafts[bubbleProfile to ids.stored] = BubbleDraft(composer.value, attachments.value, replyReference.value)
     }
@@ -467,9 +469,13 @@ class ChatViewModel(
     private fun takeBubbleDraft(): Boolean {
         if (!onOriginalDashboard) return false
         val draft = trackedSessionIds().firstNotNullOfOrNull { bubbleDrafts.remove(bubbleProfile to it) } ?: return false
+        if (holdsRestoredDraft()) {  // The draft is what those words had become.
+            _composer.value = ""
+            _replyReference.value = null
+        }
         setComposer(if (composer.value.isEmpty()) draft.text else mergeComposerDraft(composer.value, draft.text))
         _attachments.value = draft.files + _attachments.value
-        if (_replyReference.value == null) _replyReference.value = draft.reply
+        attachQuotes(draft.reply)
         return true
     }
 
@@ -502,7 +508,11 @@ class ChatViewModel(
     private val heldBeforeOpen: Set<String> = HeldSends.all(ids.stored).map { it.id }.toSet()
 
     /** Tracks the failed outbox row whose draft populated the composer, so Retry clears it only if unchanged. */
-    private var restoredFailedDraft: Pair<String, String>? = null
+    private var restoredFailedDraft: Triple<String, String, List<String>>? = null
+
+    /** The composer holds a failed message's words and quotes, unchanged. */
+    private fun holdsRestoredDraft() =
+        restoredFailedDraft?.let { it.second == _composer.value && it.third == _replyReference.value?.quotes.orEmpty() } == true
 
     /** A send made now waits: the socket is down, or the chat is still opening. */
     private val mustHold: Boolean
@@ -976,9 +986,9 @@ class ChatViewModel(
     // --- quote ---
 
     /**
-     * Quote puts the message's words in the composer as a Markdown blockquote
+     * Quote on your own message puts its words in the composer as a Markdown blockquote
      * (iOS `ChatQuote.blockquote` + `inserting`), ready for a reply underneath.
-     * iOS uses this for selected text and for Quote on your own message.
+     * Words of a reply or a scheduled report go through [replyTo] instead.
      */
     fun quote(text: String) {
         val quote = ChatQuote.blockquote(text)
@@ -996,18 +1006,26 @@ class ChatViewModel(
     }
 
     /**
-     * Quote under a reply (iOS `replyInComposer`, AppState+Composer.swift:48):
-     * the whole reply is attached to the next message, shown as a removable
-     * "Replying to…" chip instead of pasting `> ` lines.
+     * A whole reply, or words selected in one or in a scheduled report (iOS
+     * `replyInComposer` and `quoteIntoComposer`): attached to the next message
+     * after any quote already there, as a removable chip. The draft stays as typed.
      */
     fun replyTo(text: String) {
         if (text.isBlank()) return
-        _replyReference.value = ComposerReplyReference(authorName = resolvedAgentName(), text = text)
+        attachQuotes(ComposerReplyReference(authorName = resolvedAgentName(), text = text.trim()))
     }
 
-    /** The chip's ×: the reply no longer travels with the next message. */
-    fun clearReply() {
-        _replyReference.value = null
+    private fun attachQuotes(added: ComposerReplyReference?) {
+        if (added != null) _replyReference.value = _replyReference.value?.adding(added) ?: added
+    }
+
+    private fun attachQuotes(held: HeldSends.Held) {
+        if (held.replyQuotes.isNotEmpty()) attachQuotes(ComposerReplyReference(resolvedAgentName(), held.replyQuotes))
+    }
+
+    /** A chip's ×: that quote no longer travels with the next message. */
+    fun removeQuote(index: Int) {
+        _replyReference.value = _replyReference.value?.removing(index)
     }
 
     /** A picked, captured or pasted file joins the composer's strip. */
@@ -1742,7 +1760,7 @@ class ChatViewModel(
                     applyImmediate { it.copy(error = dashboardErrorMessage(t)) }
                 }
                 _composer.value = text                       // keep the text in the composer
-                _replyReference.value = reference
+                attachQuotes(reference)
                 refreshSuggestions(text)
             }
         }
@@ -1840,7 +1858,7 @@ class ChatViewModel(
                     applyImmediate { it.copy(error = dashboardErrorMessage(t)) }
                 }
                 _composer.value = text
-                _replyReference.value = reference
+                attachQuotes(reference)
                 refreshSuggestions(text)
             }
         }
@@ -2010,7 +2028,7 @@ class ChatViewModel(
                     // An upload can take minutes: keep what was typed and attached meanwhile.
                     val restored = listOf(draft, _composer.value).filter { it.isNotBlank() }.joinToString("\n")
                     _composer.value = restored
-                    _replyReference.value = _replyReference.value ?: reference
+                    attachQuotes(reference)
                     _attachments.value = attachments + _attachments.value
                     pendingScreenshot?.let { screenQuestions?.restorePending(it, trackedSessionIds()) }
                     refreshSuggestions(restored)
@@ -2201,7 +2219,7 @@ class ChatViewModel(
                     }
                 }
                 _composer.value = draft                      // keep the text in the composer
-                _replyReference.value = reference
+                attachQuotes(reference)
                 refreshSuggestions(draft)
             }
         }
@@ -2309,7 +2327,7 @@ class ChatViewModel(
             spoken = spoken,
             possiblySent = possiblySent,
             draftText = draftText,
-            replyQuote = reference?.text,
+            replyQuotes = reference?.quotes.orEmpty(),
             profile = activeProfile,
             dashboard = connection.savedCredentials()?.baseUrl,
             submissionId = submissionId,
@@ -2323,7 +2341,7 @@ class ChatViewModel(
             if (existingId != null) dropHeldRow(existingId)
             if (clearComposer && draftText != null) {
                 _composer.value = draftText
-                _replyReference.value = reference
+                attachQuotes(reference)
                 refreshSuggestions(draftText)
             }
             applyImmediate { it.copy(error = tr("Couldn't save message to send later. Try again."), busy = false) }
@@ -2390,9 +2408,9 @@ class ChatViewModel(
     private fun maybeRestoreFailedDraft(held: HeldSends.Held) {
         if (held.status != OutboxStatus.Failed || _composer.value.isNotEmpty() || _replyReference.value != null || restoredFailedDraft?.first == held.id) return
         val draft = held.draftText ?: held.text
-        restoredFailedDraft = held.id to draft
+        restoredFailedDraft = Triple(held.id, draft, held.replyQuotes)
         _composer.value = draft
-        _replyReference.value = held.replyQuote?.let { ComposerReplyReference(authorName = resolvedAgentName(), text = it) }
+        attachQuotes(held)
         refreshSuggestions(draft)
     }
 
@@ -2422,7 +2440,7 @@ class ChatViewModel(
             return
         }
         showHeldRow(entry.copy(status = OutboxStatus.Pending, errorMessage = null, possiblySent = false), clearBusy = false)
-        if (restoredFailedDraft?.first == id && _composer.value == restoredFailedDraft?.second) {
+        if (restoredFailedDraft?.first == id && holdsRestoredDraft()) {
             _composer.value = ""
             _replyReference.value = null
             refreshSuggestions("")
@@ -4115,9 +4133,7 @@ class ChatViewModel(
                 if (HeldSends.remove(key, held.id, wasDelivered = false)) {
                     dropHeldRow(held.id)
                     _composer.value = held.draftText ?: held.text
-                    _replyReference.value = held.replyQuote?.let {
-                        ComposerReplyReference(authorName = resolvedAgentName(), text = it)
-                    }
+                    attachQuotes(held)
                     refreshSuggestions(_composer.value)
                     applyImmediate { it.copy(error = errorMsg, busy = false) }
                     return
@@ -4482,8 +4498,10 @@ object HeldSends {
         val possiblySent: Boolean = false,
         /** What the composer held, for a failure that puts the words back. */
         val draftText: String? = null,
-        /** The whole reply the message quotes, for putting the chip back too. */
+        /** The one quote a message held by an earlier version has. */
         val replyQuote: String? = null,
+        /** What the message quotes, for putting the chips back too. */
+        val replyQuotes: List<String> = listOfNotNull(replyQuote),
         /** The profile the chat is resumed in (a bot's chat lives in its own). */
         val profile: String? = null,
         /** The dashboard (its address) the message was written for; only that one is sent it. */

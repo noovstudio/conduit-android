@@ -104,11 +104,13 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
@@ -338,7 +340,7 @@ fun Composer(
     onStop: () -> Unit,
     onSubmitMode: (BusyInputMode) -> Unit,
     onPickChoice: (ComposerSendChoice) -> Unit = {},
-    onRemoveReply: () -> Unit,
+    onRemoveReply: (Int) -> Unit,
     onAttachmentAdded: (Attachment) -> Unit = {},
     onAttachmentRemoved: (String) -> Unit = {},
     onAttachmentFailed: (String) -> Unit = {},
@@ -528,7 +530,7 @@ fun Composer(
                     Column {
                         suggestions()
                         if (replyReference != null) {
-                            ReplyReferenceChip(
+                            QuoteChips(
                                 reference = replyReference,
                                 onRemove = onRemoveReply,
                                 modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 10.dp),
@@ -1378,6 +1380,75 @@ private fun ComposerActionButton(
             }
         }
     }
+}
+
+/** The quotes waiting to go: one as the "Replying to…" chip, several as numbered chips in a row (iOS `quoteChips`). */
+@Composable
+private fun QuoteChips(reference: ComposerReplyReference, onRemove: (Int) -> Unit, modifier: Modifier = Modifier) {
+    if (reference.quotes.size == 1) {
+        ReplyReferenceChip(reference, { onRemove(0) }, modifier)
+        return
+    }
+    val label = tr("Quotes")
+    Row(
+        modifier = modifier.semantics { contentDescription = label }.horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        reference.excerpts.forEachIndexed { index, excerpt -> QuoteChip(index + 1, excerpt) { onRemove(index) } }
+    }
+}
+
+@Composable
+private fun QuoteChip(number: Int, excerpt: String, onRemove: () -> Unit) {
+    val shape = RoundedCornerShape(ConduitRadius.ReplyChip)
+    val label = trf("Quote %s: %s", number, excerpt)
+    Row(
+        modifier = Modifier
+            .widthIn(max = 240.dp)
+            .clip(shape)
+            .background(ConduitColors.TextPrimary.copy(alpha = 0.05f), shape)
+            .border(0.5.dp, ConduitColors.CardStroke, shape)
+            .padding(start = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(
+            modifier = Modifier.weight(1f, fill = false).clearAndSetSemantics { contentDescription = label },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            QuoteNumberBadge(number, color = ConduitColors.OnAccent, background = ConduitColors.Accent)
+            Text(
+                text = excerpt,
+                color = ConduitColors.TextPrimary,
+                style = MaterialTheme.typography.labelMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Box(
+            modifier = Modifier.size(44.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onRemove),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Close,
+                contentDescription = trf("Remove quote %s", number),
+                tint = ConduitColors.TextSecondary,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+    }
+}
+
+@Composable
+internal fun QuoteNumberBadge(number: Int, color: Color, background: Color, modifier: Modifier = Modifier) {
+    Text(
+        text = "$number",
+        color = color,
+        style = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center,
+        modifier = modifier.background(background, CircleShape).widthIn(min = 18.dp).padding(horizontal = 5.dp, vertical = 1.dp),
+    )
 }
 
 /**

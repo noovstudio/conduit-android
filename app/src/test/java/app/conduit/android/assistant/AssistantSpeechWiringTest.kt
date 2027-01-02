@@ -550,6 +550,7 @@ class AssistantSpeechWiringTest {
 
     private fun leaveDraft(): Pair<ChatViewModel, ActivityController<AssistantActivity>> {
         allowBubble()
+        connection.resetBubbleDrafts()  // A chat left with a draft keeps it, so a second round would start with the first one's.
         val store = ViewModelStore()
         val chat = routeChat(store)
         chat.send("Question")

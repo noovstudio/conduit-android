@@ -92,6 +92,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role as SemanticsRole
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
@@ -172,7 +174,8 @@ fun MessageItem(
     message: ChatMessage,
     canReact: Boolean = false,
     onQuote: (String) -> Unit = {},
-    onReply: (String) -> Unit = {},
+    /** Quotes a reply or a scheduled report, whole or the words selected in it; [onQuote] has your own message's. */
+    onReply: (String) -> Unit = onQuote,
     onReact: (String) -> Unit = {},
     onBranch: (String) -> Unit = {},
     onRetry: (String) -> Unit = {},
@@ -289,7 +292,6 @@ fun MessageItem(
             message = message,
             widgetScope = widgetScope,
             canReact = canReact,
-            onQuote = onQuote,
             onReply = onReply,
             onReact = onReact,
             onBranch = onBranch,
@@ -341,7 +343,7 @@ fun MessageItem(
                     resolvePicture = resolvePicture,
                     pictureBaseUrl = pictureBaseUrl,
                     onOpenPicture = onOpenPicture,
-                    onQuote = onQuote,
+                    onQuote = onReply,
                     player = reportPlayer,
                     modifier = modifier,
                 )
@@ -678,8 +680,9 @@ private fun UserBubble(
     // A mini app request carries a guide and a tag carries a note for the agent; the bubble (and copy, quote, edit)
     // shows only the user's words.
     val ownText = remember(message.text) { shownUserText(message.text) }
-    val reply = remember(ownText) { ReplyQuoteEnvelope.parse(ownText) }
+    val reply = remember(ownText) { QuotedPartsEnvelope.parseAny(ownText) }
     val displayText = reply?.message?.let(::shownUserText) ?: ownText
+    val ownWords = reply?.ownWords(displayText) ?: displayText
     val bubbleShape = RoundedCornerShape(ConduitRadius.UserBubble)
     val isSteer = message.displayKind == "steer"
 
@@ -740,9 +743,7 @@ private fun UserBubble(
                             )
                         }
                     }
-                    reply?.let {
-                        ReplyReferenceQuoteCard(quote = it.quote)
-                    }
+                    reply?.let { QuotedPartsCards(it.parts) }
                     if (displayText.isNotEmpty()) {
                         QuotableSelection(onQuote) {
                             MarkdownContent(
@@ -779,8 +780,8 @@ private fun UserBubble(
                 canReact = canReact,
                 selectedEmoji = message.reactions.firstOrNull { it.isFromUser }?.emoji,
                 onDismiss = { menuOpen = false },
-                onCopy = { copyMessageText(context, displayText) },
-                onQuote = { onQuote(displayText) },
+                onCopy = { copyMessageText(context, ownWords) },
+                onQuote = { onQuote(ownWords) },
                 onReact = onReact,
             )
         }
@@ -823,11 +824,39 @@ private fun UserBubble(
             canReact = canReact,
             mine = message.reactions.firstOrNull { it.isFromUser }?.emoji,
             onReact = {},
-            onCopy = { copyMessageText(context, displayText) },
-            onQuote = { onQuote(displayText) },
-            onEditAndResend = { onEditAndResend(displayText) },
+            onCopy = { copyMessageText(context, ownWords) },
+            onQuote = { onQuote(ownWords) },
+            onEditAndResend = { onEditAndResend(ownWords) },
             pinned = pinned,
         )
+    }
+}
+
+/** A sent message's quotes: one as its card, several numbered, each with the comment iOS or the desktop put under it. */
+@Composable
+private fun QuotedPartsCards(parts: List<QuotedPartsEnvelope.Part>) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        parts.forEachIndexed { index, part ->
+            if (parts.size == 1 && part.comment.isEmpty()) {
+                ReplyReferenceQuoteCard(part.quote)
+                return@forEachIndexed
+            }
+            val label = trf("Quote %s", index + 1)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                QuoteNumberBadge(
+                    number = index + 1,
+                    color = ConduitColors.Accent,
+                    background = Color.White,
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = label },
+                )
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    ReplyReferenceQuoteCard(part.quote)
+                    if (part.comment.isNotEmpty()) {
+                        Text(part.comment, color = ConduitColors.OnUserBubble, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -885,7 +914,6 @@ private fun AssistantMessage(
     widgetScope: String,
     turnStartedAtMillis: Long? = null,
     canReact: Boolean,
-    onQuote: (String) -> Unit,
     onReply: (String) -> Unit,
     onReact: (String) -> Unit,
     onBranch: (String) -> Unit,
@@ -1084,7 +1112,7 @@ private fun AssistantMessage(
                 }
 
                 if (proseForDisplay.isNotEmpty()) {
-                    QuotableSelection(onQuote) {
+                    QuotableSelection(onReply) {
                         MarkdownContent(
                             content = shownReply,
                             modifier = Modifier.fillMaxWidth(),
@@ -1176,7 +1204,7 @@ private fun AssistantMessage(
                                 resolvePicture = resolvePicture,
                                 pictureBaseUrl = pictureBaseUrl,
                                 onOpenPicture = onOpenPicture,
-                                onQuote = onQuote,
+                                onQuote = onReply,
                                 videoClient = videoClient,
                                 readVideoBytes = readVideoBytes,
                                 downloadVideoFile = downloadVideoFile,

@@ -2566,7 +2566,9 @@ internal class RouteChat(private val store: ViewModelStore, create: () -> ChatVi
     })[ChatViewModel::class.java]
 
     override fun onCleared() {
-        if (!AssistantActivity.takeChatStore(chat, store)) store.clear()
+        if (AssistantActivity.takeChatStore(chat, store)) return
+        chat.saveBubbleDraft()
+        store.clear()
     }
 }
 

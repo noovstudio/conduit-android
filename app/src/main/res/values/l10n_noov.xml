@@ -39,6 +39,7 @@
     <string name="l_0a2065094fd2" formatted="false">"Reminder · %s · %s"</string>
     <string name="l_0a58c7aa35e9" formatted="false">"Optional. The widget and health sharing will both update while Conduit is closed."</string>
     <string name="l_0ab0ad89321f" formatted="false">"Added to Conduit reminders"</string>
+    <string name="l_0b123e59a4f6" formatted="false">"Quote %s"</string>
     <string name="l_0b6489e34f0e" formatted="false">"Changed — tap again"</string>
     <string name="l_0bfcedb7b534" formatted="false">"Require broadcast token"</string>
     <string name="l_0c03c9a810ff" formatted="false">"Offer the current screen's text or a screenshot in the assistant overlay. Nothing is sent unless you turn it on for that turn. Password, OTP, and payment fields and hidden views are skipped in extracted screen text when apps mark them, but screenshots are not redacted and may include visible sensitive content."</string>
@@ -207,6 +208,7 @@
     <string name="l_3ca525c14d56" formatted="false">"Ask about screen"</string>
     <string name="l_3cbea86bdded" formatted="false">"Chrome opens the app. Tap Install app in Chrome's menu (⋮)."</string>
     <string name="l_3cf7818ffbf6" formatted="false">"Listening · Tap to resume reply"</string>
+    <string name="l_3d2c89947a74" formatted="false">"Quote %s: %s"</string>
     <string name="l_3da4c59c3d68" formatted="false">"Running in the background"</string>
     <string name="l_3dd250d18d68" formatted="false">"%s is larger than your server takes in one upload. If Hermes is behind a proxy, raise the proxy's upload limit."</string>
     <string name="l_3dd8e9f73655" formatted="false">"This app now opens inside Conduit"</string>
@@ -396,6 +398,7 @@
     <string name="l_79cc4c1c8041" formatted="false">"Default assistant"</string>
     <string name="l_79cd7c971fe3" formatted="false">"Change Connection signs out of this dashboard so you can enter the new address."</string>
     <string name="l_7af936fc7703" formatted="false">"goal %s"</string>
+    <string name="l_7b0257ce75ad" formatted="false">"Quotes"</string>
     <string name="l_7b1b17d2c65d" formatted="false">"Too many attempts. Try again shortly."</string>
     <string name="l_7b597c0f485d" formatted="false">"Try assistant overlay"</string>
     <string name="l_7b60a3b27ac4" formatted="false">"Context compression was aborted; the transcript is unchanged."</string>
@@ -634,6 +637,7 @@
     <string name="l_c547efa1fa7a" formatted="false">"Reminders can be at most a year ahead"</string>
     <string name="l_c57b360f3b45" formatted="false">"Copy quote"</string>
     <string name="l_c5b82e6969a1" formatted="false">"Default ringtone"</string>
+    <string name="l_c6c901495d44" formatted="false">"Remove quote %s"</string>
     <string name="l_c6fb01587a89" formatted="false">"That item isn't on this phone any more."</string>
     <string name="l_c753dab68c38" formatted="false">"Background sync"</string>
     <string name="l_c75b33a28922" formatted="false">"Hermes listens on port %s for every device that can reach its host, over plain HTTP. Each report needs its feed's token."</string>

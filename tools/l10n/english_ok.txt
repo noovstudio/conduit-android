@@ -160,6 +160,7 @@ User commands
 Session not found
 Failed to load resource: the server responded with a status of 403
 [Replying to your earlier message]
+[Replying to parts of earlier messages]
 Hey 
 O Hermes
 For more information on this error

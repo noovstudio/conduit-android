@@ -261,6 +261,38 @@ class ChatOutboxViewModelTest {
     }
 
     @Test
+    fun `waiting and failed messages keep every quote, and an edited failed draft comes back once`() = runTest(dispatcher) {
+        val saved = mutableMapOf<String, String>()
+        HeldSends.useStorage(object : OutboxStorage {
+            override fun get(key: String): String? = saved[key]
+            override fun putSync(key: String, value: String): Boolean { saved[key] = value; return true }
+            override fun removeSync(key: String): Boolean { saved.remove(key); return true }
+        })
+        val (_, offline) = openChat(socketState = SocketState.Closed)
+        offline.replyTo("one"); offline.replyTo("two")
+        offline.send("words")
+        advanceUntilIdle()
+        assertEquals(listOf("one", "two"), single().replyQuotes)
+        assertTrue(saved.values.any { "\"replyQuotes\":[\"one\",\"two\"]" in it })
+
+        HeldSends.clear()
+        HeldSends.add(stored, heldEntry())
+        val conn = FakeConnection().apply { this.saved = Credentials("https://a.example", AuthMode.Token("tok"), "default") }
+        val first = ChatViewModel.forStored(conn, stored)
+        advanceUntilIdle()
+        assertEquals("draft reply", first.composer.value)
+        first.saveBubbleDraft()
+        assertTrue("the outbox has those words already", conn.bubbleDrafts.isEmpty())
+        first.onComposerChange("draft reply, changed")
+        first.saveBubbleDraft()
+        val again = ChatViewModel.forStored(conn, stored)
+        again.restoreBubbleDraft()
+        advanceUntilIdle()
+        assertEquals("draft reply, changed", again.composer.value)
+        assertEquals(listOf("quoted line"), again.replyReference.value?.quotes)
+    }
+
+    @Test
     fun `storage failure keeps draft intact, foreground reconnect respects baseline, and all fallback paths keep submissionId`() = runTest(dispatcher) {
         val failingStorage = object : OutboxStorage {
             override fun get(key: String): String? = null

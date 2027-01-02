@@ -905,17 +905,22 @@ def notices(way, gateway):
 
 
 def quotes(way, gateway):
-    """Words selected in a reply or a sent message: Quote stands right after Copy, alone on screen, and takes only them."""
+    """Words selected in a reply wait over the composer as chips, add up, outlast leaving the chat and are sent; your own
+    message's go in the draft. Quote stands right after Copy, alone on screen, and takes only the selected words."""
     problems = []
     sh("wm density reset")
     made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop"}))
     wait_for(gateway.run_turns(made["session_id"], [{"match": "weather at the harbour"}]))
-    sh(f"am force-stop {package}; am start -n {package}/app.conduit.android.MainActivity --es app.conduit.android.push.session_id "
-       f"{made.get('stored_session_id') or made['session_id']} --es app.conduit.android.push.type response.ready")
+    chat = made.get("stored_session_id") or made["session_id"]
+    opens = f"am start -n {package}/app.conduit.android.MainActivity --es app.conduit.android.push.session_id {chat} --es app.conduit.android.push.type response.ready"
+    sh(f"am force-stop {package}; {opens}")
 
     def box(words):
         find(repr(words), lambda name, kind, top: words in name and kind != "android.widget.EditText")
-        boxes = [b for text, label, kind, b in nodes() if words in (text or label) and kind != "android.widget.EditText"]
+        screen = list(nodes())
+        field = min((b[1] for _, _, kind, b in screen if kind == "android.widget.EditText"), default=9999)
+        # A chip over the composer repeats the words.
+        boxes = [b for text, label, kind, b in screen if words in (text or label) and kind != "android.widget.EditText" and b[1] < field - 250]
         return min(boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
 
     def draft():
@@ -945,26 +950,62 @@ def quotes(way, gateway):
             problems.append(f"{when}, the menu read {row}")
         return quotes_seen
 
-    def quote(first, last, when, expected):
-        before = draft() if any(kind == "android.widget.EditText" and text.startswith(">") for text, _, kind, _ in nodes()) else ""
-        if select(first, last, when):
-            tap("Quote", lambda name, kind, top: name == say("Quote"))
-            time.sleep(2)
-            photograph(f"{way}-{when}-quoted")
-            added = draft().removeprefix(before.rstrip()).strip()
-            if added != expected:
-                problems.append(f"{when}, the composer got {added!r}, not {expected!r}")
+    def close_keyboard():
         if "mInputShown=true" in sh("dumpsys input_method"):  # Without a keyboard, Back leaves the chat.
             sh("input keyevent BACK")
             time.sleep(1)
 
+    def check(when, chips, words):
+        """The chips over the composer, one unnumbered or several numbered, and the draft under them."""
+        time.sleep(2)
+        photograph(f"{way}-{when}")
+        screen = list(nodes())
+        numbered = [label for _, label, _, _ in screen if re.match(say("Quote %s: %s") % (r"\d+", ""), label)]
+        want = [say("Quote %s: %s") % (n, chip) for n, chip in enumerate(chips, 1)] if len(chips) > 1 else []
+        single = any(label == say("Remove quoted reply") for _, label, _, _ in screen)
+        if numbered != want or single != (len(chips) == 1) or (single and not any(text == chips[0] for text, *_ in screen)):
+            problems.append(f"{when}, the chips were {numbered or single}, not {chips}")
+        # An empty field can answer with its placeholder.
+        if draft().strip() != words if words else "Which day" in draft():
+            problems.append(f"{when}, the draft was {draft()!r}, not {words!r}")
+
+    def quote(first, last, when, chips, words):
+        if select(first, last, when):
+            tap("Quote", lambda name, kind, top: name == say("Quote"))
+            check(f"{when}-quoted", chips, words)
+        close_keyboard()
+
     time.sleep(6)
-    quote("Rain falls", None, "1-word", "> Rain")
-    quote("Rain falls", "Sun on Friday", "2-paragraphs-and-list",
-          "> Rain falls on the harbour today.\n> Wind turns north tomorrow.\n> Sun on Friday")
-    select("forecast --days", None, "3-code")
-    quote("weather at the", None, "4-sent-message", "> weather")
-    print("MIDREPLY", way, "; ".join(problems) or "ok: Quote stood beside Copy and took only the selected words", flush=True)
+    lines = ["Rain falls on the harbour today.", "Wind turns north tomorrow.", "Sun on Friday"]
+    words = "Which day is best?"
+    quote("weather at the", None, "1-sent-message", [], "> weather")
+    tap("the composer", lambda name, kind, top: kind == "android.widget.EditText")
+    time.sleep(1)
+    type_in(words)
+    close_keyboard()
+    quote("Rain falls", None, "2-word", ["Rain"], words)
+    quote("Rain falls", "Sun on Friday", "3-paragraphs-and-list", ["Rain", " ".join(lines)], words)
+    select("forecast --days", None, "4-code")
+    tap("the first quote's X", lambda name, kind, top: name == say("Remove quote %s") % 1)
+    check("5-removed", [" ".join(lines)], words)
+    close_keyboard()
+    quote("Rain falls", None, "6-again", [" ".join(lines), "Rain"], words)
+    sh("input keyevent BACK")
+    find("the chat list", lambda name, kind, top: name.startswith(say("Chats")) and top > 2100)
+    sh(opens)
+    find("the chat again", lambda name, kind, top: kind == "android.widget.EditText")
+    check("7-left-and-back", [" ".join(lines), "Rain"], words)
+    tap("Send", lambda name, kind, top: name == say("Send"))
+    time.sleep(8)
+    check("8-sent", [], "")
+    expected = "[Replying to parts of earlier messages]\n1. > " + "\n   > ".join(lines) + f"\n\n2. > Rain\n\n{words}"
+    sent = [str(row.get("content")) for row in dashboard("GET", f"/api/sessions/{chat}/messages")["messages"] if row["role"] == "user"][-1]
+    if not sent.startswith(expected):
+        problems.append(f"Hermes got {sent!r}, not {expected!r}")
+    screen = list(nodes())
+    if any("Replying to parts" in text + label for text, label, *_ in screen) or not any(say("Quote %s") % 2 in text + label for text, label, *_ in screen):
+        problems.append("the sent message didn't show its quotes as cards")
+    print("MIDREPLY", way, "; ".join(problems) or "ok: selected words waited as chips, outlasted leaving the chat and were sent; Quote stood beside Copy", flush=True)
     return not problems
 
 

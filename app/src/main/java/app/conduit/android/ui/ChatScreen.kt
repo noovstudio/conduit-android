@@ -1909,7 +1909,7 @@ fun ChatScreen(
                                 ShareActionsBus.hide()
                                 viewModel.submitChoice(composerText, choice)
                             },
-                            onRemoveReply = viewModel::clearReply,
+                            onRemoveReply = viewModel::removeQuote,
                             onAttachmentAdded = viewModel::addAttachment,
                             onAttachmentRemoved = viewModel::removeAttachment,
                             onAttachmentFailed = viewModel::attachmentFailed,

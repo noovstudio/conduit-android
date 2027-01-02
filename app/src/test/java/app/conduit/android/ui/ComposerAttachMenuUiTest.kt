@@ -57,6 +57,8 @@ class ComposerAttachMenuUiTest {
     private fun photoItem() = composeRule.onNodeWithText("Photo library")
     private fun openAttachMenu() { addButton().performClick(); photoItem().assertIsDisplayed() }
 
+    private var quotes by mutableStateOf<ComposerReplyReference?>(null)
+
     private fun mount(initialText: String = "", withLaterBackHandler: Boolean = false) {
         text = initialText
         attachMenu = AttachMenuState()
@@ -70,13 +72,13 @@ class ComposerAttachMenuUiTest {
                     Composer(
                         text = text,
                         placeholder = "Message Hermes…",
-                        replyReference = null,
+                        replyReference = quotes,
                         action = if (text.isNotBlank()) ComposerAction.Send else ComposerAction.Unavailable,
                         onTextChange = { text = it },
                         onSend = { sendCount++ },
                         onStop = {},
                         onSubmitMode = {},
-                        onRemoveReply = {},
+                        onRemoveReply = { quotes = quotes?.removing(it) },
                         attachMenu = attachMenu,
                     )
                 }
@@ -85,6 +87,19 @@ class ComposerAttachMenuUiTest {
                 }
             }
         }
+    }
+
+    @Test fun `several quotes show numbered and go one at a time`() {
+        quotes = ComposerReplyReference("Hermes", listOf("Rain today", "Wind north"))
+        mount("Which one?")
+        composeRule.onNodeWithContentDescription("Quote 1: Rain today").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Quote 2: Wind north").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Remove quote 1").performClick()
+        composeRule.onNodeWithText("Replying to Hermes").assertIsDisplayed()
+        composeRule.onNodeWithText("Wind north").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Remove quoted reply").performClick()
+        composeRule.onNodeWithText("Replying to Hermes").assertDoesNotExist()
+        assertEquals("Which one?", text)
     }
 
     @Test fun `popup is non-focusable and disables window auto-dismiss`() {

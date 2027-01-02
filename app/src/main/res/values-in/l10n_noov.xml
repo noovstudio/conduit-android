@@ -72,6 +72,7 @@
     <string name="l_0ab0ad89321f" formatted="false">"Ditambahkan ke pengingat Conduit"</string>
     <string name="l_0af9d1d9d310" formatted="false">"%s di %s"</string>
     <string name="l_0b081a8ef476" formatted="false">"Gratis dipakai"</string>
+    <string name="l_0b123e59a4f6" formatted="false">"Kutipan %s"</string>
     <string name="l_0b6489e34f0e" formatted="false">"Berubah. Ketuk lagi"</string>
     <string name="l_0ba628a33e35" formatted="false">"Coba kata pencarian lain."</string>
     <string name="l_0be3567ff1b3" formatted="false">"Profil ini memakai penyedia ucapan %s, bukan Edge. Suara Edge tidak dapat dipilih sampai penyedia ucapan diubah di Hermes."</string>
@@ -384,6 +385,7 @@
     <string name="l_3cc6e124a8e4" formatted="false">"Ukuran teks"</string>
     <string name="l_3cdb14a4bd92" formatted="false">"Buka editor layar penuh"</string>
     <string name="l_3cf7818ffbf6" formatted="false">"Mendengarkan · Ketuk untuk melanjutkan balasan"</string>
+    <string name="l_3d2c89947a74" formatted="false">"Kutipan %s: %s"</string>
     <string name="l_3d4c25e82ecd" formatted="false">"Unduhan pembaruan gagal."</string>
     <string name="l_3d679078a651" formatted="false">"Masih terbuka"</string>
     <string name="l_3d96cf2a60c2" formatted="false">"Model aktif"</string>
@@ -753,6 +755,7 @@
     <string name="l_79cd7c971fe3" formatted="false">"Ubah koneksi akan mengeluarkan Anda dari dasbor ini agar Anda dapat memasukkan alamat baru."</string>
     <string name="l_7a87b14bca8f" formatted="false">"Buat bot pertama Anda dengan kepribadian, memori, dan alatnya sendiri."</string>
     <string name="l_7af936fc7703" formatted="false">"target %s"</string>
+    <string name="l_7b0257ce75ad" formatted="false">"Kutipan"</string>
     <string name="l_7b1b17d2c65d" formatted="false">"Terlalu banyak percobaan. Coba lagi sebentar lagi."</string>
     <string name="l_7b597c0f485d" formatted="false">"Coba panel asisten"</string>
     <string name="l_7b60a3b27ac4" formatted="false">"Kompresi konteks dibatalkan; transkrip tidak berubah."</string>
@@ -1204,6 +1207,7 @@
     <string name="l_c5c7566a5268" formatted="false">"Menghapus yang disimpan host dari ponsel ini dan mematikan berbagi."</string>
     <string name="l_c612f4043559" formatted="false">"ID aplikasi Firebase"</string>
     <string name="l_c66b2adcc5fc" formatted="false">"Sedang masuk…"</string>
+    <string name="l_c6c901495d44" formatted="false">"Hapus kutipan %s"</string>
     <string name="l_c6fb01587a89" formatted="false">"Item itu tidak lagi ada di ponsel ini."</string>
     <string name="l_c7200c1d446c" formatted="false">"Dasbor memberi jawaban yang tidak terduga. Coba lagi."</string>
     <string name="l_c753dab68c38" formatted="false">"Sinkronisasi latar belakang"</string>
