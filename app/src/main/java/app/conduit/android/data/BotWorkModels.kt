@@ -1114,9 +1114,9 @@ object BotWorkLook {
         val delta = maxOf(0.0, nowSeconds - tsSeconds)
         return when {
             delta < 60.0 -> tr("now")
-            delta < 3_600.0 -> "${floor(delta / 60.0).toLong()}m"
-            delta < 86_400.0 -> "${floor(delta / 3_600.0).toLong()}h"
-            else -> "${floor(delta / 86_400.0).toLong()}d"
+            delta < 3_600.0 -> trf("%sm", floor(delta / 60.0).toLong())
+            delta < 86_400.0 -> trf("%sh", floor(delta / 3_600.0).toLong())
+            else -> trf("%sd", floor(delta / 86_400.0).toLong())
         }
     }
 

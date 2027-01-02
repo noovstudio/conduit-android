@@ -3,6 +3,7 @@ package app.conduit.android.ui
 import android.content.Context
 import android.graphics.Matrix
 import android.graphics.SweepGradient
+import android.text.format.DateFormat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -4446,20 +4447,20 @@ object BotsListTime {
     fun label(lastActive: Double?, nowMillis: Long = System.currentTimeMillis()): String? {
         val at = millis(lastActive) ?: return null
         val seconds = (nowMillis - at) / 1000
-        if (seconds < 60) return "now"
+        if (seconds < 60) return tr("now")
         val then = Calendar.getInstance().apply { timeInMillis = at }
         val now = Calendar.getInstance().apply { timeInMillis = nowMillis }
         fun sameDay(a: Calendar, b: Calendar) =
             a.get(Calendar.YEAR) == b.get(Calendar.YEAR) && a.get(Calendar.DAY_OF_YEAR) == b.get(Calendar.DAY_OF_YEAR)
         if (seconds < 12 * 3600 || sameDay(then, now)) {
-            return if (seconds < 3600) "${maxOf(seconds, 60) / 60}m" else "${seconds / 3600}h"
+            return if (seconds < 3600) trf("%sm", seconds / 60) else trf("%sh", seconds / 3600)
         }
         val yesterday = (now.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, -1) }
         if (sameDay(then, yesterday)) return tr("Yesterday")
         return if (seconds < 6 * 86_400) {
             SimpleDateFormat("EEE", Locale.getDefault()).format(Date(at))
         } else {
-            SimpleDateFormat("M/d", Locale.getDefault()).format(Date(at))
+            SimpleDateFormat(DateFormat.getBestDateTimePattern(Locale.getDefault(), "Md"), Locale.getDefault()).format(Date(at))
         }
     }
 }
