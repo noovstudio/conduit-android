@@ -1032,7 +1032,7 @@ def replies(way, gateway):
     made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop"}))
     wait_for(gateway.run_turns(made["session_id"], [{"match": "list the piers"}]))
     chat = made.get("stored_session_id") or made["session_id"]
-    opens = f"am start -n {package}/app.conduit.android.MainActivity --es app.conduit.android.push.session_id {chat} --es app.conduit.android.push.type response.ready"
+    opens = f"am start -n {package}/app.conduit.android.MainActivity --es app.conduit.android.push.session_id {chat} --es app.conduit.android.push.profile default --es app.conduit.android.push.type response.ready"
 
     def check(when, timed):
         find("the last reply", lambda name, kind, top: CARGO[2] in name, 60)
@@ -1063,7 +1063,8 @@ def replies(way, gateway):
 
     width, arrows = int(re.findall(r"(\d+)x\d+", sh("wm size"))[-1]), 0
     for step in range(1, 7):
-        sh("input swipe 300 1000 300 1110 600")
+        # Within 40 dp of the end the chat goes back to it, so the first one goes past that.
+        sh(f"input swipe 300 1000 300 {1300 if step == 1 else 1110} 600")
         time.sleep(1.5)
         photograph(f"{way}-3-up-{step}")
         screen = list(nodes())
