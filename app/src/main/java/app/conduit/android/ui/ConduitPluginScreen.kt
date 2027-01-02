@@ -101,7 +101,20 @@ private fun shownPlugin(controller: ConduitPluginController, target: PluginTarge
 @Composable
 internal fun conduitPluginDetail(controller: ConduitPluginController?, target: PluginTarget): String {
     if (controller == null) return tr("Not checked yet")
-    return shownPlugin(controller, target).let { pluginSummary(it.status, it.update) }
+    val shown = shownPlugin(controller, target)
+    val socket by target.link.state.collectAsStateWithLifecycle()
+    CheckPlugin(controller, target, shown, connected = socket == SocketState.Open)
+    return pluginSummary(shown.status, shown.update)
+}
+
+/** Asks again on every visit and reconnect, as iOS does: the plugin may have been updated since, or a newer one published. */
+@Composable
+private fun CheckPlugin(controller: ConduitPluginController, target: PluginTarget, shown: ShownPlugin, connected: Boolean) {
+    LaunchedEffect(target, connected) {
+        if (!connected) return@LaunchedEffect
+        controller.refreshPublished(withChangelog = false)
+        if (!shown.inProgress) controller.refresh(target)
+    }
 }
 
 internal fun pluginSummary(status: PluginStatus, update: PluginUpdateState): String {
@@ -602,11 +615,7 @@ internal fun conduitPluginNotice(
 ): (@Composable () -> Unit)? {
     val shown = shownPlugin(controller, target)
     val dismissed by controller.dismissed.collectAsStateWithLifecycle()
-    LaunchedEffect(target, connected) {
-        if (!connected) return@LaunchedEffect
-        controller.refreshPublished(withChangelog = false)
-        if (!shown.inProgress) controller.refresh(target)
-    }
+    CheckPlugin(controller, target, shown, connected)
     val shows = remember(shown, dismissed) { controller.showsNotice(target.id, shown.status) }
     return if (shows) ({ PluginNotice(controller, target, shown, onOpen) }) else null
 }

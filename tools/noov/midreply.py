@@ -1191,6 +1191,8 @@ def plugin(way, gateway):
             break
         sh("input swipe 540 1700 540 900 400")
         time.sleep(1)
+    offered = say("%s · Update available").replace("%s", old)
+    find("the update in Settings", lambda n, kind, top: offered in n, 60)
     photograph(f"{way}-1-settings")
     tap("Conduit plugin", lambda n, kind, top: n.startswith(say("Conduit plugin")) and top < 2100)
     update = say("Update to %s").replace("%s", "")
