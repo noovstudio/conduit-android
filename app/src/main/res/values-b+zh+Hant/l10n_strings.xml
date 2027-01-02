@@ -1967,6 +1967,7 @@
     <string name="l_8a379dd20c93" formatted="false">"此聊天對模型來說太長"</string>
     <string name="l_8a3a16979622" formatted="false">"%s · 由你解決"</string>
     <string name="l_8a4d4e6eb9a3" formatted="false">"編輯任務"</string>
+    <string name="l_8a77f44810de" formatted="false">"當 Hermes 在任何聊天中等待你的核准或回答時，會顯示在這裡。"</string>
     <string name="l_8a8b956178c8" formatted="false">"正在重新連線…"</string>
     <string name="l_8a92d8aab6e6" formatted="false">"此伺服器上尚無專案：看板維持不限範圍（暫存工作區）。"</string>
     <string name="l_8aa57de6dce6" formatted="false">"變更"</string>
@@ -2845,6 +2846,7 @@
     <string name="l_c74d8bef0680" formatted="false">"%s 正在等待你的核准。"</string>
     <string name="l_c74fd9714e38" formatted="false">"小"</string>
     <string name="l_c7590ce60939" formatted="false">"安裝 UnifiedPush 應用程式（如 ntfy、NextPush 或 Sunup），不必透過 Google Play 服務即可接收自架推播，然後點「重新整理」。"</string>
+    <string name="l_c7649c9bbfbb" formatted="false">"沒有等你處理的內容"</string>
     <string name="l_c76d18079a07" formatted="false">"更新"</string>
     <string name="l_c77fba9f0a9c" formatted="false">"此主機未回報"</string>
     <string name="l_c795b3f05a62" formatted="false">"你的語音將傳送給 %s"</string>

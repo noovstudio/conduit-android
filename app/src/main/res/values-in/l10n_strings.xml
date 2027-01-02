@@ -1556,6 +1556,7 @@
     <string name="l_89f322c4c70b" formatted="false">"Tampilkan di setiap obrolan"</string>
     <string name="l_8a379dd20c93" formatted="false">"Obrolan ini terlalu panjang untuk model"</string>
     <string name="l_8a3a16979622" formatted="false">"%s · diselesaikan olehmu"</string>
+    <string name="l_8a77f44810de" formatted="false">"Saat Hermes menunggu persetujuan atau jawaban Anda di obrolan mana pun, itu muncul di sini."</string>
     <string name="l_8a8b956178c8" formatted="false">"Menghubungkan ulang…"</string>
     <string name="l_8a92d8aab6e6" formatted="false">"Belum ada proyek di server ini — papan tetap tanpa cakupan (ruang kerja sementara)."</string>
     <string name="l_8aa57de6dce6" formatted="false">"Perubahan"</string>
@@ -2250,6 +2251,7 @@
     <string name="l_c72770b89257" formatted="false">"Deskripsi atau kepribadian tidak disimpan."</string>
     <string name="l_c74989991df8" formatted="false">"%s: Tanpa notifikasi pada waktu itu"</string>
     <string name="l_c74d8bef0680" formatted="false">"%s menunggu persetujuan Anda."</string>
+    <string name="l_c7649c9bbfbb" formatted="false">"Tidak ada yang menunggu Anda"</string>
     <string name="l_c76d18079a07" formatted="false">"Pembaruan"</string>
     <string name="l_c77fba9f0a9c" formatted="false">"Tidak dilaporkan oleh host ini"</string>
     <string name="l_c795b3f05a62" formatted="false">"Suara Anda dikirim ke %s"</string>

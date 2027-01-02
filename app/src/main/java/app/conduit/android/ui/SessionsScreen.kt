@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -297,7 +298,7 @@ private val DESTINATION_TO_INFO_KEY = INFO_KEY_TO_DESTINATION.entries.associate 
 internal enum class LocalChatFilter(private val labelEn: String) {
     None(""),
     Pinned("Pinned"),
-    Unread("Needs you"),
+    Unread("Unread"),
     ;
 
     val label: String get() = tr(labelEn)
@@ -372,7 +373,7 @@ fun SessionsScreen(
 
     var profileSheetOpen by remember { mutableStateOf(false) }
     var needsYouSheetOpen by remember { mutableStateOf(false) }
-    /** The one bot the sheet lists waits for; null lists every bot's, and unread chats. */
+    /** The one bot the sheet lists waits for; null lists every bot's. */
     var needsYouSheetBot by remember { mutableStateOf<BotProfile?>(null) }
     val needsYouTap by NeedsYouOpenBus.pending.collectAsStateWithLifecycle()
     LaunchedEffect(needsYouTap) {
@@ -685,7 +686,7 @@ fun SessionsScreen(
         fallbackAccent = ConduitColors.Accent,
     )
 
-    // Needs-you aggregate across NeedsYouStore items, bots without /waiting rows, and unread chats.
+    // Every bot's waits, as iOS lists them: a chat that is only unread isn't one.
     val fallbackNeedsYouFlow = remember { MutableStateFlow<List<NeedsYouItem>>(emptyList()) }
     val needsYouItems by (effectiveNeedsYouStore?.items ?: fallbackNeedsYouFlow).collectAsStateWithLifecycle()
     val waitsLifecycle = LocalLifecycleOwner.current.lifecycle
@@ -716,15 +717,12 @@ fun SessionsScreen(
     }
     // One Hermes saved at two addresses lists a wait on both: it shows once, as this dashboard's.
     val otherWaits = remember(farWaits, needsYouItems) { distinctWaits(farWaits, here = needsYouItems) }
-    val uncoveredNeedsYouBots = remember(needsYouItems, botsState.statuses) {
-        BotsWorkstreamsLogic.uncoveredNeedsYouBots(needsYouItems, botsState.statuses)
+    // Only for a host without the list: a bot's status lags behind it, and would bring an answered wait back.
+    val uncoveredNeedsYouBots = remember(needsYouItems, botsState.statuses, pluginCaps.servesWaitingList) {
+        if (pluginCaps.servesWaitingList) emptyList()
+        else BotsWorkstreamsLogic.uncoveredNeedsYouBots(needsYouItems, botsState.statuses)
     }
-    val unreadSessions = remember(state.sessions) {
-        state.sessions.filter { it.unread == true }
-    }
-    val totalNeedsYou = remember(needsYouItems, botsState.statuses, unreadSessions, otherWaits) {
-        BotsWorkstreamsLogic.totalNeedsYouCount(needsYouItems, botsState.statuses, unreadSessions.size) + otherWaits.size
-    }
+    val totalNeedsYou = needsYouItems.size + otherWaits.size + uncoveredNeedsYouBots.sumOf { it.second }
 
     // Chats > All: every profile here, and on the combined dashboards. Picking a profile goes back to its own list.
     // Kept on this phone, so the list opens as it was left. Scheduled runs are listed for one profile: All waits behind them.
@@ -1720,30 +1718,28 @@ fun SessionsScreen(
             val listed = needsYouItems.filter { isOf(it.profile, null) }
             val others = (if (only == null) otherWaits else farWaits).filter { (mark, item) -> isOf(item.profile, mark.dashboardId) }
             val uncovered = uncoveredNeedsYouBots.filter { (profile, _) -> isOf(profile, null) }
-            val unread = if (only == null) unreadSessions else emptyList()
-            val waiting = listed.size + others.size + uncovered.sumOf { it.second } + unread.size
+            val waiting = listed.size + others.size + uncovered.sumOf { it.second }
             ModalBottomSheet(
                 onDismissRequest = { needsYouSheetOpen = false },
                 sheetState = needsYouSheetState,
                 containerColor = ConduitColors.Background,
                 shape = RoundedCornerShape(topStart = ConduitRadius.Sheet, topEnd = ConduitRadius.Sheet),
             ) {
-                Column(modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
+                Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
                     ConduitSheetHeader(
                         title = tr("Needs you"),
-                        subtitle = if (waiting > 0) trf("%s waiting", waiting) else tr("All caught up"),
+                        subtitle = if (waiting > 0) trf("%s waiting", waiting) else null,
                         onDismiss = { needsYouSheetOpen = false },
                     )
                     Spacer(Modifier.height(8.dp))
-                    if (listed.isEmpty() && others.isEmpty() && uncovered.isEmpty() && unread.isEmpty()) {
+                    if (waiting == 0) {
                         ConduitEmptyState(
-                            icon = Icons.Rounded.NotificationsActive,
-                            title = tr("All caught up"),
-                            description = tr("Nothing is waiting for your approval or reply right now."),
+                            icon = Icons.Rounded.CheckCircle,
+                            title = tr("Nothing needs you"),
+                            description = tr("When Hermes waits on your approval or answer in any chat, it shows here."),
                         )
                     } else {
                         if (listed.isNotEmpty()) {
-                            ConduitSectionHeader(title = tr("Needs you"), count = listed.size)
                             ConduitSettingsCard(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -1825,34 +1821,6 @@ fun SessionsScreen(
                                 }
                             }
                             Spacer(Modifier.height(8.dp))
-                        }
-                        if (unread.isNotEmpty()) {
-                            ConduitSectionHeader(title = tr("Unread chats"), count = unread.size)
-                            ConduitSettingsCard(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = ConduitSpacing.ScreenHorizontal),
-                            ) {
-                                Column {
-                                    unread.take(8).forEachIndexed { index, session ->
-                                        if (index > 0) ConduitHairlineDivider(insetStart = 58.dp, insetEnd = 14.dp)
-                                        SettingsBadgeRow(
-                                            title = session.title.ifBlank { tr("Untitled chat") },
-                                            subtitle = if (AppearanceSettings.showChatPreview) {
-                                                SessionSubtitle.derive(session, cachedSnippet = state.chatPreviews[session.id])
-                                            } else {
-                                                null
-                                            },
-                                            icon = Icons.Rounded.Forum,
-                                            iconTint = ConduitColors.Accent,
-                                            onClick = {
-                                                needsYouSheetOpen = false
-                                                onOpenChat(session.id, session.profile)
-                                            },
-                                        )
-                                    }
-                                }
-                            }
                         }
                     }
                 }
@@ -2838,9 +2806,14 @@ private fun V2ChatsTopBar(
                         expanded = filterMenuOpen,
                         onDismissRequest = { filterMenuOpen = false },
                     ) {
+                        // Every bot's waits, in a list of their own (iOS): the bot and filter picked here stay as they are.
+                        FilterMenuItem(tr("Needs you"), Icons.Rounded.NotificationsActive, selected = false, onClick = {
+                            filterMenuOpen = false
+                            onOpenNeedsYou()
+                        })
                         val options = listOf(
                             Triple(tr("All"), Icons.Rounded.Forum, Pair(SessionsFilter.All, LocalChatFilter.None)),
-                            Triple(tr("Needs you"), Icons.Rounded.NotificationsActive, Pair(SessionsFilter.All, LocalChatFilter.Unread)),
+                            Triple(tr("Unread"), Icons.Rounded.MarkChatUnread, Pair(SessionsFilter.All, LocalChatFilter.Unread)),
                             Triple(tr("Pinned"), Icons.Rounded.PushPin, Pair(SessionsFilter.All, LocalChatFilter.Pinned)),
                             Triple(tr("In progress"), Icons.Rounded.Pending, Pair(SessionsFilter.InProgress, LocalChatFilter.None)),
                             Triple(tr("Done"), Icons.Rounded.CheckCircle, Pair(SessionsFilter.Done, LocalChatFilter.None)),
