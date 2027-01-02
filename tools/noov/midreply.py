@@ -728,7 +728,7 @@ def sections(way, gateway):
     list_of("All")
     toggle("Older", "Yesterday", "Today", "Pinned")
     expect("12-open-again", ["Sourdough starter"])
-    toggle("Older", "Last 7 days", "Yesterday", "Today")
+    toggle("Today", "Yesterday")  # The two below are closed by now.
     expect("13-before-its-notification", ["Sourdough starter"], ["Lemon tart", "Soup stock", "Pickled onions"], days[1:])
     sh(f"am force-stop {package}")
     notified("Lemon tart")
