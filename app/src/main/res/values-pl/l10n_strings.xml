@@ -1631,6 +1631,7 @@
     <string name="l_89f322c4c70b" formatted="false">"Pokazuj w każdym czacie"</string>
     <string name="l_8a379dd20c93" formatted="false">"Ten czat jest za długi dla modelu"</string>
     <string name="l_8a3a16979622" formatted="false">"%s · rozwiązane przez ciebie"</string>
+    <string name="l_8a77f44810de" formatted="false">"Gdy Hermes czeka w którymś czacie na Twoją zgodę lub odpowiedź, pojawia się to tutaj."</string>
     <string name="l_8a8b956178c8" formatted="false">"Ponowne łączenie…"</string>
     <string name="l_8a92d8aab6e6" formatted="false">"Na tym serwerze nie ma jeszcze projektów — tablica pozostaje bez zakresu (tymczasowe obszary robocze)."</string>
     <string name="l_8aa57de6dce6" formatted="false">"Zmiany"</string>
@@ -2361,6 +2362,7 @@
     <string name="l_c72770b89257" formatted="false">"Opis lub osobowość nie zostały zapisane."</string>
     <string name="l_c74989991df8" formatted="false">"%s: Bez powiadomień o tej porze dnia"</string>
     <string name="l_c74d8bef0680" formatted="false">"%s czeka na Twoją zgodę."</string>
+    <string name="l_c7649c9bbfbb" formatted="false">"Nic na Ciebie nie czeka"</string>
     <string name="l_c76d18079a07" formatted="false">"Aktualizacje"</string>
     <string name="l_c77fba9f0a9c" formatted="false">"Ten host tego nie podaje"</string>
     <string name="l_c795b3f05a62" formatted="false">"Twój głos trafia do %s"</string>

@@ -1402,14 +1402,4 @@ object BotsWorkstreamsLogic {
             if (count > 0 && profile.lowercase() !in coveredProfiles) profile to count else null
         }
     }
-
-    /** Aggregate Needs You badge count across [needsYouItems], uncovered bots, and unread chats. */
-    fun totalNeedsYouCount(
-        needsYouItems: List<NeedsYouItem>,
-        botStatuses: Map<String, BotPortraitStatus>,
-        unreadSessionsCount: Int,
-    ): Int {
-        val uncovered = uncoveredNeedsYouBots(needsYouItems, botStatuses).sumOf { it.second }
-        return needsYouItems.size + uncovered + unreadSessionsCount
-    }
 }

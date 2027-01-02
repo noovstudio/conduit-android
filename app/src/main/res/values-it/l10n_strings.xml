@@ -1606,6 +1606,7 @@
     <string name="l_89f322c4c70b" formatted="false">"Mostra in ogni chat"</string>
     <string name="l_8a379dd20c93" formatted="false">"Questa chat è troppo lunga per il modello"</string>
     <string name="l_8a3a16979622" formatted="false">"%s · risolto da te"</string>
+    <string name="l_8a77f44810de" formatted="false">"Quando Hermes aspetta la tua approvazione o risposta in una chat, compare qui."</string>
     <string name="l_8a8b956178c8" formatted="false">"Riconnessione…"</string>
     <string name="l_8a92d8aab6e6" formatted="false">"Ancora nessun progetto su questo server: la bacheca resta senza ambito (spazi di lavoro temporanei)."</string>
     <string name="l_8aa57de6dce6" formatted="false">"Modifiche"</string>
@@ -2324,6 +2325,7 @@
     <string name="l_c72770b89257" formatted="false">"La descrizione o la personalità non sono state salvate."</string>
     <string name="l_c74989991df8" formatted="false">"%s: Nessuna notifica in quel momento della giornata"</string>
     <string name="l_c74d8bef0680" formatted="false">"%s attende la tua approvazione."</string>
+    <string name="l_c7649c9bbfbb" formatted="false">"Niente ti aspetta"</string>
     <string name="l_c76d18079a07" formatted="false">"Aggiornamenti"</string>
     <string name="l_c77fba9f0a9c" formatted="false">"Non indicato da questo host"</string>
     <string name="l_c795b3f05a62" formatted="false">"La tua voce va a %s"</string>

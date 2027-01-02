@@ -480,8 +480,7 @@ class ConnectionTest {
             activity = last
             visible = shown
             val rows = SessionManagement.filter(SessionManagement.visible(conn.sessions()), emptyList(), emptySet(), SessionsFilter.All)
-            val unread = rows.filter { it.unread == true }
-            app.conduit.android.ui.BotsWorkstreamsLogic.totalNeedsYouCount(emptyList(), emptyMap(), unread.size)
+            rows.count { it.unread == true }
         }
         assertEquals(listOf(0, 0, 0, 1, 1), observed)
     }

@@ -1631,6 +1631,7 @@
     <string name="l_89f322c4c70b" formatted="false">"Показывать во всех чатах"</string>
     <string name="l_8a379dd20c93" formatted="false">"Этот чат слишком длинный для модели"</string>
     <string name="l_8a3a16979622" formatted="false">"%s · решено вами"</string>
+    <string name="l_8a77f44810de" formatted="false">"Когда Hermes ждёт вашего одобрения или ответа в каком-либо чате, это появится здесь."</string>
     <string name="l_8a8b956178c8" formatted="false">"Переподключение…"</string>
     <string name="l_8a92d8aab6e6" formatted="false">"На этом сервере пока нет проектов — доска остаётся без привязки (временные рабочие пространства)."</string>
     <string name="l_8aa57de6dce6" formatted="false">"Изменения"</string>
@@ -2361,6 +2362,7 @@
     <string name="l_c72770b89257" formatted="false">"Описание или личность не сохранены."</string>
     <string name="l_c74989991df8" formatted="false">"%s: Без уведомлений в это время суток"</string>
     <string name="l_c74d8bef0680" formatted="false">"%s ждёт вашего одобрения."</string>
+    <string name="l_c7649c9bbfbb" formatted="false">"Ничего не ждёт вас"</string>
     <string name="l_c76d18079a07" formatted="false">"Обновления"</string>
     <string name="l_c77fba9f0a9c" formatted="false">"Этот хост не сообщает"</string>
     <string name="l_c795b3f05a62" formatted="false">"Ваш голос уходит в %s"</string>

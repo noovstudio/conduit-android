@@ -376,7 +376,6 @@ class BotsWorkstreamsTest {
             "idle" to BotPortraitStatus.Working(1),
         )
         assertEquals(listOf("nova" to 1), BotsWorkstreamsLogic.uncoveredNeedsYouBots(waits, statuses))
-        assertEquals(4, BotsWorkstreamsLogic.totalNeedsYouCount(waits, statuses, unreadSessionsCount = 1))
         assertEquals(2, BotsWorkstreamsLogic.waitingCountForProfile("atlas", statuses, waits))
         assertEquals(1, BotsWorkstreamsLogic.waitingCountForProfile("nova", statuses, waits))
     }

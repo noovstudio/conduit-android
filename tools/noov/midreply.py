@@ -5,7 +5,8 @@ a tablet-wide screen, opened halfway and losing the connection. The screen must 
 from its first word, go on growing and end as Hermes saved it. Then replies that fail, refused by
 the model (in Indonesian) and cut off halfway: the screen must say why, and Retry must send once. Then a
 failed message with a picture and a file: Retry must send both again, on the model picked there. Then the unread dots
-on Bots, and a muted unread chat under All. Then the name on top of another bot's chat. Sample data only.
+on Bots, and a muted unread chat under All. Then the name on top of another bot's chat. Then the list of what two
+bots wait for, until both are answered. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
 import asyncio, base64, functools, hashlib, html, json, os, re, struct, subprocess, sys, threading, time, uuid, zlib
@@ -13,7 +14,7 @@ from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut", "files"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles"]
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits"]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
@@ -38,6 +39,9 @@ if sys.argv[1] == "script":
     script["replies"].extend({"title": title(way), "turns": [
         {"match": f"hello {way}", "steps": [{"content": "Ready."}]},
         {"match": f"count {way}", "steps": [{"content": " ".join(WORDS[:20])}]}]} for way in FAILS)
+    script["replies"].append({"title": title("asks"), "turns": [{"match": "throw out the old recipes", "steps": [
+        {"content": "Removing them now.", "tool_calls": [{"name": "terminal", "arguments": {"command": "rm -rf recipes/old"}}]},
+        {"content": "Done."}]}]})
     path.write_text(json.dumps(script))
     stub = STUB.read_text()
     for before, after in {
@@ -498,6 +502,68 @@ def titles(way, gateway):
     return not problems
 
 
+def waits(way, gateway):
+    """Chats > Filter > Needs you lists what every bot waits for and nothing else, until it is answered."""
+    home, problems = Path(os.environ["DEMO_WORK"]), []
+    sh("wm density reset")
+    for key, value in (("mode", "manual"), ("timeout", "7200")):  # The bot was copied before the demo asked for approval.
+        subprocess.run([home / "src/.venv/bin/hermes", "-p", BOT, "config", "set", f"approvals.{key}", value],
+                       env={**os.environ, "HERMES_HOME": str(home / "home")}, check=True, capture_output=True, timeout=90)
+
+    def chat_of_bot(name, **what):
+        made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop", "profile": BOT}))
+        wait_for(gateway.run_turns(made["session_id"], [{"match": f"hello {way}"}]))
+        change(made.get("stored_session_id") or made["session_id"], title=name, **what)
+        return made["session_id"]
+
+    chat_of_bot("Bread times", unread=True)
+    asks = chat_of_bot("Sort the recipes")
+    wait_for(gateway.run_turns(asks, [{"match": "throw out the old recipes"}], wait=False))
+    time.sleep(8)
+
+    def all_chats():
+        sh(f"am force-stop {package}")
+        start_app()
+        tap("the Chats tab", lambda n, kind, top: n.startswith(say("Chats")) and top > 2100)
+        tap("All", lambda n, kind, top: n.lower().startswith(say("All").lower()) and top < 300)
+        time.sleep(8)
+
+    def needs_you(count, when):
+        tap("the filter", lambda n, kind, top: n == say("Filter chats"))
+        tap("Needs you", lambda n, kind, top: n == say("Needs you") and top > 250)
+        time.sleep(3)
+        photograph(f"{way}-{when}")
+        line = say("%s waiting") % count if count else say("Nothing needs you")
+        find(f"{line!r}", lambda n, kind, top: n == line and top > 300)
+        rows = [text for text, *_ in nodes() if f" · {say('Approval needed')}" in text]
+        print(f"   {when}: {rows}", flush=True)
+        if len(rows) != count:
+            problems.append(f"{when}, it listed {rows}, not {count}")
+        if any(text == "Unread chats" for text, *_ in nodes()):
+            problems.append(f"{when}, it listed unread chats")
+
+    def answer(bot):
+        tap(bot, lambda n, kind, top: f"{bot} · approval needed" in n.lower())
+        tap("Once", lambda n, kind, top: n == "Once")
+        find("the answer", lambda n, kind, top: n.startswith("Done."))
+        sh("input keyevent BACK")
+        time.sleep(22)  # The list is read every 20 seconds.
+        photograph(f"{way}-back-from-{bot}")
+
+    speak("in")
+    all_chats()
+    needs_you(2, "1-two-bots-id")
+    speak("en")
+    all_chats()
+    needs_you(2, "2-two-bots")
+    answer(BOT)
+    needs_you(1, "3-one-answered")
+    answer("hermes")
+    needs_you(0, "4-none")
+    print("MIDREPLY", way, "; ".join(problems) or "ok: it listed both bots, and each left once answered", flush=True)
+    return not problems
+
+
 def dots(way, gateway):
     """A reply in the bot's own chat puts a dot on its face and the tab, until it is read here or elsewhere."""
     chat = json.loads(Path(os.environ["DEMO_WORK"], "bot-chats.json").read_text())[BOT]
@@ -629,12 +695,14 @@ if "notification" in ways and "dots" not in ways:
     ways.append("dots")
 if "background" in ways and "titles" not in ways:
     ways.append("titles")
+if "lostpanel" in ways and "waits" not in ways:  # Not beside "cut": that phone allowed rm for good.
+    ways.append("waits")
 if "cut" in ways and "files" not in ways:
     ways.append("files")
 for way in ways:
     speak("en")
     try:
-        ok = (files if way == "files" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
+        ok = (files if way == "files" else waits if way == "waits" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)

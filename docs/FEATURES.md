@@ -1135,6 +1135,9 @@ instead.
 The list is read when Bots or Chats comes on screen and every 20 seconds while
 it stays there; answering an approval, or Hermes withdrawing it, takes it off
 at once.
+Chats opens it from the bell and from **Filter > Needs you**: every bot's waits,
+whichever bot is picked, which stays picked. Chats that are only unread aren't in
+it or in its count; **Filter > Unread** lists the picked bot's.
 
 ### One alert per Pulse turn
 
