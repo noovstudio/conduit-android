@@ -289,6 +289,7 @@ fun MessageItem(
             message = message,
             widgetScope = widgetScope,
             canReact = canReact,
+            onQuote = onQuote,
             onReply = onReply,
             onReact = onReact,
             onBranch = onBranch,
@@ -331,7 +332,7 @@ fun MessageItem(
                 workResultNote(message.displayKind, message.text)
             }
             if (workResult != null) {
-                WorkResultCard(message, workResult, imageLoader, resolvePicture, pictureBaseUrl, onOpenPicture, modifier)
+                WorkResultCard(message, workResult, imageLoader, resolvePicture, pictureBaseUrl, onOpenPicture, onQuote, modifier)
             } else if (report != null) {
                 ScheduledReportCard(
                     message = message,
@@ -743,23 +744,25 @@ private fun UserBubble(
                         ReplyReferenceQuoteCard(quote = it.quote)
                     }
                     if (displayText.isNotEmpty()) {
-                        MarkdownContent(
-                            content = displayText,
-                            // Long text measured as one line is wider than Compose can lay out.
-                            modifier = if (displayText.length > MAX_HUGGED_CHARS) Modifier.fillMaxWidth() else Modifier.width(IntrinsicSize.Max),
-                            textColor = ConduitColors.OnUserBubble,
-                            usesAccentSurface = true,
-                            readPreview = readPreview,
-                            isComplete = isComplete,
-                            imageLoader = imageLoader,
-                            resolvePicture = resolvePicture,
-                            pictureBaseUrl = pictureBaseUrl,
-                            onOpenPicture = onOpenPicture,
-                            videoClient = videoClient,
-                            readVideoBytes = readVideoBytes,
-                            downloadVideoFile = downloadVideoFile,
-                            messageKey = "$widgetScope:${message.id}:prose",
-                        )
+                        QuotableSelection(onQuote) {
+                            MarkdownContent(
+                                content = displayText,
+                                // Long text measured as one line is wider than Compose can lay out.
+                                modifier = if (displayText.length > MAX_HUGGED_CHARS) Modifier.fillMaxWidth() else Modifier.width(IntrinsicSize.Max),
+                                textColor = ConduitColors.OnUserBubble,
+                                usesAccentSurface = true,
+                                readPreview = readPreview,
+                                isComplete = isComplete,
+                                imageLoader = imageLoader,
+                                resolvePicture = resolvePicture,
+                                pictureBaseUrl = pictureBaseUrl,
+                                onOpenPicture = onOpenPicture,
+                                videoClient = videoClient,
+                                readVideoBytes = readVideoBytes,
+                                downloadVideoFile = downloadVideoFile,
+                                messageKey = "$widgetScope:${message.id}:prose",
+                            )
+                        }
                     }
                     if (message.attachments.isNotEmpty()) {
                         UserAttachmentPreviews(
@@ -882,6 +885,7 @@ private fun AssistantMessage(
     widgetScope: String,
     turnStartedAtMillis: Long? = null,
     canReact: Boolean,
+    onQuote: (String) -> Unit,
     onReply: (String) -> Unit,
     onReact: (String) -> Unit,
     onBranch: (String) -> Unit,
@@ -1080,24 +1084,26 @@ private fun AssistantMessage(
                 }
 
                 if (proseForDisplay.isNotEmpty()) {
-                    MarkdownContent(
-                        content = shownReply,
-                        modifier = Modifier.fillMaxWidth(),
-                        readPreview = readPreview,
-                        isComplete = isComplete,
-                        imageLoader = imageLoader,
-                        resolvePicture = resolvePicture,
-                        pictureBaseUrl = pictureBaseUrl,
-                        onOpenPicture = onOpenPicture,
-                        videoClient = videoClient,
-                        readVideoBytes = readVideoBytes,
-                        downloadVideoFile = downloadVideoFile,
-                        messageKey = "$widgetScope:${message.id}:prose",
-                        allowMiniApps = true,
-                        allowFileCards = true,
-                        miniAppProfile = agentProfileName,
-                        cutOff = proseForDisplay.substring(shownReply.length).removePrefix("\n"),
-                    )
+                    QuotableSelection(onQuote) {
+                        MarkdownContent(
+                            content = shownReply,
+                            modifier = Modifier.fillMaxWidth(),
+                            readPreview = readPreview,
+                            isComplete = isComplete,
+                            imageLoader = imageLoader,
+                            resolvePicture = resolvePicture,
+                            pictureBaseUrl = pictureBaseUrl,
+                            onOpenPicture = onOpenPicture,
+                            videoClient = videoClient,
+                            readVideoBytes = readVideoBytes,
+                            downloadVideoFile = downloadVideoFile,
+                            messageKey = "$widgetScope:${message.id}:prose",
+                            allowMiniApps = true,
+                            allowFileCards = true,
+                            miniAppProfile = agentProfileName,
+                            cutOff = proseForDisplay.substring(shownReply.length).removePrefix("\n"),
+                        )
+                    }
                     if (collapses) {
                         TextButton(onClick = { replyExpanded = !replyExpanded }) {
                             Text(tr(if (replyExpanded) "Show less" else "Show more"), fontSize = 13.sp)
@@ -1170,6 +1176,7 @@ private fun AssistantMessage(
                                 resolvePicture = resolvePicture,
                                 pictureBaseUrl = pictureBaseUrl,
                                 onOpenPicture = onOpenPicture,
+                                onQuote = onQuote,
                                 videoClient = videoClient,
                                 readVideoBytes = readVideoBytes,
                                 downloadVideoFile = downloadVideoFile,
@@ -1683,6 +1690,7 @@ private fun AssistantCardBoard(
     resolvePicture: (String) -> String?,
     pictureBaseUrl: String? = null,
     onOpenPicture: (String) -> Unit,
+    onQuote: (String) -> Unit,
     videoClient: okhttp3.OkHttpClient? = null,
     readVideoBytes: (suspend (String) -> ByteArray?)? = null,
     downloadVideoFile: (suspend (String, java.io.File) -> Boolean)? = null,
@@ -1690,23 +1698,25 @@ private fun AssistantCardBoard(
 ) {
     val markdown = board.markdown
     if (board.cards.isEmpty() && markdown != null) {
-        MarkdownContent(
-            content = markdown,
-            modifier = Modifier.fillMaxWidth(),
-            readPreview = readPreview,
-            isComplete = isComplete,
-            imageLoader = imageLoader,
-            resolvePicture = resolvePicture,
-            pictureBaseUrl = pictureBaseUrl,
-            onOpenPicture = onOpenPicture,
-            videoClient = videoClient,
-            readVideoBytes = readVideoBytes,
-            downloadVideoFile = downloadVideoFile,
-            messageKey = widgetKey,
-            allowMiniApps = true,
-            allowFileCards = true,
-            miniAppProfile = miniAppProfile,
-        )
+        QuotableSelection(onQuote) {
+            MarkdownContent(
+                content = markdown,
+                modifier = Modifier.fillMaxWidth(),
+                readPreview = readPreview,
+                isComplete = isComplete,
+                imageLoader = imageLoader,
+                resolvePicture = resolvePicture,
+                pictureBaseUrl = pictureBaseUrl,
+                onOpenPicture = onOpenPicture,
+                videoClient = videoClient,
+                readVideoBytes = readVideoBytes,
+                downloadVideoFile = downloadVideoFile,
+                messageKey = widgetKey,
+                allowMiniApps = true,
+                allowFileCards = true,
+                miniAppProfile = miniAppProfile,
+            )
+        }
         return
     }
     val current = Cards.current(board.cards, rowId, liveRows)
@@ -1741,6 +1751,7 @@ internal fun WorkResultCard(
     resolvePicture: (String) -> String?,
     pictureBaseUrl: String?,
     onOpenPicture: (String) -> Unit,
+    onQuote: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var expanded by rememberSaveable(message.id) { mutableStateOf(!result.folds) }
@@ -1774,14 +1785,16 @@ internal fun WorkResultCard(
                 }
             }
             if (expanded) {
-                MarkdownContent(
-                    content = result.body,
-                    imageLoader = imageLoader,
-                    resolvePicture = resolvePicture,
-                    pictureBaseUrl = pictureBaseUrl,
-                    onOpenPicture = onOpenPicture,
-                    allowFileCards = true,
-                )
+                QuotableSelection(onQuote) {
+                    MarkdownContent(
+                        content = result.body,
+                        imageLoader = imageLoader,
+                        resolvePicture = resolvePicture,
+                        pictureBaseUrl = pictureBaseUrl,
+                        onOpenPicture = onOpenPicture,
+                        allowFileCards = true,
+                    )
+                }
             } else {
                 Text(
                     text = remember(result) { MarkdownPlainText.forSpeech(result.body) },

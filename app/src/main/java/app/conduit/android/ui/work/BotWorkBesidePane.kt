@@ -77,6 +77,7 @@ import app.conduit.android.proto.Role
 import app.conduit.android.proto.StreamEvent
 import app.conduit.android.push.VisibleChat
 import app.conduit.android.ui.BotPictureCache
+import app.conduit.android.ui.ChatQuote
 import app.conduit.android.ui.ChatWorkingLine
 import app.conduit.android.ui.ConduitConnection
 import app.conduit.android.ui.Haptics
@@ -418,6 +419,7 @@ fun BotWorkBesidePane(
                     MessageItem(
                         message = msg,
                         canReact = false,
+                        onQuote = { draft = ChatQuote.inserting(ChatQuote.blockquote(it), draft) },
                         isComplete = msg.id != streamingId,
                         turnStartedAtMillis = turnStartedAtMillis,
                         imageLoader = imageLoader,

@@ -142,7 +142,10 @@ import java.util.Locale
 import kotlin.math.ceil
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -351,6 +354,14 @@ private fun BlocksSelection(modifier: Modifier, content: @Composable () -> Unit)
     SelectionContainer(modifier.then(StayOnSelection), content)
 
 /**
+ * Keeps a finger held on these words from the message around them, which would open its own menu over
+ * the selection's. [LinkTapText] does so by itself. A mouse's right click has to reach the selection.
+ */
+private val HoldSelects = Modifier.pointerInput(Unit) {
+    awaitEachGesture { awaitFirstDown().let { if (it.type != PointerType.Mouse) it.consume() } }
+}
+
+/**
  * Starting a selection focuses its container, and Compose then scrolls all of the container into
  * view, which moves a long message away under the finger. This drops that one request; focus
  * from a keyboard still scrolls.
@@ -432,7 +443,7 @@ private fun RenderSegment(
     )
 
     when (seg) {
-        is TextSegment if usesAccentSurface && seg.text.length > MAX_SENT_MARKDOWN_CHARS -> Text(seg.text, style = bodyStyle)
+        is TextSegment if usesAccentSurface && seg.text.length > MAX_SENT_MARKDOWN_CHARS -> Text(seg.text, modifier = HoldSelects, style = bodyStyle)
         is TextSegment -> {
             val blocks = remember(seg.text, cutOff) { MarkdownDocumentParser.parse(seg.text, cutOff) }
             RenderMarkdownBlocks(
@@ -1062,7 +1073,7 @@ private fun ConduitBlockQuoteCard(
                     )
                 }
             } else {
-                Text(text = block.rawText, style = quoteStyle)
+                Text(text = block.rawText, modifier = HoldSelects, style = quoteStyle)
             }
         }
         if (block.wholeText.isNotEmpty()) CopyQuoteButton(block.wholeText, if (usesAccentSurface) quoteColor else ConduitColors.TextTertiary)
@@ -1728,6 +1739,7 @@ private fun ConduitCodeBlock(
             slices.forEach { slice ->
                 Text(
                     text = slice,
+                    modifier = HoldSelects,
                     fontFamily = FontFamily.Monospace,
                     fontSize = CODE_TEXT_SIZE * device.textSize.scale,
                     lineHeight = CODE_LINE_HEIGHT * device.textSize.scale,

@@ -8,7 +8,7 @@ failed message with a picture and a file: Retry must send both again, on the mod
 on Bots, and a muted unread chat under All. Then the name on top of another bot's chat. Then the list of what two
 bots wait for, until both are answered. Then the projects of two bots under All. Then the sections of
 All, closed and opened. Then three replies in one chat on a phone that never picked what notifications
-show: each line says its own words. Sample data only.
+show: each line says its own words. Then words selected in a reply: Quote stands beside Copy. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
 import asyncio, base64, functools, hashlib, html, json, os, re, sqlite3, struct, subprocess, sys, threading, time, uuid, zlib
@@ -16,7 +16,7 @@ from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut", "files"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "sections", "notices"]
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "sections", "notices", "quotes"]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
@@ -25,6 +25,7 @@ OTHER_MODEL = "hermes-4-70b"
 NEWS = {"bread": ("**Bread:** sourdough is [back on the menu](https://example.com/menu).", "Bread: sourdough is back on the menu."),
         "fish": ("The fish arrives at *nine*.", "The fish arrives at nine."),
         "table": ("Table four is booked for six people.", "Table four is booked for six people.")}
+WEATHER = "Rain falls on the harbour today.\n\nWind turns north tomorrow.\n\n- Sun on Friday\n- Fog after that\n\n```\nforecast --days 4\n```"
 NOTE = "The ferry leaves from pier nine."
 STUB = Path("iphone/scripts/app-store/llm_stub.py")
 
@@ -49,6 +50,7 @@ if sys.argv[1] == "script":
         {"content": "Done."}]}]})
     script["replies"].append({"title": "Kitchen news", "turns": [
         {"match": f"any news about the {about}", "steps": [{"content": said}]} for about, (said, _) in NEWS.items()]})
+    script["replies"].append({"title": "Harbour weather", "turns": [{"match": "weather at the harbour", "steps": [{"content": WEATHER}]}]})
     path.write_text(json.dumps(script))
     stub = STUB.read_text()
     for before, after in {
@@ -857,6 +859,70 @@ def notices(way, gateway):
     return not missing
 
 
+def quotes(way, gateway):
+    """Words selected in a reply or a sent message: Quote stands right after Copy, alone on screen, and takes only them."""
+    problems = []
+    sh("wm density reset")
+    made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop"}))
+    wait_for(gateway.run_turns(made["session_id"], [{"match": "weather at the harbour"}]))
+    sh(f"am force-stop {package}; am start -n {package}/app.conduit.android.MainActivity --es app.conduit.android.push.session_id "
+       f"{made.get('stored_session_id') or made['session_id']} --es app.conduit.android.push.type response.ready")
+
+    def box(words):
+        find(repr(words), lambda name, kind, top: words in name and kind != "android.widget.EditText")
+        boxes = [b for text, label, kind, b in nodes() if words in (text or label) and kind != "android.widget.EditText"]
+        return min(boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
+
+    def draft():
+        return next((text for text, _, kind, _ in nodes() if kind == "android.widget.EditText"), "")
+
+    def select(first, last, when):
+        left, top, _, bottom = box(first)
+        sh(f"input motionevent DOWN {left + 40} {(top + bottom) // 2}")
+        time.sleep(1.2)
+        if last:
+            _, top, right, bottom = box(last)
+            for x in (right - 60, right - 10):
+                sh(f"input motionevent MOVE {x} {(top + bottom) // 2}")
+            sh(f"input motionevent UP {right - 10} {(top + bottom) // 2}")
+        else:
+            sh(f"input motionevent UP {left + 40} {(top + bottom) // 2}")
+        time.sleep(2)
+        photograph(f"{way}-{when}")
+        # The menu's own words; an icon that copies has a description, not a text.
+        menu = [(b[0], b[1], text) for text, _, _, b in nodes() if text in map(say, ("Copy", "Quote", "Select all"))]
+        print(f"   {when}: {menu}", flush=True)
+        quotes_seen = [item for item in menu if item[2] == say("Quote")]
+        row = [text for _, y, text in sorted(menu) if quotes_seen and abs(y - quotes_seen[0][1]) < 20]
+        if len(quotes_seen) != 1:
+            problems.append(f"{when}, Quote was on screen {len(quotes_seen)} times")
+        elif row[:2] != [say("Copy"), say("Quote")]:
+            problems.append(f"{when}, the menu read {row}")
+        return quotes_seen
+
+    def quote(first, last, when, expected):
+        before = draft() if any(kind == "android.widget.EditText" and text.startswith(">") for text, _, kind, _ in nodes()) else ""
+        if select(first, last, when):
+            tap("Quote", lambda name, kind, top: name == say("Quote"))
+            time.sleep(2)
+            photograph(f"{way}-{when}-quoted")
+            added = draft().removeprefix(before.rstrip()).strip()
+            if added != expected:
+                problems.append(f"{when}, the composer got {added!r}, not {expected!r}")
+        if "mInputShown=true" in sh("dumpsys input_method"):  # Without a keyboard, Back leaves the chat.
+            sh("input keyevent BACK")
+            time.sleep(1)
+
+    time.sleep(6)
+    quote("Rain falls", None, "1-word", "> Rain")
+    quote("Rain falls", "Sun on Friday", "2-paragraphs-and-list",
+          "> Rain falls on the harbour today.\n> Wind turns north tomorrow.\n> Sun on Friday")
+    select("forecast --days", None, "3-code")
+    quote("weather at the", None, "4-sent-message", "> weather")
+    print("MIDREPLY", way, "; ".join(problems) or "ok: Quote stood beside Copy and took only the selected words", flush=True)
+    return not problems
+
+
 async def sign_in():
     return await Gateway(url, user, password).__aenter__()
 
@@ -877,6 +943,8 @@ if "background" in ways and "sections" not in ways:
     ways.append("sections")
 if "lostpanel" in ways and "waits" not in ways:  # Not beside "cut": that phone allowed rm for good.
     ways.append("waits")
+if "lostpanel" in ways and "quotes" not in ways:
+    ways.append("quotes")
 if "cut" in ways and "files" not in ways:
     ways.append("files")
 if "refused" in ways and "notices" not in ways:  # Last: what it turns on can cover the other screens.
@@ -884,7 +952,7 @@ if "refused" in ways and "notices" not in ways:  # Last: what it turns on can co
 for way in ways:
     speak("en")
     try:
-        ok = (files if way == "files" else notices if way == "notices" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
+        ok = (files if way == "files" else notices if way == "notices" else quotes if way == "quotes" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)

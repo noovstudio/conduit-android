@@ -49,6 +49,8 @@ def unit_tests(args):
         timer.start()
         ok, _ = gradle(":app:testDebugUnitTest", *args)
         timer.cancel()
+        for test, kind, message in failures(RESULTS) if not ok else ():  # Gradle's own log leaves the message out.
+            print(f"{test}: {kind}: {message}", flush=True)
         if ok or not hung:
             return ok
     return False
