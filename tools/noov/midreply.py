@@ -554,6 +554,19 @@ def waits(way, gateway):
     speak("in")
     all_chats()
     needs_you(2, "1-two-bots-id")
+    for scale in ("0.9", "1.3"):  # This rehearsal branch only: the short times, also in large text.
+        sh(f"settings put system font_scale {scale}")
+        all_chats()
+        if scale != "0.9":
+            needs_you(2, f"1-two-bots-id-{scale}")
+            sh("input keyevent BACK")
+            time.sleep(2)
+        tap("the Bots tab", lambda n, kind, top: n.startswith(say("Bots")) and top > 2100)
+        time.sleep(6)
+        photograph(f"{way}-bots-id-{scale}")
+        print("   texts:", [t for t, *_ in nodes() if t], flush=True)
+    print("MIDREPLY", way, "; ".join(problems) or "ok: short times photographed", flush=True)
+    return not problems
     speak("en")
     all_chats()
     needs_you(2, "2-two-bots")
@@ -805,7 +818,7 @@ sh("settings put system font_scale 0.9")
 speak("en")
 print(sh(f"dumpsys package {package} | grep -m1 versionName").strip(), flush=True)
 gateway, failed = wait_for(sign_in()), dialog.faults
-ways = sys.argv[6:] or WAYS
+ways = ["waits"]  # This rehearsal branch only.
 # The dots share that phone. Named here, not in the workflow: a fix that edits a workflow can't publish itself.
 if "notification" in ways and "dots" not in ways:
     ways.append("dots")
