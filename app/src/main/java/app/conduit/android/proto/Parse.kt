@@ -787,7 +787,8 @@ object Parse {
                 turnId = turnId(payload) ?: turnId(obj),
             )
 
-            "reasoning.delta", "thinking.delta" -> {
+            // "thinking.delta" is Hermes' own waiting line ("analyzing..."), not a thought (iOS ignores it too).
+            "reasoning.delta" -> {
                 val text = stringOf(payload["reasoning"])
                     ?: stringOf(payload["reasoning_content"])
                     ?: stringOf(payload["text"])

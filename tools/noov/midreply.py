@@ -261,6 +261,9 @@ def join(way, gateway):
         sh("input keyevent HOME" if way == "background" else "svc wifi disable; svc data disable")
         time.sleep(10)
         start_app() if way == "background" else sh("svc wifi enable; svc data enable")
+        time.sleep(2)
+        if "mInputShown=true" in sh("dumpsys input_method"):  # Both replies of the turn only fit without the keyboard.
+            sh("input keyevent BACK")
 
     sizes, problems, end = [], [], time.time() + 150
     while time.time() < end:

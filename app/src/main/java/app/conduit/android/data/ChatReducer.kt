@@ -312,8 +312,8 @@ object ChatReducer {
             "user" -> Role.User
             else -> return s
         }
-        val idx = s.messages.indexOfLast { it.role == role && it.rowId == null && !it.isStepsOnly }
-        if (idx < 0) return s
+        val unnamed = s.messages.indices.filter { s.messages[it].role == role && s.messages[it].rowId == null }
+        val idx = unnamed.lastOrNull { !s.messages[it].isStepsOnly } ?: unnamed.lastOrNull() ?: return s
         return replaceMessage(s, idx, s.messages[idx].copy(rowId = e.rowId, reactions = e.reactions))
     }
 
@@ -721,8 +721,9 @@ object ChatReducer {
 
     private fun reasoningDelta(s: ChatState, text: String): ChatState {
         if (text.isEmpty()) return s
-        val base = if (text.isBlank()) ensureStreaming(s, s.turnId) else ensureSteps(s)
-        return updateLastAssistant(base) { it.copy(reasoning = (it.reasoning ?: "") + text).withStepAt(now()) }
+        // After words that no interim ended it is still their reply: the model thinks on, or Hermes asks it again.
+        val base = ensureStreaming(s, s.turnId)
+        return updateLastAssistant(base) { it.copy(reasoning = (it.reasoning ?: "") + text).withStepAt(now().takeIf { text.isNotBlank() }) }
     }
 
     private fun messageComplete(s: ChatState, e: StreamEvent.MessageComplete): ChatState {

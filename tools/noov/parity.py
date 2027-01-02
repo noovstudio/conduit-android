@@ -48,7 +48,11 @@ MORE = [
 
 
 def read(path):
-    return json.loads(Path(path).read_text()) + MORE
+    shots = json.loads(Path(path).read_text())
+    for shot in shots:
+        if shot["name"] == "28-steps-open":  # Each reply has its own steps, and a single one goes by its name.
+            shot["android"] = [["taptext", "Execute code"] if step == ["taptext", "step"] else step for step in steps(shot)]
+    return shots + MORE
 
 
 def steps(shot):

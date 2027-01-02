@@ -96,6 +96,17 @@ class FailedReplyTest {
     }
 
     @Test
+    fun `a reply cut off and asked for again is shown once`() {
+        val s = asked.then(
+            StreamEvent.MessageStart(live, "t"), StreamEvent.ReasoningDelta(live, "Counting."), StreamEvent.MessageDelta(live, "w01 w02 ", "t"),
+            StreamEvent.ReasoningDelta(live, " Again."), StreamEvent.MessageDelta(live, "w01 w02 ", "t"),
+            failed("w01 w02", "truncated", ""","partial":true"""),
+        )
+        assertEquals(listOf("count", "w01 w02"), s.messages.map { it.text })
+        assertEquals("Counting. Again.", s.messages.last().reasoning)
+    }
+
+    @Test
     fun `an error event shows nothing raw`() {
         val s = asked.then(event("error", """{"message":"$raw"}"""))
         assertNothingRaw(s)

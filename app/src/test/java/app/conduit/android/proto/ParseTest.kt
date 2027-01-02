@@ -646,11 +646,8 @@ class ParseTest {
     }
 
     @Test
-    fun thinkingDeltaMapsToReasoningDelta() {
-        assertEquals(
-            StreamEvent.ReasoningDelta(sessionId = "s1", text = "hmm"),
-            Parse.event(event("thinking.delta", payload = """{"text":"hmm"}"""))
-        )
+    fun hermesWaitingLineIsNoThought() {
+        assertNull(Parse.event(event("thinking.delta", payload = """{"text":"( •_•)>⌐■-■ analyzing..."}""")))
     }
 
     @Test

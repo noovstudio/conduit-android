@@ -1123,12 +1123,16 @@ back while Hermes is writing, and the reply shows from its first word and goes
 on growing. When it is done it reads as Hermes saved it, with nothing missing
 or repeated.
 
-### A reply's steps
+### Replies and steps of one turn
 
-Two or more thinking and tool steps fold into one line of their icons and
-count ("4 steps") once the reply is done, as on iOS. While the bot works the
-steps are open. A tap opens or closes them, and **Show tool steps as >
-Detailed** leaves them open.
+Every reply a bot writes in one turn stands alone, as on iOS: its own picture,
+name, time and buttons, below the steps that led to it. Two or more thinking and
+tool steps fold into one line of their icons, count and time ("4 steps · 12s")
+once they are done. While the bot works the steps are open. A tap opens or
+closes them, and **Show tool steps as > Detailed** leaves them open.
+
+Scrolled away from the end, an arrow in the middle above the message field leads
+back to it.
 
 ### Thinking orbs (activity-mapped working states)
 
