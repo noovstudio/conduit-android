@@ -473,6 +473,12 @@ fun SessionsScreen(
     }
     val availablePlaces = availablePlaces(pluginCaps, unavailableTabs)
     val places = viewModel.placesFor(viewModel.activeDashboardId() ?: dashboardUrl, state.currentProfile)
+    val pulseServed = V2Tab.PULSE in availablePlaces
+    val pulseShown = pulseServed && !places.pulseOff
+    // Read here too: the Bots shortcut needs it before Places was ever opened.
+    LaunchedEffect(places, pulseServed, socketState, PulseReads.count) {
+        if (pulseServed && socketState == SocketState.Open) places.readPulseSwitch(connection)
+    }
     val opening = places.opening.takeIf { selectedTab == V2Tab.PLACES }
     val shownTab = opening?.tab ?: selectedTab
     // Where Conduit opens, and where Back from another tab returns.
@@ -1229,7 +1235,7 @@ fun SessionsScreen(
                                 tabs = tabLayout.bar(selectedTab, unavailableTabs),
                                 selected = selectedTab,
                                 actionMode = actionMode,
-                                pulseHasUnseen = places.unseen > 0 && V2Tab.PULSE in availablePlaces,
+                                pulseHasUnseen = places.unseen > 0 && pulseShown,
                                 botsHaveUnread = botsState.visible.any(botsState::isUnread),
                                 inboxHasUnread = inboxUnread > 0,
                                 inboxHasCritical = feedsState.hasCriticalDot(criticalOnlyFeeds),
@@ -1292,7 +1298,8 @@ fun SessionsScreen(
                                         onReorder = { botReorderOpen = true },
                                         onDirectory = { holdsBot = it },
                                         onScreen = { screenBot = it },
-                                        onOpenPulse = onPulse,
+                                        // Pulse of another connected dashboard opens from here too.
+                                        onOpenPulse = if (pulseShown || group.size > 1) onPulse else null,
                                         onOpenArtifacts = {
                                             artifactsProfile = null
                                             openArtifacts = true
