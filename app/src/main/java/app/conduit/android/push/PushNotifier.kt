@@ -1087,7 +1087,7 @@ class PushNotifier(
                 .setWhen(filedAtMs?.coerceAtMost(nowMs) ?: nowMs)
             if (groupedKey != null) {
                 val resolvedSender = if (showNames) senderName.clean() ?: resolveSenderName(profile, null) else NotificationCopy.mainBotName
-                builder.setStyle(buildMessagingStyle(notificationId, effectiveProfile, resolvedSender, senderIcon, title, body, roomId, isBotConv, isWorkstream, place.clean(), detail, nowMs))
+                builder.setStyle(buildMessagingStyle(type, notificationId, effectiveProfile, resolvedSender, senderIcon, title, body, roomId, isBotConv, isWorkstream, place.clean(), detail, nowMs))
             } else {
                 builder.setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 threadId?.let { builder.setGroup(it) }
@@ -1315,6 +1315,7 @@ class PushNotifier(
     }
 
     private fun buildMessagingStyle(
+        type: String?,
         notificationId: Int,
         effectiveProfile: String,
         senderName: String,
@@ -1358,7 +1359,12 @@ class PushNotifier(
             runCatching { NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(existing)?.messages.orEmpty() }.getOrDefault(emptyList())
         } else emptyList()
         // Refresh this sender's carried messages so a loaded, updated, or removed portrait replaces the old snapshot.
-        val refreshed = prior.takeLast(MAX_CONVERSATION_MESSAGES - 1).map { msg ->
+        // Without the reply's own words every line reads the same ("Arka has finished responding."): only the newest stays.
+        val wordless = detail != NotificationDetail.Previews || cleanBody == NotificationCopy.generic(type, senderName).body
+        val kept = if (!wordless) prior else prior.filterNot {
+            it.text?.toString() == text && it.person?.key?.equals(person.key, ignoreCase = true) == true
+        }
+        val refreshed = kept.takeLast(MAX_CONVERSATION_MESSAGES - 1).map { msg ->
             if (msg.person?.key?.equals(person.key, ignoreCase = true) != true) msg
             else NotificationCompat.MessagingStyle.Message(msg.text, msg.timestamp, person).also { rebuilt ->
                 val mime = msg.dataMimeType
@@ -1590,7 +1596,7 @@ class PushNotifier(
                     } else {
                         val preview = NotificationCopy.preview(content)
                         val title = preview.title ?: alert.title ?: generic.title.orEmpty()
-                        val body = preview.body ?: alert.body ?: generic.body.orEmpty()
+                        val body = preview.body ?: alert.body?.takeIf { it.isNotBlank() } ?: generic.body.orEmpty()
                         NotificationCopy.Preview(
                             title = title,
                             subtitle = preview.subtitle,

@@ -1,5 +1,6 @@
 package app.conduit.android.push
 
+import app.conduit.android.data.MarkdownPlainText
 import app.conduit.android.data.tr
 import app.conduit.android.data.trf
 import kotlinx.serialization.json.JsonElement
@@ -111,6 +112,9 @@ object NotificationCopy {
                 body = hostBody ?: tr("New report in your Inbox."),
             )
         }
+        // A reply reads as words, without Markdown's marks and link addresses, as in the chat list.
+        val isReply = label == "response.ready" || label == "background_task.finished"
+        val body = if (isReply) hostBody?.let { MarkdownPlainText.forSpeech(it).trim().ifEmpty { null } } else hostBody
         // A reply whose notification Hermes wrote: its heading is the title,
         // and the subtitle says which chat.
         if (label == "response.ready") {
@@ -118,7 +122,7 @@ object NotificationCopy {
             if (headline != null) {
                 val chat = chatTitle(content)
                 val subtitle = listOfNotNull(chat, profileLine(content, chat)).joinToString(" · ")
-                return Preview(title = headline, subtitle = subtitle.ifEmpty { null }, body = hostBody)
+                return Preview(title = headline, subtitle = subtitle.ifEmpty { null }, body = body)
             }
         }
         val title = labelTitle(label, content)
@@ -138,7 +142,7 @@ object NotificationCopy {
             // the host sent only this line, in English.
             return Preview(title = finalTitle, subtitle = subtitle, body = tr("Pulse has something for you."))
         }
-        return Preview(title = finalTitle, subtitle = subtitle, body = hostBody)
+        return Preview(title = finalTitle, subtitle = subtitle, body = body)
     }
 
     /**

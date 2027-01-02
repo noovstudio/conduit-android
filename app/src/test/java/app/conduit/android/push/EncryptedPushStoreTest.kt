@@ -36,6 +36,33 @@ class EncryptedPushStoreTest {
         assertEquals(names, restarted.directProfileNames)
     }
 
+    private fun open() = EncryptedPushStore(RuntimeEnvironment.getApplication())
+
+    /** NOOV: a new install shows the reply's own words, in both places that hold the level. */
+    @Test
+    fun `a new install shows what the bot said`() {
+        val store = open()
+        assertEquals(NotificationDetail.Previews, store.notificationDetail)
+        assertEquals(true, store.notificationPreferences.showPreviews)
+    }
+
+    @Test
+    fun `a level already picked stays after the update`() {
+        for (picked in NotificationDetail.entries) {
+            open().notificationDetail = picked
+            assertEquals(picked, open().notificationDetail)
+        }
+    }
+
+    /** An earlier version saves the level with the other switches even when only one of those was changed. */
+    @Test
+    fun `switches saved by an earlier version keep their level`() {
+        open().notificationPreferences = NotificationPreferences(pulse = false, showPreviews = false, showChatNames = true)
+        val updated = open()
+        assertEquals(NotificationDetail.ChatNames, updated.notificationDetail)
+        assertEquals(false, updated.notificationPreferences.showPreviews)
+    }
+
     companion object {
         @JvmStatic @BeforeClass fun addKeystore() {
             Security.addProvider(object : Provider("AndroidKeyStore", 1.0, "Keys in memory") {
