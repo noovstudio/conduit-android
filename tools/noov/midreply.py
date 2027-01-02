@@ -635,13 +635,15 @@ def projects(way, gateway):
 
 
 def sections(way, gateway):
-    """A tap closes and opens a section, a relaunch keeps it, and a search looks inside closed ones, under All and in one bot."""
-    problems, store = [], Path(os.environ["DEMO_WORK"], "home/profiles", BOT, "state.db")
+    """A tap closes and opens a section, a relaunch keeps it, and a search looks inside closed ones, under All and in one bot.
+    A chat opened from its notification opens its own section alone."""
+    problems, chats, store = [], {}, Path(os.environ["DEMO_WORK"], "home/profiles", BOT, "state.db")
     for name, days, pinned in (("Sourdough starter", 0, True), ("Lemon tart", 1, False), ("Soup stock", 3, False), ("Soup spoons", 5, False), ("Pickled onions", 20, False)):
         made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop", "profile": BOT}))
         chat = made.get("stored_session_id") or made["session_id"]
         wait_for(gateway.run_turns(made["session_id"], [{"match": f"hello {way}"}]))
         change(chat, title=name, pinned=pinned, unread=pinned)
+        chats[name] = chat
         if name == "Soup spoons":  # Filed the way another device does.
             dashboard("PUT", "/api/plugins/conduit_push/conduit-prefs", params={"profile": BOT, "conduit_profile": BOT}, json={
                 "installation_id": str(uuid.uuid4()), "device": "Tablet",
@@ -676,6 +678,17 @@ def sections(way, gateway):
                 wrong.append(f"no count beside {title!r}")
         if wrong:
             problems.append(f"{when}: {', '.join(wrong)}")
+
+    def notified(name):
+        """Taps the chat's notification, then goes back to the list."""
+        extra = "--es app.conduit.android.push."
+        sh(f"am start -n {package}/app.conduit.android.MainActivity {extra}session_id {chats[name]} {extra}profile {BOT} {extra}type response.ready")
+        find("the chat's message field", lambda n, kind, top: kind == "android.widget.EditText")
+        find(f"the title {name}", lambda n, kind, top: n.startswith(name) and top < 300)
+        time.sleep(3)
+        tap("Back", lambda n, kind, top: n == "Back")
+        tap("the Chats tab", lambda n, kind, top: n.startswith(say("Chats")) and top > 2100)
+        time.sleep(6)
 
     days = ["Pinned", "Today", "Yesterday", "Last 7 days", "Older"]
     list_of("All")
@@ -715,6 +728,16 @@ def sections(way, gateway):
     list_of("All")
     toggle("Older", "Yesterday", "Today", "Pinned")
     expect("12-open-again", ["Sourdough starter"])
+    toggle("Older", "Last 7 days", "Yesterday", "Today")
+    expect("13-before-its-notification", ["Sourdough starter"], ["Lemon tart", "Soup stock", "Pickled onions"], days[1:])
+    sh(f"am force-stop {package}")
+    notified("Lemon tart")
+    expect("14-after-its-notification", ["Sourdough starter", "Lemon tart"], ["Soup stock", "Pickled onions"], ["Today", "Last 7 days", "Older"])
+    list_of(BOT)  # Its category is still closed from above.
+    expect("15-one-bot-before-its-notification", [], ["Soup spoons", "Soup stock", "Pickled onions"], ["Cutlery", "Last 7 days", "Older"])
+    sh("input keyevent HOME")
+    notified("Soup spoons")
+    expect("16-one-bot-after-its-notification", ["Soup spoons"], ["Soup stock", "Pickled onions"], ["Last 7 days", "Older"])
     print("MIDREPLY", way, "; ".join(problems) or "ok: the sections closed, stayed closed, opened, and a search looked inside", flush=True)
     return not problems
 
