@@ -1032,6 +1032,7 @@ fun SessionsScreen(
                             ScheduledJobsScreen(
                                 connection = connection,
                                 hermesInboxStore = effectiveInboxStore,
+                                onOpenRun = onOpenChat,
                             )
                         }
                     }
@@ -1468,7 +1469,12 @@ fun SessionsScreen(
 
                                 V2Tab.TASKS -> {
                                     DashboardPicker(group, connection) { link, far, chips ->
-                                        TasksScreen(link, hermesInboxStore = effectiveInboxStore.takeIf { far == null }, chips = chips)
+                                        TasksScreen(
+                                            link,
+                                            hermesInboxStore = effectiveInboxStore.takeIf { far == null },
+                                            chips = chips,
+                                            onOpenRun = { id, profile -> if (far == null) onOpenChat(id, profile) else onOpenFarChat(far.id, id, profile) },
+                                        )
                                     }
                                 }
 

@@ -3,7 +3,7 @@ package app.conduit.android.ui
 import android.app.Application
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.assert
-import androidx.compose.ui.test.assertHasNoClickAction
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -123,9 +123,9 @@ class ScheduledJobsScreenUiTest {
             "Not notified · Nothing to report", "Notification failed · Relay unreachable",
             "May not have notified", "Notifying…",
         ).forEach { composeRule.onNodeWithText(it).assertExists() }
-        // Each outcome belongs to its run's item, and the rows are still not tappable.
-        composeRule.onNodeWithText("Run one").assert(hasText("Notified")).assertHasNoClickAction()
-        composeRule.onNodeWithText("Run six").assertHasNoClickAction()
+        // Each outcome belongs to its run's item, and each row can be tapped.
+        composeRule.onNodeWithText("Run one").assert(hasText("Notified")).assertHasClickAction()
+        composeRule.onNodeWithText("Run six").assertHasClickAction()
         composeRule.onNodeWithText("Not notified · Notifications off").assertDoesNotExist()
         assertEquals(1, host.outcomeReads.get())
     }

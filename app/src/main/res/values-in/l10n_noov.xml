@@ -256,6 +256,7 @@
     <string name="l_2850769202dc" formatted="false">"%s. Mengurutkan tabel menurut kolom ini"</string>
     <string name="l_287ee263ff4a" formatted="false">"Suara bicara %s"</string>
     <string name="l_288b3e2843cf" formatted="false">"1 obrolan"</string>
+    <string name="l_28e7c0b6f6fc" formatted="false">"Tidak ada keluaran yang tercatat."</string>
     <string name="l_2941c5ce61f1" formatted="false">"Lihat semua"</string>
     <string name="l_294813958c81" formatted="false">"Kekerasan suara menurut jenis"</string>
     <string name="l_29538b53771f" formatted="false">"Sembunyikan kunci API"</string>
@@ -280,6 +281,7 @@
     <string name="l_2c067b1cc163" formatted="false">"Otomatisasi itu tidak dapat dibuka."</string>
     <string name="l_2c075bb5043e" formatted="false">"Tidak ada tugas di %s"</string>
     <string name="l_2c08f8201e76" formatted="false">"Tinjauan otomatis"</string>
+    <string name="l_2c0cb9f9480a" formatted="false">"Obrolan itu tidak tersedia lagi."</string>
     <string name="l_2c1ed103e8c6" formatted="false">"Pengalihan ke host yang tidak tepercaya diblokir saat mengunduh pembaruan"</string>
     <string name="l_2c20899817a5" formatted="false">"TLS langsung"</string>
     <string name="l_2c322b2e8ac6" formatted="false">"Menampilkan peringatan layar penuh"</string>
@@ -459,6 +461,7 @@
     <string name="l_4a3032498eff" formatted="false">"Rencanakan langkah kita berikutnya"</string>
     <string name="l_4a94f67011c5" formatted="false">"Tidak dapat memuat katalog plugin."</string>
     <string name="l_4a9be042afe6" formatted="false">"Baterai"</string>
+    <string name="l_4bb1ed20d411" formatted="false">"Tidak dapat memuat keluaran: %s"</string>
     <string name="l_4bd8039963cf" formatted="false">"Dasbor Hermes"</string>
     <string name="l_4c03dcf98a39" formatted="false">"%s lebih besar dari %s MB yang diterima Hermes."</string>
     <string name="l_4c0bed5508f3" formatted="false">"Tidak dapat memutar video ini."</string>

@@ -1493,7 +1493,9 @@ brings its lane into view.
   notification came to (notified, not notified, failed, uncertain or still
   sending), with why when the plugin gives a reason the app knows. It is about
   the notification only, not whether the job succeeded or anyone read it; runs
-  with no record show as before. **From a blueprint** starts
+  with no record show as before. Tapping a run opens its chat in the bot that
+  ran it; a script-only run has no chat and unfolds what it printed. A chat or
+  output that is gone or fails to load says so under its row. **From a blueprint** starts
   from one of Hermes' ready-made automations (`GET /api/cron/blueprints`): each blueprint
   carries a default schedule in Hermes' own words and a short form whose
   blanks are times (`HH:MM`), choices, free text, or weekday sets; blank

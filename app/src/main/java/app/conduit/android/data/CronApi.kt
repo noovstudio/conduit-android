@@ -1,6 +1,7 @@
 package app.conduit.android.data
 
 import app.conduit.android.net.DashboardHttp
+import app.conduit.android.net.DashboardHttpException
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -34,6 +35,15 @@ class CronApi(
         return CronParse.runs(root).filter { run -> run.profile.isNullOrEmpty() || profilesMatch(run.profile, profile) }
     }
 
+    /** Whether Hermes still has the chat of [run]: it can be deleted while the job's history lists it. */
+    suspend fun hasChat(run: CronRun, profile: String): Boolean = try {
+        http.json("GET", "/api/sessions/${pathId(run.id)}", profileQuery(profile), readTimeoutMs = readTimeoutMs)
+        true
+    } catch (e: DashboardHttpException) {
+        if (e.status != 404) throw e
+        false
+    }
+
     /** Where Hermes keeps [profile]'s files, for [scriptDocument]. */
     suspend fun profileHome(profile: String): String =
         (http.json("GET", "/api/profiles")["profiles"] as? JsonArray).orEmpty()
@@ -41,6 +51,9 @@ class CronApi(
             .firstOrNull { profilesMatch(it.string("name"), profile.ifBlank { "default" }) }
             ?.string("path")?.trimEnd('/', '\\')?.ifEmpty { null }
             ?: throw IOException(tr("Hermes didn't say where the job's output is. Refresh to try again."))
+
+    /** Whether Hermes keeps a document of [run] for [scriptDocument] to read. */
+    fun hasDocument(run: CronRun): Boolean = SCRIPT_RUN_ID.matches(run.id)
 
     /**
      * The document Hermes keeps of a script-only run, `<home>/cron/output/<job>/<time>.md`,

@@ -8,7 +8,8 @@ failed message with a picture and a file: Retry must send both again, on the mod
 on Bots, and a muted unread chat under All. Then the name on top of another bot's chat. Then the list of what two
 bots wait for, until both are answered. Then the projects of two bots under All. Then the sections of
 All, closed and opened. Then three replies in one chat on a phone that never picked what notifications
-show: each line says its own words. Then words selected in a reply: Quote stands beside Copy. Sample data only.
+show: each line says its own words. Then words selected in a reply: Quote stands beside Copy.
+Then the past runs of a bot's scheduled jobs: a tap opens the chat, or says why not. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
 import asyncio, base64, functools, hashlib, html, json, os, re, sqlite3, struct, subprocess, sys, threading, time, uuid, zlib
@@ -16,7 +17,7 @@ from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut", "files"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "sections", "notices", "quotes"]
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "sections", "notices", "quotes", "runs"]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
@@ -26,6 +27,7 @@ NEWS = {"bread": ("**Bread:** sourdough is [back on the menu](https://example.co
         "fish": ("The fish arrives at *nine*.", "The fish arrives at nine."),
         "table": ("Table four is booked for six people.", "Table four is booked for six people.")}
 WEATHER = "Rain falls on the harbour today.\n\nWind turns north tomorrow.\n\n- Sun on Friday\n- Fog after that\n\n```\nforecast --days 4\n```"
+TIDE = "High tide is at nine tonight."
 NOTE = "The ferry leaves from pier nine."
 STUB = Path("iphone/scripts/app-store/llm_stub.py")
 
@@ -51,6 +53,7 @@ if sys.argv[1] == "script":
     script["replies"].append({"title": "Kitchen news", "turns": [
         {"match": f"any news about the {about}", "steps": [{"content": said}]} for about, (said, _) in NEWS.items()]})
     script["replies"].append({"title": "Harbour weather", "turns": [{"match": "weather at the harbour", "steps": [{"content": WEATHER}]}]})
+    script["replies"].append({"title": "Evening tide", "turns": [{"match": "check the harbour tides", "steps": [{"content": TIDE}]}]})
     path.write_text(json.dumps(script))
     stub = STUB.read_text()
     for before, after in {
@@ -923,6 +926,74 @@ def quotes(way, gateway):
     return not problems
 
 
+def runs(way, gateway):
+    """Under All, a past run of another bot's job opens its chat; a script's shows its output; a deleted one says so."""
+    work, problems = Path(os.environ["DEMO_WORK"]), []
+    home = work / "home/profiles" / BOT
+    (home / "scripts").mkdir(exist_ok=True)
+    (home / "scripts/tide.sh").write_text("for hour in $(seq 1 12); do echo \"Hour $hour: the water stands at $hour feet.\"; done\necho 'End of the tide table.'\n")
+    for job in (["Check the harbour tides", "--name", "Tide check"], ["--name", "Tide table", "--no-agent", "--script", "tide.sh"]):
+        made = subprocess.run([work / "src/.venv/bin/hermes", "-p", BOT, "cron", "create", "every 12h", *job],
+                              env={**os.environ, "HERMES_HOME": str(work / "home")}, capture_output=True, text=True, timeout=90)
+        if made.returncode:
+            raise RuntimeError(f"no job: {made.stdout[-200:]} {made.stderr[-200:]}")
+    where, ran = {"params": {"profile": BOT}}, {}
+    for job in dashboard("GET", "/api/cron/jobs", **where):
+        if job["name"].startswith("Tide"):
+            dashboard("POST", f"/api/cron/jobs/{job['id']}/trigger", timeout=180, **where)
+            ran[job["name"]] = dashboard("GET", f"/api/cron/jobs/{job['id']}/runs", **where)["runs"][0]
+    print("   ran:", {name: [run.get(key) for key in ("id", "source", "title", "preview")] for name, run in ran.items()}, flush=True)
+
+    def history(job):
+        """Opens the job's sheet down at its run history, and answers where its run is."""
+        sh(f"am force-stop {package}")
+        start_app()
+        tap("the Chats tab", lambda n, kind, top: n.startswith(say("Chats")) and top > 2100)
+        tap(BOT, lambda n, kind, top: n.lower().startswith(BOT) and top < 300)
+        time.sleep(4)
+        tap("All", lambda n, kind, top: n.lower().startswith(say("All").lower()) and top < 300)
+        time.sleep(3)
+        tap("the Tasks tab", lambda n, kind, top: n.startswith(say("Tasks")) and top > 2100)
+        tap("Scheduled Jobs", lambda n, kind, top: n.startswith(say("Scheduled Jobs")) and top < 800)
+        tap(job, lambda n, kind, top: n == job)
+        find("the sheet", lambda n, kind, top: n == say("Scheduled job"))
+        time.sleep(3)
+        sh("input swipe 540 1900 540 700 400")
+        time.sleep(2)
+        _, heading = find("its history", lambda n, kind, top: n == say("Run history"))
+        name = " ".join((ran[job].get("title") or ran[job].get("preview") or ran[job]["id"]).split())[:20]
+        return find("its run", lambda n, kind, top: " ".join(n.split()).startswith(name) and top > heading)
+
+    def tap_run(job, when, words, leaves=False, first=lambda: None):
+        x, y = history(job)
+        photograph(f"{way}-{when}-history")
+        first()
+        sh(f"input tap {x} {y}")
+        try:
+            find(words, lambda n, kind, top: say(words) in n if words != TIDE and not words.startswith("End") else words in n, 25)
+            if leaves and any(text == say("Run history") for text, *_ in nodes()):
+                problems.append(f"{when}, the sheet was still there")
+        except (RuntimeError, KeyError):
+            problems.append(f"{when}, nothing said {words!r}")
+        time.sleep(3)
+        photograph(f"{way}-{when}-tapped")
+        print(f"   {when}: {[text for text, *_ in nodes() if text]}", flush=True)
+
+    def delete():
+        db = sqlite3.connect(home / "state.db", timeout=30)
+        with db:
+            db.execute("DELETE FROM messages WHERE session_id = ?", (ran["Tide check"]["id"],))
+            db.execute("DELETE FROM sessions WHERE id = ?", (ran["Tide check"]["id"],))
+        db.close()
+
+    speak("in")
+    tap_run("Tide check", "1-chat", TIDE, leaves=True)
+    tap_run("Tide table", "2-script", "End of the tide table.")
+    tap_run("Tide check", "3-deleted", "That chat is no longer available.", first=delete)
+    print("MIDREPLY", way, "; ".join(problems) or "ok: a run opened its chat or showed its output, and a deleted one said so", flush=True)
+    return not problems
+
+
 async def sign_in():
     return await Gateway(url, user, password).__aenter__()
 
@@ -945,6 +1016,8 @@ if "lostpanel" in ways and "waits" not in ways:  # Not beside "cut": that phone 
     ways.append("waits")
 if "lostpanel" in ways and "quotes" not in ways:
     ways.append("quotes")
+if "lostpanel" in ways and "runs" not in ways:
+    ways.append("runs")
 if "cut" in ways and "files" not in ways:
     ways.append("files")
 if "refused" in ways and "notices" not in ways:  # Last: what it turns on can cover the other screens.
@@ -952,7 +1025,7 @@ if "refused" in ways and "notices" not in ways:  # Last: what it turns on can co
 for way in ways:
     speak("en")
     try:
-        ok = (files if way == "files" else notices if way == "notices" else quotes if way == "quotes" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
+        ok = (files if way == "files" else notices if way == "notices" else quotes if way == "quotes" else runs if way == "runs" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)

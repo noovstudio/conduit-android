@@ -137,6 +137,7 @@
     <string name="l_2810cebb553b" formatted="false">"Those photos are too large together"</string>
     <string name="l_284af3e8882b" formatted="false">"Weather"</string>
     <string name="l_288b3e2843cf" formatted="false">"1 chat"</string>
+    <string name="l_28e7c0b6f6fc" formatted="false">"No output recorded."</string>
     <string name="l_29664b3f2384" formatted="false">"Refresh now"</string>
     <string name="l_296d4b28a765" formatted="false">"The job hasn't run yet. Run it in Scheduled Jobs."</string>
     <string name="l_29e2c6c81547" formatted="false">"Couldn't share diagnostics."</string>
@@ -150,6 +151,7 @@
     <string name="l_2bfc1acf5cbe" formatted="false">"Delivers pushes through an installed UnifiedPush distributor such as ntfy, NextPush, or Sunup."</string>
     <string name="l_2c067b1cc163" formatted="false">"That automation couldn't be opened."</string>
     <string name="l_2c08f8201e76" formatted="false">"Automatic review"</string>
+    <string name="l_2c0cb9f9480a" formatted="false">"That chat is no longer available."</string>
     <string name="l_2c322b2e8ac6" formatted="false">"Show full-screen alerts"</string>
     <string name="l_2d1467a8f4b3" formatted="false">"Forward 15 seconds"</string>
     <string name="l_2d17abf85aca" formatted="false">"Paused · Tap to resume"</string>
@@ -239,6 +241,7 @@
     <string name="l_48bb59546a11" formatted="false">"Please make me a sign-in code for Hermes Conduit. It is this link, with each value percent-encoded: conduit://connect?url=ADDRESS&amp;username=USERNAME&amp;password=PASSWORD. For ADDRESS, use the full dashboard address my phone reaches, with http:// or https://, such as its Tailscale or local network address, never localhost. Leave out the password if you don't know it. If we are talking in a terminal, show the link there as a QR code so the password stays out of chat history; otherwise send me the link. Keep dashboard authentication enabled."</string>
     <string name="l_48c98cab7866" formatted="false">"Sun"</string>
     <string name="l_49ef8457d849" formatted="false">"Failed turns and finished delegated workstreams"</string>
+    <string name="l_4bb1ed20d411" formatted="false">"Couldn't load the output: %s"</string>
     <string name="l_4c03dcf98a39" formatted="false">"%s is larger than the %s MB Hermes takes."</string>
     <string name="l_4c60d7308f05" formatted="false">"For 1 day"</string>
     <string name="l_4c8b0de5a390" formatted="false">"Couldn't start the timer in the Clock app."</string>

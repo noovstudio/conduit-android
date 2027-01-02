@@ -243,6 +243,10 @@ object CronParse {
     fun scriptOutput(document: String): String? =
         document.replace("\r\n", "\n").substringAfter(SCRIPT_BODY, "").trim().ifEmpty { null }
 
+    /** [document] without its header: what the script printed, or else Hermes' word on why there is nothing. */
+    fun scriptResult(document: String): String = scriptOutput(document)
+        ?: document.replace("\r\n", "\n").substringAfter("**Mode:** no_agent (script)\n").trim().removePrefix("**Status:** ")
+
     fun scriptFailed(document: String): Boolean =
         SCRIPT_FAILED in document.replace("\r\n", "\n").substringBefore(SCRIPT_BODY)
 

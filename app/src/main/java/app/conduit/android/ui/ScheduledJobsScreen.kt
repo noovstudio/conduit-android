@@ -64,6 +64,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -71,12 +72,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -93,6 +98,7 @@ import app.conduit.android.data.CronJob
 import app.conduit.android.data.CronJobAction
 import app.conduit.android.data.CronJobDraft
 import app.conduit.android.data.CronPinLogic
+import app.conduit.android.data.CronParse
 import app.conduit.android.data.CronPins
 import app.conduit.android.data.CronPushOutcome
 import app.conduit.android.data.CronRun
@@ -334,6 +340,24 @@ internal class ScheduledController(
         if (read == latestRunsRead) runs = CronPushOutcome.merged(answer, outcomes)
     }
 
+    fun profileOf(run: CronRun): String = run.profile?.takeIf { it.isNotBlank() } ?: profile
+
+    /** Why the chat of [run] can't be opened, or null when it can. */
+    suspend fun chatProblem(run: CronRun): String? = try {
+        if (api?.hasChat(run, profileOf(run)) == false) tr("That chat is no longer available.") else null
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        tr("Couldn't open that chat. Try again.")
+    }
+
+    /** What a run without a chat left behind. Throws when Hermes has a document of it but doesn't give it. */
+    suspend fun output(run: CronRun): String {
+        val owner = profileOf(run)
+        val document = api?.takeIf { it.hasDocument(run) }?.let { it.scriptDocument(run, it.profileHome(owner), owner) }
+        return (document?.let(CronParse::scriptResult) ?: run.preview).orEmpty().trim().ifEmpty { tr("No output recorded.") }
+    }
+
     private fun replace(updated: CronJob) {
         jobs = jobs.map { if (it.id == updated.id) updated else it }
     }
@@ -354,6 +378,8 @@ fun ScheduledJobsScreen(
     refreshTrigger: Int = 0,
     onActiveCountChanged: ((Int) -> Unit)? = null,
     hermesInboxStore: HermesInboxStore? = null,
+    /** Opens the chat of a past run, in the bot it ran as. */
+    onOpenRun: (storedId: String, profile: String) -> Unit = { _, _ -> },
 ) {
     val context = LocalContext.current
     val far = LocalFarDashboard.current
@@ -509,6 +535,7 @@ fun ScheduledJobsScreen(
             job = job,
             onEdit = { openJob = null; editor = EditorTarget.Edit(job) },
             onDelete = { deleteTarget = job },
+            onOpenRun = onOpenRun,
             onDismiss = { openJob = null },
         )
     }
@@ -900,6 +927,7 @@ private fun JobDetailSheet(
     job: CronJob,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    onOpenRun: (storedId: String, profile: String) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -1012,45 +1040,110 @@ private fun JobDetailSheet(
                         controller.runs.isEmpty() -> SectionFootnote(tr("This job has not run yet."))
                         else -> controller.runs.forEachIndexed { idx, run ->
                             if (idx > 0) ConduitHairlineDivider(insetStart = 0.dp, insetEnd = 0.dp)
-                            // Read as one item, so the outcome is heard with its run.
-                            Column(
-                                modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-                                verticalArrangement = Arrangement.spacedBy(2.dp),
-                            ) {
-                                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                    Column(
-                                        modifier = Modifier.weight(1f),
-                                        verticalArrangement = Arrangement.spacedBy(2.dp),
-                                    ) {
-                                        Text(
-                                            text = run.displayName,
-                                            color = ConduitColors.TextPrimary,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                        Text(
-                                            text = run.model ?: "Hermes",
-                                            color = ConduitColors.TextSecondary,
-                                            style = MaterialTheme.typography.labelSmall,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    }
-                                    Spacer(Modifier.width(10.dp))
-                                    Text(
-                                        text = run.timeLabel(),
-                                        color = ConduitColors.TextTertiary,
-                                        style = MaterialTheme.typography.labelSmall.tabularNumbers(),
-                                        maxLines = 1,
-                                    )
-                                }
-                                run.pushOutcome?.let { PushOutcomeLine(it) }
+                            key(run.id) {
+                                RunRow(run, controller) { onDismiss(); onOpenRun(run.id, controller.profileOf(run)) }
                             }
                         }
                     }
                 }
             }
+        }
+    }
+}
+
+/** A past run: a tap opens its chat, or shows in place what a run without one printed (iOS `CronRunOutputRow`). */
+@Composable
+private fun RunRow(run: CronRun, controller: ScheduledController, onOpenChat: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    var problem by remember { mutableStateOf<String?>(null) }
+    var output by remember { mutableStateOf<String?>(null) }
+    val fold = if (output == null) tr("Collapsed") else tr("Expanded")
+
+    fun tapped() {
+        if (output != null) { output = null; return }
+        busy = true
+        problem = null
+        scope.launch {
+            try {
+                if (run.opensChat) {
+                    problem = controller.chatProblem(run)
+                    if (problem == null) onOpenChat()
+                } else {
+                    output = controller.output(run)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                problem = trf("Couldn't load the output: %s", dashboardErrorMessage(e))
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        // Read as one item, so the outcome is heard with its run.
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(enabled = !busy, onClickLabel = if (run.opensChat) tr("Open chat") else null, role = Role.Button) { tapped() }
+                .semantics { if (!run.opensChat) stateDescription = fold }
+                .heightIn(min = 48.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+        ) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        text = run.displayName,
+                        color = ConduitColors.TextPrimary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = run.model ?: "Hermes",
+                        color = ConduitColors.TextSecondary,
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    text = run.timeLabel(),
+                    color = ConduitColors.TextTertiary,
+                    style = MaterialTheme.typography.labelSmall.tabularNumbers(),
+                    maxLines = 1,
+                )
+                if (busy) {
+                    Spacer(Modifier.width(6.dp))
+                    CircularProgressIndicator(color = ConduitColors.TextSecondary, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                } else if (!run.opensChat) {
+                    Spacer(Modifier.width(6.dp))
+                    Icon(
+                        Icons.Rounded.KeyboardArrowDown,
+                        contentDescription = null,
+                        tint = ConduitColors.TextTertiary,
+                        modifier = Modifier.size(16.dp).rotate(if (output == null) 0f else 180f),
+                    )
+                }
+            }
+            run.pushOutcome?.let { PushOutcomeLine(it) }
+        }
+        problem?.let {
+            Text(
+                it,
+                color = ConduitColors.TextSecondary,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+        output?.let {
+            SelectionContainer { Text(it, color = ConduitColors.TextPrimary, style = MaterialTheme.typography.bodySmall) }
         }
     }
 }

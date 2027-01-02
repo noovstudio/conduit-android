@@ -251,6 +251,8 @@ fun TasksScreen(
     hermesInboxStore: HermesInboxStore? = null,
     /** The combined dashboards' chips, under the title. */
     chips: @Composable () -> Unit = {},
+    /** Opens the chat of a scheduled job's past run. */
+    onOpenRun: (storedId: String, profile: String) -> Unit = { _, _ -> },
 ) {
     val api = remember(connection) { connection.kanbanApi() }
     val boardSlugState = rememberSaveable { mutableStateOf<String?>(null) }
@@ -497,6 +499,7 @@ fun TasksScreen(
                     refreshTrigger = cronRefreshTrigger,
                     onActiveCountChanged = { activeCronCount = it },
                     hermesInboxStore = hermesInboxStore,
+                    onOpenRun = onOpenRun,
                 )
 
                 TasksWorkspace.KANBAN -> KanbanWorkspaceBody(
