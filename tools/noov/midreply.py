@@ -10,7 +10,8 @@ bots wait for, until both are answered. Then the projects of two bots under All.
 All and of one bot, closed and opened, and what a search finds in closed ones. Then three replies in one chat on a
 phone that never picked what notifications show: each line says its own words. Then words selected in a reply: Quote
 stands beside Copy. Then the past runs of a bot's scheduled jobs: a tap opens the chat, or says why not. Then
-another Kanban board, picked with the lane chips scrolled away: they start over and follow the lanes. Then the Conduit
+another Kanban board, picked with the lane chips scrolled away: they start over and follow the lanes. Then a turn with three
+replies: each has its own head and buttons, its steps above it, and the arrow down covers none of the buttons. Then the Conduit
 plugin, put back one version on the sample host and updated from Settings: every restart is named, none reads as a
 failure. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
@@ -21,7 +22,7 @@ from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut", "files"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "quotes", "runs", "lanes",
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "quotes", "runs", "lanes", "replies",
         "sections", "notices", "plugin"]  # Add new ones before these three: closed sections and notifications can hide what another way looks for,
 # and "plugin" restarts Hermes.
 BOT = "chef"
@@ -35,6 +36,7 @@ NEWS = {"bread": ("**Bread:** sourdough is [back on the menu](https://example.co
 WEATHER = "Rain falls on the harbour today.\n\nWind turns north tomorrow.\n\n- Sun on Friday\n- Fog after that\n\n```\nforecast --days 4\n```"
 TIDE = "High tide is at nine tonight."
 NOTE = "The ferry leaves from pier nine."
+CARGO = ["The manifest lists four crates.", "Two crates are still on the quay.", "All four crates are on board now."]
 STUB = Path("iphone/scripts/app-store/llm_stub.py")
 
 
@@ -64,6 +66,11 @@ if sys.argv[1] == "script":
         {"match": f"any news about the {about}", "steps": [{"content": said}]} for about, (said, _) in NEWS.items()]})
     script["replies"].append({"title": "Harbour weather", "turns": [{"match": "weather at the harbour", "steps": [{"content": WEATHER}]}]})
     script["replies"].append({"title": "Evening tide", "turns": [{"match": "check the harbour tides", "steps": [{"content": TIDE}]}]})
+    # The stub picks a step by how many tool results there are, so two calls at once skip one.
+    look = [{"name": "terminal", "arguments": {"command": command}} for command in ("sleep 3", "ls")]
+    script["replies"].append({"title": "Cargo", "turns": [
+        {"match": "list the piers", "steps": [{"content": "\n\n".join(f"Pier {n} is open." for n in range(1, 31))}]},
+        {"match": "check the cargo", "steps": [{"content": said, "tool_calls": look} for said in CARGO[:2] for _ in look] + [{"content": CARGO[2]}]}]})
     path.write_text(json.dumps(script))
     stub = STUB.read_text()
     for before, after in {
@@ -1019,6 +1026,69 @@ def quotes(way, gateway):
     return not problems
 
 
+def replies(way, gateway):
+    """Three replies of one turn, written while the chat is open and read again; then the arrow at several places near the end."""
+    problems, buttons = [], [say(name) for name in ("React to this response", "Copy response", "Read response aloud", "More")]
+    made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop"}))
+    wait_for(gateway.run_turns(made["session_id"], [{"match": "list the piers"}]))
+    chat = made.get("stored_session_id") or made["session_id"]
+    opens = f"am start -n {package}/app.conduit.android.MainActivity --es app.conduit.android.push.session_id {chat} --es app.conduit.android.push.type response.ready"
+
+    def check(when, timed):
+        find("the last reply", lambda name, kind, top: CARGO[2] in name, 60)
+        time.sleep(4)
+        photograph(f"{way}-{when}")
+        seen = []
+        for text, label, _, (_, top, *_) in nodes():
+            said = f"{text} {label}"
+            kind = next((str(n) for n, words in enumerate(CARGO) if words in said), None) or ("steps" if re.search(r"\b2 steps", said) else
+                "copy" if label == buttons[1] else "time" if re.fullmatch(r"\d{1,2}:\d\d(\s?[AP]M)?", text.replace("\u202f", " ")) else None)
+            if kind:
+                seen.append((top, kind, said.strip()))
+        seen.sort()
+        print(f"   {when}: {seen}", flush=True)
+        order = [kind for _, kind, _ in seen]
+        order = order[order.index("0"):] if "0" in order else order
+        if order != ["0", "copy", "steps", "time", "1", "copy", "steps", "time", "2", "copy"]:
+            problems.append(f"{when}, the screen read {order}")
+        if timed and not all(re.search(r"2 steps · \d+s", said) for _, kind, said in seen if kind == "steps"):
+            problems.append(f"{when}, a run of steps did not say how long it took")
+
+    sh(f"am force-stop {package}; {opens}")
+    find("the chat", lambda name, kind, top: "Pier 30 is open." in name, 60)
+    wait_for(gateway.run_turns(made["session_id"], [{"match": "check the cargo"}]))
+    check("1-written", True)
+    sh(f"am force-stop {package}; {opens}")
+    check("2-opened-again", False)
+
+    width, arrows = int(re.findall(r"(\d+)x\d+", sh("wm size"))[-1]), 0
+    for step in range(1, 7):
+        sh("input swipe 300 1000 300 1110 600")
+        time.sleep(1.5)
+        photograph(f"{way}-3-up-{step}")
+        screen = list(nodes())
+        arrow = next((b for _, label, _, b in screen if label == say("Jump to bottom")), None)
+        if not arrow:
+            continue
+        arrows += 1
+        if abs((arrow[0] + arrow[2]) / 2 - width / 2) > 12:
+            problems.append(f"{step} up, the arrow was at {arrow}, not in the middle")
+        covered = [(label, b) for _, label, _, b in screen if label in buttons and b[0] < arrow[2] and b[2] > arrow[0] and b[1] < arrow[3] and b[3] > arrow[1]]
+        if covered:
+            problems.append(f"{step} up, the arrow {arrow} covered {covered}")
+    if not arrows:
+        problems.append("the arrow never came")
+    else:
+        tap("the arrow", lambda name, kind, top: name == say("Jump to bottom"))
+        time.sleep(3)
+        photograph(f"{way}-4-down-again")
+        screen = list(nodes())
+        if any(label == say("Jump to bottom") for _, label, *_ in screen) or not any(CARGO[2] in text for text, *_ in screen):
+            problems.append("the arrow did not lead to the end")
+    print("MIDREPLY", way, "; ".join(problems) or f"ok: three replies with their own heads, steps and buttons; the arrow stood clear of the buttons {arrows} times", flush=True)
+    return not problems
+
+
 def runs(way, gateway):
     """Under All, a past run of another bot's job opens its chat; a script's shows its output; a deleted one says so."""
     work, problems = Path(os.environ["DEMO_WORK"]), []
@@ -1246,7 +1316,7 @@ for way in ways:
     sh("wm density reset")  # The panels leave a wide screen behind.
     speak("en")
     try:
-        ok = (plugin if way == "plugin" else files if way == "files" else notices if way == "notices" else quotes if way == "quotes" else runs if way == "runs" else lanes if way == "lanes" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
+        ok = (plugin if way == "plugin" else replies if way == "replies" else files if way == "files" else notices if way == "notices" else quotes if way == "quotes" else runs if way == "runs" else lanes if way == "lanes" else waits if way == "waits" else projects if way == "projects" else sections if way == "sections" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)

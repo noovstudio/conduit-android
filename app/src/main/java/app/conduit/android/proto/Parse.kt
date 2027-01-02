@@ -214,9 +214,8 @@ object Parse {
                 return@forEachIndexed
             }
 
-            // Tool result rows are folded into the preceding assistant message
-            // (Android draws a turn's steps inside its reply); a step with no
-            // assistant row before it starts the turn's message.
+            // A step belongs to the words that follow it: it joins the steps
+            // before it, and after words it starts the next reply.
             if (rawRole == "tool" || rawRole.contains("tool_result") || rawRole.contains("tool-result")) {
                 val step = ToolSearchBridge.unwrapped(toolStepFromToolRow(obj))
                 val rowID = nonBlank(stringOf(obj["row_id"])) ?: index.toString()
@@ -236,16 +235,19 @@ object Parse {
                     return@forEachIndexed
                 }
                 val last = out.lastOrNull()
-                if (last != null && last.role == Role.Assistant && !turnBreak) {
-                    out[out.lastIndex] = last.copy(tools = last.tools + step)
+                val at = numberOf(obj["timestamp"])
+                val sameTurn = last != null && last.role == Role.Assistant && !turnBreak
+                if (sameTurn && last.takesMore()) {
+                    out[out.lastIndex] = last.copy(tools = last.tools + step).withStepAt(at)
                 } else {
                     out += ChatMessage(
-                        id = "tool-$index",
+                        // A turn's first row keeps the id its pin was saved under.
+                        id = if (sameTurn) "step-$rowID" else "tool-$index",
                         role = Role.Assistant,
                         text = "",
-                        timestamp = numberOf(obj["timestamp"]),
+                        timestamp = at,
                         tools = listOf(step),
-                    )
+                    ).withStepAt(at)
                     turnBreak = false
                 }
                 return@forEachIndexed
@@ -359,7 +361,7 @@ object Parse {
             }
             // Presence of display_reasoning is authoritative, empty
             // included (iOS HermesClient.swift:6759). Its display_commentary
-            // rows are a follow-up: Android draws one bubble per turn.
+            // rows are a follow-up.
             val reasoning = if (role == Role.Assistant) {
                 if (obj.containsKey("display_reasoning")) {
                     stringOf(obj["display_reasoning"]) ?: ""
@@ -388,13 +390,11 @@ object Parse {
                     else null,
                 submissionId = submissionId,
                 failure = failure,
-            )
+            ).let { if (reasoning.isNullOrBlank()) it else it.withStepAt(it.timestamp) }
 
             // Hermes stores a turn's steps as several assistant rows with the
-            // tool rows between them; iOS draws one reply per turn (the
-            // content-less step rows make no bubble of their own,
-            // `HermesClient.swift:6890-6902`). Fold them into the reply they
-            // belong to.
+            // tool rows between them. Every row with words is a reply of its
+            // own; one without makes no bubble (iOS `HermesClient.swift:6890-6902`).
             if (role == Role.Assistant && incoming.text.isBlank() &&
                 incoming.reasoning.isNullOrBlank() && incoming.tools.isEmpty() && failure == null
             ) {
@@ -402,8 +402,8 @@ object Parse {
             }
 
             val last = out.lastOrNull()
-            if (role == Role.Assistant && last?.role == Role.Assistant && !turnBreak) {
-                out[out.lastIndex] = mergeAssistantSegments(last, incoming)
+            if (role == Role.Assistant && last?.role == Role.Assistant && !turnBreak && last.takesMore()) {
+                out[out.lastIndex] = withSteps(last, incoming)
             } else {
                 out += incoming
                 turnBreak = false
@@ -721,15 +721,17 @@ object Parse {
         else -> rawVisible
     }
 
-    /** One turn's assistant segments as one reply: its words, its trace, its newest row. */
-    private fun mergeAssistantSegments(earlier: ChatMessage, later: ChatMessage): ChatMessage =
+    /** The [later] reply with the steps that came before it. */
+    private fun withSteps(earlier: ChatMessage, later: ChatMessage): ChatMessage =
         earlier.copy(
-            text = joinSegments(earlier.text, later.text),
+            text = later.text,
             reasoning = joinReasoning(earlier.reasoning, later.reasoning),
             timestamp = later.timestamp ?: earlier.timestamp,
             rowId = later.rowId ?: earlier.rowId,
             reactions = later.reactions.ifEmpty { earlier.reactions },
-            failure = later.failure ?: earlier.failure,
+            failure = later.failure,
+            stepsStart = earlier.stepsStart ?: later.stepsStart,
+            stepsEnd = later.stepsEnd ?: earlier.stepsEnd,
         )
 
     /** Two segments' words, a paragraph apart; one side empty keeps the other as it is. */

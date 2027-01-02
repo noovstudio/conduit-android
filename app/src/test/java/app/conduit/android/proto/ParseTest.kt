@@ -477,22 +477,23 @@ class ParseTest {
     }
 
     @Test
-    fun transcriptSkipsToolRowsAndFoldsOutputIntoPrecedingAssistantTools() {
+    fun transcriptKeepsEveryReplyOfATurnWithTheStepsBeforeIt() {
         val resume = json.parseToJsonElement(
             """{"messages":[
                 {"role":"user","text":"run it","row_id":1},
-                {"role":"assistant","text":"working","row_id":2},
-                {"role":"tool","name":"terminal","output":"ok","row_id":3},
-                {"role":"assistant","text":"done","row_id":4}
+                {"role":"assistant","text":"working","row_id":2,"timestamp":100},
+                {"role":"tool","name":"terminal","output":"ok","row_id":3,"timestamp":103},
+                {"role":"tool","name":"read_file","output":"hi","row_id":4,"timestamp":115},
+                {"role":"assistant","text":"done","row_id":5,"timestamp":120}
             ]}"""
         )
         val messages = Parse.transcript(resume)
-        // One turn draws one assistant row, as iOS does (the saved steps fold
-        // into the reply, HermesClient.swift:6890-6902).
-        assertEquals(listOf(Role.User, Role.Assistant), messages.map { it.role })
-        val assistant = messages[1]
-        assertEquals("working\n\ndone", assistant.text)
-        assertEquals(1, assistant.tools.size)
+        assertEquals(listOf("run it", "working", "done"), messages.map { it.text })
+        assertTrue(messages[1].tools.isEmpty())
+        val assistant = messages[2]
+        assertEquals(5L, assistant.rowId)
+        assertEquals(listOf(103.0, 115.0), listOf(assistant.stepsStart, assistant.stepsEnd))
+        assertEquals(2, assistant.tools.size)
         val tool = assistant.tools.first()
         assertEquals("terminal", tool.name)
         assertEquals("ok", tool.output)

@@ -672,7 +672,7 @@ private fun AssistantConversationStream(state: AssistantStageState) {
     }
     val showPending = pendingUser.isNotBlank() && messages.lastOrNull()?.let { it.role == MessageRole.User && it.text.contains(pendingUser) } != true
     val last = messages.lastOrNull()
-    val showThinking = (state.chatState.busy || phase == AssistantDictationPhase.Thinking) && !(state.chatState.streaming && last?.role == MessageRole.Assistant)
+    val showThinking = (state.chatState.busy || phase == AssistantDictationPhase.Thinking) && !(state.chatState.streaming && last?.role == MessageRole.Assistant && last.id == state.chatState.messages.last().id)
     val showTranscribing = phase == AssistantDictationPhase.Transcribing
     val scroll = rememberScrollState()
 

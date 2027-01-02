@@ -463,6 +463,8 @@ class ChatCache(
         }
         m.reasoning?.let { put("reasoning", it) }
         m.timestamp?.let { put("timestamp", it) }
+        m.stepsStart?.let { put("steps_start", it) }
+        m.stepsEnd?.let { put("steps_end", it) }
         m.rowId?.let { put("row_id", it) }
         if (m.reactions.isNotEmpty()) {
             put("reactions", JsonArray(m.reactions.map { r ->
@@ -563,6 +565,8 @@ class ChatCache(
             reasoning = obj.string("reasoning"),
             tools = tools,
             timestamp = obj.double("timestamp"),
+            stepsStart = obj.double("steps_start"),
+            stepsEnd = obj.double("steps_end"),
             rowId = obj.long("row_id"),
             reactions = reactions,
             attachments = attachments,

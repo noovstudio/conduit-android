@@ -19,6 +19,9 @@ import app.conduit.android.proto.Role
 import app.conduit.android.proto.StreamEvent
 import app.conduit.android.proto.ToolStep
 import app.conduit.android.proto.TurnFailure
+import app.conduit.android.proto.isStepsOnly
+import app.conduit.android.proto.takesMore
+import app.conduit.android.proto.withStepAt
 
 /**
  * Identity of one chat. `session.list` rows and `session.resume` / `session.create`
@@ -51,12 +54,12 @@ data class ChatState(
     val streaming: Boolean = false,
     /**
      * The agent turn the live assistant message belongs to (`message.start`'s
-     * `turn_id`). Hermes sends one id for every segment of a turn, so a tool
-     * step does not start a bubble of its own. Cleared on turn-settling events
+     * `turn_id`). Hermes sends one id for every segment of a turn, so steps
+     * without words stay with the words that follow them. Cleared on turn-settling events
      * (`interrupted`, `error`, `busy(false)`, `running(false)`) and user sends.
      */
     val turnId: String? = null,
-    /** Where the current segment's streamed words begin in the turn's message. */
+    /** Where the current segment's streamed words begin in its message; above 0 only after a resume from an older Hermes. */
     val segmentBase: Int = 0,
 ) {
     /**
@@ -309,7 +312,7 @@ object ChatReducer {
             "user" -> Role.User
             else -> return s
         }
-        val idx = s.messages.indexOfLast { it.role == role && it.rowId == null }
+        val idx = s.messages.indexOfLast { it.role == role && it.rowId == null && !it.isStepsOnly }
         if (idx < 0) return s
         return replaceMessage(s, idx, s.messages[idx].copy(rowId = e.rowId, reactions = e.reactions))
     }
@@ -630,14 +633,8 @@ object ChatReducer {
         error: String? = s.error,
         clearApproval: Boolean = false,
     ): ChatState {
-        val last = s.messages.lastOrNull()
-        val settledMessages = when {
-            last == null || last.role != Role.Assistant -> s.messages
-            last.isEmptyAssistantShell() -> s.messages.dropLast(1)
-            last.tools.any { !it.done } -> s.messages.dropLast(1) +
-                last.copy(tools = last.tools.map { if (it.done) it else it.copy(done = true) })
-            else -> s.messages
-        }
+        val settledMessages =
+            if (s.messages.lastOrNull()?.isEmptyAssistantShell() == true) s.messages.dropLast(1) else stepsDone(s.messages)
         return s.copy(
             messages = settledMessages,
             busy = false,
@@ -649,26 +646,23 @@ object ChatReducer {
         )
     }
 
+    /** The turn is over, so no step runs anymore. */
+    private fun stepsDone(messages: List<ChatMessage>): List<ChatMessage> = messages.map { row ->
+        if (row.tools.all { it.done }) row else row.copy(tools = row.tools.map { it.copy(done = true) })
+    }
+
     // --- message streaming ---
 
     /**
-     * A segment begins: a new turn appends an empty assistant message, a
-     * later segment of the turn already running continues that message, so
-     * one turn draws one Hermes header (iOS draws one reply per turn and
-     * gives its steps rows of their own, `ChatView.swift:1649-1675`).
+     * A segment begins. It writes into the turn's row that has no words yet,
+     * else into a row of its own: every reply of a turn stands alone, below
+     * the steps that led to it (iOS `ChatView.swift:1649-1675`).
      */
     private fun startStreaming(s: ChatState, turnId: String?): ChatState {
-        if (continuesTurn(s, turnId) && s.messages.lastOrNull()?.role == Role.Assistant) {
-            return s.copy(
-                streaming = true,
-                busy = true,
-                turnId = turnId ?: s.turnId,
-                segmentBase = s.messages.last().text.length,
-            )
-        }
-        val msg = ChatMessage(id = newLiveId(s.messages), role = Role.Assistant, text = "", timestamp = System.currentTimeMillis() / 1000.0)
+        val goesOn = (s.streaming || continuesTurn(s, turnId)) && s.messages.lastOrNull()?.takesMore() == true
+        val row = ChatMessage(id = newLiveId(s.messages), role = Role.Assistant, text = "", timestamp = now())
         return s.copy(
-            messages = s.messages + msg,
+            messages = if (goesOn) s.messages else s.messages + row,
             streaming = true,
             busy = true,
             turnId = turnId ?: s.turnId,
@@ -687,82 +681,73 @@ object ChatReducer {
             else -> s.turnId != null
         }
 
-    /**
-     * The message the segment writes into, appending one when it starts
-     * outside a known turn, or after a question row that ended the segment. A
-     * turn's segment after its tool steps continues the same message (the
-     * steps stay on it), rather than a bubble of its own.
-     */
-    private fun ensureStreaming(s: ChatState, turnId: String?): ChatState = when {
-        s.streaming && s.messages.lastOrNull()?.role == Role.Assistant -> s
-        continuesTurn(s, turnId) && s.messages.lastOrNull()?.role == Role.Assistant -> s.copy(
-            streaming = true,
-            segmentBase = s.messages.last().text.length,
-            turnId = turnId ?: s.turnId,
-        )
-        else -> startStreaming(s, turnId)
-    }
+    /** The row the segment writes into, started when none is being written. */
+    private fun ensureStreaming(s: ChatState, turnId: String?): ChatState =
+        if (s.streaming && s.messages.lastOrNull()?.role == Role.Assistant) s else startStreaming(s, turnId)
+
+    /** [ensureStreaming] for a step: one after words belongs to the next reply. */
+    private fun ensureSteps(s: ChatState): ChatState =
+        if (s.streaming && s.messages.lastOrNull()?.takesMore() == true) s else startStreaming(s, s.turnId)
 
     private fun messageDelta(s: ChatState, text: String, turnId: String?): ChatState {
-        if (text.isEmpty()) return s
+        val begun = s.streaming && s.messages.lastOrNull()?.let { it.role == Role.Assistant && it.text.isNotBlank() } == true
+        // Hermes sends a paragraph break before the words after a step.
+        val words = if (begun) text else text.trimStart()
+        if (words.isEmpty()) return s
         val base = ensureStreaming(s, turnId)
         // A turn first seen mid-reply (a reconnect) learns its id here, so its
-        // later steps stay on this message.
+        // later steps stay with it.
         val named = if (base.turnId == null && turnId != null) base.copy(turnId = turnId) else base
-        return updateLastAssistant(named) { it.copy(text = it.text + text) }
+        return updateLastAssistant(named) { it.copy(text = it.text + words) }
     }
 
-    /** A step's whole words replace what it streamed and stay when the turn's next words complete. */
+    /** A step's whole words replace what it streamed and end that reply; the turn goes on below it. */
     private fun messageInterim(s: ChatState, e: StreamEvent.MessageInterim): ChatState {
         if (e.text.isBlank()) return s
+        // A chat opened or refreshed meanwhile already has them.
+        val writing = s.streaming && s.messages.lastOrNull()?.takesMore() == false
+        if (!writing && squeezed(turnReplies(s.messages).lastOrNull().orEmpty()) == squeezed(e.text)) return s
         val base = ensureStreaming(s, e.turnId)
         val shown = base.messages.last().text
-        val streamed = shown.drop(base.segmentBase).filterNot { it.isWhitespace() }
         // Words that are not the ones it streamed don't replace them.
-        val text = if (e.text.filterNot { it.isWhitespace() }.startsWith(streamed)) {
+        val text = if (squeezed(e.text).startsWith(squeezed(shown.drop(base.segmentBase)))) {
             joinSegments(shown.take(base.segmentBase), e.text)
         } else {
             shown
         }
-        return updateLastAssistant(base) { it.copy(text = text) }.copy(segmentBase = text.length)
+        val ended = updateLastAssistant(base) { it.copy(text = text) }
+        return ended.copy(messages = withoutRepeat(ended.messages), streaming = false, segmentBase = 0)
     }
 
     private fun reasoningDelta(s: ChatState, text: String): ChatState {
         if (text.isEmpty()) return s
-        val base = ensureStreaming(s, s.turnId)
-        return updateLastAssistant(base) { it.copy(reasoning = (it.reasoning ?: "") + text) }
+        val base = if (text.isBlank()) ensureStreaming(s, s.turnId) else ensureSteps(s)
+        return updateLastAssistant(base) { it.copy(reasoning = (it.reasoning ?: "") + text).withStepAt(now()) }
     }
 
     private fun messageComplete(s: ChatState, e: StreamEvent.MessageComplete): ChatState {
         if (e.failure != null) return failTurn(s, e, e.failure)
-        var msgs = s.messages
-        val last = msgs.lastOrNull()
-        if (s.streaming && last?.role == Role.Assistant) {
-            // A segment's final words replace what it streamed; words from an
-            // earlier segment of the same turn stay above them.
-            val idx = msgs.lastIndex
-            val previous = last!!.text.take(s.segmentBase.coerceIn(0, last.text.length))
-            val text = when (val content = e.content) {
-                null -> last.text
-                else -> joinSegments(previous, content)
-            }
-            val id = e.messageId?.takeIf { it.isNotBlank() } ?: last.id
-            msgs = msgs.toMutableList().also { it[idx] = last.copy(id = id, text = text) }
-        } else if (e.content != null) {
-            if (s.turnId != null && last?.role == Role.Assistant) {
-                // The turn's words after a step whose own completion carried none.
-                msgs = msgs.toMutableList().also {
-                    it[it.lastIndex] = last.copy(text = joinSegments(last.text, e.content))
-                }
-            } else if (last?.role != Role.Assistant || joinSegments(last.text, e.content) != last.text) {
-                // Not streaming + content: append a new assistant message;
-                // never merge into a finished reply. A completion whose words
-                // the transcript already ends with is that reply settling, not
-                // a second one (a turn that ended while its resume answer was
-                // on the way).
-                val id = e.messageId?.takeIf { it.isNotBlank() } ?: newLiveId(msgs)
-                msgs = msgs + ChatMessage(id = id, role = Role.Assistant, text = e.content, timestamp = System.currentTimeMillis() / 1000.0)
-            }
+        val last = s.messages.lastOrNull()?.takeIf { it.role == Role.Assistant }
+        val base = when {
+            s.streaming && last != null -> s
+            e.content.isNullOrBlank() -> null
+            // A completion whose words the transcript already ends with is that
+            // reply settling, not a second one (a turn that ended while its
+            // resume answer was on the way).
+            last != null && joinSegments(last.text, e.content) == last.text -> null
+            else -> startStreaming(s, null)
+        }
+        val msgs = if (base == null) {
+            s.messages
+        } else {
+            withoutRepeat(
+                updateLastAssistant(base) {
+                    it.copy(
+                        id = e.messageId?.takeIf(String::isNotBlank) ?: it.id,
+                        text = e.content?.let { words -> joinSegments(it.text.take(base.segmentBase), words) } ?: it.text,
+                    )
+                }.messages,
+            )
         }
         // status "interrupted"/"error" sets busy=false like Interrupted; complete ends the turn
         val ended = e.status == "interrupted" || e.status == "error"
@@ -776,22 +761,36 @@ object ChatReducer {
         )
     }
 
+    /** What the running or last turn has said so far, reply by reply. */
+    private fun turnReplies(messages: List<ChatMessage>): List<String> =
+        messages.takeLastWhile { it.role != Role.User || it.displayKind == "steer" }
+            .filter { it.role == Role.Assistant && it.text.isNotBlank() }.map { it.text }
+
+    /** A resume can already hold the words that were still being streamed: the reply right above has them then. */
+    private fun withoutRepeat(messages: List<ChatMessage>): List<ChatMessage> {
+        val last = messages.last()
+        val above = messages.getOrNull(messages.lastIndex - 1)
+        val repeats = above?.role == Role.Assistant && last.text.isNotBlank() && last.tools.isEmpty() &&
+            last.reasoning.isNullOrBlank() && squeezed(above.text) == squeezed(last.text)
+        return if (repeats) messages.dropLast(1) else messages
+    }
+
     /** The reply keeps what was written before the turn failed, and says why it stopped. */
     private fun failTurn(s: ChatState, e: StreamEvent.MessageComplete, failure: TurnFailure): ChatState {
         val last = s.messages.lastOrNull()?.takeIf {
             it.role == Role.Assistant && (s.streaming || s.turnId != null || it.failure != null)
         }
-        val reply = last ?: ChatMessage(newLiveId(s.messages), Role.Assistant, "", timestamp = System.currentTimeMillis() / 1000.0)
-        val earlier = reply.text.take(s.segmentBase)
-        val text = when {
-            e.content.isNullOrBlank() -> reply.text
-            // Hermes' part can hold the turn's earlier steps too.
-            squeezed(e.content).startsWith(squeezed(earlier)) -> e.content
-            else -> joinSegments(earlier, e.content)
-        }
-        val failed = reply.copy(text = text, tools = reply.tools.map { it.copy(done = true) }, failure = failure)
+        val writing = last?.takeIf { s.streaming || it.text.isBlank() || it.failure != null }
+        val earlier = writing?.text.orEmpty().take(s.segmentBase)
+        // Hermes' part can hold the turn's earlier replies too.
+        val above = turnReplies(if (writing == null) s.messages else s.messages.dropLast(1)) + earlier
+        val words = e.content.orEmpty().let { it.substring(savedEnd(it, above)) }.trimStart()
+        // Nothing new was written: the turn's last reply says it.
+        val reply = writing ?: last?.takeIf { words.isEmpty() }
+            ?: ChatMessage(newLiveId(s.messages), Role.Assistant, "", timestamp = now())
+        val failed = reply.copy(text = if (words.isEmpty()) reply.text else joinSegments(earlier, words), failure = failure)
         return s.copy(
-            messages = (if (last == null) s.messages else s.messages.dropLast(1)) + failed,
+            messages = stepsDone((if (reply === last) s.messages.dropLast(1) else s.messages) + failed),
             streaming = false,
             busy = false,
             approval = null,
@@ -802,7 +801,7 @@ object ChatReducer {
 
     private fun squeezed(text: String) = text.filterNot { it.isWhitespace() }
 
-    /** Segment words a paragraph apart, as [Parse] joins a turn re-read from Hermes. */
+    /** Segment words a paragraph apart. */
     private fun joinSegments(earlier: String, later: String): String = when {
         earlier.isEmpty() -> later
         later.isEmpty() -> earlier
@@ -816,35 +815,40 @@ object ChatReducer {
     // --- tool steps ---
 
     private fun toolStart(s: ChatState, e: StreamEvent.ToolStart): ChatState {
-        val step = ToolStep(id = e.toolId, name = e.name, input = e.input, output = null, done = false)
-        // A running turn's step belongs to its reply; without a turn it never
-        // attaches to an earlier finished reply.
-        val base = ensureStreaming(s, s.turnId)
         // A chat opened or refreshed meanwhile already lists the step.
-        if (e.toolId != null && base.messages.last().tools.any { it.id == e.toolId }) return base
-        return updateLastAssistant(base) { it.copy(tools = it.tools + step) }
+        if (rowOfStep(s, e.toolId) >= 0) return s
+        val step = ToolStep(id = e.toolId, name = e.name, input = e.input, output = null, done = false)
+        return updateLastAssistant(ensureSteps(s)) { it.copy(tools = it.tools + step).withStepAt(now()) }
     }
 
     private fun toolComplete(s: ChatState, e: StreamEvent.ToolComplete): ChatState {
-        val base = ensureStreaming(s, s.turnId)
-        return updateLastAssistant(base) { a ->
-            val tools = a.tools.toMutableList()
-            val idx = tools.indexOfLast { t -> t.id != null && t.id == e.toolId }
-                .takeIf { it >= 0 }
-                ?: tools.indexOfLast { !it.done }.takeIf { it >= 0 }
-            if (idx != null) {
-                val t = tools[idx]
-                tools[idx] = t.copy(
-                    output = e.output ?: t.output,
-                    done = true,
-                    name = e.name.ifEmpty { t.name },
-                )
-            } else {
-                tools += ToolStep(id = e.toolId, name = e.name, input = null, output = e.output, done = true)
-            }
-            a.copy(tools = tools)
+        val known = rowOfStep(s, e.toolId)
+        val open = s.messages.lastOrNull()?.takeIf { s.streaming && it.tools.any { step -> !step.done } }
+        val base = if (known >= 0 || open != null) s else ensureSteps(s)
+        val row = if (known >= 0) known else base.messages.lastIndex
+        val a = base.messages[row]
+        val tools = a.tools.toMutableList()
+        val idx = tools.indexOfLast { t -> t.id != null && t.id == e.toolId }
+            .takeIf { it >= 0 }
+            ?: tools.indexOfLast { !it.done }.takeIf { it >= 0 }
+        // One that was read from Hermes has its time already.
+        var at: Double? = now()
+        if (idx != null) {
+            val t = tools[idx]
+            if (t.done) at = null
+            tools[idx] = t.copy(
+                output = e.output ?: t.output,
+                done = true,
+                name = e.name.ifEmpty { t.name },
+            )
+        } else {
+            tools += ToolStep(id = e.toolId, name = e.name, input = null, output = e.output, done = true)
         }
+        return replaceMessage(base, row, a.copy(tools = tools).withStepAt(at))
     }
+
+    private fun rowOfStep(s: ChatState, toolId: String?): Int =
+        if (toolId == null) -1 else s.messages.indexOfLast { row -> row.tools.any { it.id == toolId } }
 
     // --- a turn joined while it runs ---
 
@@ -869,23 +873,14 @@ object ChatReducer {
         val saved = messages.drop(prompt + 1).filter { it.role == Role.Assistant }.map { it.text }.filter { it.isNotBlank() }
         val cut = savedEnd(inflight, saved)
         val words = show(inflight.substring(cut))
-        val last = messages.lastOrNull()?.takeIf { it.role == Role.Assistant }
-        // Words the turn didn't write are an earlier turn's reply.
-        if (last == null || (cut == 0 && last.text.isNotBlank())) {
-            if (words.isBlank()) return ChatState(messages, busy = true)
-            val started = startStreaming(ChatState(messages), null)
-            return updateLastAssistant(started) { it.copy(text = words.trimStart()) }
-        }
-        val text = when {
-            words.isBlank() -> last.text + words
-            last.text.isBlank() -> words.trimStart()
-            else -> last.text + "\n\n" + words.trimStart()
-        }
-        return ChatState(messages.dropLast(1) + last.copy(text = text), busy = true, streaming = true, segmentBase = last.text.length)
+        // Steps without words yet are still this reply's.
+        val joined = ChatState(messages, busy = true, streaming = messages.lastOrNull()?.takesMore() == true)
+        if (words.isBlank()) return joined
+        return updateLastAssistant(startStreaming(joined, null)) { it.copy(text = words.trimStart()) }
     }
 
     /** Where the [saved] words end in [inflight]. White space may differ, and a paragraph Hermes reworded is passed over. */
-    private fun savedEnd(inflight: String, saved: List<String>): Int {
+    internal fun savedEnd(inflight: String, saved: List<String>): Int {
         var end = 0
         for (paragraph in saved.flatMap { it.split("\n\n") }.map { it.trim() }.filter { it.isNotEmpty() }) {
             var at = end
@@ -955,5 +950,7 @@ object ChatReducer {
     }
 
     private fun newLiveId(messages: List<ChatMessage>): String =
-        "live-" + (messages.count { it.id.startsWith("live-") } + 1)
+        "live-" + ((messages.maxOfOrNull { it.id.substringAfter("live-", "").toIntOrNull() ?: 0 } ?: 0) + 1)
+
+    private fun now(): Double = System.currentTimeMillis() / 1000.0
 }

@@ -74,6 +74,8 @@ import app.conduit.android.proto.SlashExecResult
 import app.conduit.android.proto.SlashInvocation
 import app.conduit.android.proto.StreamEvent
 import app.conduit.android.proto.SessionSummary
+import app.conduit.android.proto.isStepsOnly
+import app.conduit.android.proto.latestReply
 import app.conduit.android.push.ApprovalAnswerOutcome
 import app.conduit.android.push.NotificationActions
 import app.conduit.android.push.TapChat
@@ -901,8 +903,9 @@ class ChatViewModel(
         retryAfterResume?.let { (id, words) ->
             retryAfterResume = null
             // The same reply can have another id once read from Hermes. One with a newer message below it stays.
-            val last = _source.value.messages.lastOrNull { it.role == Role.User || it.role == Role.Assistant && it.clarify == null }
-            if (last?.role == Role.Assistant && (last.id == id || last.text.trim() == words.trim())) retry(last.id)
+            val rows = _source.value.messages
+            val last = rows.latestReply()?.takeIf { rows.indexOf(it) > rows.indexOfLast { row -> row.role == Role.User } }
+            if (last != null && (last.id == id || last.text.trim() == words.trim())) retry(last.id)
         }
     }
 
@@ -2696,7 +2699,7 @@ class ChatViewModel(
         val replyIndex = messages.indexOfFirst { it.id == messageId }
         if (replyIndex < 0) return
         // Only the last reply may be retried (iOS hides it on older ones).
-        val lastReplyId = messages.lastOrNull { it.role == Role.Assistant && it.clarify == null }?.id
+        val lastReplyId = messages.latestReply()?.id
         if (messageId != lastReplyId) return
         // A newer message still waits to go out: undoing now would take the wrong turn.
         if (messages.drop(replyIndex + 1).any { it.role == Role.User }) {
@@ -2797,8 +2800,9 @@ class ChatViewModel(
         val messages = _source.value.messages
         val index = messages.indexOfFirst { it.id == messageId }
         if (index < 0) return
+        // Hermes counts the rows with words.
         val throughCount = messages.take(index + 1)
-            .count { it.role == Role.User || it.role == Role.Assistant }
+            .count { it.role == Role.User || it.role == Role.Assistant && !it.isStepsOnly }
         val target = ids.live ?: ids.stored.takeIf { it.isNotBlank() } ?: return
         viewModelScope.launch {
             try {

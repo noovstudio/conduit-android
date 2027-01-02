@@ -22,11 +22,10 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
-/** A reply joined at any point shows from its start, goes on growing and ends as Hermes saved it. */
+/** A turn joined at any point shows from its start, goes on growing and ends as Hermes saved it: two replies, the step between them. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class JoinRunningReplyTest {
 
@@ -54,12 +53,10 @@ class JoinRunningReplyTest {
         val sent = turn.take(count)
         val done = count == turn.size
         val tool = ToolStep("tool-1", "read_file", "lease", "ok", done = true)
-        val reply = ChatMessage(
-            id = "a",
-            role = Role.Assistant,
-            text = if (done) "$step\n\n$answer" else step,
-            tools = if (sent.any { it is StreamEvent.ToolComplete }) listOf(tool) else emptyList(),
-        )
+        val replies = buildList {
+            if (sent.any { it is StreamEvent.MessageInterim }) add(ChatMessage("a", Role.Assistant, step))
+            if (sent.any { it is StreamEvent.ToolComplete }) add(ChatMessage("b", Role.Assistant, if (done) answer else "", tools = listOf(tool)))
+        }
         val earlier = listOf(
             ChatMessage("u0", Role.User, "hi"),
             ChatMessage("a0", Role.Assistant, "Hello."),
@@ -67,7 +64,7 @@ class JoinRunningReplyTest {
         )
         return Resumed(
             ids,
-            if (sent.any { it is StreamEvent.MessageInterim }) earlier + reply else earlier,
+            earlier + replies,
             running = !done,
             inflight = if (done) null else streamed(count),
         )
@@ -90,16 +87,12 @@ class JoinRunningReplyTest {
         }
         val vm = join()
         advanceUntilIdle()
-        fun reply(): ChatMessage? {
-            val replies = vm.state.value.messages.drop(3)
-            assertTrue("$label: $replies", replies.size <= 1)
-            return replies.firstOrNull()
-        }
-        assertEquals("$label, halfway", words(streamed(arrived)), words(reply()?.text.orEmpty()))
+        fun replies() = vm.state.value.messages.drop(3)
+        assertEquals("$label, halfway", words(streamed(arrived)), words(replies().joinToString("") { it.text }))
         turn.drop(arrived).forEach { conn.events.emit(it) }
         advanceUntilIdle()
-        assertEquals("$label, finished", "$step\n\n$answer", reply()?.text)
-        assertEquals(label, listOf("tool-1"), reply()?.tools?.map { it.id })
+        assertEquals("$label, finished", listOf(step, answer), replies().map { it.text })
+        assertEquals(label, listOf(emptyList(), listOf("tool-1")), replies().map { row -> row.tools.map { it.id } })
         assertFalse(label, vm.state.value.busy || vm.state.value.streaming)
     }
 

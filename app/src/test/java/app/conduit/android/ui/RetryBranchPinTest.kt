@@ -4,6 +4,7 @@ import app.conduit.android.data.ChatIds
 import app.conduit.android.data.PinnedRepliesLogic
 import app.conduit.android.proto.ChatMessage
 import app.conduit.android.proto.Role
+import app.conduit.android.proto.ToolStep
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -87,6 +88,21 @@ class RetryBranchPinTest {
 
         assertTrue(conn.retryCalls.isEmpty())
         assertTrue(conn.sendCalls.isEmpty())
+    }
+
+    @Test
+    fun `the last reply keeps Retry while steps stand below it, and a branch doesn't count them`() = runTest {
+        val conn = FakeConnection()
+        conn.branchResult = "stored-branch"
+        val steps = ChatMessage("s", Role.Assistant, "", tools = listOf(ToolStep("t", "terminal", null, "ok", done = true)))
+        val vm = ChatViewModel(conn, ids, transcript().take(2) + steps + transcript().drop(2) + steps.copy(id = "s2"))
+        advanceUntilIdle()
+        vm.branch("a2")
+        advanceUntilIdle()
+        assertEquals(4, conn.branchCalls.single().throughCount)
+        vm.retry("a2")
+        advanceUntilIdle()
+        assertEquals(listOf(live to "second"), conn.sendCalls)
     }
 
     // --- Branch ---

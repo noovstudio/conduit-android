@@ -1,5 +1,7 @@
 package app.conduit.android.data
 
+import app.conduit.android.proto.isStepsOnly
+import app.conduit.android.proto.latestReply
 import app.conduit.android.proto.Approval
 import app.conduit.android.proto.ApprovalStatus
 import app.conduit.android.proto.ChatMessage
@@ -513,7 +515,7 @@ class ChatReducerTest {
         s = complete(s, "All done.")
         assertEquals("All done.", complete(s, "All done.").messages.single().text)
         // Words that only happen to end the same way still follow.
-        assertEquals("All done.\n\ndone.", complete(s, "done.").messages.single().text)
+        assertEquals(listOf("All done.", "done."), complete(s, "done.").messages.map { it.text })
     }
 
     // --- userSent ---
@@ -634,10 +636,10 @@ class ChatReducerTest {
         assertFalse(ChatReducer.canReact(idle, ChatMessage(id = "a2", role = Role.Assistant, text = "  ")))
     }
 
-    // --- one turn draws one Hermes message (owner bug A) ---
+    // --- every reply of a turn stands alone, below the steps that led to it ---
 
     @Test
-    fun `segments of one turn share one assistant message`() {
+    fun `steps without words stay with the reply that follows them`() {
         var s = reduce(empty, StreamEvent.MessageStart(LIVE, turnId = "turn-1"))
         s = reduce(s, StreamEvent.ReasoningDelta(LIVE, "first thought"))
         s = reduce(s, StreamEvent.ToolStart(LIVE, name = "terminal", input = "ls", toolId = "t1"))
@@ -665,7 +667,7 @@ class ChatReducerTest {
     }
 
     @Test
-    fun `a step after a worded segment keeps the turn's words and adds the next segment's`() {
+    fun `each worded segment of a turn is a reply of its own`() {
         var s = reduce(empty, StreamEvent.MessageStart(LIVE, turnId = "turn-2"))
         s = reduce(s, StreamEvent.MessageDelta(LIVE, "First part.", turnId = "turn-2"))
         s = reduce(s, StreamEvent.MessageComplete(LIVE, messageId = null, content = "First part."))
@@ -673,8 +675,24 @@ class ChatReducerTest {
         s = reduce(s, StreamEvent.MessageDelta(LIVE, "Second part.", turnId = "turn-2"))
         s = reduce(s, StreamEvent.MessageComplete(LIVE, messageId = null, content = "Second part."))
 
-        assertEquals(1, s.messages.size)
-        assertEquals("First part.\n\nSecond part.", s.messages.single().text)
+        assertEquals(listOf("First part.", "Second part."), s.messages.map { it.text })
+    }
+
+    @Test
+    fun `steps after words belong to the next reply`() {
+        var s = reduce(empty, StreamEvent.MessageStart(LIVE, turnId = "turn-6"))
+        s = reduce(s, StreamEvent.MessageDelta(LIVE, "Looking.", turnId = "turn-6"))
+        s = reduce(s, StreamEvent.ToolStart(LIVE, name = "terminal", input = "ls", toolId = "t1"))
+        assertTrue(s.messages.last().isStepsOnly)
+        assertEquals("Looking.", s.messages.latestReply()?.text)
+        s = reduce(s, StreamEvent.ToolComplete(LIVE, name = "terminal", output = "ok", toolId = "t1"))
+        s = reduce(s, StreamEvent.MessageDelta(LIVE, "\n\nFound it.", turnId = "turn-6"))
+        s = reduce(s, StreamEvent.MessageComplete(LIVE, messageId = null, content = "Found it."))
+
+        assertEquals(listOf("Looking.", "Found it."), s.messages.map { it.text })
+        assertEquals(listOf(emptyList(), listOf("t1")), s.messages.map { row -> row.tools.map { it.id } })
+        assertNotNull(s.messages.last().stepsStart)
+        assertEquals(s.messages.size, s.messages.map { it.id }.toSet().size)
     }
 
     @Test
@@ -713,8 +731,7 @@ class ChatReducerTest {
         s = reduce(s, StreamEvent.MessageDelta(LIVE, "bb", turnId = "turn-4"))
         s = reduce(s, StreamEvent.MessageComplete(LIVE, messageId = null, content = "bb"))
 
-        assertEquals(1, s.messages.size)
-        assertEquals("aa\n\nbb", s.messages.single().text)
+        assertEquals(listOf("aa", "bb"), s.messages.map { it.text })
     }
 
     @Test
@@ -728,8 +745,8 @@ class ChatReducerTest {
     fun `mid-stream notice keeps streaming assistant row last and intact`() {
         val notice = HermesNotice("credits", null, "Low credits", NoticeLevel.Warn, "Details")
         var s = reduce(empty, StreamEvent.MessageStart(LIVE))
-        s = reduce(s, StreamEvent.MessageDelta(LIVE, "Hel"))
         s = reduce(s, StreamEvent.ToolStart(LIVE, "tc1", "search", "q"))
+        s = reduce(s, StreamEvent.MessageDelta(LIVE, "Hel"))
         s = reduce(s, StreamEvent.Notice(LIVE, notice))
 
         assertTrue(s.streaming)

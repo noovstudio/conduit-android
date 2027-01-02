@@ -47,6 +47,11 @@ class MiniAppPromptTest {
     }
 
     @Test
+    fun everyReplyOfTheTurnIsPartOfTheAnswer() {
+        assertEquals("one\n\ntwo", MiniAppPrompt.replyTo(listOf(user("1", "q"), bot("2", "one"), bot("3", "two"), user("4", "next"), bot("5", "no")), "q", baseline = null))
+    }
+
+    @Test
     fun aContinuedChatIgnoresEverythingFromBefore() {
         val before = listOf(user("1", "q"), bot("2", "old answer"))
         val baseline = MiniAppPrompt.Baseline(before.map { it.id }.toSet())

@@ -30,12 +30,13 @@ class ChatStepGroupUiTest {
         AppStrings.pluralResolver = null
     }
 
-    private fun show(count: Int, detailed: Boolean = false) = compose.setContent {
+    private fun show(count: Int, detailed: Boolean = false, seconds: Double? = null) = compose.setContent {
         MaterialTheme {
             ChatStepGroupCard(
                 steps = List(count) { ChatStepEntry.Tool("t$it", ToolStep("t$it", "step_$it", null, "ok", done = true)) },
                 isLive = live,
                 initiallyExpandedTools = detailed,
+                seconds = seconds,
             )
         }
     }
@@ -68,6 +69,15 @@ class ChatStepGroupUiTest {
         show(2)
         compose.onNodeWithText("2 steps").performClick()
         assertOpen(false)
+    }
+
+    @Test fun `a run says how long it took once it is done`() {
+        live = true
+        show(2, seconds = 12.4)
+        compose.onNodeWithText("2 steps").assertExists()
+        live = false
+        compose.waitForIdle()
+        compose.onNodeWithText("2 steps · 12s").assertExists()
     }
 
     @Test fun `a lone step keeps its own row`() {

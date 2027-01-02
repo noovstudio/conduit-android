@@ -117,6 +117,9 @@ data class ChatMessage(
     val reasoning: String? = null,
     val tools: List<ToolStep> = emptyList(),
     val timestamp: Double? = null,
+    /** When the first of [reasoning] and [tools] began and the last one ended. They come before [text]. */
+    val stepsStart: Double? = null,
+    val stepsEnd: Double? = null,
     /** Durable Hermes row id (`row_id`), the target `message.react` names. */
     val rowId: Long? = null,
     val reactions: List<MessageReaction> = emptyList(),
@@ -152,6 +155,26 @@ data class ChatMessage(
     /** Why this reply failed; its [text] is then only what was written before that. */
     val failure: TurnFailure? = null,
 )
+
+/** An assistant row that so far holds only the steps before its words. */
+internal val ChatMessage.isStepsOnly: Boolean
+    get() = role == Role.Assistant && text.isBlank() && failure == null && clarify == null &&
+        (tools.isNotEmpty() || !reasoning.isNullOrBlank())
+
+/** No words yet, so the turn's next steps and words still belong to this row. */
+internal fun ChatMessage.takesMore(): Boolean = role == Role.Assistant && text.isBlank() && failure == null
+
+/** This row with a step at [at] in its run. */
+internal fun ChatMessage.withStepAt(at: Double?): ChatMessage =
+    if (at == null) this else copy(stepsStart = stepsStart ?: at, stepsEnd = at)
+
+/** The newest reply with words, or a failed one: steps can follow it in its turn. Retry is its. */
+internal fun List<ChatMessage>.latestReply(): ChatMessage? {
+    val newest = indexOfLast { it.role == Role.Assistant && it.clarify == null }
+    if (newest < 0) return null
+    return take(newest + 1).takeLastWhile { it.role != Role.User }
+        .lastOrNull { it.role == Role.Assistant && it.clarify == null && !it.isStepsOnly } ?: this[newest]
+}
 
 /** Where a reaction is addressed: a durable row, else the newest row of a role. */
 sealed interface ReactionTarget {

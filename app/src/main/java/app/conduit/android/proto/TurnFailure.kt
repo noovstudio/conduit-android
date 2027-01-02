@@ -1,6 +1,7 @@
 package app.conduit.android.proto
 
 import app.conduit.android.data.AttachmentText
+import app.conduit.android.data.ChatReducer
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
@@ -41,7 +42,9 @@ data class TurnFailure(val kind: Kind, val retryable: Boolean = true) {
             val prompt = messages.indexOfLast { it.role == Role.User && it.displayKind != "steer" }
             if (prompt < 0 || messages[prompt].text.trim() != AttachmentText.visibleUserText(inflight.text("user").orEmpty()).trim()) return messages
             val reply = messages.indexOfLast { it.role == Role.Assistant }
-            val written = inflight.text("assistant").orEmpty().trim()
+            // The replies above it have their own words in there too.
+            val saved = messages.drop(prompt + 1).filter { it.role == Role.Assistant && it.text.isNotBlank() }.map { it.text }
+            val written = inflight.text("assistant").orEmpty().let { it.substring(ChatReducer.savedEnd(it, saved)) }.trim()
             if (reply < prompt) return messages + ChatMessage("failed-turn", Role.Assistant, written, failure = failure)
             return messages.mapIndexed { i, row ->
                 if (i == reply) row.copy(text = row.text.ifBlank { written }, failure = failure) else row

@@ -212,8 +212,8 @@ object MiniAppPrompt {
 
     /**
      * The answer to [prompt] in [messages] (oldest first), or null while there
-     * isn't one yet: the first assistant reply after this call's own message
-     * and before the next user message. This call's message is the single new
+     * isn't one yet: the assistant's replies after this call's own message
+     * and before the next user message, as one text. This call's message is the single new
      * user message with the prompt's text (every message counts in a new
      * chat); if more than one new message matches, it's ambiguous and there is
      * no answer. Without an identifiable message of its own, there is no
@@ -225,8 +225,9 @@ object MiniAppPrompt {
         val mine = matches.single()
         return messages.drop(mine + 1)
             .takeWhile { it.role != Role.User }
-            .firstOrNull { it.role == Role.Assistant && it.text.isNotBlank() }
-            ?.text?.trim()
+            .filter { it.role == Role.Assistant && it.text.isNotBlank() }
+            .joinToString("\n\n") { it.text.trim() }
+            .ifEmpty { null }
     }
 
     /** Indexes of this call's own user rows: new rows with the prompt's exact text, or with its photos ([turn]). */

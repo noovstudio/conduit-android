@@ -1,5 +1,17 @@
 package app.conduit.android.ui
 
+import android.icu.text.DisplayContext
+import android.icu.text.MeasureFormat
+import android.icu.text.RelativeDateTimeFormatter
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
+import android.icu.util.ULocale
+import app.conduit.android.data.formattingLocale
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import kotlin.math.roundToLong
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.text.format.DateFormat
@@ -185,6 +197,8 @@ fun MessageItem(
     onDismissFailedSend: (String) -> Unit = {},
     /** Only the chat's last reply offers Retry. */
     canRetry: Boolean = false,
+    /** The reply's turn ran steps, which a retry runs again. */
+    ranSteps: Boolean = message.tools.isNotEmpty(),
     /** Opens the model picker from a failed reply; null hides the button. */
     onSwitchModel: (() -> Unit)? = null,
     canRemove: Boolean = false,
@@ -298,6 +312,7 @@ fun MessageItem(
             onRetry = onRetry,
             onPinReply = onPinReply,
             canRetry = canRetry,
+            ranSteps = ranSteps,
             onSwitchModel = onSwitchModel,
             pinned = pinned,
             readPreview = readPreview,
@@ -920,6 +935,7 @@ private fun AssistantMessage(
     onRetry: (String) -> Unit,
     onPinReply: (String) -> Unit,
     canRetry: Boolean,
+    ranSteps: Boolean,
     onSwitchModel: (() -> Unit)?,
     pinned: Boolean,
     readPreview: (suspend (String) -> String?)?,
@@ -1032,6 +1048,19 @@ private fun AssistantMessage(
                     ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                if (stepItems.isNotEmpty()) {
+                    ChatStepGroupCard(
+                        steps = stepItems,
+                        // Once the words begin the steps are done (iOS `isTrailing && isBusy`).
+                        isLive = isStreaming && message.text.isEmpty(),
+                        seconds = message.stepsStart?.let { start -> message.stepsEnd?.minus(start) },
+                        initiallyExpandedTools = device.stepSummary == ChatStepSummary.Detailed,
+                        botWorkStore = botWorkStore,
+                        botWorkProfile = botWorkProfile,
+                        onOpenWorkCallSession = onOpenWorkCallSession,
+                    )
+                }
+
                 if (isStreaming && message.text.isEmpty()) {
                     val runningTool = stepTools.lastOrNull { !it.done }
                     ChatWorkingLine(
@@ -1098,17 +1127,6 @@ private fun AssistantMessage(
                             }
                         }
                     }
-                }
-
-                if (stepItems.isNotEmpty()) {
-                    ChatStepGroupCard(
-                        steps = stepItems,
-                        isLive = isStreaming,
-                        initiallyExpandedTools = device.stepSummary == ChatStepSummary.Detailed,
-                        botWorkStore = botWorkStore,
-                        botWorkProfile = botWorkProfile,
-                        onOpenWorkCallSession = onOpenWorkCallSession,
-                    )
                 }
 
                 if (proseForDisplay.isNotEmpty()) {
@@ -1218,7 +1236,7 @@ private fun AssistantMessage(
                 message.failure?.let { failure ->
                     TurnFailureCard(
                         failure = failure,
-                        ranSteps = message.tools.isNotEmpty(),
+                        ranSteps = ranSteps,
                         onRetry = { onRetry(message.id) }.takeIf { canRetry },
                         onSwitchModel = onSwitchModel.takeIf { canRetry },
                     )
@@ -1309,11 +1327,14 @@ internal fun ChatStepGroupCard(
     isLive: Boolean,
     initiallyExpandedTools: Boolean,
     modifier: Modifier = Modifier,
+    /** From the first step's start to the last one's end, shown once they are done. */
+    seconds: Double? = null,
     botWorkStore: BotWorkStore? = null,
     botWorkProfile: String? = null,
     onOpenWorkCallSession: ((sessionId: String, profile: String?) -> Unit)? = null,
 ) {
     if (steps.isEmpty()) return
+    val took = seconds.takeIf { !isLive }
     val folds = steps.size > 1
     var picked by rememberSaveable { mutableStateOf<Boolean?>(null) }
     val open = !folds || (picked ?: (isLive || initiallyExpandedTools))
@@ -1322,7 +1343,7 @@ internal fun ChatStepGroupCard(
         cornerRadius = ConduitRadius.ChatCard,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            if (folds) ChatStepGroupHeader(steps, open) { picked = !open }
+            if (folds) ChatStepGroupHeader(steps, open, took) { picked = !open }
             if (open) steps.forEachIndexed { idx, step ->
                 if (idx > 0 || folds) {
                     HorizontalDivider(
@@ -1338,6 +1359,7 @@ internal fun ChatStepGroupCard(
                 ChatStepRow(
                     step = step,
                     initiallyExpanded = initiallyExpanded,
+                    seconds = took.takeIf { !folds },
                     botWorkStore = botWorkStore,
                     botWorkProfile = botWorkProfile,
                     onOpenWorkCallSession = onOpenWorkCallSession,
@@ -1349,7 +1371,7 @@ internal fun ChatStepGroupCard(
 
 /** The run's line: one icon per kind of step (folded), how many steps, and the chevron that opens or closes it. */
 @Composable
-private fun ChatStepGroupHeader(steps: List<ChatStepEntry>, open: Boolean, onToggle: () -> Unit) {
+private fun ChatStepGroupHeader(steps: List<ChatStepEntry>, open: Boolean, seconds: Double?, onToggle: () -> Unit) {
     val view = LocalView.current
     val icons = remember(steps) {
         steps.map {
@@ -1380,12 +1402,14 @@ private fun ChatStepGroupHeader(steps: List<ChatStepEntry>, open: Boolean, onTog
                 }
             }
         }
+        val count = trf("%s steps", steps.size)
+        val spoken = listOfNotNull(count, stepTime(seconds, MeasureFormat.FormatWidth.WIDE)).joinToString(", ")
         Text(
-            text = trf("%s steps", steps.size),
+            text = listOfNotNull(count, stepTime(seconds)).joinToString(" · "),
             style = MaterialTheme.typography.bodySmall.tabularNumbers(),
             fontWeight = if (open) FontWeight.SemiBold else FontWeight.Medium,
             color = ConduitColors.TextSecondary,
-            modifier = Modifier.weight(1f).padding(start = if (open) 0.dp else 7.dp),
+            modifier = Modifier.weight(1f).padding(start = if (open) 0.dp else 7.dp).semantics { contentDescription = spoken },
         )
         Icon(
             imageVector = Icons.Rounded.KeyboardArrowDown,
@@ -1398,10 +1422,21 @@ private fun ChatStepGroupHeader(steps: List<ChatStepEntry>, open: Boolean, onTog
 
 private const val MAX_STEP_ICONS = 5
 
+/** "12s", "1m 5s"; null under a second, which reads as no time at all (iOS `ChatStepTiming.text`). */
+internal fun stepTime(seconds: Double?, width: MeasureFormat.FormatWidth = MeasureFormat.FormatWidth.NARROW): String? {
+    if (seconds == null || seconds < 1) return null
+    val whole = seconds.roundToLong()
+    val units = listOf(
+        Measure(whole / 3600, MeasureUnit.HOUR), Measure(whole / 60 % 60, MeasureUnit.MINUTE), Measure(whole % 60, MeasureUnit.SECOND),
+    ).filter { it.number.toLong() > 0 }
+    return MeasureFormat.getInstance(formattingLocale(), width).formatMeasures(*units.toTypedArray())
+}
+
 @Composable
 private fun ChatStepRow(
     step: ChatStepEntry,
     initiallyExpanded: Boolean,
+    seconds: Double? = null,
     botWorkStore: BotWorkStore? = null,
     botWorkProfile: String? = null,
     onOpenWorkCallSession: ((sessionId: String, profile: String?) -> Unit)? = null,
@@ -1451,7 +1486,7 @@ private fun ChatStepRow(
             }
             isRunning = !step.tool.done
             title = workCall?.title(running = isRunning) ?: prettyToolName(step.tool.name)
-            subtitle = if (isRunning) tr("Running") else tr("Done")
+            subtitle = if (isRunning) tr("Running") else stepTime(seconds) ?: tr("Done")
             icon = visual.first
             tint = visual.second
             detailInput = step.tool.input?.takeIf { it.isNotBlank() }
@@ -2054,13 +2089,32 @@ private fun CronJobMessage(message: ChatMessage, modifier: Modifier = Modifier) 
     }
 }
 
+/** "22:22", "Yesterday 22:22", "02/01 22:22", with the year for another one (iOS `MessageTimestampFormatter`). */
 @Composable
 private fun formatMessageTime(timestamp: Double?): String {
     val context = LocalContext.current
     val epochMs = remember(timestamp) {
         timestamp?.let { (if (it > 1e12) it else it * 1000).toLong() } ?: System.currentTimeMillis()
     }
-    return DateFormat.getTimeFormat(context).format(Date(epochMs))
+    val time = DateFormat.getTimeFormat(context).format(Date(epochMs))
+    val zone = ZoneId.systemDefault()
+    val day = Instant.ofEpochMilli(epochMs).atZone(zone).toLocalDate()
+    val today = LocalDate.now(zone)
+    if (day >= today) return time
+    val formatter = RelativeDateTimeFormatter.getInstance(
+        ULocale.forLocale(formattingLocale()), null, RelativeDateTimeFormatter.Style.LONG,
+        DisplayContext.CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE,
+    )
+    val word = when (day) {
+        today.minusDays(1) -> formatter.format(RelativeDateTimeFormatter.Direction.LAST, RelativeDateTimeFormatter.AbsoluteUnit.DAY)
+        // Not every language has a word for it.
+        today.minusDays(2) -> formatter.format(RelativeDateTimeFormatter.Direction.LAST_2, RelativeDateTimeFormatter.AbsoluteUnit.DAY)
+        else -> null
+    }
+    val date = word?.ifBlank { null } ?: DateTimeFormatter.ofPattern(
+        DateFormat.getBestDateTimePattern(formattingLocale(), if (day.year == today.year) "ddMM" else "ddMMyy"), formattingLocale(),
+    ).format(day)
+    return "$date $time"
 }
 
 @Composable

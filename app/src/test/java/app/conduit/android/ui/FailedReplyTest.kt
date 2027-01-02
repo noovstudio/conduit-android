@@ -85,6 +85,17 @@ class FailedReplyTest {
     }
 
     @Test
+    fun `a turn that fails after a reply keeps that reply and says why below it`() {
+        val s = asked.then(
+            StreamEvent.MessageStart(live, "t"), StreamEvent.MessageDelta(live, "Looking.", "t"), StreamEvent.MessageInterim(live, "Looking.", "t"),
+            StreamEvent.ToolStart(live, "terminal", "ls", "tool-1"), StreamEvent.ToolComplete(live, "terminal", "ok", "tool-1"),
+            StreamEvent.MessageDelta(live, "\n\nw01 w02", "t"), failed("Looking.\\n\\nw01 w02", "truncated", ""","partial":true"""),
+        )
+        assertEquals(listOf("count", "Looking.", "w01 w02"), s.messages.map { it.text })
+        assertEquals(listOf(false, false, true), s.messages.map { "kind=Outage" in it.toString() })
+    }
+
+    @Test
     fun `an error event shows nothing raw`() {
         val s = asked.then(event("error", """{"message":"$raw"}"""))
         assertNothingRaw(s)

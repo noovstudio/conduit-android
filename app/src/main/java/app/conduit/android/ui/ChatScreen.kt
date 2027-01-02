@@ -170,6 +170,7 @@ import app.conduit.android.proto.Cards
 import app.conduit.android.proto.ChatMessage
 import app.conduit.android.proto.GroupRoom
 import app.conduit.android.proto.Role
+import app.conduit.android.proto.latestReply
 import app.conduit.android.ui.cards.CardActions
 import app.conduit.android.ui.cards.CardStateAccess
 import app.conduit.android.ui.cards.ProvideCardActions
@@ -537,8 +538,10 @@ fun ChatScreen(
     }
 
     val replySpeeds by viewModel.replySpeeds.collectAsStateWithLifecycle()
-    val latestAssistantId = remember(state.messages) {
-        state.messages.lastOrNull { it.role == Role.Assistant && it.clarify == null }?.id
+    val latestAssistantId = remember(state.messages) { state.messages.latestReply()?.id }
+    // A retry runs all of the turn's steps again, not only those of its last reply (iOS `latestTurnRanTools`).
+    val latestTurnRanSteps = remember(state.messages) {
+        state.messages.takeLastWhile { it.role != Role.User || it.displayKind == "steer" }.any { it.tools.isNotEmpty() }
     }
 
     val chatKey = viewModel.ids.stored.ifBlank { viewModel.ids.live.orEmpty() }
@@ -1666,6 +1669,7 @@ fun ChatScreen(
                                                 onRetryFailedSend = viewModel::retryFailedOutbox,
                                                 onDismissFailedSend = viewModel::dismissFailedOutbox,
                                                 canRetry = msg.id == latestAssistantId,
+                                                ranSteps = latestTurnRanSteps,
                                                 onSwitchModel = { modelPickerOpen = true },
                                                 canRemove = socketState == SocketState.Open,
                                                 onRemoveLocalNote = viewModel::removeLocalNote,
@@ -1725,15 +1729,15 @@ fun ChatScreen(
 
                     // Floating Jump-to-Waiting or Jump-to-Bottom glass pill
                     val showWaitingJump = pendingWaitingIndex >= 0 && !waitingPromptVisible
-                    val showBottomJump = !showWaitingJump && !isNearBottom && displayMessages.isNotEmpty()
+                    val showBottomJump = !showWaitingJump && !follow.followsNewest && !isNearBottom && displayMessages.isNotEmpty()
 
                     androidx.compose.animation.AnimatedVisibility(
                         visible = showWaitingJump || showBottomJump,
                         enter = fadeIn(ConduitMotion.settleSpec(reduceMotion)) + slideInVertically { it / 2 },
                         exit = fadeOut(ConduitMotion.settleSpec(reduceMotion)) + slideOutVertically { it / 2 },
                         modifier = Modifier
-                            .align(if (showWaitingJump) Alignment.BottomCenter else Alignment.BottomEnd)
-                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                            .align(Alignment.BottomCenter)
+                            .padding(start = 18.dp, end = 18.dp, bottom = 14.dp),
                     ) {
                         if (showWaitingJump) {
                             ConduitGlassControl(
@@ -1769,6 +1773,7 @@ fun ChatScreen(
                             ConduitGlassControl(
                                 modifier = Modifier.size(44.dp),
                                 cornerRadius = 22.dp,
+                                tint = ConduitColors.Accent.copy(alpha = 0.14f),
                                 onClick = {
                                     Haptics.tap(view)
                                     follow = TranscriptFollow(followsNewest = true)
@@ -1779,10 +1784,10 @@ fun ChatScreen(
                                 },
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.KeyboardArrowDown,
+                                    imageVector = Icons.Rounded.ArrowDownward,
                                     contentDescription = tr("Jump to bottom"),
-                                    tint = ConduitColors.TextPrimary,
-                                    modifier = Modifier.size(22.dp),
+                                    tint = ConduitColors.Accent,
+                                    modifier = Modifier.size(20.dp),
                                 )
                             }
                         }
