@@ -1,5 +1,6 @@
 package app.conduit.android.ui
 
+import android.icu.text.ListFormatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -79,6 +80,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -91,6 +93,7 @@ import app.conduit.android.data.ProjectSort
 import app.conduit.android.data.tr
 import app.conduit.android.data.trf
 import app.conduit.android.net.runCatchingDashboard
+import app.conduit.android.proto.BotProfile
 import app.conduit.android.proto.ProjectSessionLane
 import app.conduit.android.proto.ProjectSummary
 import app.conduit.android.proto.SessionSummary
@@ -115,6 +118,7 @@ import app.conduit.android.ui.theme.SettingsStatusPill
 import app.conduit.android.ui.theme.conduitPressable
 import app.conduit.android.ui.theme.conduitSoftEdgeFade
 import app.conduit.android.ui.theme.rememberReduceMotion
+import java.util.Locale
 import kotlinx.coroutines.launch
 
 /**
@@ -126,12 +130,13 @@ import kotlinx.coroutines.launch
 @Composable
 fun ProjectsScreen(
     viewModel: ProjectsViewModel,
+    botPictures: BotPictureCache,
     onBack: () -> Unit,
     onOpenChat: (storedId: String, profile: String?) -> Unit,
     /** New conversation in a project's folder, in a profile (iOS `createNewSession(cwd:inProfile:)`). */
     onNewChatIn: (cwd: String, profile: String?) -> Unit = { _, _ -> },
     /** New conversation on Home's page, which has no folder (iOS `startNewChat(inProfile:)`). */
-    onNewChat: () -> Unit = {},
+    onNewChat: (profile: String?) -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -149,7 +154,7 @@ fun ProjectsScreen(
         pageLoading = true
         scope.launch {
             val result = runCatchingDashboard { viewModel.loadPage(project) }
-            if (opened?.id == project.id) {
+            if (opened?.listId == project.listId) {
                 page = result.getOrElse { ProjectPageState(project = project, failed = true) }
                 pageLoading = false
             }
@@ -170,6 +175,7 @@ fun ProjectsScreen(
         ProjectPageScreen(
             project = shown,
             page = page?.copy(workstreamSessionIds = state.workstreamSessionIds),
+            bots = state.bots,
             loading = pageLoading,
             onBack = { closePage() },
             onRetry = { loadPage(shown) },
@@ -179,7 +185,7 @@ fun ProjectsScreen(
                 val folder = shown.primaryPath?.trim().orEmpty()
                 when {
                     folder.isNotEmpty() -> onNewChatIn(folder, profile)
-                    shown.isHome -> onNewChat()
+                    shown.isHome -> onNewChat(profile)
                 }
             },
             onRenameSession = { renameSession = it },
@@ -260,6 +266,8 @@ fun ProjectsScreen(
                                 ProjectRow(
                                     project = project,
                                     unread = project.listId in state.unread,
+                                    bots = state.bots,
+                                    botPictures = botPictures,
                                     onClick = { openProject(project) },
                                     editable = viewModel.isEditable(project),
                                     busy = state.mutating,
@@ -406,6 +414,8 @@ private fun ProjectsHeader(
 private fun ProjectRow(
     project: ProjectSummary,
     unread: Boolean,
+    bots: Map<String, BotProfile>,
+    botPictures: BotPictureCache,
     onClick: () -> Unit,
     editable: Boolean,
     busy: Boolean,
@@ -481,6 +491,7 @@ private fun ProjectRow(
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
+                    project.listedProfiles?.let { ProjectBotsLine(it, bots, botPictures) }
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(
@@ -518,6 +529,30 @@ private fun ProjectRow(
                 onClick = { menuOpen = false; onDelete() },
             )
         }
+    }
+}
+
+/** Under All, the bots that have the project: up to three faces, then their names (iOS `V2ProjectProfilesLine`). */
+@Composable
+private fun ProjectBotsLine(profiles: List<String>, bots: Map<String, BotProfile>, pictures: BotPictureCache) {
+    val names = profiles.map { profileDisplayName(it, bots) }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        Row(Modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy((-4).dp)) {
+            profiles.take(3).forEachIndexed { index, profile ->
+                val bot = bots[profile]
+                if (bot != null) BotPictureFace(bot, 16.dp, pictures) else NamedFace(profile, names[index], 16.dp, pictures)
+            }
+        }
+        Text(
+            text = ListFormatter.getInstance(Locale.getDefault()).format(names),
+            color = ConduitColors.TextSecondary,
+            style = MaterialTheme.typography.labelMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -660,6 +695,7 @@ private fun parseHexColor(value: String): Color? {
 private fun ProjectPageScreen(
     project: ProjectSummary,
     page: ProjectPageState?,
+    bots: Map<String, BotProfile>,
     loading: Boolean,
     onBack: () -> Unit,
     onRetry: () -> Unit,
@@ -669,8 +705,8 @@ private fun ProjectPageScreen(
     onRenameSession: (SessionSummary) -> Unit,
     onDeleteSession: (SessionSummary) -> Unit,
 ) {
-    val collapsed = remember(project.id) { mutableStateOf(setOf<String>()) }
-    var profileFilter by remember(project.id) { mutableStateOf<String?>(null) }
+    val collapsed = remember(project.listId) { mutableStateOf(setOf<String>()) }
+    var profileFilter by remember(project.listId) { mutableStateOf<String?>(null) }
     val mixed = page?.mixedProfiles.orEmpty()
     val shownFilter = profileFilter?.takeIf { filter -> mixed.any { it.equals(filter, ignoreCase = true) } }
     val lanes = page?.lanes(shownFilter).orEmpty()
@@ -694,6 +730,7 @@ private fun ProjectPageScreen(
                         NewConversationButton(
                             label = newConversationLabel,
                             profiles = newChatProfiles.takeIf { shownFilter == null && it.size > 1 }.orEmpty(),
+                            bots = bots,
                             pageProfile = shownFilter ?: ownerProfile,
                             onStart = onNewConversation,
                             asButton = false,
@@ -773,7 +810,7 @@ private fun ProjectPageScreen(
                             }
                             mixed.forEach { profile ->
                                 ProfileFilterChip(
-                                    label = profileDisplayName(profile),
+                                    label = profileDisplayName(profile, bots),
                                     selected = shownFilter?.equals(profile, ignoreCase = true) == true,
                                 ) {
                                     profileFilter = profile
@@ -830,6 +867,7 @@ private fun ProjectPageScreen(
                                 NewConversationButton(
                                     label = tr("New conversation"),
                                     profiles = newChatProfiles.takeIf { shownFilter == null && it.size > 1 }.orEmpty(),
+                                    bots = bots,
                                     pageProfile = shownFilter ?: ownerProfile,
                                     onStart = onNewConversation,
                                     asButton = true,
@@ -915,6 +953,7 @@ private fun ProjectPageScreen(
 private fun NewConversationButton(
     label: String,
     profiles: List<String>,
+    bots: Map<String, BotProfile>,
     pageProfile: String,
     onStart: (String?) -> Unit,
     asButton: Boolean,
@@ -950,7 +989,7 @@ private fun NewConversationButton(
         ConduitDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
             profiles.forEach { profile ->
                 DropdownMenuItem(
-                    text = { Text(profileDisplayName(profile)) },
+                    text = { Text(profileDisplayName(profile, bots)) },
                     onClick = { menuOpen = false; onStart(profile) },
                 )
             }

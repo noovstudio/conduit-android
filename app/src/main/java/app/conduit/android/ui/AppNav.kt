@@ -51,6 +51,7 @@ import app.conduit.android.computer.ComputerMailbox
 import app.conduit.android.computer.ComputerPairing
 import app.conduit.android.computer.DesktopOffer
 import app.conduit.android.data.AgentWidgetStore
+import app.conduit.android.data.AllChatsPick
 import app.conduit.android.data.AppLock
 import app.conduit.android.data.KeptDashboard
 import app.conduit.android.data.NeedsYouStore
@@ -1319,18 +1320,25 @@ fun AppNav(
             val vm: ProjectsViewModel = viewModel(
                 key = "projects",
                 factory = viewModelFactory {
-                    initializer { ProjectsViewModel(connection, app.credentialStore, app.botWorkStore, app.chatCategories) }
+                    initializer {
+                        ProjectsViewModel(
+                            connection, app.credentialStore, app.botWorkStore, app.chatCategories,
+                            allBots = { AllChatsPick.load(app, app.dashboardRegistry.activeId()) },
+                            botOrder = { DeviceBotOrderStore(app).load() },
+                        )
+                    }
                 },
             )
             ProjectsScreen(
                 viewModel = vm,
+                botPictures = rememberBotPictures({ name -> connection.botAvatar(name) }, app.botPictureStore),
                 onBack = { nav.popBackStack() },
                 onOpenChat = { stored, chatProfile ->
                     nav.navigate(ChatStoredRoute.build(stored, chatProfile))
                 },
                 // New conversation on a project's page: a chat that starts in its folder.
                 onNewChatIn = { cwd, chatProfile -> nav.navigate(projectChatRoute(cwd, chatProfile)) },
-                onNewChat = { nav.navigate(ROUTE_CHAT_NEW) },
+                onNewChat = { chatProfile -> nav.navigate(chatProfile?.let(::chatNewRoute) ?: ROUTE_CHAT_NEW) },
             )
         }
 

@@ -16,12 +16,18 @@ import app.conduit.android.net.dashboardErrorMessage
 import app.conduit.android.net.runCatchingDashboard
 import app.conduit.android.proto.SessionSummary
 import app.conduit.android.data.ProjectsManagement
+import app.conduit.android.proto.BotProfile
 import app.conduit.android.proto.ProjectProfileLanes
 import app.conduit.android.proto.ProjectSessionLane
 import app.conduit.android.proto.ProjectSummary
 import app.conduit.android.proto.WorkspaceFolders
 import app.conduit.android.net.SocketState
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,6 +43,8 @@ data class ProjectsUiState(
     val unread: Set<String> = emptySet(),
     val profiles: List<String> = emptyList(),
     val currentProfile: String = "default",
+    /** The bots by name, for their faces and names. */
+    val bots: Map<String, BotProfile> = emptyMap(),
     /** What the search field holds. */
     val query: String = "",
     /** The order the sort button picked (iOS `ProjectOrder.sort`). */
@@ -85,9 +93,9 @@ sealed interface ProjectCreateOutcome {
 
 /**
  * The Projects list and a project's page (plan 2, task 2.7 slice B): the
- * profile's `projects.tree`, a page that gathers every profile's chats in
- * the same folder (`ProjectAcrossProfiles`), and making a project from a
- * folder. No Android Context; dependencies come through the constructor.
+ * profile's `projects.tree`, or every profile's merged
+ * under All, a page that gathers every profile's chats in the same folder
+ * (`ProjectAcrossProfiles`), and making a project from a folder. No Android Context; dependencies come through the constructor.
  */
 class ProjectsViewModel(
     private val connection: ConduitConnection,
@@ -95,10 +103,22 @@ class ProjectsViewModel(
     private val botWorkStore: BotWorkStore? = null,
     /** App-scoped chat categories; null = feature off, as tests keep it. */
     private val categoryStore: ChatCategoriesStore? = null,
+    /** Whether Chats shows All: then every bot's projects are listed, else those of the bot in use. */
+    private val allBots: () -> Boolean = { false },
+    /** The bots in the order the person put them. */
+    private val botOrder: () -> List<String> = { emptyList() },
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ProjectsUiState())
     val state: StateFlow<ProjectsUiState> = _state.asStateFlow()
+
+    /** The bots whose projects are listed, and what each last answered. */
+    private var listed: List<String> = emptyList()
+    private var reads: Map<String, List<ProjectSummary>> = emptyMap()
+    private var reading: Job? = null
+
+    /** What the banner says about the last read, so the next one can take it back. */
+    private var readError: String? = null
 
     init {
         // A saved sign-in's socket opens later; Projects loads then, as iOS
@@ -137,40 +157,68 @@ class ProjectsViewModel(
             _state.update { it.copy(loading = true) }
             return
         }
-        viewModelScope.launch {
-            _state.update { it.copy(loading = true, loadFailed = false) }
-            try {
-                val projects = connection.projects()
-                val profiles = runCatchingDashboard { connection.profiles() }.getOrDefault(emptyList())
-                _state.update {
-                    it.copy(
-                        projects = projects,
-                        profiles = profiles.ifEmpty { listOf(currentProfile) },
-                        currentProfile = currentProfile,
-                        unread = ProjectAcrossProfiles.projectsWithUnread(projects),
-                        loading = false,
-                        loadFailed = false,
-                    )
-                }
-            } catch (t: CancellationException) {
-                throw t
-            } catch (t: Throwable) {
-                if (isSocketDown(t) && connection.state.value != SocketState.Open) {
-                    _state.update { it.copy(loading = true, loadFailed = false, error = null) }
-                    return@launch
-                }
-                // A failed read keeps what the list showed; the page offers Try Again.
-                // With a list already on screen, its failure is the banner's to show.
-                _state.update { s ->
-                    s.copy(
-                        loading = false,
-                        loadFailed = true,
-                        error = if (s.projects.isEmpty()) s.error else dashboardErrorMessage(t),
-                    )
+        reading?.cancel()
+        reading = viewModelScope.launch {
+            _state.update { it.copy(loading = true, loadFailed = false, error = it.error.takeIf { shown -> shown != readError }) }
+            val asked = answer { connection.profiles() }
+            val profiles = asked.getOrNull().orEmpty()
+                .ifEmpty { _state.value.profiles }.ifEmpty { listOf(currentProfile) }
+            val every = if (allBots()) orderProfilesForStrip(profiles, botOrder()) else emptyList()
+            val all = every.size > 1
+            listed = if (all) every else listOf(currentProfile)
+            reads = reads.filterKeys { it in listed }
+            _state.update { it.copy(profiles = profiles, currentProfile = currentProfile) }
+            val roster = launch {
+                answer { connection.botRoster() }.getOrNull()?.let { read ->
+                    _state.update { it.copy(bots = read.bots.associateBy { bot -> bot.name }) }
                 }
             }
+            // Each bot's projects show as they come; one that fails keeps what it listed.
+            val failures = listed.map { bot ->
+                async {
+                    answer { connection.projects(bot.takeIf { all }) }
+                        .onSuccess { reads = reads + (bot to it); show() }
+                        .exceptionOrNull()?.let { bot to it }
+                }
+            }.awaitAll().filterNotNull()
+            // Under All, not knowing the bots is a failure too: some may be missing from the list.
+            val failure = failures.firstOrNull()?.second ?: asked.exceptionOrNull()?.takeIf { allBots() }
+            if (failure != null && isSocketDown(failure) && connection.state.value != SocketState.Open) {
+                _state.update { it.copy(loading = true, loadFailed = false, error = null) }
+                return@launch
+            }
+            if (failures.isNotEmpty()) roster.join()  // The banner names them.
+            // The page offers Try Again; with a list already on screen, the failure is the banner's to show.
+            readError = failure?.takeIf { _state.value.projects.isNotEmpty() }?.let {
+                val names = failures.joinToString { (bot, _) -> profileDisplayName(bot, _state.value.bots) }
+                if (failures.size in 1 until listed.size) "$names: ${reason(it)}" else reason(it)
+            }
+            _state.update { it.copy(loading = false, loadFailed = failure != null, error = readError ?: it.error) }
         }
     }
+
+    /** Lists what was read: one bot's projects as they are, every bot's merged. */
+    private fun show() {
+        val projects = if (listed.size > 1) {
+            ProjectAcrossProfiles.listing(listed.mapNotNull { bot -> reads[bot]?.let { bot to it } }, currentProfile)
+        } else {
+            reads.values.firstOrNull().orEmpty()
+        }
+        _state.update { it.copy(projects = projects, unread = ProjectAcrossProfiles.projectsWithUnread(projects)) }
+    }
+
+    /** The projects of the bot in use, the only ones that can be made or changed here. */
+    private fun own(): List<ProjectSummary> =
+        reads.entries.firstOrNull { it.key.equals(currentProfile, ignoreCase = true) }?.value.orEmpty()
+
+    private fun changeOwn(change: (List<ProjectSummary>) -> List<ProjectSummary>) {
+        reads = reads.mapValues { (bot, projects) -> if (bot.equals(currentProfile, ignoreCase = true)) change(projects) else projects }
+        show()
+    }
+
+    /** [block]'s answer. One that doesn't come in time is a failure too, not the end of the whole read. */
+    private suspend fun <T> answer(block: suspend () -> T): Result<T> =
+        try { runCatchingDashboard(block) } catch (t: TimeoutCancellationException) { Result.failure(t) }
 
     /** Pull-to-refresh. */
     fun refresh() = reload()
@@ -199,9 +247,7 @@ class ProjectsViewModel(
         _state.update { it.copy(mutating = true, error = null) }
         return try {
             connection.renameProject(project.id, trimmed)
-            _state.update { s ->
-                s.copy(projects = s.projects.map { if (it.id == project.id) it.copy(title = trimmed) else it })
-            }
+            changeOwn { own -> own.map { if (it.id == project.id) it.copy(title = trimmed) else it } }
             reload()
             true
         } catch (t: CancellationException) {
@@ -220,7 +266,7 @@ class ProjectsViewModel(
         _state.update { it.copy(mutating = true, error = null) }
         return try {
             connection.deleteProject(project.id)
-            _state.update { s -> s.copy(projects = s.projects.filterNot { it.id == project.id }) }
+            changeOwn { own -> own.filterNot { it.id == project.id } }
             reload()
             true
         } catch (t: CancellationException) {
@@ -243,7 +289,7 @@ class ProjectsViewModel(
     suspend fun renameSession(session: SessionSummary, title: String): Boolean {
         val normalized = SessionManagement.normalizedTitle(title, session.title) ?: return false
         return try {
-            connection.renameSession(session.id, normalized)
+            connection.renameProfileChat(session.id, normalized, session.profile?.takeIf { it.isNotBlank() } ?: currentProfile)
             true
         } catch (t: CancellationException) {
             throw t
@@ -276,35 +322,18 @@ class ProjectsViewModel(
      */
     suspend fun loadPage(project: ProjectSummary): ProjectPageState {
         val owner = project.listedProfile ?: currentProfile
-        val detail = try {
-            connection.projectSessions(project.id, owner)
-        } catch (t: CancellationException) {
-            throw t
-        } catch (_: Throwable) {
-            null
-        }
-        val others = try {
-            connection.profiles().filterNot { it.equals(owner, ignoreCase = true) }
-        } catch (t: CancellationException) {
-            throw t
-        } catch (_: Throwable) {
-            emptyList()
-        }
-        val parts = mutableListOf<ProjectProfileLanes>()
-        if (detail != null) {
-            parts += ProjectProfileLanes(owner, detail.lanes)
-        }
-        for (profile in others) {
-            try {
-                val match = ProjectAcrossProfiles.match(project, connection.projects(profile)) ?: continue
-                val other = connection.projectSessions(match.id, profile) ?: continue
-                if (other.lanes.isEmpty()) continue
-                parts += ProjectProfileLanes(profile, other.lanes)
-            } catch (t: CancellationException) {
-                throw t
-            } catch (_: Throwable) {
-                // A profile that can't answer is left out; the others still show.
-            }
+        val detail = answer { connection.projectSessions(project.id, owner) }.getOrNull()
+        val others = answer { connection.profiles() }.getOrDefault(emptyList()).filterNot { it.equals(owner, ignoreCase = true) }
+        // A profile that can't answer is left out; the others still show.
+        val parts = listOfNotNull(detail?.let { ProjectProfileLanes(owner, it.lanes) }) + coroutineScope {
+            others.map { profile ->
+                async {
+                    answer {
+                        ProjectAcrossProfiles.match(project, connection.projects(profile))
+                            ?.let { connection.projectSessions(it.id, profile) }
+                    }.getOrNull()?.takeIf { it.lanes.isNotEmpty() }?.let { ProjectProfileLanes(profile, it.lanes) }
+                }
+            }.awaitAll().filterNotNull()
         }
         return ProjectPageState(
             project = project.copy(title = detail?.title ?: project.title),
@@ -319,7 +348,7 @@ class ProjectsViewModel(
 
     /** Why a new project can't be made as it stands, or null (iOS `projectCreationProblem`). */
     fun creationProblem(name: String, folders: List<String>): String? =
-        ProjectsManagement.creationProblem(name, folders, _state.value.projects)
+        ProjectsManagement.creationProblem(name, folders, own())
 
     /** `projects.create`: the project goes to the profile in use (iOS `createProject`). */
     suspend fun createProject(name: String, folders: List<String>): ProjectCreateOutcome {

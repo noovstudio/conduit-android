@@ -6,7 +6,7 @@ from its first word, go on growing and end as Hermes saved it. Then replies that
 the model (in Indonesian) and cut off halfway: the screen must say why, and Retry must send once. Then a
 failed message with a picture and a file: Retry must send both again, on the model picked there. Then the unread dots
 on Bots, and a muted unread chat under All. Then the name on top of another bot's chat. Then the list of what two
-bots wait for, until both are answered. Sample data only.
+bots wait for, until both are answered. Then the projects of two bots under All. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
 import asyncio, base64, functools, hashlib, html, json, os, re, struct, subprocess, sys, threading, time, uuid, zlib
@@ -14,7 +14,7 @@ from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut", "files"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits"]
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects"]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
@@ -564,6 +564,54 @@ def waits(way, gateway):
     return not problems
 
 
+def projects(way, gateway):
+    """Under All, Projects lists both bots' projects with their bots, and two of one name open their own chats."""
+    problems, mine, theirs, both = [], "/tmp/hermes/garden", f"/tmp/{BOT}/garden", "/tmp/trip"
+    for name, folder, profile in (("Garden", mine, "default"), ("Garden", theirs, BOT), ("Trip", both, "default"), ("Trip", both, BOT)):
+        Path(folder).mkdir(parents=True, exist_ok=True)
+        wait_for(gateway.rpc("projects.create", {"name": name, "folders": [folder], "primary_path": folder, "profile": profile}))
+    made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop", "profile": BOT, "cwd": theirs}))
+    wait_for(gateway.run_turns(made["session_id"], [{"match": f"hello {way}"}]))
+    change(made.get("stored_session_id") or made["session_id"], title="Tomato plan")
+
+    def list_of(chip, when, folders):
+        sh(f"am force-stop {package}")
+        start_app()
+        tap("the Chats tab", lambda n, kind, top: n.startswith(say("Chats")) and top > 2100)
+        tap(chip, lambda n, kind, top: n.lower().startswith(say(chip).lower()) and top < 300)
+        time.sleep(4)
+        tap("More", lambda n, kind, top: n == say("More") and top < 600)
+        time.sleep(1)
+        # The menu hangs on the right; the chats list can have a heading of that name on the left.
+        x, y = next(((l + r) // 2, (t + b) // 2) for text, _, _, (l, t, r, b) in nodes() if text == say("Projects") and l > 300)
+        sh(f"input tap {x} {y}")
+        find("the list", lambda n, kind, top: n == say("Sort Projects"))
+        time.sleep(5)
+        photograph(f"{way}-{when}")
+        listed = sorted(text for text, *_ in nodes() if text.startswith("/tmp/"))
+        print(f"   {when}: {[text for text, *_ in nodes() if text]}", flush=True)
+        if listed != sorted(folders):
+            problems.append(f"{when}, it listed {listed}, not {sorted(folders)}")
+
+    speak("in")
+    list_of("All", "1-all-id", [mine, theirs, both])
+    speak("en")
+    list_of("All", "2-all", [mine, theirs, both])
+    for when, folder, has in (("3-garden-of-the-bot", theirs, True), ("4-garden-of-hermes", mine, False)):
+        if any(text == folder for text, *_ in nodes()):
+            tap(folder, lambda n, kind, top: n == folder)
+            time.sleep(5)
+            photograph(f"{way}-{when}")
+            if any(text == "Tomato plan" for text, *_ in nodes()) != has:
+                problems.append(f"{when}, the bot's chat was {'missing' if has else 'there'}")
+            sh("input keyevent BACK")
+            time.sleep(2)
+    list_of(BOT, "5-one-bot", [theirs, both])
+    list_of("All", "6-all-again", [mine, theirs, both])
+    print("MIDREPLY", way, "; ".join(problems) or "ok: All listed both bots' projects, one bot only its own", flush=True)
+    return not problems
+
+
 def dots(way, gateway):
     """A reply in the bot's own chat puts a dot on its face and the tab, until it is read here or elsewhere."""
     chat = json.loads(Path(os.environ["DEMO_WORK"], "bot-chats.json").read_text())[BOT]
@@ -693,6 +741,8 @@ ways = sys.argv[6:] or WAYS
 # The dots share that phone. Named here, not in the workflow: a fix that edits a workflow can't publish itself.
 if "notification" in ways and "dots" not in ways:
     ways.append("dots")
+if "open" in ways and "projects" not in ways:
+    ways.append("projects")
 if "background" in ways and "titles" not in ways:
     ways.append("titles")
 if "lostpanel" in ways and "waits" not in ways:  # Not beside "cut": that phone allowed rm for good.
@@ -702,7 +752,7 @@ if "cut" in ways and "files" not in ways:
 for way in ways:
     speak("en")
     try:
-        ok = (files if way == "files" else waits if way == "waits" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
+        ok = (files if way == "files" else waits if way == "waits" else projects if way == "projects" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)
