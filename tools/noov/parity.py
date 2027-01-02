@@ -139,6 +139,11 @@ def chip(n):
     return n.get("class") == "android.view.View" and n["box"][1] < 200 and 100 < n["box"][3] - n["box"][1] < 200 and n["name"] != ""
 
 
+def picked():
+    """Only the picked bot has its name written out, so it is the widest."""
+    return max(filter(chip, nodes()), key=lambda n: n["box"][2] - n["box"][0], default=None)
+
+
 def run(step):
     kind, target = step[0], step[1] if len(step) > 1 else ""
     if kind == "sleep":
@@ -156,10 +161,11 @@ def run(step):
     elif kind == "tapall":
         return press(find(lambda n: chip(n) and n["name"] == "All"))
     elif kind == "tapchip":
-        return press(find(lambda n: chip(n) and n["name"].lower().startswith(target)))
+        hit = find(lambda n: chip(n) and n["name"].lower().startswith(target))
+        # Tapping the picked one, the widest, opens the sheet of bots instead.
+        return bool(hit) and (hit == picked() or press(hit))
     elif kind == "holdchip":
-        # Only the picked one has its name written out, so it is the widest.
-        return press(max(filter(chip, nodes()), key=lambda n: n["box"][2] - n["box"][0], default=None), True)
+        return press(picked(), True)
     elif kind == "scrollto":
         for _ in range(6):
             hit = find(starts(target), 2)
