@@ -223,7 +223,7 @@ class RunHistoryOpensTest {
             {"id":"cron_output:j1:exec:0","title":"No such script","preview":"tide.sh was not found","source":"cron_output"},
             {"id":"cron_output:j1:latest","title":"Nothing kept","source":"cron_output"}]}"""
         private const val DOCUMENT =
-            """{"text":"# Cron Job: Tide\\n\\n**Mode:** no_agent (script)\\n\\n---\\n\\nHigh tide at nine.\\n","binary":false}"""
+            """{"text":"# Cron Job: Tide\n\n**Mode:** no_agent (script)\n\n---\n\nHigh tide at nine.\n","binary":false}"""
 
         @JvmStatic @BeforeClass fun addKeystore() {
             Security.addProvider(object : Provider("AndroidKeyStore", 1.0, "Keys in memory") {
