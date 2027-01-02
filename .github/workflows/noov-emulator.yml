@@ -207,7 +207,7 @@ jobs:
         run: |
           # Shared by the phones that don't also test updating, so none of them holds up the run.
           case "$PART" in
-            */1) WAYS=() ;;
+            */1) WAYS=(waits) ;;
             2/*) WAYS=(open notification) ;;  # Add "dots" together with fix/bot-unread-dot: without it this fails.
             3/*) WAYS=(background offline) ;;
             4/*) WAYS=(panel lostpanel) ;;
