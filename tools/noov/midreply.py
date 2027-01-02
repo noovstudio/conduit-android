@@ -6,7 +6,8 @@ from its first word, go on growing and end as Hermes saved it. Then replies that
 the model (in Indonesian) and cut off halfway: the screen must say why, and Retry must send once. Then a
 failed message with a picture and a file: Retry must send both again, on the model picked there. Then the unread dots
 on Bots, and a muted unread chat under All. Then the name on top of another bot's chat. Then the list of what two
-bots wait for, until both are answered. Then the projects of two bots under All. Sample data only.
+bots wait for, until both are answered. Then the projects of two bots under All. Then three replies
+in one chat on a phone that never picked what notifications show: each line says its own words. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
 import asyncio, base64, functools, hashlib, html, json, os, re, struct, subprocess, sys, threading, time, uuid, zlib
@@ -14,12 +15,15 @@ from pathlib import Path
 
 PANEL = ["panel", "lostpanel"]
 FAILS = ["refused", "cut", "files"]
-WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects"]
+WAYS = ["open", "notification", "background", "offline", *PANEL, *FAILS, "dots", "titles", "waits", "projects", "notices"]
 BOT = "chef"
 WORDS = [f"w{n:02}" for n in range(1, 100)]  # Numbered, so a hole or a repeat can't hide.
 MODEL_WORKS = Path("/tmp/model-works")  # Until it exists, the scripted model fails the FAILS.
 MODEL_ASKED = Path("/tmp/model-asked.jsonl")  # What reached the model with the message of "files".
 OTHER_MODEL = "hermes-4-70b"
+NEWS = {"bread": ("**Bread:** sourdough is [back on the menu](https://example.com/menu).", "Bread: sourdough is back on the menu."),
+        "fish": ("The fish arrives at *nine*.", "The fish arrives at nine."),
+        "table": ("Table four is booked for six people.", "Table four is booked for six people.")}
 NOTE = "The ferry leaves from pier nine."
 STUB = Path("iphone/scripts/app-store/llm_stub.py")
 
@@ -42,6 +46,8 @@ if sys.argv[1] == "script":
     script["replies"].append({"title": title("asks"), "turns": [{"match": "throw out the old recipes", "steps": [
         {"content": "Removing them now.", "tool_calls": [{"name": "terminal", "arguments": {"command": "rm -rf recipes/old"}}]},
         {"content": "Done."}]}]})
+    script["replies"].append({"title": "Kitchen news", "turns": [
+        {"match": f"any news about the {about}", "steps": [{"content": said}]} for about, (said, _) in NEWS.items()]})
     path.write_text(json.dumps(script))
     stub = STUB.read_text()
     for before, after in {
@@ -739,6 +745,50 @@ def dots(way, gateway):
     return not problems
 
 
+def notices(way, gateway):
+    """Three replies in one chat while the app is away, on a phone where nobody picked what notifications show."""
+    sh(f"pm grant {package} android.permission.POST_NOTIFICATIONS; am force-stop {package}")
+    start_app()
+    tap("the Settings tab", lambda name, kind, top: name.startswith("Settings") and top > 2100)
+    row = lambda name, kind, top: name.startswith("Notifications") and 300 < top < 2050
+    for _ in range(8):
+        try:
+            x, y = find("Notifications", row, 3)
+            break
+        except RuntimeError:
+            sh("input swipe 540 1800 540 1100 300")
+    sh(f"input tap {x} {y}")
+    find("its page", lambda name, kind, top: name == "Push transport")
+    if not any("Enabled" in (label or text) for text, label, *_ in nodes()):
+        tap("the switch", row)
+    find("notifications turned on", lambda name, kind, top: "Enabled" in name)
+    photograph(f"{way}-1-settings")
+    sh("input keyevent HOME")
+    made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop", "profile": BOT}))
+    for about in NEWS:
+        wait_for(gateway.run_turns(made["session_id"], [{"match": f"any news about the {about}"}]))
+        time.sleep(25)  # One sweep each, as when the replies come minutes apart.
+    sh("cmd statusbar expand-notifications")
+    end = time.time() + 330  # The slowest sweep off screen is five minutes.
+    while True:
+        screen = list(nodes())
+        seen = " | ".join(text for text, *_ in screen if text)
+        missing = [words for _, words in NEWS.values() if words not in seen]
+        if not missing or time.time() > end:
+            break
+        # Folded, a chat shows its newest line only: open the app's group, then the chat in it.
+        chat = next((box[1] for text, _, _, box in screen if text.startswith("Kitchen news")), None)
+        folds = [box for _, label, _, box in screen if label == "Expand" and chat is not None and abs(box[1] - chat) < 200]
+        if folds:
+            left, top, right, bottom = min(folds, key=lambda box: abs(box[1] - chat))
+            sh(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+        time.sleep(3)
+    photograph(f"{way}-2-shade")
+    sh("cmd statusbar collapse")
+    print("MIDREPLY", way, f"not in the notification: {missing}; it read: {seen[:600]}" if missing else "ok: each line said its own words", flush=True)
+    return not missing
+
+
 async def sign_in():
     return await Gateway(url, user, password).__aenter__()
 
@@ -759,10 +809,12 @@ if "lostpanel" in ways and "waits" not in ways:  # Not beside "cut": that phone 
     ways.append("waits")
 if "cut" in ways and "files" not in ways:
     ways.append("files")
+if "refused" in ways and "notices" not in ways:  # Last: what it turns on can cover the other screens.
+    ways.append("notices")
 for way in ways:
     speak("en")
     try:
-        ok = (files if way == "files" else waits if way == "waits" else projects if way == "projects" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
+        ok = (files if way == "files" else notices if way == "notices" else waits if way == "waits" else projects if way == "projects" else dots if way == "dots" else titles if way == "titles" else fail if way in FAILS else join)(way, gateway)
     except Exception as error:
         photograph(f"{way}-BROKEN")
         print("MIDREPLY", way, "the test broke:", repr(error)[:300], flush=True)
