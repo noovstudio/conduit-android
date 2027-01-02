@@ -479,6 +479,8 @@ class ChatCategoriesUiTest {
         },
     )
 
+    // Tall enough for all six chats and their headings: the list draws only what is on screen.
+    @Config(qualifiers = "w320dp-h1400dp")
     @Test fun `a search in one bot opens every closed section and category, and they close again after it`() {
         file("Work", "filed")
         store.toggleFold("Work")
