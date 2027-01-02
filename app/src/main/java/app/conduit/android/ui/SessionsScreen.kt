@@ -1999,6 +1999,7 @@ private fun NeedsYouRow(item: NeedsYouItem, who: String, onClick: () -> Unit, ma
     SettingsBadgeRow(
         title = item.title.ifBlank { tr("Untitled chat") },
         subtitle = subtitleLine,
+        subtitleMaxLines = 3, // What is asked comes last, and large text needs the room.
         icon = when (item.kind) {
             NeedsYouKind.WORKSTREAM -> Icons.Rounded.Hub
             NeedsYouKind.QUESTION -> Icons.Rounded.NotificationsActive

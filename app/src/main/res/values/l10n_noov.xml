@@ -122,6 +122,7 @@
     <string name="l_23b9672cab07" formatted="false">"%s hours"</string>
     <string name="l_240213250cb3" formatted="false">"This folder is too big to search all of it. There may be more in files that weren't reached."</string>
     <string name="l_240286cf4238" formatted="false">"Starting microphone…"</string>
+    <string name="l_24963b6f78b3" formatted="false">"%sd"</string>
     <string name="l_24b2a0993d0c" formatted="false">"Mon"</string>
     <string name="l_25969f21280c" formatted="false">"A reminder needs a time"</string>
     <string name="l_25cd0376d499" formatted="false">"Calories eaten"</string>
@@ -284,6 +285,7 @@
     <string name="l_5a2903f67e25" formatted="false">"Your launcher can't add icons. Open this page from Live Pages instead."</string>
     <string name="l_5b44df7c605e" formatted="false">"Conduit can't change files or folders whose path starts or ends with a space."</string>
     <string name="l_5b595c383b9a" formatted="false">"Removed %s. If you installed it, uninstall it from your home screen too."</string>
+    <string name="l_5b9c4ab32841" formatted="false">"%ss"</string>
     <string name="l_5c0f70f915a6" formatted="false">"Notification types"</string>
     <string name="l_5c4f1b74f49b" formatted="false">"Complete reminder"</string>
     <string name="l_5c5e919919ba" formatted="false">"Pick a person"</string>
@@ -410,6 +412,7 @@
     <string name="l_7e472fb7b783" formatted="false">"Missed calls from Hermes"</string>
     <string name="l_7ee71186775f" formatted="false">"Unlock with biometrics to use the assistant."</string>
     <string name="l_7f0895cb6aa1" formatted="false">"Could not rename: %s"</string>
+    <string name="l_7f5701217ccf" formatted="false">"%sm"</string>
     <string name="l_7f60f69e4d99" formatted="false">"Notifications and reminders"</string>
     <string name="l_7f8a6fad8b7c" formatted="false">"Add event"</string>
     <string name="l_7fa63324ceb8" formatted="false">"Open this dashboard to change your calendar or reminders from its Pulse."</string>
@@ -798,6 +801,7 @@
     <string name="l_fb26c54190a8" formatted="false">"1 feed"</string>
     <string name="l_fb2744f3a7f5" formatted="false">"Target package (required)"</string>
     <string name="l_fb360f9c09ac" formatted="false">"yes"</string>
+    <string name="l_fb89034063ec" formatted="false">"%sh"</string>
     <string name="l_fc5c0d67b604" formatted="false">"Broadcast access"</string>
     <string name="l_fc9d311a3240" formatted="false">"Turn off for Hermes"</string>
     <string name="l_fd1286353570" formatted="false">"no"</string>

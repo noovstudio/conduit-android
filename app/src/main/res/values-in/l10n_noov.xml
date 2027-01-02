@@ -226,6 +226,7 @@
     <string name="l_2407a569bae3" formatted="false">"Koreksi otomatis dan awali kalimat dengan huruf besar"</string>
     <string name="l_244183e3caa7" formatted="false">"Relay push menolak permintaan ini."</string>
     <string name="l_247604bba4ba" formatted="false">"Plugin tidak memberi tahu pemasangan mana yang dibuatnya."</string>
+    <string name="l_24963b6f78b3" formatted="false">"%s hari"</string>
     <string name="l_24b2a0993d0c" formatted="false">"Sen"</string>
     <string name="l_2524d1685a44" formatted="false">"Opsi kategori"</string>
     <string name="l_254395fc484c" formatted="false">"Coba Lagi tidak dapat mengirim ulang file terlampir."</string>
@@ -551,6 +552,7 @@
     <string name="l_5b595c383b9a" formatted="false">"%s dihapus. Jika Anda memasangnya, copot juga dari layar utama."</string>
     <string name="l_5b62edf1073d" formatted="false">"Perilaku keyboard saat Anda menulis pesan."</string>
     <string name="l_5b6d13445f4d" formatted="false">"Pemberitahuan Conduit berfungsi"</string>
+    <string name="l_5b9c4ab32841" formatted="false">"%s dtk"</string>
     <string name="l_5ba7d6c1df62" formatted="false">"Pulse dapat mengingatkan janji Anda di salah satu tempat tersimpan saat Anda tiba atau pergi, mengangkat hal yang disimpan untuk saat itu, dan memakai lokasi Anda saat mencari informasi."</string>
     <string name="l_5c0f70f915a6" formatted="false">"Jenis pemberitahuan"</string>
     <string name="l_5c2f8d19f2b7" formatted="false">"Mode Bot tidak tersedia"</string>
@@ -784,6 +786,7 @@
     <string name="l_7ee71186775f" formatted="false">"Buka kunci dengan biometrik untuk memakai asisten."</string>
     <string name="l_7ee94f4d1c06" formatted="false">"Firebase tersedia. Masukkan URL Relay Push di bagian Lanjutan di bawah untuk mengaktifkan FCM."</string>
     <string name="l_7f0895cb6aa1" formatted="false">"Tidak dapat mengganti nama: %s"</string>
+    <string name="l_7f5701217ccf" formatted="false">"%s mnt"</string>
     <string name="l_7f60f69e4d99" formatted="false">"Pemberitahuan dan pengingat"</string>
     <string name="l_7f8a6fad8b7c" formatted="false">"Tambahkan acara"</string>
     <string name="l_7fa63324ceb8" formatted="false">"Buka dasbor ini untuk mengubah kalender atau pengingat Anda dari Pulse-nya."</string>
@@ -1517,6 +1520,7 @@
     <string name="l_fb28d6b441d1" formatted="false">"Tidak dapat membaca layar."</string>
     <string name="l_fb360f9c09ac" formatted="false">"ya"</string>
     <string name="l_fb87681bca01" formatted="false">"Relay push tidak menerima permintaan ini (%s)."</string>
+    <string name="l_fb89034063ec" formatted="false">"%s jam"</string>
     <string name="l_fc379894463e" formatted="false">"Bot pemimpin"</string>
     <string name="l_fc5c0d67b604" formatted="false">"Akses siaran"</string>
     <string name="l_fc7dfe33d88e" formatted="false">"Aktif · %s"</string>

@@ -195,11 +195,11 @@ object PhoneChangeWording {
                 PhoneChange.Kind.SET_TIMER -> {
                     f.label?.let(parts::add)
                     f.seconds?.let { s ->
-                        parts += when {
-                            s >= 3600 -> "${s / 3600}h ${(s % 3600) / 60}m"
-                            s >= 60 -> "${s / 60}m ${s % 60}s".removeSuffix(" 0s")
-                            else -> "${s}s"
-                        }
+                        parts += listOfNotNull(
+                            (s / 3600).takeIf { it > 0 }?.let { trf("%sh", it) },
+                            (s % 3600 / 60).takeIf { it > 0 }?.let { trf("%sm", it) },
+                            (s % 60).takeIf { it > 0 }?.let { trf("%ss", it) },
+                        ).joinToString(" ")
                     }
                 }
                 PhoneChange.Kind.SET_ALARM -> {
