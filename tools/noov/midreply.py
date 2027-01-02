@@ -7,9 +7,9 @@ the model (in Indonesian) and cut off halfway: the screen must say why, and Retr
 failed message with a picture and a file: Retry must send both again, on the model picked there. Then the unread dots
 on Bots, and a muted unread chat under All. Then the name on top of another bot's chat. Then the list of what two
 bots wait for, until both are answered. Then the projects of two bots under All. Then the sections of
-All, closed and opened. Then three replies in one chat on a phone that never picked what notifications
-show: each line says its own words. Then words selected in a reply: Quote stands beside Copy.
-Then the past runs of a bot's scheduled jobs: a tap opens the chat, or says why not. Sample data only.
+All and of one bot, closed and opened, and what a search finds in closed ones. Then three replies in one chat on a
+phone that never picked what notifications show: each line says its own words. Then words selected in a reply: Quote
+stands beside Copy. Then the past runs of a bot's scheduled jobs: a tap opens the chat, or says why not. Sample data only.
   midreply.py script DEMO.json                             adds the replies to the demo script
   midreply.py OUT_DIR PACKAGE URL USER PASSWORD [WAY...]   tests the app that is installed and signed in"""
 import asyncio, base64, functools, hashlib, html, json, os, re, sqlite3, struct, subprocess, sys, threading, time, uuid, zlib
@@ -635,13 +635,17 @@ def projects(way, gateway):
 
 
 def sections(way, gateway):
-    """Under All a tap closes and opens a section, a relaunch keeps it, and a search looks inside closed ones."""
+    """A tap closes and opens a section, a relaunch keeps it, and a search looks inside closed ones, under All and in one bot."""
     problems, store = [], Path(os.environ["DEMO_WORK"], "home/profiles", BOT, "state.db")
-    for name, days, pinned in (("Sourdough starter", 0, True), ("Lemon tart", 1, False), ("Soup stock", 3, False), ("Pickled onions", 20, False)):
+    for name, days, pinned in (("Sourdough starter", 0, True), ("Lemon tart", 1, False), ("Soup stock", 3, False), ("Soup spoons", 5, False), ("Pickled onions", 20, False)):
         made = wait_for(gateway.rpc("session.create", {"cols": 96, "source": "desktop", "profile": BOT}))
         chat = made.get("stored_session_id") or made["session_id"]
         wait_for(gateway.run_turns(made["session_id"], [{"match": f"hello {way}"}]))
-        change(chat, title=name, pinned=pinned)
+        change(chat, title=name, pinned=pinned, unread=pinned)
+        if name == "Soup spoons":  # Filed the way another device does.
+            dashboard("PUT", "/api/plugins/conduit_push/conduit-prefs", params={"profile": BOT, "conduit_profile": BOT}, json={
+                "installation_id": str(uuid.uuid4()), "device": "Tablet",
+                "changes": {"chats.categories": {"order": ["Cutlery"], "chats": {BOT: {chat: "Cutlery"}}}}})
         time.sleep(2)
         db = sqlite3.connect(store, timeout=30)  # Hermes has no way to make a chat of last week.
         with db:
@@ -688,15 +692,29 @@ def sections(way, gateway):
     speak("en")
     list_of(BOT)
     expect("6-one-bot", ["Pickled onions"], ["Sourdough starter", "Lemon tart", "Soup stock"], [day for day in days if day != "Today"])  # Its only chat of today is pinned.
+    toggle("Cutlery")
+    shut = [day for day in days if day != "Today"] + ["Cutlery"]
+    hidden = ["Sourdough starter", "Lemon tart", "Soup stock", "Soup spoons"]
+    expect("7-one-bot-category-closed", ["Pickled onions"], hidden, shut)
+    tap("Search", lambda n, kind, top: n == "Search")
+    tap("the search field", lambda n, kind, top: kind == "android.widget.EditText")
+    time.sleep(1)
+    type_in("Sou")
+    expect("8-one-bot-search", ["Sourdough starter", "Soup stock", "Soup spoons"], ["Pickled onions"])
+    tap("Search", lambda n, kind, top: n == "Search")
+    expect("9-one-bot-search-over", ["Pickled onions"], hidden, shut)
+    tap("the filter", lambda n, kind, top: n == "Filter chats")
+    tap("Unread", lambda n, kind, top: n == "Unread" and top > 250)
+    expect("10-one-bot-unread", ["Sourdough starter"], ["Pickled onions"])
     list_of("All")
     tap("Search", lambda n, kind, top: n == "Search")
     tap("the search field", lambda n, kind, top: kind == "android.widget.EditText")
     time.sleep(1)
     type_in("Soup")
-    expect("7-search", ["Soup stock"])
+    expect("11-search", ["Soup stock", "Soup spoons"])
     list_of("All")
     toggle("Older", "Yesterday", "Today", "Pinned")
-    expect("8-open-again", ["Sourdough starter"])
+    expect("12-open-again", ["Sourdough starter"])
     print("MIDREPLY", way, "; ".join(problems) or "ok: the sections closed, stayed closed, opened, and a search looked inside", flush=True)
     return not problems
 
