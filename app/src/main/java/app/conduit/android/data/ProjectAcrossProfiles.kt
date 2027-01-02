@@ -37,6 +37,33 @@ object ProjectAcrossProfiles {
         return folder.takeIf { it.isNotEmpty() }
     }
 
+    /**
+     * Projects under All: every profile's projects, one row a project as a
+     * page gathers it ([match]; a folderless one stays its profile's own).
+     * A row opens the project of [inUse] when it has one, else the first
+     * profile's in the order of [reads], and adds every profile's chats up
+     * (iOS `listing`). [ProjectOrder] puts the rows in order.
+     */
+    fun listing(reads: List<Pair<String, List<ProjectSummary>>>, inUse: String): List<ProjectSummary> {
+        val rows = mutableListOf<ProjectSummary>()
+        for ((profile, projects) in reads.sortedByDescending { it.first.equals(inUse, ignoreCase = true) }) {
+            for (project in projects) {
+                val same = match(project, rows)
+                if (same == null) {
+                    rows += project.copy(listedProfile = profile, listedProfiles = listOf(profile))
+                    continue
+                }
+                rows[rows.indexOf(same)] = same.copy(
+                    listedProfiles = reads.map { it.first }.filter { it == profile || it in same.listedProfiles.orEmpty() },
+                    sessionCount = same.sessionCount + project.sessionCount,
+                    previewSessions = newestFirst(same.previewSessions + project.previewSessions),
+                    lastActive = listOfNotNull(same.lastActive, project.lastActive).maxOrNull(),
+                )
+            }
+        }
+        return rows
+    }
+
     /** The profiles that have chats here, in the order given. */
     fun profilesWithChats(parts: List<ProjectProfileLanes>): List<String> =
         parts.filter { it.sessionCount > 0 }.map { it.profile }

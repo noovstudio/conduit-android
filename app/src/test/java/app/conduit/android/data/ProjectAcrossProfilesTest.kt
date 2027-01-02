@@ -117,4 +117,22 @@ class ProjectAcrossProfilesTest {
         val detail = ProjectSessionDetail(id = "p_1", title = "One", lanes = emptyList())
         assertTrue(detail.lanes.isEmpty())
     }
+
+    @Test
+    fun `under All the same folder is one row, and a project without one stays its bot's own`() {
+        fun chats(project: ProjectSummary, count: Int, at: Double?) = project.copy(sessionCount = count, lastActive = at)
+        val rows = ProjectAcrossProfiles.listing(
+            listOf(
+                "atlas" to listOf(chats(project("home", home = true), 1, 5.0), chats(project("p_1", "/src/app/"), 2, 9.0), project("p_2")),
+                "default" to listOf(chats(project("home", home = true), 3, null), chats(project("p_9", "/src/app"), 4, 7.0), project("p_2")),
+            ),
+            inUse = "Default",
+        )
+        assertEquals(listOf("home", "p_9", "p_2", "p_2"), rows.map { it.id })
+        assertEquals(listOf("default", "default", "default", "atlas"), rows.map { it.listedProfile })
+        assertEquals(listOf(listOf("atlas", "default"), listOf("atlas", "default"), listOf("default"), listOf("atlas")), rows.map { it.listedProfiles })
+        assertEquals(listOf(4, 6, 0, 0), rows.map { it.sessionCount })
+        assertEquals(listOf(5.0, 9.0, null, null), rows.map { it.lastActive })
+        assertEquals(4, rows.map { it.listId }.toSet().size)
+    }
 }

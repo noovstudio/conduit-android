@@ -193,6 +193,12 @@ again.* or *Sign In required*.
   starts nothing, and **All** stays picked.
   The filter button under it always names the whole choice: the icons beside
   it move closer together, and a longer choice gets a row of its own.
+- **Projects** lists every bot's projects while Chats shows **All**, with the
+  faces and names of the bots that have each one. Projects on the same main
+  folder are one row with both bots' chats; two that only share a name stay two.
+  A bot that can't be read is named on top, and the others stay listed. With one
+  bot picked, only its projects show. New projects go to the bot in use, and only
+  its projects can be renamed or deleted here.
 - **Needs you** adds the other dashboards' waits, **Artifacts** lists every
   dashboard's with a chip for each, and **Pulse** and **Tasks** have a chip per
   dashboard. Pulse's chips count its new cards.
